@@ -1,722 +1,1479 @@
 % =====================================================================
-% Toán 7 · k7-b13 · BẢN TRẠM LUYỆN, CHIA LẠI 10/12/2026 (thầy chốt: gộp trạm + rương trộn).
-% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
-% Mỗi trạm là MỘT việc học sinh làm được; câu nhận biết là câu \muc{1} của trạm dùng nó, không tách trạm riêng.
-% Câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước. Trạm cuối \ruong: 6–8 câu trộn các trạm của bài
-% + câu vận dụng (mỗi câu mang nhãn \kn của trạm gốc).
-% Trước 10/12 bài có 6 trạm (T1 Tìm phần tương ứng, T2 Viết kí hiệu, T3 Suy ra từ kí hiệu, T4 Nhận đủ 3 cặp cạnh,
-% T5 Trình bày c.c.c, T6 Suy ra góc): T1+T3 → trạm 1, T4+T5 → trạm 3.
+% Toán 7 · Chương IV. Tam giác bằng nhau · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
 % Mã bài: k7-b13 · phan: hinh-hoc
 % =====================================================================
-\chude{Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác}
+\chude{Bài 13. Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Tìm phần tương ứng}
-\muctieu{Chỉ ra cạnh, góc tương ứng của hai tam giác bằng nhau từ hình, từ cách chồng khít hoặc từ kí hiệu; tính được độ dài, số đo tương ứng.}
-\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\muctieu{Từ hai tam giác bằng nhau chỉ ra đỉnh, cạnh, góc tương ứng và số đo của chúng.}
+\yccd{7.T2 · Nhận biết được khái niệm hai tam giác bằng nhau.}
 \kinang{k7-b13:1}
 
-\begin{ex}
-\muc{1}
-%@ a = ngaunhien(3, 9)
-Hai tam giác $DEF$ và $HIK$ chồng khít, $D$ trùng $H$, $E$ trùng $I$, $F$ trùng $K$. Biết $EF={{a}}$ cm. Cạnh nào của $\triangle HIK$ tương ứng với $EF$?
-\choice{\True $IK$}{$HI$ \sai{$H$, $I$ là đỉnh tương ứng của những đỉnh nào?}}{$HK$ \sai{$H$ là đỉnh tương ứng của $D$. $EF$ có chứa $D$ không?}}
-\loigiai{$E$ ứng với $I$, $F$ ứng với $K$ nên cạnh $EF$ tương ứng với cạnh $IK$.}
-\end{ex}
+\mannho{Đỉnh, cạnh, góc tương ứng}
 
 \begin{exmatch}
 \muc{1}
-Hai tam giác $ABC$ và $MNP$ chồng khít, $A$ trùng $M$, $B$ trùng $N$, $C$ trùng $P$. Nối mỗi cạnh của $\triangle ABC$ với cạnh tương ứng của $\triangle MNP$.
-\pair{$AB$}{$MN$}
-\pair{$BC$}{$NP$}
-\pair{$CA$}{$PM$}
-\loigiai{Cạnh tương ứng nối hai đỉnh tương ứng: $AB\leftrightarrow MN$, $BC\leftrightarrow NP$, $CA\leftrightarrow PM$.}
+Cho $\triangle ABC=\triangle DEF$. Nối các đỉnh tương ứng.
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.95,2){D}
+\tkzDefPoint(4.05,0){E}
+\tkzDefPoint(6.75,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\pair{$A$}{$D$}
+\pair{$B$}{$E$}
+\pair{$C$}{$F$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{exmatch}
 
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(35, 80)
-Cho $\triangle ABC=\triangle DEF$ và $\widehat{B}={{a}}^\circ$. Góc nào của $\triangle DEF$ chắc chắn bằng ${{a}}^\circ$?
-\choice{\True $\widehat{E}$}{$\widehat{D}$ \sai{$D$ đứng đầu, ứng với đỉnh nào?}}{$\widehat{F}$ \sai{$F$ đứng cuối, ứng với đỉnh nào?}}
-\loigiai{$B$ đứng thứ hai, cùng vị trí với $E$, nên $\widehat{E}=\widehat{B}={{a}}^\circ$.}
-\end{ex}
+Cho $\triangle ABC=\triangle MNP$. Cạnh nào bằng cạnh $BC$?
 
-\begin{exmatch}
-\muc{1}
-Cho $\triangle MNP=\triangle STU$. Nối mỗi cạnh, góc của $\triangle MNP$ với cạnh, góc bằng nó.
-\pair{$MN$}{$ST$}
-\pair{$NP$}{$TU$}
-\pair{$\widehat{P}$}{$\widehat{U}$}
-\pair{$\widehat{M}$}{$\widehat{S}$}
-\loigiai{$M\leftrightarrow S$, $N\leftrightarrow T$, $P\leftrightarrow U$.}
-\end{exmatch}
-
-\begin{ex}
-\muc{1}
-Cho $\triangle ABC=\triangle DEF$ với độ dài các cạnh của $\triangle ABC$ như trong hình. Độ dài cạnh $EF$ là
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,10/3/D,11/0/E,7/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzLabelSegment[left](A,B){$5$ cm}
-\tkzLabelSegment[below](B,C){$6$ cm}
-\tkzLabelSegment[above right](A,C){$7$ cm}
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,F)
-\tkzLabelPoints[below right](C,E)
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.212,2.187){M}
+\tkzDefPoint(4.05,0){N}
+\tkzDefPoint(6.587,0.923){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[right](P){$P$}
 \end{tikzpicture}
-\choice{\True $6$ cm}{$5$ cm \sai{$EF$ nối đỉnh ứng với $B$ và đỉnh ứng với $C$. Đó là cạnh nào của $\triangle ABC$?}}{$7$ cm \sai{$7$ cm là cạnh $CA$, ứng với $FD$.}}
-\loigiai{$E\leftrightarrow B$, $F\leftrightarrow C$ nên $EF=BC=6$ cm.}
-\end{ex}
-
-\begin{expl}
-\muc{2}
-Hai tam giác $DEF$ và $HIK$ chồng khít, $D$ trùng $H$, $E$ trùng $I$, $F$ trùng $K$. Xếp mỗi cặp vào đúng nhóm.
-\nhom{Cặp tương ứng}{$DE$ và $HI$}{$\widehat{F}$ và $\widehat{K}$}{$EF$ và $IK$}
-\nhom{Không tương ứng}{$DF$ và $HI$ \sai{$F$ trùng $K$, nên $DF$ ứng với $HK$.}}{$\widehat{D}$ và $\widehat{I}$ \sai{$D$ trùng $H$, nên $\widehat{D}$ ứng với $\widehat{H}$.}}{$EF$ và $HK$ \sai{$E$ trùng $I$, nên $EF$ ứng với $IK$.}}
-\loigiai{$D\leftrightarrow H$, $E\leftrightarrow I$, $F\leftrightarrow K$. Cạnh (góc) tương ứng là cạnh (góc) ở các đỉnh tương ứng.}
-\end{expl}
-
-\begin{exfb}
-\muc{2}
-%@ a = ngaunhien(4, 9)
-%@ b = ngaunhien(5, 10)
-%@ c = ngaunhien(6, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Cho $\triangle PQR=\triangle XYZ$, $PQ={{a}}$ cm, $QR={{b}}$ cm, $PR={{c}}$ cm. Tính chu vi $\triangle XYZ$ (đơn vị: cm).
-\shortans{{{a + b + c}}}
-\saithuong{{{a + b}}}{Chu vi là tổng mấy cạnh?}
-\loigiai{$XY=PQ$, $YZ=QR$, $XZ=PR$ nên chu vi $\triangle XYZ$ bằng ${{a}}+{{b}}+{{c}}={{a + b + c}}$ (cm).}
-\end{exfb}
-
-\begin{expl}
-\muc{2}
-Cho $\triangle ABC=\triangle HIK$. Xếp mỗi đẳng thức vào đúng nhóm.
-\nhom{Suy ra được}{$AB=HI$}{$\widehat{C}=\widehat{K}$}{$BC=IK$}
-\nhom{Không suy ra được}{$AC=HI$ \sai{$AC$ tương ứng với $HK$.}}{$\widehat{B}=\widehat{H}$ \sai{$B$ ứng với $I$, nên $\widehat{B}=\widehat{I}$.}}{$AB=IK$ \sai{$AB$ tương ứng với $HI$.}}
-\loigiai{$A\leftrightarrow H$, $B\leftrightarrow I$, $C\leftrightarrow K$.}
-\end{expl}
-
-\begin{exfb}
-\muc{2}
-Cho $\triangle ABC=\triangle MNP$, số đo hai góc của $\triangle ABC$ như trong hình. Tính số đo $\widehat{P}$ (đơn vị: độ).
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,10/3/M,11/0/N,7/0/P}
-\tkzDrawPolygons(A,B,C M,N,P)
-\tkzLabelAngle[pos=.75](B,A,C){$70^\circ$}
-\tkzLabelAngle[pos=.8](C,B,A){$60^\circ$}
-\tkzLabelPoints[above](A,M)
-\tkzLabelPoints[below left](B,P)
-\tkzLabelPoints[below right](C,N)
-\end{tikzpicture}
-\shortans{50}
-\saithuong{60}{$\widehat{P}$ ứng với góc $C$, không phải góc $B$.}
-\saithuong{70}{$\widehat{P}$ ứng với góc $C$, không phải góc $A$.}
-\loigiai{$\widehat{C}=180^\circ-70^\circ-60^\circ=50^\circ$. $P$ ứng với $C$ nên $\widehat{P}=\widehat{C}=50^\circ$.}
-\end{exfb}
-
-\begin{exloi}
-\muc{3}
-Hai tam giác $PQR$ và $XYZ$ chồng khít, $P$ trùng $Y$, $Q$ trùng $Z$, $R$ trùng $X$. Bạn Lan liệt kê như sau. Chạm vào dòng sai.
-\dong{$P$ và $Y$ là hai đỉnh tương ứng.}
-\dong{$PQ$ và $YZ$ là hai cạnh tương ứng.}
-\dongsai{$QR$ và $XY$ là hai cạnh tương ứng.}{$Q$ trùng $Z$, $R$ trùng $X$ nên $QR$ tương ứng với $ZX$.}
-\dong{$\widehat{R}$ và $\widehat{X}$ là hai góc tương ứng.}
-\loigiai{Dòng 3 sai: $QR$ tương ứng với $ZX$.}
-\end{exloi}
-
-\begin{extf}
-\muc{3}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(40, 75)
-%@ y = ngaunhien(35, 70)
-%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
-Cho $\triangle ABC=\triangle DEF$, $AB={{a}}$ cm, $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $DE={{a}}$ cm}{$\widehat{D}={{y}}^\circ$}{\True $\widehat{F}={{180 - x - y}}^\circ$}{$\widehat{E}={{x}}^\circ$}
-\loigiai{$DE=AB={{a}}$ cm. $\widehat{D}=\widehat{A}={{x}}^\circ$; $\widehat{E}=\widehat{B}={{y}}^\circ$; $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
-\end{extf}
-
-\begin{exfbs}
-\muc{3}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Trong hình, $\triangle ABC=\triangle EDF$. Biết $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm. Điền độ dài các cạnh (đơn vị: cm).
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,10/3/E,11/0/D,7/0/F}
-\tkzDrawPolygons(A,B,C E,D,F)
-\tkzLabelPoints[above](A,E)
-\tkzLabelPoints[below left](B,F)
-\tkzLabelPoints[below right](C,D)
-\end{tikzpicture}
-\oso{$ED=$}{{{a}}}
-\oso{$DF=$}{{{b}}}
-\oso{$FE=$}{{{c}}}
-\loigiai{$A\leftrightarrow E$, $B\leftrightarrow D$, $C\leftrightarrow F$. Vậy $ED=AB={{a}}$ cm, $DF=BC={{b}}$ cm, $FE=CA={{c}}$ cm.}
-\end{exfbs}
-\end{tram}
-
-% ---------------------------------------------------------------------
-\begin{tram}{Viết kí hiệu đúng thứ tự}
-\muctieu{Viết $\triangle ABC=\triangle MNP$ với các đỉnh tương ứng đứng cùng vị trí.}
-\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
-\kinang{k7-b13:2}
-
-\begin{ex}
-\muc{1}
-Hai tam giác $DEF$ và $QRS$ bằng nhau, $D$ ứng với $S$, $E$ ứng với $Q$, $F$ ứng với $R$. Cách viết đúng là
-\choice{\True $\triangle DEF=\triangle SQR$}{$\triangle DEF=\triangle QRS$ \sai{Đỉnh đứng đầu, cùng vị trí với $D$, phải là đỉnh nào?}}{$\triangle DEF=\triangle SRQ$ \sai{Đỉnh đứng thứ hai, cùng vị trí với $E$, phải là đỉnh nào?}}
-\loigiai{$D\to S$, $E\to Q$, $F\to R$ nên $\triangle DEF=\triangle SQR$.}
-\end{ex}
-
-\begin{ex}
-\muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Hai tam giác $ABC$ và $DEF$ bằng nhau, có $AB=EF={{a}}$ cm, $BC=FD={{b}}$ cm, $CA=DE={{c}}$ cm. Cách viết đúng là
-\choice{\True $\triangle ABC=\triangle EFD$}{$\triangle ABC=\triangle DEF$ \sai{$AB$ bằng $EF$, vậy $A$, $B$ ứng với hai đỉnh nào?}}{$\triangle ABC=\triangle FED$ \sai{$A$ thuộc hai cạnh $AB$, $CA$. Đỉnh nào thuộc cả $EF$ và $DE$?}}
-\loigiai{$A$ là đỉnh chung của $AB$, $CA$; đỉnh chung của $EF$, $DE$ là $E$, nên $A\leftrightarrow E$. Tương tự $B\leftrightarrow F$, $C\leftrightarrow D$. Vậy $\triangle ABC=\triangle EFD$.}
+\choice{\True $NP$}{$MN$ \sai{$MN$ tương ứng với $AB$.}}{$MP$ \sai{$MP$ tương ứng với $AC$.}}
+\loigiai{$B\leftrightarrow N$, $C\leftrightarrow P$ nên $BC=NP$.}
 \end{ex}
 
 \begin{exdien}
 \muc{1}
-Hai tam giác $ABC$ và $MNP$ bằng nhau, $A$ ứng với $N$, $B$ ứng với $P$, $C$ ứng với $M$. Kéo thẻ để viết đúng kí hiệu: $\triangle ABC=\triangle$ \dien{$N$}\dien{$P$}\dien{$M$}
-\loigiai{Các đỉnh tương ứng viết cùng vị trí: $\triangle ABC=\triangle NPM$.}
+Cho $\triangle HIK=\triangle PQR$. Góc bằng góc $K$ là \dien{$\widehat{R}$}, cạnh bằng $HI$ là \dien{$PQ$}.
+\thenhieu{$\widehat{Q}$}{$PR$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{exdien}
+
+\begin{expl}
+\muc{1}
+Cho $\triangle ABC=\triangle DEF$. Xếp mỗi đẳng thức vào đúng nhóm.
+\nhom{Đúng}{$AB=DE$}{$\widehat{C}=\widehat{F}$}
+\nhom{Chưa chắc đúng}{$AC=EF$ \sai{$AC$ tương ứng với $DF$.}}{$\widehat{A}=\widehat{E}$ \sai{$A$ tương ứng với $D$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{expl}
 
 \begin{ex}
 \muc{1}
-Hai tam giác trong hình bằng nhau; các cạnh bằng nhau được đánh dấu giống nhau. Cách viết đúng là
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,10/3/Q,11/0/R,7/0/P}
-\tkzDrawPolygons(A,B,C Q,R,P)
-\tkzMarkSegments[mark=|](A,B Q,R)
-\tkzMarkSegments[mark=||](B,C R,P)
-\tkzMarkSegments[mark=|||](C,A P,Q)
-\tkzLabelPoints[above](A,Q)
-\tkzLabelPoints[below left](B,P)
-\tkzLabelPoints[below right](C,R)
+Hai tam giác trong hình bằng nhau, các cạnh bằng nhau được đánh dấu giống nhau. Đỉnh nào tương ứng với $A$?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(5.85,2){N}
+\tkzDefPoint(6.75,0){P}
+\tkzDefPoint(4.05,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(N,P,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B N,P)
+\tkzMarkSegments[mark=||,size=3pt](B,C P,M)
+\tkzMarkSegments[mark=|||,size=3pt](C,A M,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below left](M){$M$}
 \end{tikzpicture}
-\choice{\True $\triangle ABC=\triangle QRP$}{$\triangle ABC=\triangle PQR$ \sai{Theo dấu trên hình, đỉnh $A$ ứng với đỉnh nào? Viết đúng vị trí, không theo bảng chữ cái.}}{$\triangle ABC=\triangle QPR$ \sai{$AB$ và $QR$ cùng một gạch, nên $B$ ứng với $R$.}}
-\loigiai{$AB\leftrightarrow QR$ (một gạch), $BC\leftrightarrow RP$ (hai gạch) nên $A\leftrightarrow Q$, $B\leftrightarrow R$, $C\leftrightarrow P$. Viết $\triangle ABC=\triangle QRP$.}
+\choice{\True $N$}{$M$ \sai{$A$ là đỉnh chung của cạnh một gạch và cạnh ba gạch.}}{$P$ \sai{$A$ là đỉnh chung của cạnh một gạch và cạnh ba gạch.}}
+\loigiai{$A$ và $N$ cùng là đỉnh chung của cạnh một gạch và cạnh ba gạch.}
 \end{ex}
+
+\begin{exloi}
+\muc{1}
+Cho $\triangle ABC=\triangle DEF$. Chạm vào dòng sai.
+\dong{$AB=DE$.}
+\dongsai{$AC=EF$.}{$A$ tương ứng với $D$, $C$ tương ứng với $F$.}
+\dong{$\widehat{B}=\widehat{E}$.}
+\loigiai{$AC=DF$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hai tam giác bằng nhau thì các cạnh tương ứng bằng nhau và các góc tương ứng bằng nhau. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Đặt chồng lên nhau, hai tam giác bằng nhau trùng khít.}}
+\loigiai{Đó là định nghĩa hai tam giác bằng nhau.}
+\end{ex}
+
+\mannho{Tính cạnh và góc}
+
+\begin{exfb}
+\muc{1}
+%@ b=chon(65,70,75)
+Cho $\triangle ABC=\triangle DEF$, $\widehat{B}={{b}}^\circ$. Tính số đo góc $E$ (đơn vị: độ).
+\shortans{{{b}}}
+\saithuong{{{180-b}}}{$B$ và $E$ là hai đỉnh tương ứng.}
+\loigiai{$\widehat{E}=\widehat{B}={{b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(4,5,6)
+Cho $\triangle MNP=\triangle HIK$, $MN={{a}}$ cm, $NP={{a+3}}$ cm. Khi đó $IK=$ \dien{${{a+3}}$ cm}.
+\thenhieu{${{a}}$ cm}
+\loigiai{$IK=NP={{a+3}}$ cm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(50,60)
+%@ b=chon(75,80)
+Cho $\triangle ABC=\triangle DEF$, $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Tính số đo góc $F$ (đơn vị: độ).
+\shortans{{{180-a-b}}}
+\saithuong{{{a}}}{Góc $F$ tương ứng với góc $C$.}
+\saithuong{{{b}}}{Góc $F$ tương ứng với góc $C$.}
+\loigiai{$\widehat{F}=\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+Cho $\triangle ABC=\triangle PQR$, $AB=3$ cm, $BC=5$ cm, $CA=6$ cm. Điền độ dài (đơn vị: cm).
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(5.437,2.398){P}
+\tkzDefPoint(4.05,0.699){Q}
+\tkzDefPoint(6.658,0){R}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\oso{$PQ=$}{3}
+\oso{$QR=$}{5}
+\oso{$PR=$}{6}
+\loigiai{$PQ=AB$, $QR=BC$, $PR=AC$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ p=chon(18,20)
+%@ a=5
+%@ b=chon(6,7)
+Cho $\triangle ABC=\triangle DEF$. Chu vi tam giác $ABC$ bằng ${{p}}$ cm, $DE={{a}}$ cm, $EF={{b}}$ cm. Tính $AC$ (đơn vị: cm).
+\shortans{{{p-a-b}}}
+\saithuong{{{p-a}}}{Phải trừ cả hai cạnh.}
+\loigiai{$AB={{a}}$, $BC={{b}}$ nên $AC={{p}}-{{a}}-{{b}}={{p-a-b}}$ (cm).}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Cho $\triangle ABC=\triangle XYZ$, $\widehat{A}=80^\circ$, $\widehat{B}=60^\circ$. Nối mỗi góc với số đo.
+\pair{$\widehat{X}$}{$80^\circ$}
+\pair{$\widehat{Y}$}{$60^\circ$}
+\pair{$\widehat{Z}$}{$40^\circ$}
+\loigiai{$\widehat{Z}=\widehat{C}=180^\circ-80^\circ-60^\circ=40^\circ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(4,7,8)
+%@ c=chon(35,48,55)
+Cho $\triangle ABC=\triangle DEF$, $AB={{a}}$ cm, $\widehat{C}={{c}}^\circ$. Chạm vào dòng sai.
+\dong{$DE={{a}}$ cm.}
+\dongsai{$\widehat{E}={{c}}^\circ$.}{Góc $C$ tương ứng với góc $F$.}
+\dong{$\widehat{F}={{c}}^\circ$.}
+\loigiai{$\widehat{F}=\widehat{C}={{c}}^\circ$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Viết kí hiệu đúng thứ tự}
+\muctieu{Viết kí hiệu hai tam giác bằng nhau với các đỉnh tương ứng đứng cùng vị trí.}
+\yccd{7.T2 · Nhận biết được khái niệm hai tam giác bằng nhau.}
+\kinang{k7-b13:2}
+
+\mannho{Viết theo đỉnh tương ứng}
+
+\begin{ex}
+\muc{1}
+Hai tam giác $ABC$ và $DEF$ bằng nhau, $A$ ứng với $E$, $B$ ứng với $F$, $C$ ứng với $D$. Cách viết nào đúng?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(5.85,2){E}
+\tkzDefPoint(6.75,0){F}
+\tkzDefPoint(4.05,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(E,F,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $\triangle ABC=\triangle EFD$}{$\triangle ABC=\triangle DEF$ \sai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+$P$ ứng với $H$, $Q$ ứng với $K$, $R$ ứng với $I$. Viết $\triangle PQR=$ \dien{$\triangle HKI$}.
+\thenhieu{$\triangle HIK$}{$\triangle KHI$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Biết $A$ ứng với $N$, $B$ ứng với $P$, $C$ ứng với $M$. Xếp các đỉnh theo thứ tự để được $\triangle ABC=\triangle \ldots$
+\buoc{$N$}
+\buoc{$P$}
+\buoc{$M$}
+\loigiai{$\triangle ABC=\triangle NPM$.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Biết $AB=MN$, $BC=NP$, $CA=PM$ và hai tam giác bằng nhau. Cách viết nào đúng?
+\choice{\True $\triangle ABC=\triangle MNP$}{$\triangle ABC=\triangle NMP$ \sai{$AB=MN$, $CA=PM$ nên $A$ ứng với đỉnh chung của $MN$ và $PM$.}}
+\loigiai{$A\leftrightarrow M$, $B\leftrightarrow N$, $C\leftrightarrow P$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Hai tam giác $ABC$ và $DEF$ bằng nhau, $\widehat{A}=\widehat{F}$, $\widehat{B}=\widehat{D}$. Nối các đỉnh tương ứng.
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.05,2.182){F}
+\tkzDefPoint(4.271,0){D}
+\tkzDefPoint(6.609,1.35){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(F,D,E)
+\tkzMarkAngle[size=0.38](B,A,C)
+\tkzMarkAngle[size=0.38](D,F,E)
+\tkzMarkAngle[size=0.38,arc=ll](C,B,A)
+\tkzMarkAngle[size=0.38,arc=ll](E,D,F)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above left](F){$F$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[right](E){$E$}
+\end{tikzpicture}
+\pair{$A$}{$F$}
+\pair{$B$}{$D$}
+\pair{$C$}{$E$}
+\loigiai{Hai góc bằng nhau ở hai đỉnh tương ứng. Vậy $\triangle ABC=\triangle FDE$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+$D$ ứng với $M$, $E$ ứng với $P$, $F$ ứng với $N$. Chạm vào cách viết sai.
+\dong{$\triangle DEF=\triangle MPN$.}
+\dongsai{$\triangle DEF=\triangle MNP$.}{$E$ ứng với $P$, không ứng với $N$.}
+\dong{$\triangle EDF=\triangle PMN$.}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Nhìn dấu trên hình, $\triangle ABC=$ \dien{$\triangle QRP$}.
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(5.85,2){Q}
+\tkzDefPoint(6.75,0){R}
+\tkzDefPoint(4.05,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(Q,R,P)
+\tkzMarkSegments[mark=|,size=3pt](A,B Q,R)
+\tkzMarkSegments[mark=||,size=3pt](B,C R,P)
+\tkzMarkSegments[mark=|||,size=3pt](C,A P,Q)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\tkzLabelPoint[below left](P){$P$}
+\end{tikzpicture}
+\thenhieu{$\triangle PQR$}{$\triangle RQP$}
+\loigiai{$A\leftrightarrow Q$, $B\leftrightarrow R$, $C\leftrightarrow P$.}
+\end{exdien}
+
+\mannho{Đổi cách viết}
 
 \begin{ex}
 \muc{2}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Hai tam giác $ABC$ và $DEF$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm, $DE={{b}}$ cm, $EF={{c}}$ cm, $FD={{a}}$ cm, và hai tam giác bằng nhau. Cách viết đúng là
-\choice{\True $\triangle ABC=\triangle FDE$}{$\triangle ABC=\triangle DEF$ \sai{$AB={{a}}$ cm. Cạnh nào của $\triangle DEF$ dài ${{a}}$ cm?}}{$\triangle ABC=\triangle EDF$ \sai{$A$ thuộc hai cạnh dài ${{a}}$ cm và ${{c}}$ cm. Đỉnh nào của $\triangle DEF$ như vậy?}}{$\triangle ABC=\triangle DFE$ \sai{$B$ thuộc hai cạnh dài ${{a}}$ cm và ${{b}}$ cm. Đỉnh nào của $\triangle DEF$ như vậy?}}
-\loigiai{$A$ thuộc hai cạnh dài ${{a}}$ cm, ${{c}}$ cm, đó là $FD$, $EF$ nên $A\leftrightarrow F$. $B$ thuộc hai cạnh dài ${{a}}$ cm, ${{b}}$ cm, đó là $FD$, $DE$ nên $B\leftrightarrow D$. Còn $C\leftrightarrow E$. Vậy $\triangle ABC=\triangle FDE$.}
+Nếu $\triangle ABC=\triangle DEF$ thì cũng viết được $\triangle CAB=\triangle FDE$. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Kiểm tra từng cặp đỉnh cùng vị trí.}}
+\loigiai{$C$ ứng với $F$, $A$ ứng với $D$, $B$ ứng với $E$.}
 \end{ex}
+
+\begin{exdien}
+\muc{2}
+Cho $\triangle ABC=\triangle MNP$. Khi đó $\triangle BCA=$ \dien{$\triangle NPM$}.
+\thenhieu{$\triangle MNP$}{$\triangle PNM$}
+\loigiai{$B\leftrightarrow N$, $C\leftrightarrow P$, $A\leftrightarrow M$.}
+\end{exdien}
 
 \begin{expl}
 \muc{2}
 Cho $\triangle ABC=\triangle DEF$. Xếp mỗi cách viết vào đúng nhóm.
-\nhom{Viết đúng}{$\triangle BCA=\triangle EFD$}{$\triangle CAB=\triangle FDE$}{$\triangle CBA=\triangle FED$}
-\nhom{Viết sai}{$\triangle BAC=\triangle DEF$ \sai{$B$ ứng với $E$, phải viết $\triangle BAC=\triangle EDF$.}}{$\triangle ACB=\triangle DEF$ \sai{$C$ ứng với $F$, phải viết $\triangle ACB=\triangle DFE$.}}{$\triangle ABC=\triangle EFD$ \sai{$A$ ứng với $D$, nên $D$ phải đứng đầu vế phải.}}
-\loigiai{Đổi thứ tự các đỉnh ở vế trái thì đổi đúng như vậy ở vế phải.}
+\nhom{Đúng}{$\triangle BAC=\triangle EDF$}{$\triangle ACB=\triangle DFE$}
+\nhom{Sai}{$\triangle CBA=\triangle DEF$ \sai{$C$ ứng với $F$, không ứng với $D$.}}{$\triangle BCA=\triangle EDF$ \sai{$C$ ứng với $F$, không ứng với $D$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{expl}
 
-\begin{extf}
+\begin{ex}
 \muc{2}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Hai tam giác $PQR$ và $XYZ$ bằng nhau, có $PQ=YZ={{a}}$ cm, $QR=ZX={{b}}$ cm, $RP=XY={{c}}$ cm. Mỗi cách viết sau đúng hay sai?
-\choiceTF{\True $\triangle PQR=\triangle YZX$}{$\triangle PQR=\triangle XYZ$}{\True $\triangle QRP=\triangle ZXY$}{$\triangle RPQ=\triangle XZY$}
-\loigiai{$Q$ là đỉnh chung của $PQ$, $QR$; đỉnh chung của $YZ$, $ZX$ là $Z$ nên $Q\leftrightarrow Z$. Tương tự $P\leftrightarrow Y$, $R\leftrightarrow X$. Viết theo bất kì thứ tự nào cũng được, miễn đỉnh tương ứng đứng cùng vị trí, chẳng hạn $\triangle PQR=\triangle YZX$, $\triangle QRP=\triangle ZXY$, $\triangle RPQ=\triangle XYZ$.}
-\end{extf}
+Cho $\triangle XYZ=\triangle HIK$. Cách viết nào sai?
+\choice{\True $\triangle YXZ=\triangle HIK$}{$\triangle YZX=\triangle IKH$ \sai{Cách viết này đúng thứ tự.}}{$\triangle ZYX=\triangle KIH$ \sai{Cách viết này đúng thứ tự.}}
+\loigiai{$Y$ ứng với $I$, không ứng với $H$.}
+\end{ex}
 
-\begin{extf}
+\begin{exmatch}
 \muc{2}
-Hai tam giác trong hình bằng nhau; các cạnh bằng nhau được đánh dấu giống nhau. Mỗi cách viết sau đúng hay sai?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/D,0/0/E,4/0/F,10/3/I,11/0/K,7/0/H}
-\tkzDrawPolygons(D,E,F I,K,H)
-\tkzMarkSegments[mark=|](D,E I,K)
-\tkzMarkSegments[mark=||](E,F K,H)
-\tkzMarkSegments[mark=|||](F,D H,I)
-\tkzLabelPoints[above](D,I)
-\tkzLabelPoints[below left](E,H)
-\tkzLabelPoints[below right](F,K)
-\end{tikzpicture}
-\choiceTF{\True $\triangle DEF=\triangle IKH$}{$\triangle DEF=\triangle HIK$ \sai{$D$ ứng với $I$ (đỉnh giữa cạnh một gạch và cạnh ba gạch), không phải $H$.}}{\True $\triangle EFD=\triangle KHI$}{$\triangle FDE=\triangle IHK$ \sai{$F$ ứng với $H$, nên viết $\triangle FDE=\triangle HIK$.}}
-\loigiai{$D\leftrightarrow I$, $E\leftrightarrow K$, $F\leftrightarrow H$. Đổi thứ tự đỉnh ở tam giác này thì đổi giống hệt ở tam giác kia.}
-\end{extf}
-
-\begin{exsx}
-\muc{3}
-Sắp xếp các bước để viết kí hiệu hai tam giác bằng nhau.
-\buoc{Tìm các cặp đỉnh tương ứng của hai tam giác.}
-\buoc{Viết tên tam giác thứ nhất.}
-\buoc{Viết tên tam giác thứ hai, mỗi đỉnh đứng cùng vị trí với đỉnh tương ứng của nó.}
-\nhieu{Viết tên hai tam giác theo thứ tự bảng chữ cái.}{Thứ tự đỉnh phải theo các cặp đỉnh tương ứng, không theo bảng chữ cái.}
-\loigiai{Tìm đỉnh tương ứng trước, rồi viết hai tên sao cho đỉnh tương ứng cùng vị trí.}
-\end{exsx}
-
-\begin{extf}
-\muc{3}
-Cho $\triangle ABC=\triangle HIK$. Mỗi cách viết sau đúng hay sai?
-\choiceTF{\True $\triangle BCA=\triangle IKH$}{$\triangle BAC=\triangle HIK$}{\True $\triangle CAB=\triangle KHI$}{$\triangle ACB=\triangle HIK$}
-\loigiai{$A\leftrightarrow H$, $B\leftrightarrow I$, $C\leftrightarrow K$. Đổi thứ tự đỉnh ở vế trái thì đổi y hệt ở vế phải, chẳng hạn $\triangle BCA=\triangle IKH$, $\triangle CAB=\triangle KHI$, $\triangle BAC=\triangle IHK$, $\triangle ACB=\triangle HKI$.}
-\end{extf}
-
-\begin{exloi}
-\muc{3}
-Hai tam giác $DEF$ và $HIK$ bằng nhau, có $DE=IK$, $EF=KH$, $FD=HI$. Bạn Minh tìm đỉnh tương ứng rồi viết kí hiệu. Chạm vào dòng sai.
-\dong{$E$ là đầu mút chung của $DE$, $EF$; $K$ là đầu mút chung của $IK$, $KH$. Vậy $E$ ứng với $K$.}
-\dong{Tương tự, $D$ ứng với $I$, $F$ ứng với $H$.}
-\dongsai{Vậy $\triangle DEF=\triangle IHK$.}{Viết theo thứ tự $D$, $E$, $F$ thì vế phải là $I$, $K$, $H$: $\triangle DEF=\triangle IKH$.}
-\loigiai{$\triangle DEF=\triangle IKH$.}
-\end{exloi}
+Cho $\triangle ABC=\triangle PQR$. Nối các tam giác bằng nhau viết đúng thứ tự.
+\pair{$\triangle BAC$}{$\triangle QPR$}
+\pair{$\triangle CAB$}{$\triangle RPQ$}
+\pair{$\triangle CBA$}{$\triangle RQP$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exmatch}
 
 \begin{exdien}
-\muc{3}
-Hai tam giác trong hình bằng nhau; các cạnh bằng nhau được đánh dấu giống nhau. Kéo thẻ để viết đúng: $\triangle ABC=\triangle$ \dien{$NPM$} và $\triangle BCA=\triangle$ \dien{$PMN$}.
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,10/3/N,11/0/P,7/0/M}
-\tkzDrawPolygons(A,B,C N,P,M)
-\tkzMarkSegments[mark=|](A,B N,P)
-\tkzMarkSegments[mark=||](B,C P,M)
-\tkzMarkSegments[mark=|||](C,A M,N)
-\tkzLabelPoints[above](A,N)
-\tkzLabelPoints[below left](B,M)
-\tkzLabelPoints[below right](C,P)
-\end{tikzpicture}
-\thenhieu{$MNP$}{$NMP$}
-\loigiai{$A\leftrightarrow N$, $B\leftrightarrow P$, $C\leftrightarrow M$. Vậy $\triangle ABC=\triangle NPM$ và $\triangle BCA=\triangle PMN$.}
+\muc{2}
+Cho $\triangle DEF=\triangle KLM$. Điền đỉnh còn thiếu, $\triangle FDE=\triangle $ \dien{$M$} $KL$.
+\thenhieu{$K$}{$L$}
+\loigiai{$F$ ứng với $M$.}
 \end{exdien}
+
+\begin{exloi}
+\muc{2}
+Cho $\triangle GHI=\triangle STU$. Chạm vào dòng sai.
+\dong{$\triangle HIG=\triangle TUS$.}
+\dongsai{$\triangle IGH=\triangle STU$.}{$I$ ứng với $U$.}
+\dong{$HI=TU$.}
+\loigiai{$\triangle IGH=\triangle UST$.}
+\end{exloi}
+
+\mannho{Đọc hình hai tam giác chung cạnh}
+
+\begin{ex}
+\muc{2}
+Trong hình, hai tam giác chung cạnh $BD$ bằng nhau. Cách viết nào đúng?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True $\triangle ABD=\triangle CBD$}{$\triangle ABD=\triangle CDB$ \sai{$AB=CB$ nên $B$ ứng với chính nó.}}
+\loigiai{$A\leftrightarrow C$, $B\leftrightarrow B$, $D\leftrightarrow D$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trong hình, $\triangle ABC=$ \dien{$\triangle CDA$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$\triangle ACD$}{$\triangle ADC$}
+\loigiai{$AB=CD$, $BC=DA$ nên $A\leftrightarrow C$, $B\leftrightarrow D$, $C\leftrightarrow A$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Trong hình, $\triangle OAB=\triangle OCD$. Nối các cạnh bằng nhau.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\pair{$OA$}{$OC$}
+\pair{$OB$}{$OD$}
+\pair{$AB$}{$CD$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Trong hình, $\triangle ABM$ bằng tam giác nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $\triangle ACM$}{$\triangle AMC$ \sai{$B$ phải ứng với $C$ và $M$ ứng với $M$.}}{$\triangle CAM$ \sai{$A$ là đỉnh chung nên $A$ ứng với $A$.}}
+\loigiai{$A\leftrightarrow A$, $B\leftrightarrow C$, $M\leftrightarrow M$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Cho $\triangle ABC=\triangle CDA$ như hình. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{$AB=CD$.}
+\dong{$BC=DA$.}
+\dongsai{$\widehat{BAC}=\widehat{DAC}$.}{$A$ ứng với $C$ nên $\widehat{BAC}=\widehat{DCA}$.}
+\loigiai{$\widehat{BAC}=\widehat{DCA}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Trong hình, $\triangle ABD=\triangle CBD$. Xếp mỗi đẳng thức vào đúng nhóm.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\nhom{Suy ra được}{$\widehat{ABD}=\widehat{CBD}$}{$\widehat{BAD}=\widehat{BCD}$}
+\nhom{Không suy ra được}{$\widehat{ABD}=\widehat{CDB}$ \sai{$B$ ứng với $B$, $D$ ứng với $D$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5)
+Cho $\triangle OAB=\triangle OCD$, $AB={{a}}$ cm, $OA=3$ cm. Tính $CD$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{3}{$CD$ tương ứng với cạnh nào của tam giác $OAB$?}
+\loigiai{$CD=AB={{a}}$ cm.}
+\end{exfb}
+
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Chứng minh c.c.c}
-\muctieu{Tìm đủ 3 cặp cạnh bằng nhau (kể cả cạnh chung) rồi trình bày "Xét… có… Do đó… (c.c.c)".}
-\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\muctieu{Tìm đủ ba cặp cạnh bằng nhau, kể cả cạnh chung, và xếp đúng bài chứng minh.}
+\yccd{7.T3 · Giải thích được các trường hợp bằng nhau của hai tam giác. 7.T9 · Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản.}
 \kinang{k7-b13:3}
 
+\mannho{Đủ ba cặp cạnh chưa}
+
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ dieukien: a != b
-Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $AC=DF={{b}}$ cm. Cần thêm điều kiện nào để $\triangle ABC=\triangle DEF$ theo trường hợp c.c.c?
-\choice{\True $BC=EF$}{$\widehat{A}=\widehat{D}$ \sai{Trường hợp c.c.c cần những gì?}}{$AB=EF$ \sai{$AB$ đã ghép với $DE$. Còn thiếu cặp cạnh nào?}}{$BC=DF$ \sai{$BC$ tương ứng với cạnh nào của $\triangle DEF$?}}
-\loigiai{Đã có hai cặp cạnh $AB=DE$, $AC=DF$; cần thêm cặp cạnh thứ ba $BC=EF$.}
+Đã có $AB=DE$, $BC=EF$. Cần thêm điều kiện nào để $\triangle ABC=\triangle DEF$ (c.c.c)?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.95,2){D}
+\tkzDefPoint(4.05,0){E}
+\tkzDefPoint(6.75,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkSegments[mark=|,size=3pt](A,B D,E)
+\tkzMarkSegments[mark=||,size=3pt](B,C E,F)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\choice{\True $CA=FD$}{$\widehat{A}=\widehat{D}$ \sai{Trường hợp c.c.c chỉ dùng cạnh.}}{$CA=DE$ \sai{$CA$ tương ứng với $FD$.}}
+\loigiai{Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau (c.c.c).}
 \end{ex}
+
+\begin{exdien}
+\muc{1}
+Trường hợp c.c.c cần \dien{ba} cặp cạnh bằng nhau và \dien{không cần} cặp góc nào.
+\thenhieu{hai}{cần một}
+\loigiai{Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau (c.c.c).}
+\end{exdien}
 
 \begin{expl}
 \muc{1}
-Hai tam giác có các cặp bằng nhau như sau. Đã đủ để dùng trường hợp c.c.c chưa?
-\nhom{Đủ ba cặp cạnh}{$AB=DE$, $BC=EF$, $CA=FD$}{$AB=CB$, $AD=CD$, $BD$ chung (hai tam giác $ABD$, $CBD$)}
-\nhom{Chưa đủ}{$AB=DE$, $BC=EF$ \sai{Mới có hai cặp cạnh.}}{$MN=HI$, $NP=IK$, $\widehat{N}=\widehat{I}$ \sai{Trường hợp c.c.c cần ba cặp cạnh, không dùng góc.}}{$AB=DE$, $AC=DF$, $\widehat{A}=\widehat{D}$ \sai{Chỉ có hai cặp cạnh.}}
-\loigiai{c.c.c cần đủ ba cặp cạnh bằng nhau; cạnh chung tính là một cặp.}
+Dữ kiện nào đủ để $\triangle ABC=\triangle MNP$ (c.c.c)?
+\nhom{Đủ}{$AB=MN$, $BC=NP$, $CA=PM$}
+\nhom{Chưa đủ}{$AB=MN$, $BC=NP$ \sai{Còn thiếu một cặp cạnh.}}{Ba cặp góc bằng nhau \sai{Hai tam giác to nhỏ khác nhau vẫn có thể có ba cặp góc bằng nhau.}}
+\loigiai{Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau (c.c.c).}
 \end{expl}
 
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ dieukien: a != b
-Hai điểm $M$, $N$ nằm khác phía đối với đường thẳng $AB$, $MA=NA={{a}}$ cm, $MB=NB={{b}}$ cm. Cặp cạnh thứ ba để có $\triangle AMB=\triangle ANB$ (c.c.c) là
-\choice{\True $AB$ là cạnh chung}{$MN$ là cạnh chung \sai{$MN$ có là cạnh của $\triangle AMB$ không?}}{$MA=MB$ \sai{$MA$ và $MB$ cùng thuộc một tam giác.}}
-\loigiai{$AB$ thuộc cả $\triangle AMB$ và $\triangle ANB$ nên là cạnh chung, cặp cạnh thứ ba.}
-\end{ex}
+Hai tam giác trong hình có bằng nhau không?
 
-\begin{ex}
-\muc{1}
-Hình bên đã đánh dấu hai cặp cạnh bằng nhau. Cần thêm điều kiện nào để $\triangle ABC=\triangle DEF$ theo trường hợp c.c.c?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkSegments[mark=||](B,C E,F)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.7,0){I}
+\tkzDefPoint(4.05,2.155){S}
+\tkzDefPoint(4.46,0){T}
+\tkzDefPoint(6.672,1.549){U}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(S,T,U)
+\tkzMarkSegments[mark=|,size=3pt](G,H S,T)
+\tkzMarkSegments[mark=||,size=3pt](H,I T,U)
+\tkzMarkSegments[mark=|||,size=3pt](I,G U,S)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[above left](S){$S$}
+\tkzLabelPoint[below left](T){$T$}
+\tkzLabelPoint[right](U){$U$}
 \end{tikzpicture}
-\choice{\True $CA=FD$}{$AB=EF$ \sai{$AB$ ứng với $DE$, cặp này đã có.}}{$\widehat{B}=\widehat{E}$ \sai{Trường hợp c.c.c chỉ dùng ba cặp cạnh, không dùng góc.}}
-\loigiai{Đã có $AB=DE$, $BC=EF$. Thêm cặp cạnh thứ ba $CA=FD$ thì hai tam giác bằng nhau (c.c.c).}
+\choice{\True Có, theo c.c.c}{Không đủ điều kiện \sai{Đếm số cặp cạnh được đánh dấu giống nhau.}}
+\loigiai{Có ba cặp cạnh bằng nhau.}
 \end{ex}
 
-\begin{exsx}
+\begin{exfb}
 \muc{1}
-Tứ giác $ABCD$ có $AB=CD$, $AD=CB$. Sắp xếp thành lời chứng minh $\triangle ABD=\triangle CDB$.
-\buoc{Xét $\triangle ABD$ và $\triangle CDB$ có:}
-\buoc[1]{$AB=CD$ (giả thiết);}
-\buoc[1]{$AD=CB$ (giả thiết);}
-\buoc[1]{$BD$ là cạnh chung.}
-\buoc{Do đó $\triangle ABD=\triangle CDB$ (c.c.c).}
-\nhieu{Do đó $\triangle ABD=\triangle CBD$ (c.c.c).}{$A$ ứng với $C$, $B$ ứng với $D$: phải viết $\triangle ABD=\triangle CDB$.}
-\loigiai{Xét… có ba cặp cạnh (kèm lí do), rồi mới kết luận.}
-\end{exsx}
+%@ a=chon(5,6)
+$\triangle ABC$ có ba cạnh $4$ cm, ${{a}}$ cm, $7$ cm. $\triangle DEF$ có $DE=4$ cm, $EF={{a}}$ cm. Để $\triangle ABC=\triangle DEF$ (c.c.c) thì $DF$ bằng bao nhiêu cm?
+\shortans{7}
+\saithuong{{{a}}}{Đã có cạnh ${{a}}$ cm rồi, còn cạnh nào?}
+\loigiai{Cạnh còn lại phải bằng $7$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Biết $AB=DE$, $BC=EF$, $CA=FD$. Chạm vào dòng sai.
+\dong{Có ba cặp cạnh bằng nhau.}
+\dongsai{$\triangle ABC=\triangle EDF$ (c.c.c).}{$A$ là đỉnh chung của $AB$, $CA$ nên ứng với $D$.}
+\loigiai{$\triangle ABC=\triangle DEF$ (c.c.c).}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Muốn có $\triangle ABC=\triangle HIK$ (c.c.c). Nối các cạnh cần bằng nhau.
+\pair{$AB$}{$HI$}
+\pair{$BC$}{$IK$}
+\pair{$CA$}{$KH$}
+\loigiai{Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau (c.c.c).}
+\end{exmatch}
+
+\mannho{Cạnh chung và trung điểm}
+
+\begin{exdien}
+\muc{2}
+Hai tam giác $ABD$ và $CBD$ có $AB=CB$, $AD=CD$ và \dien{$BD$} là cạnh chung.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AC$}{$AD$}
+\loigiai{$BD$ là cạnh của cả hai tam giác.}
+\end{exdien}
 
 \begin{ex}
 \muc{2}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Hai tam giác $MNP$, $HIK$ có $MN=HI={{a}}$ cm, $NP=IK={{b}}$ cm, $MP=HK={{c}}$ cm. Kết luận nào đúng?
-\choice{\True $\triangle MNP=\triangle HIK$ (c.c.c)}{$\triangle MNP=\triangle IHK$ (c.c.c) \sai{$M$ ứng với đỉnh nào? Đỉnh đó phải đứng đầu.}}{Chưa đủ để kết luận \sai{Đã có mấy cặp cạnh bằng nhau?}}
-\loigiai{Có đủ ba cặp cạnh bằng nhau, $M\leftrightarrow H$, $N\leftrightarrow I$, $P\leftrightarrow K$ nên $\triangle MNP=\triangle HIK$ (c.c.c).}
+Đã có $AB=CD$, $AD=BC$. Hai tam giác $ABC$, $CDA$ có thêm cặp cạnh bằng nhau nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $AC$ là cạnh chung}{$BD$ là cạnh chung \sai{$BD$ không là cạnh của hai tam giác này.}}
+\loigiai{$AC$ thuộc cả hai tam giác.}
 \end{ex}
 
 \begin{exdien}
 \muc{2}
-Hai điểm $C$, $D$ nằm khác phía đối với $AB$, $CA=DA$, $CB=DB$. Hoàn thành lời chứng minh: Xét $\triangle ACB$ và $\triangle ADB$ có: $CA=DA$ (giả thiết); $CB=DB$ (giả thiết); \dien{$AB$} là cạnh chung. Do đó $\triangle ACB=$ \dien{$\triangle ADB$} (\dien{c.c.c}).
-\thenhieu{$CD$}{$\triangle BDA$}{c.g.c}
-\loigiai{Cạnh chung $AB$; $C$ ứng với $D$ nên $\triangle ACB=\triangle ADB$ (c.c.c).}
+$M$ là trung điểm của $BC$, $AB=AC$. Hai tam giác $ABM$, $ACM$ có $MB=$ \dien{$MC$} và \dien{$AM$} là cạnh chung.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{$BC$}{$AB$}
+\loigiai{Trung điểm chia đoạn thẳng thành hai phần bằng nhau.}
 \end{exdien}
 
-\begin{extf}
+\begin{ex}
 \muc{2}
-Khi viết lời chứng minh hai tam giác bằng nhau theo trường hợp c.c.c. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Mỗi cặp cạnh bằng nhau cần ghi kèm lí do}{Có thể viết kết luận trước rồi mới nêu các cặp cạnh}{\True Cạnh thuộc cả hai tam giác được ghi là cạnh chung}{Nêu hai cặp cạnh bằng nhau là đủ để kết luận}
-\loigiai{Thứ tự: Xét hai tam giác, nêu đủ ba cặp cạnh bằng nhau (mỗi cặp có lí do, cạnh chung cũng là một cặp), cuối cùng mới kết luận.}
-\end{extf}
+Hai tam giác $OAM$, $OBM$ có $OA=OB$, $MA=MB$. Chúng bằng nhau theo c.c.c nhờ thêm điều gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){O}
+\tkzDefPoint(1.3,0.3){B}
+\tkzDefPoint(0,-1.6){M}
+\tkzDrawSegments(A,O O,B B,M M,A O,M)
+\tkzMarkSegments[mark=|,size=3pt](A,O B,O)
+\tkzMarkSegments[mark=||,size=3pt](A,M B,M)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $OM$ là cạnh chung}{$AB$ là cạnh chung \sai{$AB$ không là cạnh của hai tam giác này.}}
+\loigiai{$OM$ thuộc cả hai tam giác.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Cho $AB=AC$, $MB=MC$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\dong{$AB=AC$ (giả thiết).}
+\dongsai{$BC$ là cạnh chung.}{$BC$ không là cạnh của hai tam giác $ABM$, $ACM$.}
+\dong{$\triangle ABM=\triangle ACM$ (c.c.c).}
+\loigiai{Cạnh chung là $AM$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp cạnh với lí do bằng nhau khi xét $\triangle ABM$ và $\triangle ACM$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\pair{$AB=AC$}{Giả thiết cho sẵn}
+\pair{$MB=MC$}{$M$ là trung điểm của $BC$}
+\pair{$AM=AM$}{Cạnh chung}
+\loigiai{Mỗi cặp cạnh cần một lí do.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5)
+%@ b=chon(6,7)
+Cho $BA=BC={{a}}$ cm, $DA={{b}}$ cm. Để $\triangle ABD=\triangle CBD$ (c.c.c) thì $DC$ bằng bao nhiêu cm?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{a}}}{$DC$ tương ứng với $DA$.}
+\loigiai{$DC=DA={{b}}$ cm.}
+\end{exfb}
+
+\mannho{Xếp bài chứng minh}
 
 \begin{exsx}
 \muc{2}
-Tam giác $ABC$ trong hình có $AB=AC$, $M$ là trung điểm của $BC$. Sắp xếp thành lời chứng minh $\triangle ABM=\triangle ACM$.
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{2/3/A,0/0/B,4/0/C,2/0/M}
-\tkzDrawPolygon(A,B,C)
-\tkzDrawSegment(A,M)
-\tkzMarkSegments[mark=|](A,B A,C)
-\tkzMarkSegments[mark=||](B,M M,C)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[below left](B)
-\tkzLabelPoints[below right](C)
-\tkzLabelPoints[below](M)
+Cho $AB=CB$, $AD=CD$. Xếp bài chứng minh $\triangle ABD=\triangle CBD$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
 \end{tikzpicture}
-\buoc{Xét $\triangle ABM$ và $\triangle ACM$ có:}
-\buoc{$AB=AC$ (giả thiết);}
-\buoc{$BM=CM$ ($M$ là trung điểm của $BC$);}
-\buoc{$AM$ là cạnh chung.}
-\buoc{Vậy $\triangle ABM=\triangle ACM$ (c.c.c).}
-\nhieu{Vậy $\triangle ABM=\triangle AMC$ (c.c.c).}{$B$ ứng với $C$, $M$ ứng với $M$: viết $\triangle ACM$.}
-\loigiai{Nêu hai tam giác, liệt kê đủ ba cặp cạnh bằng nhau kèm lí do, rồi kết luận đúng thứ tự đỉnh.}
+\buoc{Xét $\triangle ABD$ và $\triangle CBD$ có}
+\buoc{$AB=CB$, $AD=CD$, $BD$ là cạnh chung.}
+\buoc{Do đó $\triangle ABD=\triangle CBD$ (c.c.c).}
+\loigiai{Xét hai tam giác, nêu ba cặp cạnh, kết luận.}
 \end{exsx}
 
-\begin{exld}
-\muc{3}
-Hai tam giác $ABC$ và $DEF$ có $AB=DE$, $BC=EF$. Mỗi khẳng định sau luôn đúng, có khi đúng hay không bao giờ đúng?
-\luon{Hai tam giác có ít nhất hai cặp cạnh bằng nhau.}
-\cokhi{$\triangle ABC=\triangle DEF$ \sai{Chỉ chắc chắn khi có thêm $CA=FD$.}}
-\cokhi{$CA=FD$ \sai{Đề chưa cho, có thể bằng hoặc không.}}
-\khong{$BC\ne EF$}
-\loigiai{Đề cho $BC=EF$ nên $BC\ne EF$ không bao giờ đúng; muốn kết luận hai tam giác bằng nhau cần thêm $CA=FD$.}
-\end{exld}
+\begin{exdien}
+\muc{2}
+Xét $\triangle ABC$ và $\triangle CDA$ có $AB=CD$, $BC=DA$, \dien{$AC$ là cạnh chung}. Do đó $\triangle ABC=\triangle CDA$ \dien{(c.c.c)}.
 
-\begin{exloi}
-\muc{3}
-Bạn Nam chứng minh $\triangle ABC=\triangle DEF$, biết $AB=DE$, $BC=EF$, $CA=FD$. Chạm vào dòng sai.
-\dong{Xét $\triangle ABC$ và $\triangle DEF$ có:}
-\dong{$AB=DE$ (giả thiết); $BC=EF$ (giả thiết).}
-\dongsai{Do đó $\triangle ABC=\triangle DEF$ (c.c.c).}{Mới nêu hai cặp cạnh. Phải nêu thêm $CA=FD$ (giả thiết) rồi mới kết luận.}
-\lydo{\True Thiếu một cặp cạnh}{Sai thứ tự đỉnh \sai{$A$, $B$, $C$ ứng với $D$, $E$, $F$: thứ tự đúng.}}{Sai tên trường hợp \sai{Ba cặp cạnh là c.c.c.}}
-\loigiai{Thêm dòng $CA=FD$ (giả thiết) trước khi kết luận.}
-\end{exloi}
-
-\begin{exsd}
-\muc{3}
-Hai điểm $M$, $N$ nằm khác phía đối với đường thẳng $AB$, $MA=NA$, $MB=NB$. Chứng minh $\triangle AMB=\triangle ANB$.
-\nut{1}{$\triangle AMB=\triangle ANB$}{c.c.c}
-\nut{2}[1]{$MA=NA$}{giả thiết}
-\nut{3}[1]{$MB=NB$}{giả thiết}
-\nut{4}[1]{$AB$ là cạnh chung}{}
-\an{4}
-\anly{1}
-\nhieu{$MN$ là cạnh chung}{$MN$ không là cạnh của hai tam giác này.}
-\nhieuly{c.g.c}{Ba ô dưới đều là cặp cạnh.}
-\loigiai{Ba cặp cạnh: $MA=NA$, $MB=NB$, $AB$ chung, nên $\triangle AMB=\triangle ANB$ (c.c.c).}
-\end{exsd}
-
-\begin{exloi}
-\muc{3}
-Tam giác $ABC$ trong hình có $AB=AC$, $M$ là trung điểm của $BC$. Bạn Khoa chứng minh như sau. Chạm vào dòng sai.
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{2/3/A,0/0/B,4/0/C,2/0/M}
-\tkzDrawPolygon(A,B,C)
-\tkzDrawSegment(A,M)
-\tkzMarkSegments[mark=|](A,B A,C)
-\tkzMarkSegments[mark=||](B,M M,C)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[below left](B)
-\tkzLabelPoints[below right](C)
-\tkzLabelPoints[below](M)
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
 \end{tikzpicture}
-\dong{Xét $\triangle ABM$ và $\triangle ACM$ có: $AB=AC$ (giả thiết);}
-\dong{$BM=CM$ ($M$ là trung điểm của $BC$);}
-\dong{$AM$ là cạnh chung.}
-\dongsai{Vậy $\triangle ABM=\triangle ACM$ (c.g.c).}{Ba cặp cạnh bằng nhau là trường hợp cạnh – cạnh – cạnh (c.c.c).}
-\loigiai{Dòng cuối sai trường hợp: phải ghi (c.c.c).}
+\thenhieu{$BD$ là cạnh chung}
+\loigiai{Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau (c.c.c).}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+$M$ là trung điểm của $BC$, $AB=AC$. Xếp bài chứng minh $\triangle ABM=\triangle ACM$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\buoc{Xét $\triangle ABM$ và $\triangle ACM$ có}
+\buoc{$AB=AC$ (giả thiết), $MB=MC$ ($M$ là trung điểm), $AM$ là cạnh chung.}
+\buoc{Do đó $\triangle ABM=\triangle ACM$ (c.c.c).}
+\nhieu{$BC$ là cạnh chung.}
+\loigiai{Nêu đủ ba cặp cạnh rồi kết luận.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Sau khi nêu đủ ba cặp cạnh bằng nhau của $\triangle OAM$ và $\triangle OBM$, viết kết luận nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){O}
+\tkzDefPoint(1.3,0.3){B}
+\tkzDefPoint(0,-1.6){M}
+\tkzDrawSegments(A,O O,B B,M M,A O,M)
+\tkzMarkSegments[mark=|,size=3pt](A,O B,O)
+\tkzMarkSegments[mark=||,size=3pt](A,M B,M)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $\triangle OAM=\triangle OBM$ (c.c.c)}{$\triangle OAM=\triangle BOM$ (c.c.c) \sai{$O$ là đỉnh chung nên ứng với chính nó.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chứng minh $\triangle ABC=\triangle ADC$, biết $AB=AD$, $CB=CD$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){B}
+\tkzDefPoint(0,1.3){A}
+\tkzDefPoint(1.3,0.3){D}
+\tkzDefPoint(0,-1.6){C}
+\tkzDrawSegments(B,A A,D D,C C,B A,C)
+\tkzMarkSegments[mark=|,size=3pt](B,A D,A)
+\tkzMarkSegments[mark=||,size=3pt](B,C D,C)
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[right](D){$D$}
+\tkzLabelPoint[below](C){$C$}
+\end{tikzpicture}
+\dong{Xét $\triangle ABC$ và $\triangle ADC$ có}
+\dongsai{$AB=CD$ (giả thiết).}{Giả thiết cho $AB=AD$.}
+\dong{$AC$ là cạnh chung.}
+\loigiai{Phải là $AB=AD$, $CB=CD$.}
 \end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phần của bài chứng minh c.c.c với việc cần viết.
+\pair{Mở đầu}{Xét hai tam giác nào}
+\pair{Thân bài}{Ba cặp cạnh bằng nhau}
+\pair{Kết luận}{Hai tam giác bằng nhau (c.c.c)}
+\loigiai{Đủ ba phần thì bài chứng minh mới trọn vẹn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Cho $PM=PN$, $QM=QN$. Khi đó $\triangle PMQ=$ \dien{$\triangle PNQ$} (c.c.c).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){M}
+\tkzDefPoint(0,1.3){P}
+\tkzDefPoint(1.3,0.3){N}
+\tkzDefPoint(0,-1.6){Q}
+\tkzDrawSegments(M,P P,N N,Q Q,M P,Q)
+\tkzMarkSegments[mark=|,size=3pt](M,P N,P)
+\tkzMarkSegments[mark=||,size=3pt](M,Q N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[below](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{$\triangle NPQ$}{$\triangle QNP$}
+\loigiai{$M\leftrightarrow N$, $P\leftrightarrow P$, $Q\leftrightarrow Q$.}
+\end{exdien}
+
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Suy ra hai góc bằng nhau}
-\muctieu{Từ hai tam giác bằng nhau suy ra hai góc tương ứng bằng nhau.}
-\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\muctieu{Từ hai tam giác bằng nhau suy ra hai góc bằng nhau, tia phân giác, đường thẳng song song.}
+\yccd{7.T9 · Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản.}
 \kinang{k7-b13:4}
+
+\mannho{Góc nào bằng góc nào}
 
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(25, 70)
-Cho $\triangle AMB=\triangle ANB$ và $\widehat{MAB}={{a}}^\circ$. Góc nào bằng ${{a}}^\circ$?
-\choice{\True $\widehat{NAB}$}{$\widehat{NBA}$ \sai{Đỉnh của $\widehat{MAB}$ là $A$. Góc tương ứng có đỉnh nào?}}{$\widehat{ANB}$ \sai{Đỉnh của $\widehat{MAB}$ là $A$. Góc tương ứng có đỉnh nào?}}
-\loigiai{$M\leftrightarrow N$ nên trong $\widehat{MAB}$ đổi $M$ thành $N$ ta được $\widehat{NAB}=\widehat{MAB}={{a}}^\circ$.}
+Từ $\triangle ABD=\triangle CBD$ suy ra $\widehat{ABD}$ bằng góc nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True $\widehat{CBD}$}{$\widehat{CDB}$ \sai{$B$ ứng với $B$, $D$ ứng với $D$.}}{$\widehat{BCD}$ \sai{$A$ ứng với $C$, $B$ ứng với $B$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{ex}
 
-\begin{exfb}
+\begin{exmatch}
 \muc{1}
-%@ a = ngaunhien(20, 80)
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$ và $\widehat{BAC}={{a}}^\circ$. Tính số đo $\widehat{BAD}$ (đơn vị: độ).
-\shortans{{{2*a}}}
-\saithuong{{{a}}}{$\widehat{BAD}$ gồm những góc nào?}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{DAC}=\widehat{BAC}={{a}}^\circ$. Vậy $\widehat{BAD}={{a}}^\circ+{{a}}^\circ={{2*a}}^\circ$.}
-\end{exfb}
+Từ $\triangle ABC=\triangle CDA$, nối các góc bằng nhau.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$\widehat{BAC}$}{$\widehat{DCA}$}
+\pair{$\widehat{ACB}$}{$\widehat{CAD}$}
+\pair{$\widehat{ABC}$}{$\widehat{CDA}$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Từ $\triangle ABM=\triangle ACM$ suy ra $\widehat{AMB}=$ \dien{$\widehat{AMC}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{$\widehat{ACM}$}{$\widehat{CAM}$}
+\loigiai{$M$ ứng với $M$, $B$ ứng với $C$.}
+\end{exdien}
 
 \begin{expl}
 \muc{1}
-Cho $\triangle AMB=\triangle ANB$. Xếp mỗi cặp góc vào đúng nhóm.
-\nhom{Bằng nhau}{$\widehat{MAB}$ và $\widehat{NAB}$}{$\widehat{MBA}$ và $\widehat{NBA}$}{$\widehat{AMB}$ và $\widehat{ANB}$}
-\nhom{Chưa chắc bằng nhau}{$\widehat{MAB}$ và $\widehat{NBA}$ \sai{Hai góc này ở hai đỉnh $A$, $B$ không tương ứng.}}{$\widehat{AMB}$ và $\widehat{NAB}$ \sai{$M$ ứng với $N$, không ứng với $A$.}}
-\loigiai{$A\leftrightarrow A$, $M\leftrightarrow N$, $B\leftrightarrow B$: góc ở các đỉnh tương ứng thì bằng nhau.}
+Từ $\triangle OAM=\triangle OBM$, xếp mỗi đẳng thức vào đúng nhóm.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){O}
+\tkzDefPoint(1.3,0.3){B}
+\tkzDefPoint(0,-1.6){M}
+\tkzDrawSegments(A,O O,B B,M M,A O,M)
+\tkzMarkSegments[mark=|,size=3pt](A,O B,O)
+\tkzMarkSegments[mark=||,size=3pt](A,M B,M)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\nhom{Suy ra được}{$\widehat{AOM}=\widehat{BOM}$}{$\widehat{OAM}=\widehat{OBM}$}
+\nhom{Không suy ra được}{$\widehat{AOM}=\widehat{OMB}$ \sai{$O$ ứng với $O$, $M$ ứng với $M$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{expl}
+
+\begin{exloi}
+\muc{1}
+Cho $\triangle PMQ=\triangle PNQ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){M}
+\tkzDefPoint(0,1.3){P}
+\tkzDefPoint(1.3,0.3){N}
+\tkzDefPoint(0,-1.6){Q}
+\tkzDrawSegments(M,P P,N N,Q Q,M P,Q)
+\tkzMarkSegments[mark=|,size=3pt](M,P N,P)
+\tkzMarkSegments[mark=||,size=3pt](M,Q N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[below](Q){$Q$}
+\end{tikzpicture}
+\dong{$\widehat{MPQ}=\widehat{NPQ}$.}
+\dongsai{$\widehat{PMQ}=\widehat{PQN}$.}{$M$ ứng với $N$ nên $\widehat{PMQ}=\widehat{PNQ}$.}
+\dong{$\widehat{PQM}=\widehat{PQN}$.}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{exloi}
 
 \begin{ex}
 \muc{1}
-Trong hình, $\triangle ABC=\triangle ADC$. Góc bằng $\widehat{BAC}$ là
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{0/3/A,-2/0/B,0/-2/C,2/0/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment(A,C)
-\tkzMarkSegments[mark=|](A,B A,D)
-\tkzMarkSegments[mark=||](C,B C,D)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[left](B)
-\tkzLabelPoints[below](C)
-\tkzLabelPoints[right](D)
+Từ $\triangle ABD=\triangle CBD$, tia nào là tia phân giác của $\widehat{ABC}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
 \end{tikzpicture}
-\choice{\True $\widehat{DAC}$}{$\widehat{BCA}$ \sai{$\widehat{BCA}$ có đỉnh $C$. Góc ứng với $\widehat{BAC}$ phải có đỉnh $A$.}}{$\widehat{ACD}$ \sai{$\widehat{ACD}$ ứng với $\widehat{ACB}$, không phải $\widehat{BAC}$.}}
-\loigiai{$B\leftrightarrow D$, $A\leftrightarrow A$, $C\leftrightarrow C$ nên $\widehat{BAC}=\widehat{DAC}$.}
+\choice{\True Tia $BD$}{Tia $DB$ \sai{Tia phân giác của $\widehat{ABC}$ có gốc $B$.}}{Tia $BC$ \sai{$BC$ là một cạnh của góc $ABC$.}}
+\loigiai{$\widehat{ABD}=\widehat{CBD}$ và $BD$ nằm giữa $BA$, $BC$.}
 \end{ex}
 
-\begin{exfb}
-\muc{2}
-%@ a = ngaunhien(55, 115)
-%@ dieukien: a != 90
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$ và $\widehat{ABC}={{a}}^\circ$. Tính số đo $\widehat{ADC}$ (đơn vị: độ).
-\shortans{{{a}}}
-\saithuong{{{180 - a}}}{$\triangle ABC=\triangle ADC$. $\widehat{ADC}$ tương ứng với góc nào?}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c), $B\leftrightarrow D$ nên $\widehat{ADC}=\widehat{ABC}={{a}}^\circ$.}
-\end{exfb}
+\begin{exdien}
+\muc{1}
+$\triangle ABM=\triangle ACM$ nên $\widehat{AMB}=\widehat{AMC}$. Hai góc này kề bù nên mỗi góc bằng \dien{$90^\circ$}.
 
-\begin{exsd}
-\muc{2}
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$. Chứng minh $\widehat{BAC}=\widehat{DAC}$.
-\nut{1}{$\widehat{BAC}=\widehat{DAC}$}{hai góc tương ứng}
-\nut{2}[1]{$\triangle ABC=\triangle ADC$}{c.c.c}
-\nut{3}[2]{$AB=AD$}{giả thiết}
-\nut{4}[2]{$CB=CD$}{giả thiết}
-\nut{5}[2]{$AC$ là cạnh chung}{}
-\an{2}
-\anly{1,2}
-\nhieu{$\triangle ABC=\triangle CDA$}{Viết sai thứ tự đỉnh tương ứng.}
-\nhieuly{giả thiết}{Đề không cho hai góc bằng nhau, phải suy ra từ hai tam giác bằng nhau.}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{BAC}=\widehat{DAC}$ (hai góc tương ứng).}
-\end{exsd}
-
-\begin{extf}
-\muc{2}
-%@ a = ngaunhien(25, 50)
-%@ b = ngaunhien(30, 55)
-%@ dieukien: a != b
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$, $\widehat{BAC}={{a}}^\circ$, $\widehat{BCA}={{b}}^\circ$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $\triangle ABC=\triangle ADC$}{\True $\widehat{DAC}={{a}}^\circ$}{$\widehat{DCA}={{a}}^\circ$}{$\widehat{BAD}={{a}}^\circ$}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{DAC}=\widehat{BAC}={{a}}^\circ$, $\widehat{DCA}=\widehat{BCA}={{b}}^\circ$, và $\widehat{BAD}={{2*a}}^\circ$.}
-\end{extf}
-
-\begin{exfb}
-\muc{2}
-%@ k = ngaunhien(25, 55)
-Trong hình, $AB=AD$, $CB=CD$ và $\widehat{BCD}={{2*k}}^\circ$. Tính số đo $\widehat{BCA}$ (đơn vị: độ).
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{0/3/A,-2/0/B,0/-2/C,2/0/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment(A,C)
-\tkzMarkSegments[mark=|](A,B A,D)
-\tkzMarkSegments[mark=||](C,B C,D)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[left](B)
-\tkzLabelPoints[below](C)
-\tkzLabelPoints[right](D)
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
 \end{tikzpicture}
-\shortans{{{k}}}
-\saithuong{{{2*k}}}{$\widehat{BCD}$ là cả góc; $CA$ chia nó thành hai góc bằng nhau.}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{BCA}=\widehat{DCA}$. Hai góc này cộng lại bằng $\widehat{BCD}$, nên $\widehat{BCA}={{2*k}}^\circ:2={{k}}^\circ$.}
+\thenhieu{$180^\circ$}{$45^\circ$}
+\loigiai{$180^\circ:2=90^\circ$, vậy $AM\perp BC$.}
+\end{exdien}
+
+\mannho{Tính số đo góc}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(98,100,102)
+Cho $\triangle ABD=\triangle CBD$, $\widehat{BAD}={{a}}^\circ$. Tính số đo $\widehat{BCD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai góc này tương ứng.}
+\loigiai{$\widehat{BCD}=\widehat{BAD}={{a}}^\circ$.}
 \end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ b=chon(50,52,54)
+Cho $\triangle ABD=\triangle CBD$, $\widehat{ABC}={{2*b}}^\circ$. Tính số đo $\widehat{ABD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{2*b}}}{$\widehat{ABD}=\widehat{CBD}$ và tổng hai góc là $\widehat{ABC}$.}
+\loigiai{$\widehat{ABD}={{2*b}}^\circ:2={{b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(35,37,39)
+Cho $\triangle ABC=\triangle CDA$, $\widehat{BAC}={{a}}^\circ$. Số đo $\widehat{ACD}$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{180-a}}^\circ$ \sai{$A$ ứng với $C$, $B$ ứng với $D$.}}
+\loigiai{$\widehat{DCA}=\widehat{BAC}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ b=chon(58,61,62)
+Cho $\triangle ABM=\triangle ACM$, $\widehat{B}={{b}}^\circ$. Khi đó $\widehat{C}=$ \dien{${{b}}^\circ$} và $\widehat{BAC}=$ \dien{${{180-2*b}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{${{180-b}}^\circ$}
+\loigiai{$\widehat{C}=\widehat{B}$, $\widehat{BAC}=180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(34,36)
+%@ b=chon(42,44)
+Cho $\triangle OAB=\triangle OCD$, $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Tính số đo $\widehat{COD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{$\widehat{COD}=\widehat{AOB}$, tính trong tam giác $OAB$.}
+\loigiai{$\widehat{COD}=\widehat{AOB}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Cho $\triangle ABD=\triangle CBD$, $\widehat{BAD}=100^\circ$, $\widehat{ABD}=45^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\dong{$\widehat{CBD}=45^\circ$.}
+\dong{$\widehat{BCD}=100^\circ$.}
+\dongsai{$\widehat{BDC}=45^\circ$.}{$\widehat{BDC}=180^\circ-100^\circ-45^\circ$.}
+\loigiai{$\widehat{BDC}=35^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(29,30,31)
+Cho $\triangle ABD=\triangle ACD$, $\widehat{BAC}={{2*a}}^\circ$. Tính số đo $\widehat{DAC}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){D}
+\tkzDrawSegments(A,B A,C B,C A,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,D D,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$AD$ chia $\widehat{BAC}$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{DAC}=\widehat{BAC}:2={{a}}^\circ$.}
+\end{exfb}
+
+\mannho{Từ góc bằng nhau suy ra}
 
 \begin{exsx}
 \muc{3}
-Cho $\widehat{xOy}$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$; điểm $M$ nằm trong góc với $MA=MB$. Sắp xếp thành lời chứng minh $OM$ là tia phân giác của $\widehat{xOy}$.
-\buoc{Xét $\triangle OAM$ và $\triangle OBM$ có: $OA=OB$, $MA=MB$ (giả thiết), $OM$ là cạnh chung.}
-\buoc{Do đó $\triangle OAM=\triangle OBM$ (c.c.c).}
+Cho $OA=OB$, $MA=MB$. Xếp bài chứng minh $OM$ là tia phân giác của $\widehat{AOB}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){O}
+\tkzDefPoint(1.3,0.3){B}
+\tkzDefPoint(0,-1.6){M}
+\tkzDrawSegments(A,O O,B B,M M,A O,M)
+\tkzMarkSegments[mark=|,size=3pt](A,O B,O)
+\tkzMarkSegments[mark=||,size=3pt](A,M B,M)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\buoc{$\triangle OAM=\triangle OBM$ (c.c.c).}
 \buoc{Suy ra $\widehat{AOM}=\widehat{BOM}$ (hai góc tương ứng).}
-\buoc{Vậy $OM$ là tia phân giác của $\widehat{xOy}$.}
-\nhieu{Suy ra $\widehat{OAM}=\widehat{BOM}$ (hai góc tương ứng).}{$\widehat{OAM}$ ở đỉnh $A$ ứng với $\widehat{OBM}$ ở đỉnh $B$.}
-\loigiai{Hai tam giác bằng nhau, rồi hai góc tương ứng, rồi kết luận.}
+\buoc{Vậy $OM$ là tia phân giác của $\widehat{AOB}$.}
+\loigiai{Hai tam giác bằng nhau, hai góc bằng nhau, tia phân giác.}
 \end{exsx}
 
-\begin{exfb}
+\begin{exsx}
 \muc{3}
-%@ k = ngaunhien(20, 70)
-Cho $\widehat{xOy}={{2*k}}^\circ$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$; lấy điểm $M$ nằm trong góc $xOy$ với $MA=MB$. Tính số đo $\widehat{AOM}$ (đơn vị: độ).
-\shortans{{{k}}}
-\saithuong{{{2*k}}}{Đó là cả $\widehat{xOy}$. $OM$ chia góc này thế nào?}
-\loigiai{$\triangle OAM=\triangle OBM$ (c.c.c, vì $OA=OB$, $MA=MB$, $OM$ là cạnh chung) nên $\widehat{AOM}=\widehat{BOM}$. Vậy $\widehat{AOM}={{2*k}}^\circ:2={{k}}^\circ$.}
-\end{exfb}
+Cho $AB=CD$, $AD=BC$. Xếp bài chứng minh $AB\parallel CD$.
 
-\begin{exfbs}
-\muc{3}
-%@ a = ngaunhien(25, 50)
-%@ b = ngaunhien(30, 55)
-%@ dieukien: a != b
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$, $\widehat{BAC}={{a}}^\circ$, $\widehat{BCA}={{b}}^\circ$. Điền số đo (đơn vị: độ).
-\oso{$\widehat{DAC}=$}{{{a}}}
-\oso{$\widehat{DCA}=$}{{{b}}}
-\oso{$\widehat{ADC}=$}{{{180-a-b}}}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{DAC}={{a}}^\circ$, $\widehat{DCA}={{b}}^\circ$, $\widehat{ADC}=\widehat{ABC}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
-\end{exfbs}
-
-\begin{extf}
-\muc{3}
-Trong hình, $OA=OB$ ($A\in Ox$, $B\in Oy$) và điểm $M$ nằm trong góc $xOy$ với $MA=MB$. Mỗi ý sau đúng hay sai?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{0/0/O,6/0/x,3.2/3.8/y,3/0/A,1.93/2.3/B,3.63/1.69/M}
-\tkzDrawSegments(O,x O,y O,M A,M B,M)
-\tkzMarkSegments[mark=|](O,A O,B)
-\tkzMarkSegments[mark=||](M,A M,B)
-\tkzLabelPoints[below left](O)
-\tkzLabelPoints[below](A,x)
-\tkzLabelPoints[above left](B,y)
-\tkzLabelPoints[right](M)
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
 \end{tikzpicture}
-\choiceTF{\True $\triangle OAM=\triangle OBM$}{Còn thiếu một cặp cạnh nên chưa chứng minh được hai tam giác bằng nhau. \sai{$OM$ là cạnh chung.}}{\True $OM$ là tia phân giác của $\widehat{xOy}$}{$\widehat{OAM}=\widehat{OMB}$ \sai{$\widehat{OAM}$ ứng với $\widehat{OBM}$.}}
-\loigiai{$OA=OB$, $MA=MB$, $OM$ chung nên $\triangle OAM=\triangle OBM$ (c.c.c). Suy ra $\widehat{AOM}=\widehat{BOM}$, tức $OM$ là tia phân giác của $\widehat{xOy}$.}
-\end{extf}
+\buoc{$\triangle ABC=\triangle CDA$ (c.c.c).}
+\buoc{Suy ra $\widehat{BAC}=\widehat{DCA}$ (hai góc tương ứng).}
+\buoc{Hai góc này so le trong nên $AB\parallel CD$.}
+\loigiai{Từ tam giác bằng nhau suy ra góc so le trong bằng nhau.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+$\triangle ABM=\triangle ACM$ nên $\widehat{AMB}=\widehat{AMC}$. Mà $\widehat{AMB}+\widehat{AMC}=$ \dien{$180^\circ$} nên $AM$ \dien{vuông góc với} $BC$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{$90^\circ$}{song song với}
+\loigiai{Mỗi góc bằng $90^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+Cho $AB=CD$, $AD=BC$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{$\triangle ABC=\triangle CDA$ (c.c.c).}
+\dong{$\widehat{ACB}=\widehat{CAD}$ (hai góc tương ứng).}
+\dongsai{Vậy $AB\parallel CD$.}{$\widehat{ACB}$, $\widehat{CAD}$ là hai góc so le trong của $BC$ và $AD$.}
+\loigiai{Từ dòng 2 suy ra $AD\parallel BC$.}
+\end{exloi}
+
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Rương bài}
 \ruong
 
-\begin{ex}
-\muc{1}
-\kn{k7-b13:3}
-Trong hình, $CA=DA$, $CB=DB$. Lời chứng minh $\triangle ACB=\triangle ADB$: "Xét $\triangle ACB$ và $\triangle ADB$ có $CA=DA$ (giả thiết); $CB=DB$ (giả thiết); …; vậy $\triangle ACB=\triangle ADB$ (c.c.c)." Dòng còn thiếu là
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{0/0/A,5/0/B,2/2.5/C,2/-2.5/D}
-\tkzDrawPolygons(A,C,B A,D,B)
-\tkzMarkSegments[mark=|](A,C A,D)
-\tkzMarkSegments[mark=||](B,C B,D)
-\tkzLabelPoints[left](A)
-\tkzLabelPoints[right](B)
-\tkzLabelPoints[above](C)
-\tkzLabelPoints[below](D)
-\end{tikzpicture}
-\choice{\True $AB$ là cạnh chung}{$\widehat{CAB}=\widehat{DAB}$ \sai{Góc này là điều suy ra sau khi đã có hai tam giác bằng nhau.}}{$CD$ là cạnh chung \sai{$CD$ không phải cạnh của $\triangle ACB$ hay $\triangle ADB$.}}
-\loigiai{Trường hợp c.c.c cần đủ ba cặp cạnh; cặp thứ ba là cạnh chung $AB$.}
-\end{ex}
-
-\begin{extf}
-\muc{2}
-\kn{k7-b13:1}
-Hai tam giác $PQR$ và $XYZ$ chồng khít, $P$ trùng $Y$, $Q$ trùng $Z$, $R$ trùng $X$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Cạnh $PQ$ tương ứng với cạnh $YZ$}{Cạnh $QR$ tương ứng với cạnh $XY$}{\True $\widehat{R}$ tương ứng với $\widehat{X}$}{$\widehat{Q}$ tương ứng với $\widehat{Y}$}
-\loigiai{$P\leftrightarrow Y$, $Q\leftrightarrow Z$, $R\leftrightarrow X$. Vậy $PQ\leftrightarrow YZ$, $QR\leftrightarrow ZX$, $\widehat{R}\leftrightarrow\widehat{X}$, $\widehat{Q}\leftrightarrow\widehat{Z}$.}
-\end{extf}
-
-\begin{exfb}
-\muc{2}
-\kn{k7-b13:1}
-%@ a = ngaunhien(40, 75)
-%@ b = ngaunhien(35, 65)
-%@ dieukien: a != b && a + b <= 150 && a + b != 90 && 180 - a - b != a && 180 - a - b != b
-Cho $\triangle ABC=\triangle MNP$, $\widehat{A}={{a}}^\circ$, $\widehat{N}={{b}}^\circ$. Tính số đo $\widehat{C}$ (đơn vị: độ).
-\shortans{{{180 - a - b}}}
-\saithuong{{{b}}}{$\widehat{N}$ tương ứng với góc nào của $\triangle ABC$?}
-\saithuong{{{a + b}}}{Đó là $\widehat{A}+\widehat{B}$. Còn $\widehat{C}$?}
-\loigiai{$\widehat{B}=\widehat{N}={{b}}^\circ$. Vậy $\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$.}
-\end{exfb}
-
 \begin{exdien}
-\muc{3}
+\muc{1}
 \kn{k7-b13:1}
-Hai tam giác $ABC$ và $DEF$ chồng khít, $A$ trùng $E$, $B$ trùng $F$, $C$ trùng $D$. Cạnh $AB$ tương ứng với cạnh \dien{$EF$}, góc $\widehat{C}$ tương ứng với góc \dien{$\widehat{D}$}.
-\thenhieu{$FD$}{$\widehat{E}$}
-\loigiai{$A\leftrightarrow E$, $B\leftrightarrow F$ nên $AB\leftrightarrow EF$; $C\leftrightarrow D$ nên $\widehat{C}\leftrightarrow\widehat{D}$.}
+Cho $\triangle ABC=\triangle HKI$. Khi đó $BC=$ \dien{$KI$} và $\widehat{C}=$ \dien{$\widehat{I}$}.
+\thenhieu{$HI$}{$\widehat{K}$}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
 \end{exdien}
 
-\begin{exloi}
-\muc{3}
-\kn{k7-b13:3}
-Tứ giác $ABCD$ có $AB=AD$, $CB=CD$. Bạn Mai chứng minh hai tam giác bằng nhau như sau. Chạm vào dòng sai.
-\dong{Xét $\triangle ABC$ và $\triangle ADC$ có:}
-\dong{$AB=AD$ (giả thiết); $CB=CD$ (giả thiết); $AC$ là cạnh chung.}
-\dongsai{Do đó $\triangle ABC=\triangle CDA$ (c.c.c).}{$A$ ứng với $A$, $B$ ứng với $D$, $C$ ứng với $C$: phải viết $\triangle ABC=\triangle ADC$.}
-\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c).}
-\end{exloi}
-
-\begin{exloi}
-\muc{3}
-\kn{k7-b13:1}
-%@ a = ngaunhien(40, 75)
-%@ b = ngaunhien(35, 65)
-%@ dieukien: a != b && a + b <= 150
-Cho $\triangle ABC=\triangle MNP$, $\widehat{A}={{a}}^\circ$, $\widehat{N}={{b}}^\circ$. Bạn Hà tính $\widehat{C}$ như sau. Chạm vào dòng sai.
-\dong{$\triangle ABC=\triangle MNP$ nên $\widehat{B}=\widehat{N}={{b}}^\circ$ (hai góc tương ứng).}
-\dongsai{$\widehat{C}=180^\circ-\widehat{A}={{180-a}}^\circ$.}{Tổng ba góc bằng $180^\circ$ nên $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}={{180-a-b}}^\circ$.}
-\lydo{\True Quên trừ $\widehat{B}$}{Nhầm góc tương ứng \sai{Dòng 1 đúng: $B$ ứng với $N$.}}{Tổng ba góc không bằng $180^\circ$ \sai{Tổng ba góc của tam giác luôn bằng $180^\circ$.}}
-\loigiai{$\widehat{C}={{180-a-b}}^\circ$.}
-\end{exloi}
+\begin{ex}
+\muc{1}
+\kn{k7-b13:2}
+$A$ ứng với $F$, $B$ ứng với $E$, $C$ ứng với $D$. Cách viết nào đúng?
+\choice{\True $\triangle BCA=\triangle EDF$}{$\triangle BCA=\triangle DEF$ \sai{$B$ ứng với $E$.}}
+\loigiai{Hai đỉnh tương ứng đứng ở cùng vị trí trong kí hiệu.}
+\end{ex}
 
 \begin{exfb}
-\muc{3}
-\kn{k7-b13:4}
-%@ x = ngaunhien(40, 75)
-%@ y = ngaunhien(35, 70)
-%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
-Hai tam giác $ABC$, $DEF$ có $AB=DE$, $BC=EF$, $CA=FD$. Biết $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
-\shortans{{{180 - x - y}}}
-\saithuong{{{y}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
-\saithuong{{{x}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
-\loigiai{Ba cặp cạnh bằng nhau nên $\triangle ABC=\triangle DEF$ (c.c.c), suy ra $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
+\muc{2}
+\kn{k7-b13:1}
+%@ a=chon(45,55)
+%@ b=chon(65,72)
+Hai mảnh vải tam giác bằng nhau, chồng khít lên nhau. Mảnh thứ nhất có hai góc ${{a}}^\circ$ và ${{b}}^\circ$. Góc còn lại của mảnh thứ hai bằng bao nhiêu độ?
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Tổng ba góc của tam giác bằng $180^\circ$.}
+\loigiai{$180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
 \end{exfb}
 
-\begin{extf}
-\muc{3}
-\kn{k7-b13:4}
-Tứ giác $ABCD$ trong hình có $AB=CD$, $AD=CB$. Mỗi ý sau đúng hay sai?
-\begin{tikzpicture}[scale=.7]
-\tkzDefPoints{0/0/A,4/0/B,5/2.5/C,1/2.5/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment[dashed](B,D)
-\tkzMarkSegments[mark=|](A,B C,D)
-\tkzMarkSegments[mark=||](A,D B,C)
-\tkzLabelPoints[below left](A)
-\tkzLabelPoints[below right](B)
-\tkzLabelPoints[above right](C)
-\tkzLabelPoints[above left](D)
+\begin{exsx}
+\muc{2}
+\kn{k7-b13:3,k7-b13:4}
+Khung diều có $AB=AD$, $CB=CD$. Xếp bài chứng minh $\widehat{B}=\widehat{D}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){B}
+\tkzDefPoint(0,1.3){A}
+\tkzDefPoint(1.3,0.3){D}
+\tkzDefPoint(0,-1.6){C}
+\tkzDrawSegments(B,A A,D D,C C,B A,C)
+\tkzMarkSegments[mark=|,size=3pt](B,A D,A)
+\tkzMarkSegments[mark=||,size=3pt](B,C D,C)
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[right](D){$D$}
+\tkzLabelPoint[below](C){$C$}
 \end{tikzpicture}
-\choiceTF{\True $\triangle ABD=\triangle CDB$ (c.c.c)}{$\triangle ABD=\triangle CBD$ \sai{$AB=CD$ nên $A$ ứng với $C$, $B$ ứng với $D$: viết $\triangle CDB$.}}{\True $\widehat{ABD}=\widehat{CDB}$}{Chưa đủ dữ kiện vì mới có hai cặp cạnh bằng nhau. \sai{$BD$ là cạnh chung, đó là cặp cạnh thứ ba.}}
-\loigiai{Xét $\triangle ABD$ và $\triangle CDB$: $AB=CD$, $AD=CB$, $BD$ chung nên $\triangle ABD=\triangle CDB$ (c.c.c), suy ra $\widehat{ABD}=\widehat{CDB}$.}
-\end{extf}
+\buoc{Xét $\triangle ABC$ và $\triangle ADC$ có $AB=AD$, $CB=CD$, $AC$ là cạnh chung.}
+\buoc{Do đó $\triangle ABC=\triangle ADC$ (c.c.c).}
+\buoc{Suy ra $\widehat{B}=\widehat{D}$ (hai góc tương ứng).}
+\loigiai{Chứng minh hai tam giác bằng nhau trước.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b13:1}
+%@ a=chon(3,4,6)
+Cho $\triangle ABC=\triangle DEF$, $AB=2x$ (cm), $DE={{2*a}}$ cm. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đây là giá trị của $2x$.}
+\loigiai{$2x={{2*a}}$ nên $x={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+\kn{k7-b13:3,k7-b13:4}
+Cho $AB=AC$, $M$ là trung điểm của $BC$, $\widehat{BAC}=70^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\dong{$\triangle ABM=\triangle ACM$ (c.c.c).}
+\dong{$\widehat{BAM}=35^\circ$.}
+\dongsai{$\widehat{B}=70^\circ$.}{Tam giác $ABM$ có $\widehat{AMB}=90^\circ$, $\widehat{BAM}=35^\circ$.}
+\loigiai{$\widehat{B}=90^\circ-35^\circ=55^\circ$.}
+\end{exloi}
+
+\begin{expl}
+\muc{3}
+\kn{k7-b13:2,k7-b13:4}
+Cho $OA=OC$, $OB=OD$, $AB=CD$. Xếp mỗi kết luận vào đúng nhóm.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzMarkSegments[mark=|||,size=3pt](A,B C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\nhom{Suy ra được}{$\triangle OAB=\triangle OCD$}{$\widehat{OAB}=\widehat{OCD}$}{$AB\parallel CD$}
+\nhom{Không suy ra được}{$\widehat{OAB}=\widehat{ODC}$ \sai{$A$ ứng với $C$, không ứng với $D$.}}
+\loigiai{$\triangle OAB=\triangle OCD$ (c.c.c), hai góc $\widehat{OAB}$, $\widehat{OCD}$ so le trong nên $AB\parallel CD$.}
+\end{expl}
+
 \end{tram}

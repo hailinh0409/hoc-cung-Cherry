@@ -1,592 +1,1240 @@
 % =====================================================================
-% Toán 7 · k7-b14 · BẢN TRẠM LUYỆN, CHIA LẠI 10/12/2026 (thầy chốt: gộp trạm + rương trộn).
-% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
-% Mỗi trạm là MỘT việc học sinh làm được; câu nhận biết là câu \muc{1} của trạm dùng nó, không tách trạm riêng.
-% Câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước. Trạm cuối \ruong: 6–8 câu trộn các trạm của bài
-% + câu vận dụng (mỗi câu mang nhãn \kn của trạm gốc).
-% Trước 10/12 bài có 5 trạm (T1 Góc xen giữa, T2 c.g.c, T3 Cạnh và hai góc kề, T4 g.c.g, T5 Chọn trường hợp):
-% T1+T2 → trạm 1, T3+T4 → trạm 2; hai câu đo khoảng cách qua hồ chuyển sang rương.
+% Toán 7 · Chương IV. Tam giác bằng nhau · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
 % Mã bài: k7-b14 · phan: hinh-hoc
 % =====================================================================
-\chude{Trường hợp bằng nhau thứ hai và thứ ba của tam giác}
+\chude{Bài 14. Trường hợp bằng nhau thứ hai và thứ ba của tam giác}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Dùng trường hợp c.g.c}
-\muctieu{Chỉ ra góc xen giữa hai cạnh, kiểm tra đủ hai cạnh và góc xen giữa, rồi trình bày (c.g.c).}
-\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\muctieu{Chỉ ra góc xen giữa hai cạnh, kiểm tra đủ hai cạnh và góc xen giữa rồi kết luận.}
+\yccd{7.T3 · Giải thích được các trường hợp bằng nhau của hai tam giác.}
 \kinang{k7-b14:1}
 
+\mannho{Góc xen giữa hai cạnh}
+
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ dieukien: a != b
-Tam giác $MNP$ có $NM={{a}}$ cm, $NP={{b}}$ cm. Góc xen giữa hai cạnh $NM$ và $NP$ là
-\choice{\True $\widehat{N}$}{$\widehat{M}$ \sai{$NP$ có đi qua $M$ không?}}{$\widehat{P}$ \sai{$NM$ có đi qua $P$ không?}}
-\loigiai{$N$ là đỉnh chung của $NM$ và $NP$ nên góc xen giữa là $\widehat{N}$.}
+Góc nào xen giữa hai cạnh $AB$ và $AC$ của tam giác $ABC$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True $\widehat{A}$}{$\widehat{B}$ \sai{Tìm đỉnh chung của $AB$ và $AC$.}}{$\widehat{C}$ \sai{Tìm đỉnh chung của $AB$ và $AC$.}}
+\loigiai{$A$ là đỉnh chung của hai cạnh.}
 \end{ex}
 
 \begin{exmatch}
 \muc{1}
-Cho tam giác $ABC$. Nối mỗi cặp cạnh với góc xen giữa hai cạnh đó.
-\pair{$AB$ và $AC$}{$\widehat{A}$}
-\pair{$BA$ và $BC$}{$\widehat{B}$}
-\pair{$CA$ và $CB$}{$\widehat{C}$}
-\loigiai{Góc xen giữa hai cạnh là góc ở đầu mút chung của hai cạnh đó.}
+Trong tam giác $MNP$, nối hai cạnh với góc xen giữa.
+\pair{$MN$ và $MP$}{$\widehat{M}$}
+\pair{$MN$ và $NP$}{$\widehat{N}$}
+\pair{$MP$ và $NP$}{$\widehat{P}$}
+\loigiai{Góc xen giữa nằm ở đỉnh chung của hai cạnh.}
 \end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $DEF$, góc $E$ xen giữa hai cạnh \dien{$DE$} và \dien{$EF$}.
+\thenhieu{$DF$}
+\loigiai{Hai cạnh của góc $E$ là $ED$ và $EF$.}
+\end{exdien}
 
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ dieukien: a != b
-Hai tam giác $MNP$, $HIK$ có $MN=HI={{a}}$ cm, $MP=HK={{b}}$ cm. Thêm điều kiện nào để $\triangle MNP=\triangle HIK$ (c.g.c)?
-\choice{\True $\widehat{M}=\widehat{H}$}{$\widehat{N}=\widehat{I}$ \sai{$\widehat{N}$ có xen giữa $MN$ và $MP$ không?}}{$\widehat{P}=\widehat{K}$ \sai{$\widehat{P}$ có xen giữa $MN$ và $MP$ không?}}
-\loigiai{Góc xen giữa $MN$, $MP$ là $\widehat{M}$; giữa $HI$, $HK$ là $\widehat{H}$. Cần $\widehat{M}=\widehat{H}$.}
+Góc được đánh dấu xen giữa hai cạnh được đánh dấu. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B)
+\tkzMarkSegments[mark=||,size=3pt](B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Hai cạnh đánh dấu gặp nhau ở đỉnh nào?}}
+\loigiai{Hai cạnh đánh dấu là $AB$, $BC$, gặp nhau tại $B$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Góc được đánh dấu có xen giữa hai cạnh được đánh dấu không?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B)
+\tkzMarkSegments[mark=||,size=3pt](B,C)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Hai cạnh đánh dấu $AB$, $BC$ gặp nhau tại $B$.}}
+\loigiai{Góc xen giữa $AB$ và $BC$ là góc $B$, không phải góc $C$.}
 \end{ex}
 
 \begin{expl}
 \muc{1}
-Hai tam giác có các cặp bằng nhau như sau. Đã đủ để dùng trường hợp c.g.c chưa?
-\nhom{Đủ (c.g.c)}{$AB=DE$, $\widehat{B}=\widehat{E}$, $BC=EF$}{$AB=DE$, $\widehat{A}=\widehat{D}$, $AC=DF$}{$MN=HI$, $\widehat{N}=\widehat{I}$, $NP=IK$}
-\nhom{Chưa đủ}{$AB=DE$, $BC=EF$, $\widehat{A}=\widehat{D}$ \sai{$\widehat{A}$ không xen giữa $AB$ và $BC$.}}{$AB=DE$, $\widehat{B}=\widehat{E}$ \sai{Mới có một cặp cạnh.}}
-\loigiai{c.g.c cần hai cặp cạnh và cặp góc xen giữa hai cạnh đó.}
+Trong tam giác $ABC$, góc nào xen giữa cặp cạnh nào?
+\nhom{Góc $A$ xen giữa}{$AB$ và $AC$}
+\nhom{Góc $A$ không xen giữa}{$AB$ và $BC$ \sai{Hai cạnh này gặp nhau tại $B$.}}{$AC$ và $BC$ \sai{Hai cạnh này gặp nhau tại $C$.}}
+\loigiai{Góc $A$ có hai cạnh chứa $AB$ và $AC$.}
 \end{expl}
 
-\begin{ex}
+\begin{exloi}
 \muc{1}
-Trong hình, các cạnh, góc bằng nhau được đánh dấu giống nhau. Hai tam giác bằng nhau theo trường hợp
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkSegments[mark=||](A,C D,F)
-\tkzMarkAngles[size=.6](B,A,C E,D,F)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
+Chạm vào dòng sai về trường hợp c.g.c.
+\dong{Cần hai cặp cạnh bằng nhau.}
+\dong{Cần một cặp góc bằng nhau.}
+\dongsai{Góc có thể ở bất kì vị trí nào.}{Góc phải xen giữa hai cạnh đã cho.}
+\loigiai{Hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau (c.g.c).}
+\end{exloi}
+
+\mannho{Đủ điều kiện c.g.c chưa}
+
+\begin{ex}
+\muc{2}
+Đã có $AB=DE$, $AC=DF$. Cần thêm cặp góc nào để $\triangle ABC=\triangle DEF$ (c.g.c)?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.95,2){D}
+\tkzDefPoint(4.05,0){E}
+\tkzDefPoint(6.75,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkSegments[mark=|,size=3pt](A,B D,E)
+\tkzMarkSegments[mark=||,size=3pt](C,A F,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
 \end{tikzpicture}
-\choice{\True cạnh – góc – cạnh (c.g.c)}{cạnh – cạnh – cạnh (c.c.c) \sai{Mới biết hai cặp cạnh bằng nhau, chưa biết $BC=EF$.}}{góc – cạnh – góc (g.c.g) \sai{Hình chỉ có một cặp góc bằng nhau.}}
-\loigiai{$AB=DE$, $\widehat{A}=\widehat{D}$, $AC=DF$; góc $A$ xen giữa $AB$ và $AC$ nên $\triangle ABC=\triangle DEF$ (c.g.c).}
+\choice{\True $\widehat{A}=\widehat{D}$}{$\widehat{B}=\widehat{E}$ \sai{Góc $B$ không xen giữa $AB$ và $AC$.}}{$\widehat{C}=\widehat{F}$ \sai{Góc $C$ không xen giữa $AB$ và $AC$.}}
+\loigiai{Hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau (c.g.c).}
 \end{ex}
 
 \begin{exdien}
 \muc{2}
-Hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. Xét $\triangle OAC$ và $\triangle OBD$ có: $OA=OB$ ($O$ là trung điểm $AB$); \dien{$\widehat{AOC}=\widehat{BOD}$} (hai góc đối đỉnh); $OC=OD$ ($O$ là trung điểm $CD$). Do đó $\triangle OAC=\triangle OBD$ (\dien{c.g.c}).
-\thenhieu{$\widehat{AOC}=\widehat{AOD}$}{c.c.c}
-\loigiai{Góc xen giữa $OA$, $OC$ là $\widehat{AOC}$; góc xen giữa $OB$, $OD$ là $\widehat{BOD}$; hai góc đối đỉnh.}
+Đã có $AB=DE$, $\widehat{B}=\widehat{E}$. Để $\triangle ABC=\triangle DEF$ (c.g.c) cần thêm \dien{$BC=EF$}.
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.212,2.187){D}
+\tkzDefPoint(4.05,0){E}
+\tkzDefPoint(6.587,0.923){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkSegments[mark=|,size=3pt](A,B D,E)
+\tkzMarkAngle[size=0.38](C,B,A)
+\tkzMarkAngle[size=0.38](F,E,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$AC=DF$}{$\widehat{A}=\widehat{D}$}
+\loigiai{Góc $B$ xen giữa $AB$ và $BC$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+Dữ kiện nào đủ để $\triangle ABC=\triangle MNP$ (c.g.c)?
+\nhom{Đủ}{$AB=MN$, $\widehat{A}=\widehat{M}$, $AC=MP$}{$BC=NP$, $\widehat{C}=\widehat{P}$, $CA=PM$}
+\nhom{Chưa đủ}{$AB=MN$, $\widehat{C}=\widehat{P}$, $AC=MP$ \sai{Góc $C$ không xen giữa $AB$ và $AC$.}}
+\loigiai{Hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau (c.g.c).}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Hai tam giác trong hình bằng nhau theo trường hợp nào?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.7,0){I}
+\tkzDefPoint(5.85,2){K}
+\tkzDefPoint(6.75,0){L}
+\tkzDefPoint(4.05,0){M}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(K,L,M)
+\tkzMarkSegments[mark=|,size=3pt](G,H K,L)
+\tkzMarkSegments[mark=||,size=3pt](H,I L,M)
+\tkzMarkAngle[size=0.38](I,H,G)
+\tkzMarkAngle[size=0.38](K,L,M)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[above](K){$K$}
+\tkzLabelPoint[below right](L){$L$}
+\tkzLabelPoint[below left](M){$M$}
+\end{tikzpicture}
+\choice{\True c.g.c}{c.c.c \sai{Hình chỉ cho hai cặp cạnh bằng nhau.}}
+\loigiai{Có hai cặp cạnh và cặp góc xen giữa bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ và $DEF$ có $AB=DE$, $AC=DF$, $\widehat{B}=\widehat{E}$. Chạm vào dòng sai.
+\dong{Có hai cặp cạnh bằng nhau.}
+\dong{Có một cặp góc bằng nhau.}
+\dongsai{Vậy $\triangle ABC=\triangle DEF$ (c.g.c).}{Góc $B$ không xen giữa $AB$ và $AC$.}
+\loigiai{Chưa đủ điều kiện c.g.c.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Để dùng c.g.c, nối hai cặp cạnh đã có với cặp góc cần thêm.
+\pair{$AB=DE$, $AC=DF$}{$\widehat{A}=\widehat{D}$}
+\pair{$AB=DE$, $BC=EF$}{$\widehat{B}=\widehat{E}$}
+\pair{$AC=DF$, $BC=EF$}{$\widehat{C}=\widehat{F}$}
+\loigiai{Lấy góc ở đỉnh chung của hai cạnh.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(65,75,85)
+$AB=DE$, $AC=DF$, $\widehat{A}={{a}}^\circ$. Để $\triangle ABC=\triangle DEF$ (c.g.c) thì góc $D$ bằng bao nhiêu độ?
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai góc xen giữa phải bằng nhau.}
+\loigiai{$\widehat{D}=\widehat{A}={{a}}^\circ$.}
+\end{exfb}
+
+\mannho{Cạnh chung, góc đối đỉnh}
+
+\begin{exdien}
+\muc{2}
+$OA=OC$, $OB=OD$ và $\widehat{AOB}=$ \dien{$\widehat{COD}$} (đối đỉnh) nên $\triangle OAB=\triangle OCD$ (c.g.c).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\thenhieu{$\widehat{AOD}$}{$\widehat{BOC}$}
+\loigiai{$\widehat{AOB}$ và $\widehat{COD}$ là hai góc đối đỉnh.}
 \end{exdien}
 
 \begin{ex}
 \muc{2}
-Góc được đánh dấu trong hình là góc xen giữa hai cạnh nào?
-\begin{tikzpicture}[scale=.7]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C}
-\tkzDrawPolygon(A,B,C)
-\tkzMarkAngle[size=.6](C,B,A)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[below left](B)
-\tkzLabelPoints[below right](C)
+Cho $AB=AC$, $\widehat{BAM}=\widehat{CAM}$. Để $\triangle ABM=\triangle ACM$ (c.g.c) dùng thêm điều gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkAngle[size=0.4](B,A,M)
+\tkzMarkAngle[size=0.4](M,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
 \end{tikzpicture}
-\choice{\True $BA$ và $BC$}{$AB$ và $AC$ \sai{Hai cạnh này xen góc $A$. Góc đánh dấu ở đỉnh $B$.}}{$AC$ và $BC$ \sai{Hai cạnh này xen góc $C$. Góc đánh dấu ở đỉnh $B$.}}
-\loigiai{Góc đánh dấu có đỉnh $B$, nằm giữa hai cạnh đi qua $B$ là $BA$ và $BC$.}
+\choice{\True $AM$ là cạnh chung}{$BM$ là cạnh chung \sai{$BM$ chỉ thuộc tam giác $ABM$.}}
+\loigiai{Góc $A$ xen giữa $AB$ và $AM$, xen giữa $AC$ và $AM$.}
 \end{ex}
 
-\begin{ex}
+\begin{exsx}
 \muc{2}
-%@ a = ngaunhien(4, 9)
-%@ b = ngaunhien(3, 8)
-%@ x = ngaunhien(30, 75)
-%@ dieukien: a != b
-Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $BC=EF={{b}}$ cm, $\widehat{A}=\widehat{D}={{x}}^\circ$. Bạn Phong nói: "$\triangle ABC=\triangle DEF$ (c.g.c)". Nhận xét nào đúng?
-\choice{\True Chưa kết luận được theo c.g.c vì $\widehat{A}$ không xen giữa $AB$ và $BC$}{Phong đúng \sai{Góc xen giữa $AB$ và $BC$ là góc nào?}}{Hai tam giác bằng nhau theo c.c.c \sai{Đã có mấy cặp cạnh bằng nhau?}}
-\loigiai{Góc xen giữa $AB$ và $BC$ là $\widehat{B}$, không phải $\widehat{A}$. Dữ kiện chưa đúng dạng c.g.c.}
-\end{ex}
+Cho $AB\parallel CD$, $AB=CD$. Xếp bài chứng minh $\triangle ABC=\triangle CDA$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.4](A,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\buoc{$AB\parallel CD$ nên $\widehat{BAC}=\widehat{DCA}$ (so le trong).}
+\buoc{Xét $\triangle ABC$ và $\triangle CDA$ có $AB=CD$, $\widehat{BAC}=\widehat{DCA}$, $AC$ là cạnh chung.}
+\buoc{Do đó $\triangle ABC=\triangle CDA$ (c.g.c).}
+\loigiai{Tìm cặp góc xen giữa trước.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+Cho $OA=OC$, $OB=OD$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\dong{$OA=OC$, $OB=OD$ (giả thiết).}
+\dongsai{$\widehat{AOB}=\widehat{COD}$ (kề bù).}{Hai góc này đối đỉnh.}
+\dong{$\triangle OAB=\triangle OCD$ (c.g.c).}
+\loigiai{Căn cứ đúng là hai góc đối đỉnh.}
+\end{exloi}
 
 \begin{exfb}
 \muc{2}
-%@ a = ngaunhien(4, 11)
-%@ b = ngaunhien(5, 12)
-%@ dieukien: a != b
-Hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. Biết $AC={{a}}$ cm, $AD={{b}}$ cm. Tính độ dài $BD$ (đơn vị: cm).
+%@ a=chon(12,15,18)
+$O$ là trung điểm của $AC$ và $BD$, $AB={{a}}$ m. Tính $CD$ (đơn vị: m).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
 \shortans{{{a}}}
-\saithuong{{{b}}}{$\triangle OAC$ bằng tam giác nào? $BD$ tương ứng với cạnh nào?}
-\loigiai{Xét $\triangle OAC$ và $\triangle OBD$ có $OA=OB$, $\widehat{AOC}=\widehat{BOD}$ (đối đỉnh), $OC=OD$. Do đó $\triangle OAC=\triangle OBD$ (c.g.c), suy ra $BD=AC={{a}}$ cm.}
+\saithuong{{{2*a}}}{$CD$ tương ứng với $AB$.}
+\loigiai{$\triangle OAB=\triangle OCD$ (c.g.c) nên $CD=AB={{a}}$ m.}
 \end{exfb}
 
-\begin{exsd}
-\muc{3}
-Hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. Chứng minh $AC=BD$.
-\nut{1}{$AC=BD$}{hai cạnh tương ứng}
-\nut{2}[1]{$\triangle OAC=\triangle OBD$}{c.g.c}
-\nut{3}[2]{$OA=OB$}{$O$ là trung điểm $AB$}
-\nut{4}[2]{$\widehat{AOC}=\widehat{BOD}$}{hai góc đối đỉnh}
-\nut{5}[2]{$OC=OD$}{$O$ là trung điểm $CD$}
-\an{2,4}
-\anly{4}
-\nhieu{$\widehat{AOC}=\widehat{AOD}$}{Hai góc này kề bù, chưa chắc bằng nhau.}
-\nhieuly{hai góc so le trong}{$\widehat{AOC}$ và $\widehat{BOD}$ là hai góc đối đỉnh.}
-\loigiai{$\triangle OAC=\triangle OBD$ (c.g.c) nên $AC=BD$.}
-\end{exsd}
+\begin{ex}
+\muc{2}
+Cho $AB=AC$, $\widehat{BAM}=\widehat{CAM}$. Khi đó $MB=MC$. Đúng hay sai?
 
-\begin{exloi}
-\muc{3}
-Tia $Oz$ là tia phân giác của $\widehat{xOy}$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$, $M\in Oz$. Bạn Phong chứng minh $\triangle OAM=\triangle OBM$. Chạm vào dòng sai.
-\dong{Xét $\triangle OAM$ và $\triangle OBM$ có:}
-\dong{$OA=OB$ (giả thiết);}
-\dongsai{$\widehat{OAM}=\widehat{OBM}$ ($Oz$ là tia phân giác);}{Tia phân giác cho $\widehat{AOM}=\widehat{BOM}$. Đó mới là góc xen giữa $OA$, $OM$.}
-\dong{$OM$ là cạnh chung.}
-\dong{Do đó $\triangle OAM=\triangle OBM$ (c.g.c).}
-\lydo{\True Ghi nhầm cặp góc xen giữa}{Thiếu một cặp cạnh \sai{Đã có $OA=OB$ và $OM$ chung.}}{Sai tên trường hợp \sai{Hai cạnh và góc xen giữa là c.g.c.}}
-\loigiai{Sửa dòng 3 thành $\widehat{AOM}=\widehat{BOM}$ ($Oz$ là tia phân giác).}
-\end{exloi}
-
-\begin{exsx}
-\muc{3}
-Trong hình, hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. Sắp xếp thành lời chứng minh $AD=BC$.
-\begin{tikzpicture}[scale=.8]
-\tkzDefPoints{-2/1/A,2/-1/B,-1.5/-1.2/C,1.5/1.2/D,0/0/O}
-\tkzDrawSegments(A,B C,D A,D B,C)
-\tkzMarkSegments[mark=|](O,A O,B)
-\tkzMarkSegments[mark=||](O,C O,D)
-\tkzLabelPoints[left](A,C)
-\tkzLabelPoints[right](B,D)
-\tkzLabelPoints[below](O)
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkAngle[size=0.4](B,A,M)
+\tkzMarkAngle[size=0.4](M,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
 \end{tikzpicture}
-\buoc{Xét $\triangle OAD$ và $\triangle OBC$ có: $OA=OB$ ($O$ là trung điểm của $AB$);}
-\buoc{$\widehat{AOD}=\widehat{BOC}$ (hai góc đối đỉnh);}
-\buoc{$OD=OC$ ($O$ là trung điểm của $CD$).}
-\buoc{Vậy $\triangle OAD=\triangle OBC$ (c.g.c).}
-\buoc{Suy ra $AD=BC$ (hai cạnh tương ứng).}
-\nhieu{$\widehat{OAD}=\widehat{OBC}$ (hai góc đối đỉnh);}{$\widehat{OAD}$, $\widehat{OBC}$ không phải hai góc đối đỉnh; góc xen giữa cần dùng là góc ở đỉnh $O$.}
-\loigiai{Hai cạnh kề đỉnh $O$ bằng nhau và góc ở đỉnh $O$ đối đỉnh, nên hai tam giác bằng nhau (c.g.c), suy ra $AD=BC$.}
-\end{exsx}
+\choice{\True Đúng}{Sai \sai{Hai tam giác $ABM$, $ACM$ có bằng nhau không?}}
+\loigiai{$\triangle ABM=\triangle ACM$ (c.g.c) nên $MB=MC$.}
+\end{ex}
 
-\begin{extf}
-\muc{3}
-Trong hình, các cạnh, góc bằng nhau được đánh dấu giống nhau. Mỗi ý sau đúng hay sai?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkSegments[mark=||](A,C D,F)
-\tkzMarkAngles[size=.6](C,B,A F,E,D)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
+\begin{exdien}
+\muc{2}
+$\triangle OAB=\triangle OCD$ (c.g.c) nên $\widehat{OAB}=$ \dien{$\widehat{OCD}$}. Hai góc này so le trong nên $AB$ \dien{song song với} $CD$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
 \end{tikzpicture}
-\choiceTF{Góc được đánh dấu là góc xen giữa hai cặp cạnh được đánh dấu. \sai{Hai cạnh $AB$, $AC$ xen góc $A$; góc đánh dấu là góc $B$.}}{\True Góc xen giữa $AB$ và $AC$ là $\widehat{A}$.}{Từ hình suy ra $\triangle ABC=\triangle DEF$ (c.g.c). \sai{Góc bằng nhau không nằm xen giữa hai cặp cạnh bằng nhau.}}{\True Nếu biết thêm $\widehat{A}=\widehat{D}$ thì $\triangle ABC=\triangle DEF$ (c.g.c).}
-\loigiai{Trường hợp c.g.c cần góc xen giữa hai cạnh. Góc xen giữa $AB$, $AC$ là $\widehat{A}$, không phải $\widehat{B}$.}
-\end{extf}
+\thenhieu{$\widehat{ODC}$}{vuông góc với}
+\loigiai{Từ tam giác bằng nhau suy ra góc so le trong bằng nhau.}
+\end{exdien}
+
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Dùng trường hợp g.c.g}
-\muctieu{Chỉ ra cạnh và hai góc kề, kiểm tra đủ một cạnh và hai góc kề, rồi trình bày (g.c.g).}
-\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\muctieu{Chỉ ra hai góc kề với một cạnh, kiểm tra đủ một cạnh và hai góc kề rồi kết luận.}
+\yccd{7.T3 · Giải thích được các trường hợp bằng nhau của hai tam giác.}
 \kinang{k7-b14:2}
 
+\mannho{Hai góc kề một cạnh}
+
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-Tam giác $MNP$ có $NP={{a}}$ cm. Hai góc kề cạnh $NP$ là
-\choice{\True $\widehat{N}$ và $\widehat{P}$}{$\widehat{M}$ và $\widehat{N}$ \sai{$M$ có phải đầu mút của $NP$ không?}}{$\widehat{M}$ và $\widehat{P}$ \sai{$M$ có phải đầu mút của $NP$ không?}}
-\loigiai{Hai đầu mút của $NP$ là $N$, $P$ nên hai góc kề cạnh $NP$ là $\widehat{N}$, $\widehat{P}$.}
+Hai góc nào kề cạnh $BC$ của tam giác $ABC$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True $\widehat{B}$ và $\widehat{C}$}{$\widehat{A}$ và $\widehat{B}$ \sai{Góc $A$ đối diện với cạnh $BC$.}}
+\loigiai{Hai góc kề một cạnh nằm ở hai đầu cạnh đó.}
 \end{ex}
 
 \begin{exmatch}
 \muc{1}
-Cho tam giác $ABC$. Nối mỗi cạnh với hai góc kề cạnh đó.
-\pair{$AB$}{$\widehat{A}$ và $\widehat{B}$}
-\pair{$BC$}{$\widehat{B}$ và $\widehat{C}$}
-\pair{$CA$}{$\widehat{C}$ và $\widehat{A}$}
-\loigiai{Hai góc kề một cạnh là hai góc ở hai đầu mút của cạnh đó.}
+Trong tam giác $DEF$, nối mỗi cạnh với hai góc kề.
+\pair{$DE$}{$\widehat{D}$ và $\widehat{E}$}
+\pair{$EF$}{$\widehat{E}$ và $\widehat{F}$}
+\pair{$DF$}{$\widehat{D}$ và $\widehat{F}$}
+\loigiai{Hai góc kề một cạnh nằm ở hai đầu cạnh đó.}
 \end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $MNP$, góc $M$ và góc $P$ là hai góc kề cạnh \dien{$MP$}.
+\thenhieu{$MN$}{$NP$}
+\loigiai{$M$ và $P$ là hai đầu của cạnh $MP$.}
+\end{exdien}
 
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(35, 75)
-Hai tam giác $MNP$, $HIK$ có $NP=IK={{a}}$ cm, $\widehat{N}=\widehat{I}={{x}}^\circ$. Thêm điều kiện nào để $\triangle MNP=\triangle HIK$ (g.c.g)?
-\choice{\True $\widehat{P}=\widehat{K}$}{$\widehat{M}=\widehat{H}$ \sai{$\widehat{M}$ có kề cạnh $NP$ không?}}{$MN=HI$ \sai{Thêm một cạnh thì là trường hợp nào?}}
-\loigiai{Hai góc kề $NP$ là $\widehat{N}$, $\widehat{P}$; kề $IK$ là $\widehat{I}$, $\widehat{K}$. Đã có $\widehat{N}=\widehat{I}$, cần thêm $\widehat{P}=\widehat{K}$.}
+Hai góc được đánh dấu là hai góc kề cạnh được đánh dấu. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4,arc=ll](A,C,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Cạnh được đánh dấu là $AB$.}}
+\loigiai{Hai góc kề cạnh $AB$ là góc $A$ và góc $B$, hình lại đánh dấu góc $B$ và góc $C$.}
 \end{ex}
 
 \begin{expl}
 \muc{1}
-Hai tam giác có các cặp bằng nhau như sau. Đã đủ để dùng trường hợp g.c.g chưa?
-\nhom{Đủ (g.c.g)}{$\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$}{$\widehat{A}=\widehat{D}$, $AB=DE$, $\widehat{B}=\widehat{E}$}{$\widehat{M}=\widehat{H}$, $MP=HK$, $\widehat{P}=\widehat{K}$}
-\nhom{Chưa đủ}{$\widehat{A}=\widehat{D}$, $BC=EF$, $\widehat{B}=\widehat{E}$ \sai{$\widehat{A}$ không kề cạnh $BC$.}}{$\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ \sai{Chưa có cặp cạnh nào.}}
-\loigiai{g.c.g cần một cặp cạnh và hai cặp góc kề cạnh đó.}
+Trong tam giác $ABC$, góc nào kề cạnh $AC$?
+\nhom{Kề cạnh $AC$}{$\widehat{A}$}{$\widehat{C}$}
+\nhom{Không kề}{$\widehat{B}$ \sai{Góc $B$ đối diện với cạnh $AC$.}}
+\loigiai{$A$ và $C$ là hai đầu của cạnh $AC$.}
 \end{expl}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai về trường hợp g.c.g.
+\dong{Cần một cặp cạnh bằng nhau.}
+\dong{Cần hai cặp góc bằng nhau.}
+\dongsai{Một trong hai góc phải đối diện với cạnh.}{Cả hai góc phải kề cạnh đó.}
+\loigiai{Một cạnh và hai góc kề của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác bằng nhau (g.c.g).}
+\end{exloi}
 
 \begin{ex}
 \muc{1}
-Trong hình, các cạnh, góc bằng nhau được đánh dấu giống nhau. Hai tam giác bằng nhau theo trường hợp
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkAngles[size=.6](B,A,C E,D,F)
-\tkzMarkAngles[size=.6,mark=|](C,B,A F,E,D)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
+Góc nào đối diện với cạnh $NP$ của tam giác $MNP$?
+\choice{\True $\widehat{M}$}{$\widehat{N}$ \sai{Góc $N$ kề cạnh $NP$.}}{$\widehat{P}$ \sai{Góc $P$ kề cạnh $NP$.}}
+\loigiai{$M$ không nằm trên cạnh $NP$.}
+\end{ex}
+
+\mannho{Đủ điều kiện g.c.g chưa}
+
+\begin{ex}
+\muc{2}
+Đã có $\widehat{B}=\widehat{E}$, $BC=EF$. Cần thêm điều kiện nào để $\triangle ABC=\triangle DEF$ (g.c.g)?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.95,2){D}
+\tkzDefPoint(4.05,0){E}
+\tkzDefPoint(6.75,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkSegments[mark=|,size=3pt](B,C E,F)
+\tkzMarkAngle[size=0.38](C,B,A)
+\tkzMarkAngle[size=0.38](F,E,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
 \end{tikzpicture}
-\choice{\True góc – cạnh – góc (g.c.g)}{cạnh – góc – cạnh (c.g.c) \sai{Hình chỉ có một cặp cạnh bằng nhau.}}{cạnh – cạnh – cạnh (c.c.c) \sai{Hình chỉ có một cặp cạnh bằng nhau.}}
-\loigiai{$\widehat{A}=\widehat{D}$, $AB=DE$, $\widehat{B}=\widehat{E}$; hai góc đều kề cạnh $AB$ nên $\triangle ABC=\triangle DEF$ (g.c.g).}
+\choice{\True $\widehat{C}=\widehat{F}$}{$\widehat{A}=\widehat{D}$ \sai{Góc $A$ không kề cạnh $BC$.}}{$AB=DE$ \sai{Khi đó là trường hợp c.g.c.}}
+\loigiai{Một cạnh và hai góc kề của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác bằng nhau (g.c.g).}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Đã có $\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$. Để $\triangle ABC=\triangle DEF$ (g.c.g) cần thêm \dien{$AB=DE$}.
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(5.58,2.495){D}
+\tkzDefPoint(4.05,0.923){E}
+\tkzDefPoint(6.587,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkAngle[size=0.38](B,A,C)
+\tkzMarkAngle[size=0.38](E,D,F)
+\tkzMarkAngle[size=0.38,arc=ll](C,B,A)
+\tkzMarkAngle[size=0.38,arc=ll](F,E,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$BC=EF$}{$AC=DF$}
+\loigiai{Góc $A$ và góc $B$ kề cạnh $AB$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+Dữ kiện nào đủ để $\triangle ABC=\triangle MNP$ (g.c.g)?
+\nhom{Đủ}{$\widehat{A}=\widehat{M}$, $AC=MP$, $\widehat{C}=\widehat{P}$}{$\widehat{B}=\widehat{N}$, $BC=NP$, $\widehat{C}=\widehat{P}$}
+\nhom{Chưa đúng dạng g.c.g}{$\widehat{A}=\widehat{M}$, $BC=NP$, $\widehat{C}=\widehat{P}$ \sai{Góc $A$ không kề cạnh $BC$.}}
+\loigiai{Một cạnh và hai góc kề của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác bằng nhau (g.c.g).}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(70,80)
+%@ b=chon(45,55)
+$BC=EF$, $\widehat{B}=\widehat{E}$, $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Để $\triangle ABC=\triangle DEF$ (g.c.g) thì góc $F$ bằng bao nhiêu độ?
+\shortans{{{180-a-b}}}
+\saithuong{{{a}}}{Góc $F$ phải bằng góc $C$.}
+\loigiai{$\widehat{F}=\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$, $DEF$ có $\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$, $AB=EF$. Chạm vào dòng sai.
+\dong{Có hai cặp góc bằng nhau.}
+\dong{Cạnh kề hai góc $A$, $B$ là $AB$.}
+\dongsai{Vậy $\triangle ABC=\triangle DEF$ (g.c.g).}{Cạnh kề hai góc $D$, $E$ là $DE$, không phải $EF$.}
+\loigiai{Phải có $AB=DE$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai tam giác trong hình bằng nhau theo trường hợp nào?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.7,0){R}
+\tkzDefPoint(4.05,2.193){X}
+\tkzDefPoint(4.08,0){Y}
+\tkzDefPoint(6.527,1.141){Z}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkSegments[mark=|,size=3pt](Q,R Y,Z)
+\tkzMarkAngle[size=0.38](R,Q,P)
+\tkzMarkAngle[size=0.38](Z,Y,X)
+\tkzMarkAngle[size=0.38,arc=ll](P,R,Q)
+\tkzMarkAngle[size=0.38,arc=ll](X,Z,Y)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\tkzLabelPoint[above left](X){$X$}
+\tkzLabelPoint[below left](Y){$Y$}
+\tkzLabelPoint[right](Z){$Z$}
+\end{tikzpicture}
+\choice{\True g.c.g}{c.g.c \sai{Hình chỉ cho một cặp cạnh bằng nhau.}}
+\loigiai{Có một cặp cạnh và hai cặp góc kề bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Để dùng g.c.g, nối hai cặp góc đã có với cặp cạnh cần thêm.
+\pair{$\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$}{$AB=DE$}
+\pair{$\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$}{$BC=EF$}
+\pair{$\widehat{A}=\widehat{D}$, $\widehat{C}=\widehat{F}$}{$AC=DF$}
+\loigiai{Cạnh cần thêm nối hai đỉnh của hai góc.}
+\end{exmatch}
+
+\mannho{Suy ra cạnh bằng nhau}
+
+\begin{exdien}
+\muc{2}
+Cho $\widehat{ABD}=\widehat{CBD}$, $\widehat{ADB}=\widehat{CDB}$. Khi đó $\triangle ABD=\triangle CBD$ (g.c.g) vì có \dien{$BD$} là cạnh chung.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkAngle[size=0.4](A,B,D)
+\tkzMarkAngle[size=0.4](D,B,C)
+\tkzMarkAngle[size=0.4,arc=ll](B,D,A)
+\tkzMarkAngle[size=0.4,arc=ll](C,D,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AC$}{$AB$}
+\loigiai{Hai góc đã cho đều kề cạnh $BD$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Cho $AB\parallel CD$, $AD\parallel BC$. Cặp góc nào so le trong và bằng nhau?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $\widehat{BAC}$ và $\widehat{DCA}$}{$\widehat{BAC}$ và $\widehat{DAC}$ \sai{Hai góc này chung đỉnh $A$.}}
+\loigiai{$AC$ cắt hai đường thẳng song song $AB$ và $CD$.}
 \end{ex}
 
 \begin{exsx}
 \muc{2}
-Cho $AB\parallel CD$, $AD\parallel BC$, hai điểm $A$, $C$ nằm khác phía đối với $BD$. Sắp xếp thành lời chứng minh $\triangle ABD=\triangle CDB$.
-\buoc{Xét $\triangle ABD$ và $\triangle CDB$ có:}
-\buoc[1]{$\widehat{ABD}=\widehat{CDB}$ (so le trong, $AB\parallel CD$);}
-\buoc[1]{$BD$ là cạnh chung;}
-\buoc[1]{$\widehat{ADB}=\widehat{CBD}$ (so le trong, $AD\parallel BC$).}
-\buoc{Do đó $\triangle ABD=\triangle CDB$ (g.c.g).}
-\nhieu{$AB=CD$ (giả thiết);}{Đề không cho $AB=CD$.}
-\loigiai{Cạnh $BD$ và hai góc kề nó.}
-\end{exsx}
+Cho $AB\parallel CD$, $AD\parallel BC$. Xếp bài chứng minh $AB=CD$.
 
-\begin{ex}
-\muc{2}
-Cạnh kề với cả hai góc được đánh dấu trong hình là
-\begin{tikzpicture}[scale=.7]
-\tkzDefPoints{1/3/D,0/0/E,4/0/F}
-\tkzDrawPolygon(D,E,F)
-\tkzMarkAngle[size=.6](F,E,D)
-\tkzMarkAngle[size=.6](D,F,E)
-\tkzLabelPoints[above](D)
-\tkzLabelPoints[below left](E)
-\tkzLabelPoints[below right](F)
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.4](A,C,D)
+\tkzMarkAngle[size=0.4,arc=ll](B,C,A)
+\tkzMarkAngle[size=0.4,arc=ll](D,A,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
 \end{tikzpicture}
-\choice{\True $EF$}{$DE$ \sai{$DE$ kề góc $E$ nhưng không kề góc $F$.}}{$DF$ \sai{$DF$ kề góc $F$ nhưng không kề góc $E$.}}
-\loigiai{Hai góc đánh dấu ở đỉnh $E$ và $F$; cạnh nối hai đỉnh này là $EF$.}
-\end{ex}
-
-\begin{ex}
-\muc{2}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(40, 70)
-%@ y = ngaunhien(45, 75)
-%@ dieukien: x != y && x + y != 90 && 180 - x - y != x && 180 - x - y != y
-Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{A}=\widehat{D}={{y}}^\circ$. Khẳng định nào đúng?
-\choice{\True $\triangle ABC=\triangle DEF$ (g.c.g) vì $\widehat{C}=\widehat{F}={{180 - x - y}}^\circ$}{Không kết luận được vì $\widehat{A}$ không kề $BC$ \sai{Biết hai góc thì tính được góc thứ ba không?}}{$\triangle ABC=\triangle DEF$ (c.g.c) \sai{Có mấy cặp cạnh bằng nhau?}}
-\loigiai{$\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ=\widehat{F}$. Có $BC=EF$ và hai góc kề $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ nên $\triangle ABC=\triangle DEF$ (g.c.g).}
-\end{ex}
+\buoc{$\widehat{BAC}=\widehat{DCA}$, $\widehat{BCA}=\widehat{DAC}$ (so le trong).}
+\buoc{$\triangle ABC=\triangle CDA$ (g.c.g) vì có thêm cạnh chung $AC$.}
+\buoc{Suy ra $AB=CD$ (hai cạnh tương ứng).}
+\loigiai{Góc bằng nhau, tam giác bằng nhau, cạnh bằng nhau.}
+\end{exsx}
 
 \begin{exfb}
 \muc{2}
-%@ a = ngaunhien(4, 10)
-%@ b = ngaunhien(2, 6)
-%@ dieukien: 2*b*b < a*a
-Tia $Oz$ là tia phân giác của góc nhọn $xOy$. Đường thẳng vuông góc với $Oz$ tại $M$ ($M\in Oz$, $M\ne O$) cắt $Ox$ tại $A$, cắt $Oy$ tại $B$. Biết $OA={{a}}$ cm, $MA={{b}}$ cm. Tính độ dài $OB$ (đơn vị: cm).
-\shortans{{{a}}}
-\saithuong{{{b}}}{$OB$ tương ứng với cạnh nào của $\triangle OMA$?}
-\loigiai{Xét $\triangle OMA$ và $\triangle OMB$ có $\widehat{AOM}=\widehat{BOM}$, $OM$ là cạnh chung, $\widehat{OMA}=\widehat{OMB}=90^\circ$. Do đó $\triangle OMA=\triangle OMB$ (g.c.g), suy ra $OB=OA={{a}}$ cm.}
+%@ b=chon(5,6,7)
+Cho $OA=OC$, $\widehat{A}=\widehat{C}$, $OB={{b}}$ cm. Tính $OD$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkAngle[size=0.4](O,A,B)
+\tkzMarkAngle[size=0.4](O,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{2*b}}}{$OD$ tương ứng với $OB$.}
+\loigiai{$\triangle OAB=\triangle OCD$ (g.c.g, hai góc tại $O$ đối đỉnh) nên $OD=OB={{b}}$ cm.}
 \end{exfb}
 
-\begin{exsd}
-\muc{3}
-Tia $Oz$ là tia phân giác của góc nhọn $xOy$. Đường thẳng vuông góc với $Oz$ tại $M$ cắt $Ox$ tại $A$, cắt $Oy$ tại $B$. Chứng minh $OA=OB$.
-\nut{1}{$OA=OB$}{hai cạnh tương ứng}
-\nut{2}[1]{$\triangle OMA=\triangle OMB$}{g.c.g}
-\nut{3}[2]{$\widehat{AOM}=\widehat{BOM}$}{$Oz$ là tia phân giác}
-\nut{4}[2]{$OM$ là cạnh chung}{}
-\nut{5}[2]{$\widehat{OMA}=\widehat{OMB}=90^\circ$}{$AB\perp Oz$}
-\an{2,3}
-\anly{2,3}
-\nhieu{$MA=MB$}{Đó là điều suy ra sau khi có hai tam giác bằng nhau.}
-\nhieuly{c.g.c}{Ô dưới có một cạnh và hai góc kề.}
-\loigiai{$\triangle OMA=\triangle OMB$ (g.c.g) nên $OA=OB$.}
-\end{exsd}
-
 \begin{exloi}
-\muc{3}
-Hai tam giác $ABC$, $DEF$ có $BC=EF$, $\widehat{B}=\widehat{E}$, $\widehat{A}=\widehat{D}$. Bạn Hưng viết như sau. Chạm vào dòng sai.
-\dong{Xét $\triangle ABC$ và $\triangle DEF$ có:}
-\dong{$\widehat{B}=\widehat{E}$ (giả thiết); $BC=EF$ (giả thiết);}
-\dongsai{$\widehat{A}=\widehat{D}$ (giả thiết).}{$\widehat{A}$ không kề cạnh $BC$. Phải dùng $\widehat{C}=\widehat{F}$ (vì $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}$).}
-\dong{Do đó $\triangle ABC=\triangle DEF$ (g.c.g).}
-\lydo{\True Góc không kề cạnh đã chọn}{Thiếu cặp cạnh \sai{Đã có $BC=EF$.}}{Sai tên trường hợp \sai{Một cạnh, hai góc kề là g.c.g.}}
-\loigiai{Tính $\widehat{C}=\widehat{F}$ trước, rồi dùng $\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$ (g.c.g).}
+\muc{2}
+Cho $OA=OC$, $\widehat{A}=\widehat{C}$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkAngle[size=0.4](O,A,B)
+\tkzMarkAngle[size=0.4](O,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\dong{$\widehat{AOB}=\widehat{COD}$ (đối đỉnh).}
+\dong{$\triangle OAB=\triangle OCD$ (g.c.g).}
+\dongsai{Suy ra $OB=CD$.}{$OB$ tương ứng với $OD$.}
+\loigiai{Suy ra $OB=OD$, $AB=CD$.}
 \end{exloi}
 
-\begin{exdien}
-\muc{3}
-Tứ giác $ABCD$ trong hình có $AB\parallel CD$, $AD\parallel BC$. Hoàn thành lời chứng minh: Xét $\triangle ABD$ và $\triangle CDB$ có $\widehat{ABD}=\widehat{CDB}$ (so le trong); \dien{$BD$} là cạnh chung; $\widehat{ADB}=\widehat{CBD}$ (\dien{so le trong}). Vậy $\triangle ABD=\triangle CDB$ (\dien{g.c.g}).
-\begin{tikzpicture}[scale=.7]
-\tkzDefPoints{0/0/A,4/0/B,5/2.5/C,1/2.5/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment(B,D)
-\tkzLabelPoints[below left](A)
-\tkzLabelPoints[below right](B)
-\tkzLabelPoints[above right](C)
-\tkzLabelPoints[above left](D)
+\begin{ex}
+\muc{2}
+Để đo khoảng cách $AB$ qua hồ, người ta dựng $\triangle OCD=\triangle OAB$ như hình. Chỉ cần đo đoạn nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkAngle[size=0.4](O,A,B)
+\tkzMarkAngle[size=0.4](O,C,D)
+\fill[blue!15](-.25,1.0) ellipse (.8 and .2);
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
 \end{tikzpicture}
-\thenhieu{$AC$}{đồng vị}{c.g.c}
-\loigiai{Hai cặp góc so le trong bằng nhau, cạnh $BD$ chung và kề cả hai góc ở mỗi tam giác, nên $\triangle ABD=\triangle CDB$ (g.c.g).}
+\choice{\True $CD$}{$OD$ \sai{$OD$ tương ứng với $OB$.}}{$BD$ \sai{$BD$ không là cạnh của hai tam giác.}}
+\loigiai{$AB=CD$ (hai cạnh tương ứng).}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+$\triangle ABD=\triangle CBD$ (g.c.g) nên $AB=$ \dien{$CB$} và $AD=$ \dien{$CD$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkAngle[size=0.4](A,B,D)
+\tkzMarkAngle[size=0.4](D,B,C)
+\tkzMarkAngle[size=0.4,arc=ll](B,D,A)
+\tkzMarkAngle[size=0.4,arc=ll](C,D,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\thenhieu{$BD$}
+\loigiai{$A\leftrightarrow C$, $B\leftrightarrow B$, $D\leftrightarrow D$.}
 \end{exdien}
 
-\begin{extf}
-\muc{3}
-Trong hình, các cạnh, góc bằng nhau được đánh dấu giống nhau. Mỗi ý sau đúng hay sai?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](B,C E,F)
-\tkzMarkAngles[size=.6](C,B,A F,E,D)
-\tkzMarkAngles[size=.9,mark=|](A,C,B D,F,E)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
-\end{tikzpicture}
-\choiceTF{\True Cạnh $BC$ kề hai góc $\widehat{B}$ và $\widehat{C}$.}{\True $\triangle ABC=\triangle DEF$ (g.c.g).}{$\triangle ABC=\triangle DEF$ (c.g.c). \sai{Hình cho một cặp cạnh và hai cặp góc kề cạnh đó: trường hợp g.c.g.}}{$AB=EF$ \sai{$AB$ ứng với $DE$, nên $AB=DE$.}}
-\loigiai{$\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$, hai góc đều kề cạnh $BC$ nên $\triangle ABC=\triangle DEF$ (g.c.g).}
-\end{extf}
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Chọn đúng trường hợp bằng nhau}
-\muctieu{Chọn c.c.c, c.g.c hay g.c.g theo dữ kiện và trình bày lời giải.}
-\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\muctieu{Chọn c.c.c, c.g.c hay g.c.g theo dữ kiện và xếp bài chứng minh.}
+\yccd{7.T9 · Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản.}
 \kinang{k7-b14:3}
 
-\begin{ex}
-\muc{1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ x = ngaunhien(35, 80)
-%@ dieukien: a != b
-Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $BC=EF={{b}}$ cm. Hai tam giác bằng nhau theo trường hợp
-\choice{\True c.g.c}{c.c.c \sai{Có mấy cặp cạnh bằng nhau?}}{g.c.g \sai{Có mấy cặp góc bằng nhau?}}
-\loigiai{Hai cặp cạnh $AB=DE$, $BC=EF$ và góc xen giữa $\widehat{B}=\widehat{E}$ nên đây là trường hợp c.g.c.}
-\end{ex}
-
-\begin{ex}
-\muc{1}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(35, 75)
-%@ y = ngaunhien(30, 70)
-%@ dieukien: x != y
-Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{C}=\widehat{F}={{y}}^\circ$. Hai tam giác bằng nhau theo trường hợp
-\choice{\True g.c.g}{c.g.c \sai{Có mấy cặp cạnh bằng nhau?}}{c.c.c \sai{Có mấy cặp cạnh bằng nhau?}}
-\loigiai{Một cặp cạnh $BC=EF$ và hai cặp góc kề: trường hợp g.c.g.}
-\end{ex}
+\mannho{Chọn trường hợp}
 
 \begin{expl}
 \muc{1}
-Hai tam giác có các cặp bằng nhau như sau. Xếp vào đúng trường hợp bằng nhau.
-\nhom{c.c.c}{$AB=DE$, $BC=EF$, $CA=FD$}{$MN=HI$, $NP=IK$, $PM=KH$}
-\nhom{c.g.c}{$AB=DE$, $\widehat{B}=\widehat{E}$, $BC=EF$}{$MN=HI$, $\widehat{M}=\widehat{H}$, $MP=HK$}
-\nhom{g.c.g}{$\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$}{$\widehat{M}=\widehat{H}$, $MN=HI$, $\widehat{N}=\widehat{I}$}
-\loigiai{Đếm số cặp cạnh, xem góc xen giữa hay góc kề.}
+Xếp mỗi bộ dữ kiện vào trường hợp bằng nhau của $\triangle ABC$ và $\triangle DEF$.
+\nhom{c.c.c}{$AB=DE$, $BC=EF$, $CA=FD$}
+\nhom{c.g.c}{$AB=DE$, $\widehat{B}=\widehat{E}$, $BC=EF$}
+\nhom{g.c.g}{$\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$}
+\loigiai{Đếm số cặp cạnh và số cặp góc.}
 \end{expl}
 
 \begin{ex}
 \muc{1}
-Trong hình, các cạnh bằng nhau được đánh dấu giống nhau. Hai tam giác bằng nhau theo trường hợp
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkSegments[mark=||](B,C E,F)
-\tkzMarkSegments[mark=|||](C,A F,D)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
-\end{tikzpicture}
-\choice{\True cạnh – cạnh – cạnh (c.c.c)}{cạnh – góc – cạnh (c.g.c) \sai{Hình không đánh dấu góc nào.}}{góc – cạnh – góc (g.c.g) \sai{Hình không đánh dấu góc nào.}}
-\loigiai{Ba cặp cạnh bằng nhau nên $\triangle ABC=\triangle DEF$ (c.c.c).}
-\end{ex}
+Hai tam giác trong hình bằng nhau theo trường hợp nào?
 
-\begin{ex}
-\muc{2}
-%@ a = ngaunhien(4, 10)
-Hai điểm $A$, $C$ nằm khác phía đối với đường thẳng $BD$, $AB\parallel CD$ và $AB=CD={{a}}$ cm. Cách chứng minh $\triangle ABD=\triangle CDB$ nào đúng?
-\choice{\True $AB=CD$, $\widehat{ABD}=\widehat{CDB}$ (so le trong), $BD$ chung (c.g.c)}{$AB=CD$, $AD=CB$, $BD$ chung (c.c.c) \sai{Đề có cho $AD=CB$ không?}}{$\widehat{ABD}=\widehat{CDB}$, $BD$ chung, $\widehat{ADB}=\widehat{CBD}$ (g.c.g) \sai{Đề có cho $AD\parallel BC$ không?}}
-\loigiai{$AB\parallel CD$ nên $\widehat{ABD}=\widehat{CDB}$ (so le trong). Xét $\triangle ABD$ và $\triangle CDB$ có $AB=CD$, $\widehat{ABD}=\widehat{CDB}$, $BD$ là cạnh chung. Do đó $\triangle ABD=\triangle CDB$ (c.g.c).}
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True c.c.c}{c.g.c \sai{Hình không đánh dấu góc nào.}}{g.c.g \sai{Hình không đánh dấu góc nào.}}
+\loigiai{Hai cặp cạnh đánh dấu và $BD$ là cạnh chung.}
 \end{ex}
 
 \begin{exmatch}
-\muc{2}
-Nối mỗi tình huống với trường hợp dùng để chứng minh hai tam giác bằng nhau.
-\pair{$O$ là trung điểm $AB$ và $CD$; xét $\triangle OAC$, $\triangle OBD$}{c.g.c}
-\pair{$AB=AD$, $CB=CD$; xét $\triangle ABC$, $\triangle ADC$}{c.c.c}
-\pair{$Oz$ là phân giác $\widehat{xOy}$, $AB\perp Oz$ tại $M$; xét $\triangle OMA$, $\triangle OMB$}{g.c.g}
-\loigiai{Trung điểm và góc đối đỉnh: c.g.c. Ba cặp cạnh: c.c.c. Hai góc và cạnh chung xen giữa: g.c.g.}
+\muc{1}
+Nối tên viết tắt với điều kiện.
+\pair{c.c.c}{Ba cạnh}
+\pair{c.g.c}{Hai cạnh và góc xen giữa}
+\pair{g.c.g}{Một cạnh và hai góc kề}
+\loigiai{c là cạnh, g là góc.}
 \end{exmatch}
 
-\begin{extf}
-\muc{2}
-Cho hai tam giác $ABC$ và $DEF$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Nếu $AB=DE$, $BC=EF$, $CA=FD$ thì $\triangle ABC=\triangle DEF$ (c.c.c)}{Nếu $AB=DE$, $AC=DF$, $\widehat{B}=\widehat{E}$ thì $\triangle ABC=\triangle DEF$ (c.g.c)}{\True Nếu $\widehat{A}=\widehat{D}$, $AB=DE$, $\widehat{B}=\widehat{E}$ thì $\triangle ABC=\triangle DEF$ (g.c.g)}{Nếu $\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ thì $\triangle ABC=\triangle DEF$}
-\loigiai{Ý 2 sai vì $\widehat{B}$ không xen giữa $AB$, $AC$. Ý 4 sai vì ba cặp góc bằng nhau chưa đủ, hai tam giác có thể to nhỏ khác nhau.}
-\end{extf}
+\begin{exdien}
+\muc{1}
+$\triangle OAB=\triangle OCD$ theo trường hợp \dien{c.g.c}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
+\end{tikzpicture}
+\thenhieu{c.c.c}{g.c.g}
+\loigiai{$OA=OC$, $OB=OD$ và hai góc tại $O$ đối đỉnh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+$\triangle ABC=\triangle CDA$ theo trường hợp nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.4](A,C,D)
+\tkzMarkAngle[size=0.4,arc=ll](B,C,A)
+\tkzMarkAngle[size=0.4,arc=ll](D,A,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True g.c.g}{c.c.c \sai{Hình chỉ có cạnh chung $AC$.}}{c.g.c \sai{Hình chỉ có cạnh chung $AC$.}}
+\loigiai{Hai cặp góc bằng nhau cùng kề cạnh chung $AC$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Biết $AB=AC$, $\widehat{BAM}=\widehat{CAM}$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkAngle[size=0.4](B,A,M)
+\tkzMarkAngle[size=0.4](M,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\dong{$AM$ là cạnh chung.}
+\dongsai{$\triangle ABM=\triangle ACM$ (g.c.g).}{Có hai cặp cạnh và cặp góc xen giữa.}
+\loigiai{Trường hợp đúng là c.g.c.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Biết $\widehat{BAM}=\widehat{CAM}$, $\widehat{AMB}=\widehat{AMC}$ và $AM$ là cạnh chung. $\triangle ABM=\triangle ACM$ theo trường hợp \dien{g.c.g}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){M}
+\tkzDrawSegments(A,B A,C B,C A,M)
+\tkzMarkAngle[size=0.4](B,A,M)
+\tkzMarkAngle[size=0.4](M,A,C)
+\tkzMarkAngle[size=0.4,arc=ll](A,M,B)
+\tkzMarkAngle[size=0.4,arc=ll](C,M,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{c.g.c}{c.c.c}
+\loigiai{Hai góc cùng kề cạnh $AM$.}
+\end{exdien}
+
+\mannho{Bẫy hay gặp}
 
 \begin{ex}
 \muc{2}
-Trong hình, hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. $\triangle OAC$ và $\triangle OBD$ bằng nhau theo trường hợp
-\begin{tikzpicture}[scale=.8]
-\tkzDefPoints{-2/1/A,2/-1/B,-1.5/-1.2/D,1.5/1.2/C,0/0/O}
-\tkzDrawSegments(A,B C,D A,C B,D)
-\tkzMarkSegments[mark=|](O,A O,B)
-\tkzMarkSegments[mark=||](O,C O,D)
-\tkzLabelPoints[left](A,D)
-\tkzLabelPoints[right](B,C)
-\tkzLabelPoints[below](O)
+Hai tam giác có ba cặp góc bằng nhau thì bằng nhau. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(0.5,0.866){C}
+\tkzDefPoint(2,0){D}
+\tkzDefPoint(4.4,0){E}
+\tkzDefPoint(3.2,2.08){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
 \end{tikzpicture}
-\choice{\True cạnh – góc – cạnh (c.g.c)}{góc – cạnh – góc (g.c.g) \sai{Mới có một cặp góc (đối đỉnh) nhưng có hai cặp cạnh kề góc đó.}}{cạnh – cạnh – cạnh (c.c.c) \sai{Chưa biết $AC=BD$; đó là điều suy ra sau.}}
-\loigiai{$OA=OB$, $\widehat{AOC}=\widehat{BOD}$ (đối đỉnh), $OC=OD$ nên $\triangle OAC=\triangle OBD$ (c.g.c).}
+\choice{\True Sai}{Đúng \sai{So sánh hai tam giác đều to và nhỏ.}}
+\loigiai{Hai tam giác đều cạnh $2$ cm và $5$ cm có các góc bằng nhau nhưng không bằng nhau.}
 \end{ex}
 
+\begin{expl}
+\muc{2}
+Dữ kiện nào đủ để kết luận $\triangle ABC=\triangle DEF$?
+\nhom{Đủ}{$AB=DE$, $\widehat{A}=\widehat{D}$, $AC=DF$}
+\nhom{Chưa đủ}{$\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ \sai{Cần ít nhất một cặp cạnh.}}{$AB=DE$, $AC=DF$ \sai{Cần thêm cạnh thứ ba hoặc góc xen giữa.}}
+\loigiai{Mỗi trường hợp bằng nhau đều có ít nhất một cặp cạnh.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Có $AB=DE$, $\widehat{A}=\widehat{D}$, $BC=EF$. Kết luận nào đúng?
+\choice{\True Chưa đủ để kết luận}{$\triangle ABC=\triangle DEF$ (c.g.c) \sai{Góc $A$ không xen giữa $AB$ và $BC$.}}
+\loigiai{Góc xen giữa $AB$ và $BC$ là góc $B$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Cho $AB=CD$, $AD=BC$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||,size=3pt](A,D C,B)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{$AC$ là cạnh chung.}
+\dong{$\triangle ABC=\triangle CDA$ (c.c.c).}
+\dongsai{Suy ra $\widehat{BAC}=\widehat{DAC}$.}{$A$ ứng với $C$ nên $\widehat{BAC}=\widehat{DCA}$.}
+\loigiai{$\widehat{BAC}=\widehat{DCA}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(50,60)
+%@ b=chon(75,85)
+$\triangle ABC$ và $\triangle DEF$ có $BC=EF$, $\widehat{A}=\widehat{D}={{a}}^\circ$, $\widehat{B}=\widehat{E}={{b}}^\circ$. Để dùng g.c.g, tính góc $C$ (đơn vị: độ).
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Tổng ba góc bằng $180^\circ$.}
+\loigiai{$\widehat{C}=\widehat{F}={{180-a-b}}^\circ$, hai góc $B$, $C$ kề cạnh $BC$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Biết hai cặp góc và một cặp cạnh không kề. Tính góc \dien{thứ ba} rồi dùng trường hợp \dien{g.c.g}.
+\thenhieu{c.c.c}{c.g.c}
+\loigiai{Tổng ba góc bằng $180^\circ$ nên cặp góc thứ ba cũng bằng nhau.}
+\end{exdien}
+
 \begin{exld}
-\muc{3}
-Hai tam giác $ABC$ và $DEF$ có $AB=DE$ và $\widehat{A}=\widehat{D}$. Mỗi khẳng định sau luôn đúng, có khi đúng hay không bao giờ đúng?
-\luon{Hai tam giác có một cặp cạnh và một cặp góc bằng nhau.}
-\cokhi{$\triangle ABC=\triangle DEF$ \sai{Cần thêm $AC=DF$ (c.g.c) hoặc $\widehat{B}=\widehat{E}$ (g.c.g).}}
-\cokhi{$\widehat{B}=\widehat{E}$ \sai{Đề chưa cho.}}
-\khong{$AB\ne DE$}
-\loigiai{Thêm $AC=DF$ thì c.g.c, thêm $\widehat{B}=\widehat{E}$ thì g.c.g.}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hai tam giác bằng nhau có ba cặp góc bằng nhau}
+\cokhi{Hai tam giác có hai cặp cạnh bằng nhau thì bằng nhau \sai{Còn tùy góc xen giữa hoặc cạnh thứ ba.}}
+\khong{Hai tam giác bằng nhau có chu vi khác nhau \sai{Các cạnh tương ứng bằng nhau nên chu vi bằng nhau.}}
+\loigiai{Bằng nhau thì mọi cạnh, mọi góc tương ứng bằng nhau.}
 \end{exld}
 
-\begin{extf}
+\mannho{Xếp bài chứng minh}
+
+\begin{exsx}
 \muc{3}
-Trong hình, $AB=AD$, $CB=CD$. Mỗi ý sau đúng hay sai?
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{0/3/A,-2/0/B,0/-2/C,2/0/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment(A,C)
-\tkzMarkSegments[mark=|](A,B A,D)
-\tkzMarkSegments[mark=||](C,B C,D)
-\tkzLabelPoints[above](A)
-\tkzLabelPoints[left](B)
-\tkzLabelPoints[below](C)
-\tkzLabelPoints[right](D)
+Cho $OA=OC$, $OB=OD$. Xếp bài chứng minh $AB=CD$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
 \end{tikzpicture}
-\choiceTF{\True $\triangle ABC=\triangle ADC$ (c.c.c)}{$\triangle ABC=\triangle ADC$ (c.g.c) \sai{Hình cho ba cặp cạnh ($AC$ chung), chưa biết góc nào bằng nhau.}}{\True $\widehat{BAC}=\widehat{DAC}$}{$BC=AD$ \sai{$BC$ ứng với $DC$, nên $BC=DC$.}}
-\loigiai{$AB=AD$, $CB=CD$, $AC$ chung nên $\triangle ABC=\triangle ADC$ (c.c.c), suy ra $\widehat{BAC}=\widehat{DAC}$.}
-\end{extf}
+\buoc{Xét $\triangle OAB$ và $\triangle OCD$ có $OA=OC$, $OB=OD$, $\widehat{AOB}=\widehat{COD}$ (đối đỉnh).}
+\buoc{Do đó $\triangle OAB=\triangle OCD$ (c.g.c).}
+\buoc{Suy ra $AB=CD$ (hai cạnh tương ứng).}
+\loigiai{Tam giác bằng nhau trước, cạnh bằng nhau sau.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+Cho $\widehat{ABD}=\widehat{CBD}$, $BA=BC$. Xếp bài chứng minh $DB$ là tia phân giác của $\widehat{ADC}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,B)
+\tkzMarkAngle[size=0.4](A,B,D)
+\tkzMarkAngle[size=0.4](D,B,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\buoc{Xét $\triangle ABD$ và $\triangle CBD$ có $BA=BC$, $\widehat{ABD}=\widehat{CBD}$, $BD$ là cạnh chung.}
+\buoc{Do đó $\triangle ABD=\triangle CBD$ (c.g.c).}
+\buoc{Suy ra $\widehat{ADB}=\widehat{CDB}$, vậy $DB$ là tia phân giác.}
+\nhieu{Do đó $\triangle ABD=\triangle CBD$ (g.c.g).}
+\loigiai{Từ tam giác bằng nhau suy ra góc bằng nhau.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+Cho $OA=OB$, $OM$ là tia phân giác của $\widehat{AOB}$. Khi đó $\triangle OAM=\triangle OBM$ \dien{(c.g.c)} nên $MA=$ \dien{$MB$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){O}
+\tkzDefPoint(1.3,0.3){B}
+\tkzDefPoint(0,-1.6){M}
+\tkzDrawSegments(A,O O,B B,M M,A O,M)
+\tkzMarkSegments[mark=|,size=3pt](A,O B,O)
+\tkzMarkAngle[size=0.4](A,O,M)
+\tkzMarkAngle[size=0.4](M,O,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\thenhieu{(c.c.c)}{$MO$}
+\loigiai{$OA=OB$, $\widehat{AOM}=\widehat{BOM}$, $OM$ là cạnh chung.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+Cho $AB\parallel CD$, $AB=CD$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.6){A}
+\tkzDefPoint(3.5,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B C,D)
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.4](A,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{$\widehat{BAC}=\widehat{DCA}$ (so le trong).}
+\dong{$\triangle ABC=\triangle CDA$ (c.g.c).}
+\dongsai{Suy ra $BC=CD$.}{$BC$ tương ứng với $DA$.}
+\loigiai{Suy ra $BC=DA$.}
+\end{exloi}
+
 \end{tram}
 
-% ---------------------------------------------------------------------
 \begin{tram}{Rương bài}
 \ruong
 
+\begin{exdien}
+\muc{1}
+\kn{k7-b14:1,k7-b14:2}
+Trường hợp c.g.c cần góc \dien{xen giữa} hai cạnh, trường hợp g.c.g cần hai góc \dien{kề} một cạnh.
+\thenhieu{đối diện với}
+\loigiai{Hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau (c.g.c).}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k7-b14:3}
+Hai tam giác trong hình bằng nhau theo trường hợp nào?
+
+\begin{tikzpicture}[scale=0.92]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(4.402,2.165){M}
+\tkzDefPoint(4.05,0){N}
+\tkzDefPoint(6.658,0.699){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(M,N,P)
+\tkzMarkSegments[mark=|,size=3pt](A,B M,N)
+\tkzMarkSegments[mark=||,size=3pt](C,A P,M)
+\tkzMarkAngle[size=0.38](B,A,C)
+\tkzMarkAngle[size=0.38](N,M,P)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\end{tikzpicture}
+\choice{\True c.g.c}{g.c.g \sai{Hình có hai cặp cạnh bằng nhau.}}{c.c.c \sai{Hình có một cặp góc bằng nhau.}}
+\loigiai{Góc đánh dấu xen giữa hai cạnh đánh dấu.}
+\end{ex}
+
 \begin{exfb}
 \muc{2}
 \kn{k7-b14:1}
-%@ a = ngaunhien(3, 9)
-%@ b = ngaunhien(4, 10)
-%@ c = ngaunhien(5, 11)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
-Trong hình, $AB=DE$, $\widehat{A}=\widehat{D}$, $AC=DF$. Biết $AB={{a}}$ cm, $AC={{b}}$ cm, $BC={{c}}$ cm. Tính chu vi $\triangle DEF$ (đơn vị: cm).
-\begin{tikzpicture}[scale=.6]
-\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}
-\tkzDrawPolygons(A,B,C D,E,F)
-\tkzMarkSegments[mark=|](A,B D,E)
-\tkzMarkSegments[mark=||](A,C D,F)
-\tkzMarkAngles[size=.6](B,A,C E,D,F)
-\tkzLabelPoints[above](A,D)
-\tkzLabelPoints[below left](B,E)
-\tkzLabelPoints[below right](C,F)
+%@ a=chon(40,50,60)
+Hai thanh gỗ $AC$, $BD$ bắt chéo tại trung điểm $O$ của mỗi thanh. Biết $AB={{a}}$ cm. Tính $CD$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.5,0.9){A}
+\tkzDefPoint(1,1.1){B}
+\tkzDefPoint(1.5,-0.9){C}
+\tkzDefPoint(-1,-1.1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,C)
+\tkzMarkSegments[mark=||,size=3pt](O,B O,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](O){$O$}
 \end{tikzpicture}
-\shortans{{{a + b + c}}}
-\saithuong{{{a + b}}}{Hai tam giác bằng nhau nên $EF=BC$ nữa. Chu vi gồm cả ba cạnh.}
-\loigiai{$\triangle ABC=\triangle DEF$ (c.g.c) nên $EF=BC={{c}}$ cm. Chu vi $\triangle DEF$ là ${{a}}+{{b}}+{{c}}={{a + b + c}}$ (cm).}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{$\triangle OAB=\triangle OCD$ nên $CD$ bằng cạnh nào?}
+\loigiai{$\triangle OAB=\triangle OCD$ (c.g.c) nên $CD=AB={{a}}$ cm.}
 \end{exfb}
 
 \begin{exfb}
 \muc{2}
-\kn{k7-b14:2}
-%@ a = ngaunhien(4, 12)
-%@ b = ngaunhien(3, 9)
-%@ dieukien: a != b
-Tứ giác $ABCD$ trong hình có $AB\parallel CD$, $AD\parallel BC$. Biết $AB={{a}}$ cm, $AD={{b}}$ cm. Tính chu vi tứ giác $ABCD$ (đơn vị: cm).
-\begin{tikzpicture}[scale=.7]
-\tkzDefPoints{0/0/A,4/0/B,5/2.5/C,1/2.5/D}
-\tkzDrawPolygon(A,B,C,D)
-\tkzDrawSegment[dashed](B,D)
-\tkzLabelPoints[below left](A)
-\tkzLabelPoints[below right](B)
-\tkzLabelPoints[above right](C)
-\tkzLabelPoints[above left](D)
+\kn{k7-b14:1}
+%@ a=chon(5,7,9)
+Cho $\triangle ABC=\triangle DEF$ (c.g.c), $BC=x+2$ (cm), $EF={{a+2}}$ cm. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{a+4}}}{$x+2$ bằng bao nhiêu?}
+\loigiai{$x+2={{a+2}}$ nên $x={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k7-b14:3}
+Nối mỗi hình ảnh với trường hợp bằng nhau của hai tam giác chung cạnh $BD$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
 \end{tikzpicture}
-\shortans{{{2*(a + b)}}}
-\saithuong{{{a + b}}}{Chu vi gồm bốn cạnh: còn $CD$ và $BC$ nữa.}
-\loigiai{$\triangle ABD=\triangle CDB$ (g.c.g: $\widehat{ABD}=\widehat{CDB}$, $BD$ chung, $\widehat{ADB}=\widehat{CBD}$, các cặp góc so le trong). Suy ra $CD=AB={{a}}$ cm, $CB=AD={{b}}$ cm. Chu vi là $2\cdot({{a}}+{{b}})={{2*(a + b)}}$ (cm).}
-\end{exfb}
+\pair{$AB=CB$, $AD=CD$}{c.c.c}
+\pair{$AB=CB$, $\widehat{ABD}=\widehat{CBD}$}{c.g.c}
+\pair{$\widehat{ABD}=\widehat{CBD}$, $\widehat{ADB}=\widehat{CDB}$}{g.c.g}
+\loigiai{Cạnh chung $BD$ tính là một cặp cạnh.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{3}
+\kn{k7-b14:1}
+Cho $OA=OB$, $OC=OD$ ($A$ thuộc $OC$, $B$ thuộc $OD$). Xếp bài chứng minh $AD=BC$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0.63){A}
+\tkzDefPoint(2.7,1.26){C}
+\tkzDefPoint(1.35,-0.63){B}
+\tkzDefPoint(2.7,-1.26){D}
+\tkzDrawSegments(O,C O,D A,D B,C)
+\tkzMarkSegments[mark=|,size=3pt](O,A O,B)
+\tkzLabelPoint[left](O){$O$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\buoc{Xét $\triangle OAD$ và $\triangle OBC$ có $OA=OB$, góc $O$ chung, $OD=OC$.}
+\buoc{Do đó $\triangle OAD=\triangle OBC$ (c.g.c).}
+\buoc{Suy ra $AD=BC$ (hai cạnh tương ứng).}
+\loigiai{Góc $O$ là góc chung của hai tam giác.}
+\end{exsx}
 
 \begin{exloi}
 \muc{3}
-\kn{k7-b14:1}
-%@ a = ngaunhien(3, 8)
-%@ b = ngaunhien(5, 11)
-%@ dieukien: a < b
-Tam giác $ABC$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Bạn Tú tìm góc xen giữa hai cạnh này. Chạm vào dòng sai.
-\dong{Cạnh $AB$ có hai đầu mút $A$, $B$.}
-\dong{Cạnh $BC$ có hai đầu mút $B$, $C$.}
-\dongsai{Hai cạnh có chung đầu mút $A$ nên góc xen giữa là $\widehat{A}$.}{Đầu mút chung là $B$, góc xen giữa là $\widehat{B}$.}
-\loigiai{Góc xen giữa $AB$ và $BC$ là $\widehat{B}$.}
+\kn{k7-b14:2}
+%@ a=chon(98,100,102)
+Cho $\widehat{ABD}=\widehat{CBD}$, $\widehat{ADB}=\widehat{CDB}$, $\widehat{BAD}={{a}}^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.3,0.3){A}
+\tkzDefPoint(0,1.3){B}
+\tkzDefPoint(1.3,0.3){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawSegments(A,B B,C C,D D,A B,D)
+\tkzMarkAngle[size=0.4](A,B,D)
+\tkzMarkAngle[size=0.4](D,B,C)
+\tkzMarkAngle[size=0.4,arc=ll](B,D,A)
+\tkzMarkAngle[size=0.4,arc=ll](C,D,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\dong{$\triangle ABD=\triangle CBD$ (g.c.g).}
+\dong{$\widehat{BCD}={{a}}^\circ$.}
+\dongsai{$AB=CD$.}{$AB$ tương ứng với $CB$.}
+\loigiai{$AB=CB$, $AD=CD$.}
 \end{exloi}
 
-\begin{exfb}
-\muc{3}
-\kn{k7-b14:2}
-%@ x = ngaunhien(35, 75)
-%@ y = ngaunhien(30, 70)
-%@ dieukien: x != y && x + y != 90
-Hai góc kề cạnh $BC$ của tam giác $ABC$ có số đo ${{x}}^\circ$ và ${{y}}^\circ$. Tính số đo $\widehat{A}$ (đơn vị: độ).
-\shortans{{{180 - x - y}}}
-\saithuong{{{x + y}}}{Đó là tổng hai góc kề $BC$. Tổng ba góc là bao nhiêu?}
-\loigiai{Hai góc kề $BC$ là $\widehat{B}$, $\widehat{C}$. $\widehat{A}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
-\end{exfb}
-
-\begin{extf}
-\muc{3}
-\kn{k7-b14:1}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(100, 150)
-Tia $Oz$ là tia phân giác của $\widehat{xOy}$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$, lấy $M\in Oz$ ($M\ne O$). Biết $MA={{a}}$ cm, $\widehat{OAM}={{x}}^\circ$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $\triangle OAM=\triangle OBM$ (c.g.c)}{\True $MB={{a}}$ cm}{$\widehat{OBM}={{180 - x}}^\circ$}{$\triangle OAM=\triangle OBM$ (c.c.c)}
-\loigiai{$OA=OB$, $\widehat{AOM}=\widehat{BOM}$ ($Oz$ là tia phân giác), $OM$ là cạnh chung nên $\triangle OAM=\triangle OBM$ (c.g.c). Suy ra $MB=MA={{a}}$ cm, $\widehat{OBM}=\widehat{OAM}={{x}}^\circ$. Chưa biết $MA=MB$ từ trước nên không dùng c.c.c được.}
-\end{extf}
-
-\begin{extf}
-\muc{3}
-\kn{k7-b14:2}
-%@ a = ngaunhien(3, 9)
-%@ x = ngaunhien(40, 70)
-%@ y = ngaunhien(35, 65)
-%@ dieukien: x != y
-Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{C}=\widehat{F}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $\triangle ABC=\triangle DEF$ (g.c.g)}{\True $AB=DE$}{\True $\widehat{D}={{180 - x - y}}^\circ$}{$\triangle ABC=\triangle DEF$ (c.g.c)}
-\loigiai{$BC=EF$ và hai góc kề bằng nhau nên $\triangle ABC=\triangle DEF$ (g.c.g). Suy ra $AB=DE$, $\widehat{D}=\widehat{A}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$. Chỉ có một cặp cạnh nên không phải c.g.c.}
-\end{extf}
-
-\begin{exloi}
-\muc{3}
-\kn{k7-b14:3}
-Để đo khoảng cách $AB$ qua hồ, người ta lấy $O$, rồi $C$ trên tia đối của tia $OA$ với $OC=OA$, $D$ trên tia đối của tia $OB$ với $OD=OB$. Bạn Thảo chứng minh $AB=CD$. Chạm vào dòng sai.
-\dong{Xét $\triangle OAB$ và $\triangle OCD$ có: $OA=OC$ (giả thiết);}
-\dong{$\widehat{AOB}=\widehat{COD}$ (hai góc đối đỉnh); $OB=OD$ (giả thiết).}
-\dongsai{Do đó $\triangle OAB=\triangle OCD$ (g.c.g).}{Hai cặp cạnh và góc xen giữa là trường hợp c.g.c.}
-\dong{Suy ra $AB=CD$ (hai cạnh tương ứng).}
-\lydo{\True Ghi sai tên trường hợp}{Sai thứ tự đỉnh \sai{$A\leftrightarrow C$, $B\leftrightarrow D$, $O\leftrightarrow O$: thứ tự đúng.}}{Thiếu một cặp \sai{Đã đủ hai cạnh và góc xen giữa.}}
-\loigiai{$\triangle OAB=\triangle OCD$ (c.g.c) nên $AB=CD$.}
-\end{exloi}
-
-\begin{exfb}
-\muc{3}
-\kn{k7-b14:3}
-%@ c = ngaunhien(15, 60)
-%@ b = ngaunhien(10, 40)
-%@ dieukien: b != c && 2*b != c
-Để đo khoảng cách hai điểm $A$, $B$ ở hai bên một hồ nước, người ta chọn điểm $O$, lấy $C$ trên tia đối của tia $OA$ với $OC=OA$, lấy $D$ trên tia đối của tia $OB$ với $OD=OB$. Đo được $CD={{c}}$ m, $OB={{b}}$ m. Tính khoảng cách $AB$ (đơn vị: m).
-\shortans{{{c}}}
-\saithuong{{{2*b}}}{$AB$ có đi qua $O$ không? $AB$ tương ứng với cạnh nào?}
-\saithuong{{{b}}}{$AB$ tương ứng với cạnh nào của $\triangle OCD$?}
-\loigiai{Xét $\triangle OAB$ và $\triangle OCD$ có $OA=OC$, $\widehat{AOB}=\widehat{COD}$ (đối đỉnh), $OB=OD$. Do đó $\triangle OAB=\triangle OCD$ (c.g.c), suy ra $AB=CD={{c}}$ m.}
-\end{exfb}
 \end{tram}

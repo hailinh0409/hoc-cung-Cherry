@@ -1,0 +1,1037 @@
+% =====================================================================
+% Toán 7 · Chương IV. Tam giác bằng nhau · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b16 · phan: hinh-hoc
+% =====================================================================
+\chude{Bài 16. Tam giác cân. Đường trung trực của đoạn thẳng}
+
+\begin{tram}{Tính góc trong tam giác cân}
+\muctieu{Gọi tên các yếu tố của tam giác cân và dùng hai góc ở đáy bằng nhau để tính góc.}
+\yccd{7.T4 · Mô tả được tam giác cân và giải thích được tính chất của tam giác cân (hai cạnh bên bằng nhau; hai góc đáy bằng nhau).}
+\kinang{k7-b16:1}
+
+\mannho{Gọi tên các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $ABC$ cân tại $A$. Nối cho đúng.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(65:1){m}
+\tkzDefShiftPoint[C](115:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\pair{Cạnh đáy}{$BC$}
+\pair{Hai cạnh bên}{$AB$ và $AC$}
+\pair{Góc ở đỉnh}{$\widehat{A}$}
+\loigiai{Hai cạnh bên bằng nhau gặp nhau ở đỉnh $A$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Tam giác trong hình cân tại đỉnh nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.4,0){P}
+\tkzDefPoint(62:1){m}
+\tkzDefShiftPoint[P](118:1){n}
+\tkzInterLL(M,m)(P,n)\tkzGetPoint{N}
+\tkzDrawPolygon(N,M,P)
+\tkzMarkSegments[mark=|,size=3pt](N,M N,P)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above](N){$N$}
+\end{tikzpicture}
+\choice{\True $N$}{$M$ \sai{Tìm đỉnh chung của hai cạnh bằng nhau.}}{$P$ \sai{Tìm đỉnh chung của hai cạnh bằng nhau.}}
+\loigiai{$NM=NP$ nên tam giác cân tại $N$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $DEF$ cân tại $E$ có hai cạnh bên $ED=$ \dien{$EF$}, cạnh đáy là \dien{$DF$}.
+\thenhieu{$DE$}
+\loigiai{Cạnh đáy đối diện với đỉnh cân $E$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Tam giác $HIK$ cân tại $H$. Xếp mỗi góc vào đúng nhóm.
+\nhom{Góc ở đáy}{$\widehat{I}$}{$\widehat{K}$}
+\nhom{Góc ở đỉnh}{$\widehat{H}$ \sai{$H$ là đỉnh cân.}}
+\loigiai{Hai góc ở đáy kề cạnh đáy $IK$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ cân tại $B$. Hai góc nào bằng nhau?
+\choice{\True $\widehat{A}$ và $\widehat{C}$}{$\widehat{B}$ và $\widehat{C}$ \sai{$\widehat{B}$ là góc ở đỉnh.}}{$\widehat{A}$ và $\widehat{B}$ \sai{$\widehat{B}$ là góc ở đỉnh.}}
+\loigiai{Tam giác cân có hai cạnh bên bằng nhau và hai góc ở đáy bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Tam giác $MNP$ cân tại $M$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.4,0){P}
+\tkzDefPoint(68:1){m}
+\tkzDefShiftPoint[P](112:1){n}
+\tkzInterLL(N,m)(P,n)\tkzGetPoint{M}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkSegments[mark=|,size=3pt](M,N M,P)
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above](M){$M$}
+\end{tikzpicture}
+\dong{$MN=MP$.}
+\dong{$\widehat{N}=\widehat{P}$.}
+\dongsai{$MN=NP$.}{$NP$ là cạnh đáy.}
+\loigiai{Tam giác cân có hai cạnh bên bằng nhau và hai góc ở đáy bằng nhau.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,7,9)
+Tam giác $ABC$ cân tại $A$, $AB={{a}}$ cm, $BC={{a-2}}$ cm. Tính $AC$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{a-2}}}{$BC$ là cạnh đáy.}
+\loigiai{$AC=AB={{a}}$ cm.}
+\end{exfb}
+
+\mannho{Tính góc ở đáy}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(40,44,48)
+Tam giác $ABC$ cân tại $A$. Tính số đo góc $B$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint({{90-a/2}}:1){m}
+\tkzDefShiftPoint[C]({{180-(90-a/2)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.95](B,A,C){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](C,B,A){$?$}
+\end{tikzpicture}
+\shortans{{{90-a/2}}}
+\saithuong{{{180-a}}}{Đây là tổng của hai góc ở đáy.}
+\loigiai{$\widehat{B}=(180^\circ-{{a}}^\circ):2={{90-a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ b=chon(35,55,75)
+Tam giác $MNP$ cân tại $M$, $\widehat{N}={{b}}^\circ$. Khi đó $\widehat{P}=$ \dien{${{b}}^\circ$}.
+\thenhieu{${{180-b}}^\circ$}{${{180-2*b}}^\circ$}
+\loigiai{Hai góc ở đáy bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(100,120,140)
+Tam giác cân có góc ở đỉnh ${{a}}^\circ$. Mỗi góc ở đáy bằng bao nhiêu?
+\choice{\True ${{90-a/2}}^\circ$}{${{180-a}}^\circ$ \sai{Còn phải chia cho $2$.}}{${{a}}^\circ$ \sai{Góc ở đỉnh chưa chắc bằng góc ở đáy.}}
+\loigiai{$(180^\circ-{{a}}^\circ):2={{90-a/2}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tam giác vuông cân có mỗi góc nhọn bằng bao nhiêu độ?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(45:1){m}
+\tkzDefShiftPoint[C](135:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\shortans{45}
+\saithuong{90}{Đây là tổng của hai góc nhọn.}
+\loigiai{$(180^\circ-90^\circ):2=45^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a=chon(36,52,76)
+Tam giác $ABC$ cân tại $A$, $\widehat{A}={{a}}^\circ$. Xếp các bước tính góc $C$.
+\buoc{$\widehat{B}=\widehat{C}$ (tam giác cân tại $A$).}
+\buoc{$2\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\buoc{Vậy $\widehat{C}={{90-a/2}}^\circ$.}
+\loigiai{Tam giác cân có hai cạnh bên bằng nhau và hai góc ở đáy bằng nhau.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(50,70,80)
+Tam giác $DEF$ cân tại $D$, $\widehat{D}={{a}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{E}+\widehat{F}={{180-a}}^\circ$.}
+\dongsai{$\widehat{E}={{a}}^\circ$.}{$\widehat{E}$ bằng $\widehat{F}$, không phải bằng $\widehat{D}$.}
+\dong{$\widehat{E}=\widehat{F}$.}
+\loigiai{$\widehat{E}={{180-a}}^\circ:2={{90-a/2}}^\circ$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối góc ở đỉnh với góc ở đáy của tam giác cân.
+\pair{$20^\circ$}{$80^\circ$}
+\pair{$60^\circ$}{$60^\circ$}
+\pair{$90^\circ$}{$45^\circ$}
+\loigiai{Góc ở đáy bằng $(180^\circ-$ góc ở đỉnh$):2$.}
+\end{exmatch}
+
+\mannho{Tính góc ở đỉnh}
+
+\begin{exfb}
+\muc{2}
+%@ b=chon(63,65,67)
+Tam giác $ABC$ cân tại $A$. Tính số đo góc $A$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint({{b}}:1){m}
+\tkzDefShiftPoint[C]({{180-(b)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.78](C,B,A){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.78](B,A,C){$?$}
+\end{tikzpicture}
+\shortans{{{180-2*b}}}
+\saithuong{{{180-b}}}{Phải trừ cả hai góc ở đáy.}
+\loigiai{$\widehat{A}=180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ b=chon(25,40,50)
+Tam giác cân có góc ở đáy ${{b}}^\circ$ thì góc ở đỉnh bằng \dien{${{180-2*b}}^\circ$}.
+\thenhieu{${{180-b}}^\circ$}{${{b}}^\circ$}
+\loigiai{$180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ b=chon(35,55,75)
+Tam giác $ABC$ cân tại $B$, $\widehat{A}={{b}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{C}={{b}}^\circ$.}
+\dongsai{$\widehat{B}=180^\circ-{{b}}^\circ={{180-b}}^\circ$.}{Quên trừ góc $C$.}
+\loigiai{$\widehat{B}=180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ b=chon(28,30,32)
+Mái nhà hình tam giác cân, mỗi bên mái tạo với phương ngang góc ${{b}}^\circ$. Góc ở đỉnh mái bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint({{b}}:1){g}
+\tkzDefShiftPoint[C]({{180-b}}:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\draw[fill=orange!35](A)--(B)--(C)--cycle;\draw(.3,0)--(.3,-1.2)--(3.1,-1.2)--(3.1,0);\draw(1.4,-1.2) rectangle (2,-.4);
+\tkzMarkAngle[size=0.32](B,A,C)
+\tkzMarkAngle[size=0.5](C,B,A)
+\tkzLabelAngle[pos=0.7](B,A,C){$?$}
+\tkzLabelAngle[pos=1.05](C,B,A){${{b}}^\circ$}
+\end{tikzpicture}
+\choice{\True ${{180-2*b}}^\circ$}{${{180-b}}^\circ$ \sai{Mái có hai bên dốc như nhau.}}
+\loigiai{$180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ b=chon(45,65,70)
+Tam giác $ABC$ cân tại $A$ có góc ngoài tại $C$ bằng ${{180-b}}^\circ$. Điền số đo (đơn vị: độ).
+\oso{$\widehat{B}=$}{{{b}}}
+\oso{$\widehat{A}=$}{{{180-2*b}}}
+\loigiai{$\widehat{C}=180^\circ-{{180-b}}^\circ={{b}}^\circ=\widehat{B}$, $\widehat{A}=180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exfbs}
+
+\begin{expl}
+\muc{2}
+Góc nào có thể là góc ở đáy của một tam giác cân?
+\nhom{Có thể}{$45^\circ$}{$80^\circ$}
+\nhom{Không thể}{$90^\circ$ \sai{Hai góc $90^\circ$ đã có tổng $180^\circ$.}}{$100^\circ$ \sai{Hai góc $100^\circ$ có tổng lớn hơn $180^\circ$.}}
+\loigiai{Góc ở đáy luôn là góc nhọn.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Mỗi góc của tam giác đều bằng \dien{$60^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(60:1){m}
+\tkzDefShiftPoint[C](120:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=|,size=3pt](B,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\thenhieu{$45^\circ$}{$90^\circ$}
+\loigiai{$180^\circ:3=60^\circ$.}
+\end{exdien}
+
+\mannho{Tam giác cân trong hình}
+
+\begin{exfb}
+\muc{3}
+%@ b=chon(59,60,61)
+Tam giác $ABC$ cân tại $A$, $AH\perp BC$, $\widehat{B}={{b}}^\circ$. Tính số đo $\widehat{BAH}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){H}
+\tkzDrawSegments(A,B A,C B,C A,H)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{{{90-b}}}
+\saithuong{{{180-2*b}}}{Đây là số đo $\widehat{BAC}$.}
+\loigiai{Tam giác $ABH$ vuông tại $H$ nên $\widehat{BAH}=90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(20,60,100)
+Tam giác $ABC$ cân tại $A$, $\widehat{A}={{a}}^\circ$, $BD$ là tia phân giác của góc $B$. Tính số đo $\widehat{ABD}$ (đơn vị: độ).
+\shortans{{{45-a/4}}}
+\saithuong{{{90-a/2}}}{Đây là số đo góc $B$.}
+\loigiai{$\widehat{B}=(180^\circ-{{a}}^\circ):2={{90-a/2}}^\circ$, một nửa là ${{45-a/4}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Tam giác cân có một góc $100^\circ$. Hai góc còn lại đều bằng \dien{$40^\circ$}.
+\thenhieu{$100^\circ$}{$80^\circ$}
+\loigiai{Góc $100^\circ$ phải là góc ở đỉnh, $(180^\circ-100^\circ):2=40^\circ$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+$AB=AC=AD$, $A$ là trung điểm của $BD$. Xếp các bước chứng minh $\widehat{BCD}=90^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.7,0){B}
+\tkzDefPoint(1.7,0){D}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.6,1.59){C}
+\tkzDrawSegments(B,D B,C C,D A,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,D A,C)
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](D){$D$}
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\buoc{$\widehat{ACB}=\widehat{B}$, $\widehat{ACD}=\widehat{D}$ (hai tam giác cân tại $A$).}
+\buoc{$\widehat{BCD}=\widehat{ACB}+\widehat{ACD}=\widehat{B}+\widehat{D}$.}
+\buoc{Mà $\widehat{B}+\widehat{D}+\widehat{BCD}=180^\circ$ nên $\widehat{BCD}=90^\circ$.}
+\loigiai{Dùng góc ở đáy của hai tam giác cân.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Chứng minh tam giác cân}
+\muctieu{Chỉ ra hai cạnh hoặc hai góc bằng nhau để kết luận tam giác cân, tam giác đều.}
+\yccd{7.T4 · Mô tả được tam giác cân và giải thích được tính chất của tam giác cân (hai cạnh bên bằng nhau; hai góc đáy bằng nhau). 7.T9 · Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản.}
+\kinang{k7-b16:2}
+
+\mannho{Nhận ra tam giác cân}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ có $\widehat{B}=\widehat{C}$. Tam giác cân tại đỉnh nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(60:1){m}
+\tkzDefShiftPoint[C](120:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\choice{\True $A$}{$B$ \sai{$B$ và $C$ là hai đỉnh của đáy.}}{$C$ \sai{$B$ và $C$ là hai đỉnh của đáy.}}
+\loigiai{Hai góc bằng nhau là hai góc ở đáy $BC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $MNP$ có $PM=PN$ nên cân tại \dien{$P$}.
+\thenhieu{$M$}{$N$}
+\loigiai{$P$ là đỉnh chung của hai cạnh bằng nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Tam giác $ABC$ với dữ kiện nào thì cân tại $A$?
+\nhom{Cân tại $A$}{$AB=AC$}{$\widehat{B}=\widehat{C}$}
+\nhom{Không cân tại $A$}{$BA=BC$, $BC\ne AC$ \sai{Tam giác này cân tại $B$.}}{$\widehat{A}=\widehat{C}=50^\circ$ \sai{Tam giác này cân tại $B$.}}
+\loigiai{Tam giác có hai cạnh bằng nhau hoặc hai góc bằng nhau là tam giác cân.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+Nối hai góc bằng nhau của tam giác $DEF$ với đỉnh cân.
+\pair{$\widehat{E}=\widehat{F}$}{$D$}
+\pair{$\widehat{D}=\widehat{F}$}{$E$}
+\pair{$\widehat{D}=\widehat{E}$}{$F$}
+\loigiai{Đỉnh cân là đỉnh còn lại.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(4,6,7)
+Tam giác có ba cạnh ${{a}}$ cm, ${{a}}$ cm, $5$ cm là tam giác gì?
+\choice{\True Tam giác cân}{Tam giác đều \sai{Ba cạnh chưa bằng nhau.}}
+\loigiai{Có hai cạnh bằng nhau và cạnh thứ ba khác.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Tam giác $ABC$ có $\widehat{A}=\widehat{B}$. Chạm vào dòng sai.
+\dong{Tam giác có hai góc bằng nhau.}
+\dongsai{Tam giác cân tại $A$.}{$A$ và $B$ là hai đỉnh của đáy.}
+\dong{$CA=CB$.}
+\loigiai{Tam giác cân tại $C$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Trong hình có hai tam giác cân tại $D$ là $\triangle DAB$ và \dien{$\triangle DAC$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.7,0){B}
+\tkzDefPoint(1.7,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(-0.5,1.62){A}
+\tkzDrawSegments(B,C A,B A,C A,D)
+\tkzMarkSegments[mark=|,size=3pt](D,A D,B D,C)
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\thenhieu{$\triangle ABC$}
+\loigiai{$DA=DB$ và $DA=DC$.}
+\end{exdien}
+
+\mannho{Tính góc rồi kết luận}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(40,80,100)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{90-a/2}}^\circ$. Tam giác này là tam giác gì?
+\choice{\True Cân tại $A$}{Cân tại $B$ \sai{Tính góc $C$ rồi so sánh.}}{Không cân \sai{Tính góc $C$ rồi so sánh.}}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{90-a/2}}^\circ={{90-a/2}}^\circ=\widehat{B}$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Tam giác có hai góc như trên thẻ có là tam giác cân không?
+\nhom{Cân}{$70^\circ$ và $40^\circ$}{$45^\circ$ và $90^\circ$}
+\nhom{Không cân}{$50^\circ$ và $60^\circ$ \sai{Góc thứ ba bằng $70^\circ$.}}{$30^\circ$ và $90^\circ$ \sai{Góc thứ ba bằng $60^\circ$.}}
+\loigiai{Tính góc thứ ba rồi tìm hai góc bằng nhau.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ b=chon(35,65,72)
+Tam giác $ABC$ có $\widehat{B}={{b}}^\circ$. Để tam giác cân tại $A$ thì góc $C$ bằng bao nhiêu độ?
+\shortans{{{b}}}
+\saithuong{{{180-2*b}}}{Đây là số đo góc $A$.}
+\loigiai{Cân tại $A$ thì $\widehat{C}=\widehat{B}={{b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tam giác cân có một góc $60^\circ$ là tam giác \dien{đều}.
+\thenhieu{vuông cân}{tù}
+\loigiai{Khi đó cả ba góc bằng $60^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,7,8)
+Tam giác $ABC$ có $AB=AC$, $\widehat{B}=60^\circ$, $AB={{a}}$ cm. Tính $BC$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Tam giác cân có một góc $60^\circ$ là tam giác gì?}
+\loigiai{Tam giác $ABC$ đều nên $BC=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Tam giác đều là tam giác cân}
+\cokhi{Tam giác cân là tam giác đều \sai{Còn tùy góc ở đỉnh.}}
+\khong{Tam giác cân có góc ở đáy tù \sai{Góc ở đáy luôn là góc nhọn.}}
+\loigiai{Tam giác đều có hai cạnh bằng nhau nên cũng là tam giác cân.}
+\end{exld}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ có $\widehat{A}=50^\circ$, $\widehat{B}=80^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{C}=180^\circ-50^\circ-80^\circ=50^\circ$.}
+\dong{$\widehat{A}=\widehat{C}$.}
+\dongsai{Tam giác cân tại $A$.}{Hai góc bằng nhau là góc $A$ và góc $C$.}
+\loigiai{Tam giác cân tại $B$.}
+\end{exloi}
+
+\mannho{Chứng minh tam giác cân}
+
+\begin{exsx}
+\muc{3}
+$AH\perp BC$, $HB=HC$. Xếp bài chứng minh tam giác $ABC$ cân.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){H}
+\tkzDrawSegments(A,B A,C B,C A,H)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzMarkSegments[mark=|,size=3pt](B,H H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\buoc{$\triangle AHB=\triangle AHC$ (hai cạnh góc vuông).}
+\buoc{Suy ra $AB=AC$ (hai cạnh tương ứng).}
+\buoc{Vậy tam giác $ABC$ cân tại $A$.}
+\loigiai{Tam giác bằng nhau, cạnh bằng nhau, tam giác cân.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+Tam giác $ABC$ cân tại $A$, $MN\parallel BC$. Xếp bài chứng minh tam giác $AMN$ cân.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(0.6,1.15){M}
+\tkzDefPoint(1.8,1.15){N}
+\tkzDrawSegments(A,B A,C B,C M,N)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\buoc{$\widehat{B}=\widehat{C}$ (tam giác $ABC$ cân tại $A$).}
+\buoc{$\widehat{AMN}=\widehat{B}$, $\widehat{ANM}=\widehat{C}$ (đồng vị).}
+\buoc{Suy ra $\widehat{AMN}=\widehat{ANM}$, tam giác $AMN$ cân tại $A$.}
+\loigiai{Tìm hai góc bằng nhau.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+$Oz$ là tia phân giác của góc $xOy$, $A\in Ox$, $AB\parallel Oy$, $B\in Oz$. Ta có $\widehat{ABO}=\widehat{BOy}$ (so le trong) nên $\widehat{ABO}=$ \dien{$\widehat{AOB}$}, tam giác $AOB$ cân tại \dien{$A$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(3.4,0){y}
+\tkzDefPoint(56:2.5){x}
+\tkzDefPoint(56:1.7){A}
+\tkzDefPoint(2.651,1.409){B}
+\tkzDefPoint(28:3.4){z}
+\tkzDrawSegments(O,x O,y O,z A,B)
+\tkzMarkAngle[size=0.6](y,O,B)
+\tkzMarkAngle[size=0.5](B,O,A)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thenhieu{$O$}{$B$}
+\loigiai{$\widehat{AOB}=\widehat{BOy}=\widehat{ABO}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+$BD=CE$, $BD\perp AC$, $CE\perp AB$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.4,2.2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(1.993,1.268){D}
+\tkzDefPoint(0.807,1.268){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,D C,E)
+\tkzMarkRightAngle[size=0.18](B,D,C)
+\tkzMarkRightAngle[size=0.18](B,E,C)
+\tkzMarkSegments[mark=|,size=3pt](B,D C,E)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](D){$D$}
+\tkzLabelPoint[left](E){$E$}
+\end{tikzpicture}
+\dong{$\triangle BCD=\triangle CBE$ (cạnh huyền – cạnh góc vuông).}
+\dong{Suy ra $\widehat{ACB}=\widehat{ABC}$.}
+\dongsai{Vậy tam giác $ABC$ cân tại $B$.}{Hai góc bằng nhau là $B$ và $C$.}
+\loigiai{Tam giác $ABC$ cân tại $A$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Dùng đường trung trực}
+\muctieu{Kiểm tra một đường thẳng có là đường trung trực không và dùng tính chất cách đều hai mút.}
+\yccd{7.T5 · Nhận biết được đường trung trực của một đoạn thẳng và tính chất cơ bản của đường trung trực.}
+\kinang{k7-b16:3}
+
+\mannho{Có là đường trung trực không}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $d$ là đường trung trực của $AB$. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Đường trung trực của một đoạn thẳng vuông góc với đoạn thẳng ấy tại trung điểm của nó.}}
+\loigiai{$d\perp AB$ tại trung điểm của $AB$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Vì sao $d$ không là đường trung trực của $AB$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0.7,2.3){d1}
+\tkzDefPoint(0.7,-0.8){d2}
+\tkzDefPoint(0.7,0){I}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\end{tikzpicture}
+\choice{\True Vì $d$ không đi qua trung điểm của $AB$}{Vì $d$ không vuông góc với $AB$ \sai{Nhìn kí hiệu góc vuông trên hình.}}
+\loigiai{$d\perp AB$ nhưng cắt $AB$ tại điểm không phải trung điểm.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Đường trung trực của $AB$ \dien{vuông góc} với $AB$ tại \dien{trung điểm} của $AB$.
+\thenhieu{song song}{đầu mút}
+\loigiai{Đường trung trực của một đoạn thẳng vuông góc với đoạn thẳng ấy tại trung điểm của nó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Vì sao $d$ không là đường trung trực của $AB$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0.972,2.085){d1}
+\tkzDefPoint(-0.338,-0.725){d2}
+\tkzDefPoint(0,0){I}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\end{tikzpicture}
+\choice{\True Vì $d$ không vuông góc với $AB$}{Vì $d$ không đi qua trung điểm \sai{Hai đoạn $AI$, $IB$ được đánh dấu bằng nhau.}}
+\loigiai{$d$ đi qua trung điểm nhưng không vuông góc với $AB$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Đường thẳng $d$ cắt $AB$ tại $I$. Dữ kiện nào cho biết $d$ là đường trung trực của $AB$?
+\nhom{Đúng}{$d\perp AB$ và $IA=IB$}
+\nhom{Chưa đủ}{Chỉ có $d\perp AB$ \sai{Cần thêm $I$ là trung điểm.}}{Chỉ có $IA=IB$ \sai{Cần thêm $d\perp AB$.}}
+\loigiai{Đường trung trực của một đoạn thẳng vuông góc với đoạn thẳng ấy tại trung điểm của nó.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,6)
+$d$ là đường trung trực của $AB$, cắt $AB$ tại $I$, $AB={{2*a}}$ cm. Tính $IA$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$I$ là trung điểm của $AB$.}
+\loigiai{$IA={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+$d$ là đường trung trực của $MN$, cắt $MN$ tại $K$. Chạm vào dòng sai.
+\dong{$d\perp MN$.}
+\dong{$KM=KN$.}
+\dongsai{$KM=MN$.}{$K$ là trung điểm của $MN$.}
+\loigiai{$KM=\dfrac{1}{2}MN$.}
+\end{exloi}
+
+\mannho{Cách đều hai đầu mút}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,6,7)
+$d$ là đường trung trực của $AB$, $M$ thuộc $d$. Tính $MB$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(0,1.6){M}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzDrawSegments(M,A M,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelSegment[left](M,A){${{a}}$}
+\tkzLabelSegment[right](M,B){$?$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$M$ cách đều $A$ và $B$.}
+\loigiai{$MB=MA={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+$M$ thuộc đường trung trực của $AB$ nên $MA=$ \dien{$MB$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(0,1.6){M}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzDrawSegments(M,A M,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\thenhieu{$AB$}{$MI$}
+\loigiai{Điểm nằm trên đường trung trực của một đoạn thẳng thì cách đều hai mút của đoạn thẳng đó.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Biết $NA=NB$. Điểm $N$ nằm ở đâu?
+\choice{\True Trên đường trung trực của $AB$}{Trên đường thẳng $AB$, ngoài đoạn $AB$ \sai{Điểm như vậy gần một mút hơn.}}
+\loigiai{Điểm cách đều hai mút nằm trên đường trung trực.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+$d$ là đường trung trực của $AB$. Điểm nào thuộc $d$?
+\nhom{Thuộc $d$}{$M$ có $MA=MB=4$ cm}{$P$ là trung điểm của $AB$}
+\nhom{Không thuộc $d$}{$N$ có $NA=3$ cm, $NB=5$ cm \sai{$NA$ khác $NB$.}}
+\loigiai{So khoảng cách từ điểm đến hai mút.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5,7)
+$M$ thuộc đường trung trực của $AB$, $MA={{a}}$ cm, $AB=6$ cm. Tính chu vi tam giác $MAB$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(0,1.6){M}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzDrawSegments(M,A M,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelSegment[left](M,A){${{a}}$}
+\end{tikzpicture}
+\shortans{{{2*a+6}}}
+\saithuong{{{a+6}}}{Còn thiếu cạnh $MB$.}
+\loigiai{$MB=MA={{a}}$ nên chu vi bằng ${{a}}+{{a}}+6={{2*a+6}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+$MA=MB$, $I$ là trung điểm của $AB$. Chạm vào dòng sai.
+\dong{$M$ thuộc đường trung trực của $AB$.}
+\dong{$MI\perp AB$.}
+\dongsai{$MI=IA$.}{$MI$ là một phần của đường trung trực, dài bao nhiêu cũng được.}
+\loigiai{Chỉ suy ra $MI\perp AB$ và $IA=IB$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(20,30,40)
+Hai nhà $A$ và $B$ cách nhau ${{2*a}}$ m. Đặt trụ đèn trên đoạn $AB$, cách đều hai nhà. Trụ đèn cách nhà $A$ bao nhiêu mét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Trụ đèn ở trung điểm của $AB$.}
+\loigiai{${{2*a}}:2={{a}}$ (m).}
+\end{exfb}
+
+\mannho{Các bước vẽ}
+
+\begin{exsx}
+\muc{2}
+Xếp các bước vẽ đường trung trực của $AB$ bằng thước và compa.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(1.2,0){B}
+\tkzDefPoint(0,1.25){P}
+\tkzDefPoint(0,-1.25){Q}
+\tkzDrawSegments(A,B)
+\draw[dashed](A)++(28:1.733) arc(28:64:1.733) (A)++(-28:1.733) arc(-28:-64:1.733) (B)++(152:1.733) arc(152:116:1.733) (B)++(-152:1.733) arc(-152:-116:1.733);\draw(0,1.7)--(0,-1.7);
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[below right](Q){$Q$}
+\end{tikzpicture}
+\buoc{Vẽ hai cung tròn tâm $A$ và tâm $B$ có cùng bán kính lớn hơn nửa $AB$.}
+\buoc{Hai cung cắt nhau tại hai điểm $P$ và $Q$.}
+\buoc{Kẻ đường thẳng $PQ$.}
+\loigiai{$P$ và $Q$ cùng cách đều $A$, $B$ nên thuộc đường trung trực.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Vẽ hai cung tròn tâm $A$, $B$ cùng bán kính, cắt nhau tại $P$. Vì sao $P$ thuộc đường trung trực của $AB$?
+\choice{\True Vì $PA=PB$}{Vì $PA=AB$ \sai{Bán kính không cần bằng $AB$.}}
+\loigiai{$PA$, $PB$ cùng bằng bán kính.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+Xếp các bước vẽ đường trung trực của $AB$ bằng thước thẳng có chia vạch và ê ke.
+\buoc{Đo độ dài $AB$.}
+\buoc{Đánh dấu trung điểm $I$ của $AB$.}
+\buoc{Dùng ê ke kẻ đường thẳng vuông góc với $AB$ tại $I$.}
+\loigiai{Đường trung trực của một đoạn thẳng vuông góc với đoạn thẳng ấy tại trung điểm của nó.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,7,8)
+$AB={{2*a}}$ cm. Để vẽ đường trung trực, đánh dấu trung điểm $I$ cách $A$ bao nhiêu cm?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$I$ nằm chính giữa $AB$.}
+\loigiai{$IA={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Vẽ đường trung trực của $AB=8$ cm bằng compa. Chạm vào bước sai.
+\dongsai{Vẽ cung tròn tâm $A$ và tâm $B$ bán kính $3$ cm.}{$3+3<8$ nên hai cung không cắt nhau.}
+\dong{Lấy hai giao điểm $P$, $Q$ của hai cung.}
+\dong{Kẻ đường thẳng $PQ$.}
+\loigiai{Bán kính phải lớn hơn $4$ cm.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Gấp giấy cho điểm $A$ trùng với điểm $B$. Nếp gấp là \dien{đường trung trực} của đoạn thẳng $AB$.
+\thenhieu{tia phân giác}
+\loigiai{Nếp gấp vuông góc với $AB$ tại trung điểm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Bán kính nào dùng được để vẽ đường trung trực của $AB=10$ cm bằng compa?
+\choice{\True $7$ cm}{$4$ cm \sai{Hai cung tròn không cắt nhau.}}{$5$ cm \sai{Hai cung chỉ gặp nhau tại trung điểm của $AB$.}}
+\loigiai{Bán kính phải lớn hơn $5$ cm.}
+\end{ex}
+
+\mannho{Trung trực và tam giác cân}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(48,49,50)
+$M$ thuộc đường trung trực của $AB$, $\widehat{MAB}={{a}}^\circ$. Tính số đo $\widehat{AMB}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.4,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,2.3){d1}
+\tkzDefPoint(0,-0.8){d2}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(0,1.6){M}
+\tkzDrawSegments(A,B d1,d2)
+\tkzMarkRightAngle[size=0.22](B,I,d1)
+\tkzMarkSegments[mark=|,size=3pt](A,I I,B)
+\tkzDrawSegments(M,A M,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](I){$I$}
+\tkzLabelPoint[right](d1){$d$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\shortans{{{180-2*a}}}
+\saithuong{{{a}}}{Tam giác $MAB$ cân tại $M$.}
+\loigiai{Tam giác $MAB$ cân tại $M$ nên $\widehat{AMB}=180^\circ-2\cdot{{a}}^\circ={{180-2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+$AB=AC$, $DB=DC$. Xếp bài chứng minh $AD\perp BC$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2,0){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,-1.1){D}
+\tkzDrawSegments(A,B A,C D,B D,C A,D B,C)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||,size=3pt](D,B D,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\buoc{$AB=AC$ nên $A$ thuộc đường trung trực của $BC$.}
+\buoc{$DB=DC$ nên $D$ thuộc đường trung trực của $BC$.}
+\buoc{Vậy $AD$ là đường trung trực của $BC$, suy ra $AD\perp BC$.}
+\loigiai{Hai điểm cùng cách đều $B$, $C$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ b=chon(4,5)
+%@ c=chon(7,8)
+Đường trung trực của $BC$ cắt $AC$ tại $D$. Biết $AB={{b}}$ cm, $AC={{c}}$ cm. Tính chu vi tam giác $ABD$ (đơn vị: cm).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(0.8,1.9){A}
+\tkzDefPoint(1.7,0){I}
+\tkzDefPoint(1.7,2.3){i}
+\tkzInterLL(I,i)(A,C)\tkzGetPoint{D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,D)
+\draw[dashed](1.7,-.4)--(1.7,2.1);
+\tkzMarkRightAngle[size=0.2](C,I,D)
+\tkzMarkSegments[mark=|,size=3pt](B,I I,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](D){$D$}
+\end{tikzpicture}
+\shortans{{{b+c}}}
+\saithuong{{{c}}}{Đây là tổng $AD+DB$, còn thiếu $AB$.}
+\loigiai{$DB=DC$ nên $AB+AD+DB=AB+AC={{b}}+{{c}}={{b+c}}$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Tam giác $ABC$ cân tại $A$, $AH\perp BC$ tại $H$. Khi đó $HB=HC$ nên $AH$ là \dien{đường trung trực} của $BC$ và là \dien{tia phân giác} của $\widehat{BAC}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint(1.2,0){H}
+\tkzDrawSegments(A,B A,C B,C A,H)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzMarkSegments[mark=|,size=3pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\thenhieu{cạnh đáy}
+\loigiai{$\triangle AHB=\triangle AHC$ (cạnh huyền – cạnh góc vuông).}
+\end{exdien}
+
+\end{tram}
