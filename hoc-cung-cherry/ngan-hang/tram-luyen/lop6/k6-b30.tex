@@ -1,0 +1,472 @@
+% =====================================================================
+% Toán 6 · Chương VII. Số thập phân · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b30 · phan: dai-so
+% =====================================================================
+\chude{Làm tròn và ước lượng}
+
+\begin{tram}{Làm tròn số thập phân đến một hàng}
+\muctieu{Nhìn chữ số ngay bên phải hàng làm tròn để quyết định giữ nguyên hay cộng thêm 1.}
+\yccd{6.D2 · Làm tròn được số thập phân.}
+\kinang{k6-b30:1}
+
+\mannho{Hàng làm tròn}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,6)
+Làm tròn $5{,}{{a}}82$ đến hàng phần mười. Chữ số ở hàng làm tròn là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{8}{Chữ số này ở hàng phần trăm.}
+\loigiai{Hàng phần mười là chữ số đầu tiên sau dấu phẩy.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Làm tròn $6{,}1{{a}}9$ đến hàng phần mười thì xét chữ số nào?
+\choice{\True Chữ số ${{a}}$}{Chữ số $9$ \sai{Chỉ xét chữ số ngay bên phải hàng làm tròn.}}
+\loigiai{Chữ số ngay bên phải hàng phần mười là ${{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(1,3)
+Làm tròn $2{,}{{a}}7$ đến hàng phần mười. Vì chữ số $7$ lớn hơn $5$ nên hàng phần mười \dien{cộng thêm $1$}.
+\thenhieu{giữ nguyên}
+\loigiai{Chữ số bên phải lớn hơn hoặc bằng $5$ thì cộng thêm $1$ vào hàng làm tròn.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(6,8)
+Làm tròn đến hàng đơn vị. Chữ số hàng đơn vị thay đổi thế nào?
+\nhom{Giữ nguyên}{$4{,}2$}{$7{,}4{{a}}$ \sai{Chỉ xét chữ số $4$ ở hàng phần mười.}}
+\nhom{Cộng thêm $1$}{$3{,}{{a}}$}{$2{,}5$ \sai{Chữ số bằng $5$ thì vẫn cộng thêm $1$.}}
+\loigiai{Xét chữ số hàng phần mười, từ $5$ trở lên thì cộng thêm $1$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,6,9)
+Làm tròn $41{,}2{{a}}7$ đến hàng phần trăm. Phải xét chữ số nào ngay bên phải hàng làm tròn?
+\shortans{7}
+\saithuong{{{a}}}{Đây là chữ số ở hàng làm tròn.}
+\loigiai{Chữ số hàng phần trăm là ${{a}}$, ngay bên phải là $7$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi chữ số trong số $38{,}52$ với hàng của nó.
+\pair{$3$}{Hàng chục}
+\pair{$5$}{Hàng phần mười}
+\pair{$2$}{Hàng phần trăm}
+\loigiai{Bên trái dấu phẩy là đơn vị, chục; bên phải là phần mười, phần trăm.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(12,34)
+${{a}}{,}3$ gần số nguyên \dien{${{a}}$} hơn.
+\thenhieu{${{a+1}}$}
+\loigiai{Khoảng cách đến ${{a}}$ là $0{,}3$, đến ${{a+1}}$ là $0{,}7$.}
+\end{exdien}
+
+\mannho{Hàng đơn vị, hàng phần mười}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,25,37)
+Làm tròn ${{a}}{,}7$ đến hàng đơn vị.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Chữ số hàng phần mười lớn hơn $5$.}
+\loigiai{Vì $7>5$ nên cộng thêm $1$ vào hàng đơn vị, ${{a}}{,}7\approx {{a+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Điểm $A$ biểu diễn số $3{,}6$. Làm tròn $3{,}6$ đến hàng đơn vị.
+\begin{tikzpicture}
+\draw[thick,-stealth] (-.4,0) -- (6.0,0);
+\foreach \i in {0,...,10} \draw[thick] (\i*0.54,-.09) -- (\i*0.54,.09);
+\node[below=3pt] at (0.0,0) {$3$};
+\node[below=3pt] at (5.4,0) {$4$};
+\fill[red] (3.24,0) circle (2.2pt) node[above=3pt] {$A$};
+\end{tikzpicture}
+\choice{\True $4$}{$3$ \sai{Trên trục số, điểm $A$ gần đầu bên phải hơn.}}
+\loigiai{Vì $6>5$ nên $3{,}6\approx 4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,8)
+Làm tròn $1{,}{{a}}2$ đến hàng phần mười.
+\shortans{{{1+a/10}}}
+\saithuong{{{1.1+a/10}}}{Chữ số hàng phần trăm nhỏ hơn $5$.}
+\loigiai{Vì $2<5$ nên giữ nguyên hàng phần mười, $1{,}{{a}}2\approx {{1+a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,6)
+Làm tròn $0{,}{{a}}8$ đến hàng phần mười được \dien{$0{,}{{a+1}}$}.
+\thenhieu{$0{,}{{a}}$}{$1$}
+\loigiai{Vì $8>5$ nên cộng thêm $1$ vào hàng phần mười.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Làm tròn đến hàng phần mười. Nối mỗi số với kết quả.
+\pair{$2{,}43$}{$2{,}4$}
+\pair{$2{,}47$}{$2{,}5$}
+\pair{$2{,}58$}{$2{,}6$}
+\loigiai{Xét chữ số hàng phần trăm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(14,20,48)
+Quả dưa nặng ${{a}}{,}45$ kg. Làm tròn cân nặng đến hàng đơn vị được bao nhiêu kilôgam?
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{Chỉ xét chữ số hàng phần mười, không làm tròn hai lần.}
+\loigiai{Chữ số hàng phần mười là $4<5$ nên ${{a}}{,}45\approx {{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(6,7)
+Làm tròn đến hàng đơn vị. Chạm vào dòng sai.
+\dong{${{a}}{,}38\approx {{a}}$}
+\dongsai{${{a}}{,}5\approx {{a}}$}{Chữ số hàng phần mười bằng $5$ thì cộng thêm $1$ vào hàng đơn vị.}
+\dong{${{a}}{,}81\approx {{a+1}}$}
+\loigiai{Làm tròn đúng là ${{a}}{,}5\approx {{a+1}}$.}
+\end{exloi}
+
+\mannho{Hàng chục, hàng phần trăm}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,7,8)
+Làm tròn ${{a}}6{,}3$ đến hàng chục.
+\shortans{{{10*a+10}}}
+\saithuong{{{10*a}}}{Chữ số hàng đơn vị lớn hơn $5$.}
+\loigiai{Chữ số hàng đơn vị là $6>5$ nên ${{a}}6{,}3\approx {{10*a+10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(3,5)
+Làm tròn $2{,}{{a}}18$ đến hàng phần trăm.
+\choice{\True $2{,}{{a}}2$}{$2{,}{{a}}1$ \sai{Chữ số hàng phần nghìn lớn hơn $5$.}}
+\loigiai{Vì $8>5$ nên cộng thêm $1$ vào hàng phần trăm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3,6)
+Làm tròn $1{{a}}2{,}9$ đến hàng chục.
+\shortans{{{100+10*a}}}
+\saithuong{{{103+10*a}}}{Đây là kết quả làm tròn đến hàng đơn vị.}
+\loigiai{Chữ số hàng đơn vị là $2<5$ nên $1{{a}}2{,}9\approx {{100+10*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Làm tròn $15{,}748$ đến từng hàng. Nối mỗi hàng với kết quả.
+\pair{Hàng phần trăm}{$15{,}75$}
+\pair{Hàng phần mười}{$15{,}7$}
+\pair{Hàng đơn vị}{$16$}
+\loigiai{Các chữ số cần xét lần lượt là $8$, $4$, $7$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(3,4)
+Làm tròn đến hàng chục. Chạm vào dòng sai.
+\dong{${{a}}4{,}8\approx {{10*a}}$}
+\dongsai{${{a}}7{,}2\approx {{a+1}}$}{Phải thay chữ số hàng đơn vị bằng $0$.}
+\dong{${{a}}5{,}1\approx {{10*a+10}}$}
+\loigiai{Làm tròn đúng là ${{a}}7{,}2\approx {{10*a+10}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(3,6)
+Làm tròn $0{,}{{a}}04$ đến hàng phần trăm được \dien{$0{,}{{a}}0$}.
+\thenhieu{$0{,}{{a}}1$}{$0{,}{{a}}4$}
+\loigiai{Chữ số hàng phần nghìn là $4<5$ nên giữ nguyên hàng phần trăm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3,5)
+Sân bóng có ${{a}}\,481{,}6$ m² cỏ. Làm tròn đến hàng trăm được bao nhiêu mét vuông?
+\shortans{{{1000*a+500}}}
+\saithuong{{{1000*a+400}}}{Chữ số hàng chục lớn hơn $5$.}
+\loigiai{Chữ số hàng chục là $8>5$ nên cộng thêm $1$ vào hàng trăm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Ước lượng và kiểm tra kết quả}
+\muctieu{Làm tròn các số trước khi tính để đoán kết quả và phát hiện kết quả vô lí.}
+\yccd{6.D2 · Ước lượng được kết quả phép tính; kiểm tra được tính hợp lí của kết quả.}
+\kinang{k6-b30:2}
+
+\mannho{Ước lượng kết quả}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,6)
+Ước lượng $4{,}9\cdot{{a}}{,}1$ bằng cách làm tròn mỗi thừa số đến hàng đơn vị.
+\shortans{{{5*a}}}
+\saithuong{{{4*a}}}{Số $4{,}9$ gần $5$ hơn.}
+\loigiai{Ta có $4{,}9\approx 5$, ${{a}}{,}1\approx {{a}}$ và $5\cdot{{a}}={{5*a}}$.}
+\end{exfb}
+
+\begin{exuoc}
+\muc{1}
+Ước lượng tổng $19{,}8+30{,}3$.
+\thanh{0}{100}{5}{50}{5}
+\loigiai{Ta có $19{,}8\approx 20$, $30{,}3\approx 30$ và $20+30=50$.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(5,8)
+Ước lượng ${{a}}{,}2+2{,}9$ bằng tổng \dien{${{a}}+3$}.
+\thenhieu{${{a}}+2$}{${{a+1}}+3$}
+\loigiai{Làm tròn đến hàng đơn vị, ${{a}}{,}2\approx {{a}}$ và $2{,}9\approx 3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,5)
+Ước lượng ${{10*a}}{,}2:9{,}8$ bằng cách làm tròn hai số đến hàng đơn vị.
+\shortans{{{a}}}
+\saithuong{{{10*a-10}}}{Đây là phép chia.}
+\loigiai{Ta có ${{10*a}}{,}2\approx {{10*a}}$, $9{,}8\approx 10$ và ${{10*a}}:10={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép tính với kết quả ước lượng.
+\pair{$9{,}9\cdot 7{,}1$}{$70$}
+\pair{$9{,}9+7{,}1$}{$17$}
+\pair{$9{,}9-7{,}1$}{$3$}
+\loigiai{Làm tròn thành $10$ và $7$ rồi tính.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,7,9)
+Ước lượng ${{a}}{,}8-2{,}1$ bằng cách làm tròn hai số đến hàng đơn vị.
+\shortans{{{a-1}}}
+\saithuong{{{a-2}}}{Số bị trừ phải làm tròn lên.}
+\loigiai{Ta có ${{a}}{,}8\approx {{a+1}}$, $2{,}1\approx 2$ và ${{a+1}}-2={{a-1}}$.}
+\end{exfb}
+
+\begin{exuoc}
+\muc{1}
+Ước lượng tích $3{,}9\cdot 5{,}1$.
+\thanh{0}{40}{2}{20}{2}
+\loigiai{Ta có $3{,}9\approx 4$, $5{,}1\approx 5$ và $4\cdot 5=20$.}
+\end{exuoc}
+
+\mannho{Kết quả có hợp lí không}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,4)
+Không đặt tính, kết quả nào hợp lí cho $9{,}8\cdot{{a}}{,}1$?
+\choice{\True ${{9.8*(a+0.1)}}$}{${{98*(a+0.1)}}$ \sai{Tích này phải gần $10\cdot{{a}}$.}}
+\loigiai{Ta có $9{,}8\cdot{{a}}{,}1\approx 10\cdot{{a}}={{10*a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(4,6)
+Dùng ước lượng, chạm vào dòng có kết quả sai.
+\dong{${{a}}{,}2+3{,}1={{a+3.3}}$}
+\dongsai{${{a}}{,}2\cdot 3{,}1={{(a+0.2)*31}}$}{Tích này phải gần tích của ${{a}}$ và $3$.}
+\dong{${{a}}{,}2-3{,}1={{a-2.9}}$}
+\loigiai{Ta có ${{a}}\cdot 3={{3*a}}$, kết quả đúng là ${{a}}{,}2\cdot 3{,}1={{(a+0.2)*3.1}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(5,7)
+Kết quả nào hợp lí khi so với ước lượng?
+\nhom{Hợp lí}{$1{,}9\cdot{{a}}={{1.9*a}}$}{$2{,}9+{{a}}{,}2={{a+3.1}}$}
+\nhom{Không hợp lí}{$1{,}9\cdot{{a}}={{19*a}}$ \sai{Tích phải gần gấp đôi ${{a}}$.}}{$2{,}9+{{a}}{,}2={{2.9+a/10+0.02}}$ \sai{Tổng phải lớn hơn ${{a}}$.}}
+\loigiai{Làm tròn $1{,}9\approx 2$ và $2{,}9\approx 3$ rồi ước lượng.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(6,8)
+Mai tính ${{a}}\cdot 0{,}9$ được số lớn hơn ${{a}}$. Kết quả này có hợp lí không?
+\choice{\True Không hợp lí}{Hợp lí \sai{Hãy so sánh $0{,}9$ với $1$.}}
+\loigiai{Vì $0{,}9<1$ nên ${{a}}\cdot 0{,}9<{{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+Tích $19{,}9\cdot{{a}}$ gần số \dien{${{20*a}}$}.
+\thenhieu{${{2*a}}$}{${{200*a}}$}
+\loigiai{Ta có $19{,}9\approx 20$ và $20\cdot{{a}}={{20*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,14)
+Máy tính hiện ${{a*51}}$ khi tính ${{a}}\cdot 5{,}1$ vì bấm thiếu dấu phẩy. Kết quả đúng là bao nhiêu?
+\shortans{{{a*5.1}}}
+\saithuong{{{a*51}}}{Tích phải gần tích của ${{a}}$ và $5$.}
+\loigiai{Ước lượng ${{a}}\cdot 5={{5*a}}$ nên kết quả đúng là ${{a*5.1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,5)
+Hộp bút dài ${{a+15}}{,}7$ đơn vị. Đơn vị nào hợp lí?
+\choice{\True Xentimét}{Mét \sai{Hộp bút không thể dài hơn một căn phòng.}}
+\loigiai{Hộp bút dài khoảng ${{a+16}}$ cm.}
+\end{ex}
+
+\mannho{Đủ tiền không}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,4,5)
+Mua ${{a}}$ chai nước, mỗi chai $9{,}8$ nghìn đồng. Làm tròn giá mỗi chai đến hàng đơn vị rồi tính số tiền, được bao nhiêu nghìn đồng?
+\shortans{{{10*a}}}
+\saithuong{{{9*a}}}{Giá $9{,}8$ gần $10$ hơn.}
+\loigiai{Ta có $9{,}8\approx 10$ và $10\cdot{{a}}={{10*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(3,4)
+An có ${{10*a}}$ nghìn đồng, muốn mua ${{a}}$ quyển vở giá $9{,}5$ nghìn đồng. An có đủ tiền không?
+\choice{\True Đủ tiền}{Không đủ tiền \sai{Mỗi quyển vở có giá chưa đến $10$ nghìn đồng.}}
+\loigiai{Vì $9{,}5<10$ nên số tiền phải trả nhỏ hơn $10\cdot{{a}}={{10*a}}$ nghìn đồng.}
+\end{ex}
+
+\begin{exuoc}
+\muc{2}
+Mẹ mua thịt $49{,}5$ nghìn đồng, rau $10{,}2$ nghìn đồng và trứng $30{,}4$ nghìn đồng. Ước lượng tổng số tiền.
+\thanh{0}{150}{5}{90}{5}
+\donvi{nghìn đồng}
+\loigiai{Tổng khoảng $50+10+30=90$ nghìn đồng.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(6,7)
+Bình có $100$ nghìn đồng, mua sách hết ${{10*a}}{,}3$ nghìn đồng. Bình còn khoảng \dien{${{100-10*a}}$ nghìn đồng}.
+\thenhieu{${{10*a}}$ nghìn đồng}{${{110-10*a}}$ nghìn đồng}
+\loigiai{Ta có ${{10*a}}{,}3\approx {{10*a}}$ và $100-{{10*a}}={{100-10*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5,7)
+Có ${{10*a}}$ nghìn đồng, mỗi gói bim bim $10{,}2$ nghìn đồng. Mua được nhiều nhất mấy gói?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Mỗi gói có giá hơn $10$ nghìn đồng nên chưa đủ tiền.}
+\loigiai{Vì ${{a}}\cdot 10{,}2>{{10*a}}$ nên chỉ mua được ${{a-1}}$ gói.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(3,4)
+Ước lượng tiền mua ${{a}}$ hộp sữa, mỗi hộp $7{,}9$ nghìn đồng. Chạm vào dòng sai.
+\dong{$7{,}9\approx 8$}
+\dongsai{Tổng tiền khoảng ${{7*a}}$ nghìn đồng}{Phải nhân với giá đã làm tròn ở dòng trước.}
+\loigiai{Tổng tiền khoảng $8\cdot{{a}}={{8*a}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3)
+Thang máy chở tối đa $500$ kg. Mỗi thùng hàng nặng $98{,}7$ kg. Làm tròn cân nặng mỗi thùng đến hàng chục. ${{a}}$ thùng nặng khoảng bao nhiêu kilôgam?
+\shortans{{{100*a}}}
+\saithuong{{{90*a}}}{Số $98{,}7$ gần $100$ hơn.}
+\loigiai{Ta có $98{,}7\approx 100$ và $100\cdot{{a}}={{100*a}}$ kg.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b30:1}
+%@ a=chon(21,36,54)
+Làm tròn ${{a}}{,}52$ đến hàng đơn vị.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Chữ số hàng phần mười bằng $5$.}
+\loigiai{Chữ số hàng phần mười là $5$ nên ${{a}}{,}52\approx {{a+1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b30:1}
+Nối mỗi yêu cầu với kết quả làm tròn số $64{,}36$.
+\pair{Đến hàng chục}{$60$}
+\pair{Đến hàng đơn vị}{$64$}
+\pair{Đến hàng phần mười}{$64{,}4$}
+\loigiai{Các chữ số cần xét lần lượt là $4$, $3$, $6$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b30:2}
+%@ a=chon(6,7,8)
+Ước lượng ${{a}}{,}9\cdot 2{,}2$ bằng cách làm tròn mỗi thừa số đến hàng đơn vị.
+\shortans{{{2*a+2}}}
+\saithuong{{{2*a}}}{Thừa số thứ nhất phải làm tròn lên.}
+\loigiai{Ta có ${{a}}{,}9\approx {{a+1}}$, $2{,}2\approx 2$ và ${{a+1}}\cdot 2={{2*a+2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b30:1}
+%@ a=chon(3,7)
+Làm tròn đến hàng phần mười. Chạm vào dòng sai.
+\dong{$5{,}{{a}}1\approx 5{,}{{a}}$}
+\dong{$5{,}{{a}}6\approx 5{,}{{a+1}}$}
+\dongsai{$5{,}{{a}}4\approx 5{,}{{a+1}}$}{Chữ số hàng phần trăm nhỏ hơn $5$.}
+\loigiai{Làm tròn đúng là $5{,}{{a}}4\approx 5{,}{{a}}$.}
+\end{exloi}
+
+\begin{exuoc}
+\muc{2}
+\kn{k6-b30:2}
+Ước lượng tích $10{,}2\cdot 6{,}9$.
+\thanh{0}{140}{5}{70}{5}
+\loigiai{Ta có $10{,}2\approx 10$, $6{,}9\approx 7$ và $10\cdot 7=70$.}
+\end{exuoc}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b30:2}
+%@ a=chon(41,43)
+Có ${{a}}$ học sinh, mỗi xe chở $20$ học sinh. Cần ít nhất mấy xe?
+\choice{\True $3$ xe}{$2$ xe \sai{Hai xe chỉ chở được $40$ học sinh.}}
+\loigiai{Thương ${{a}}:20$ lớn hơn $2$ nên phải dùng thêm một xe nữa.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b30:1}
+Tìm số thập phân lớn nhất có một chữ số ở phần thập phân mà làm tròn đến hàng đơn vị được $8$.
+\shortans{8,4}
+\saithuong{8,5}{Số này làm tròn đến hàng đơn vị được $9$.}
+\loigiai{Chữ số hàng phần mười phải nhỏ hơn $5$, lớn nhất là $4$.}
+\end{exfb}
+
+\end{tram}
