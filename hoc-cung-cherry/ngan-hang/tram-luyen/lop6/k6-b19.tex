@@ -1,0 +1,1554 @@
+% =====================================================================
+% Toán 6 · Chương IV. Một số hình phẳng trong thực tiễn · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b19 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân}
+
+\begin{tram}{Mô tả hình chữ nhật, hình thoi}
+\muctieu{Nêu các cạnh, góc, đường chéo của hình chữ nhật và hình thoi.}
+\yccd{6.H2 · Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\kinang{k6-b19:1}
+
+\mannho{Cạnh và góc của hình chữ nhật}
+
+\begin{exmatch}
+\muc{1}
+Hình chữ nhật $ABCD$. Nối mỗi cạnh với cạnh đối của nó.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\pair{$AB$}{$CD$}
+\pair{$AD$}{$BC$}
+\loigiai{Hai cạnh đối không có đỉnh chung.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(2, 4)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Cạnh $CD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{b}}}{$CD$ đối diện với $AB$, không đối diện với $BC$.}
+\saithuong{{{a+b}}}{$CD$ chỉ là một cạnh.}
+\loigiai{$CD$ và $AB$ là hai cạnh đối nên $CD=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Cạnh $AB$ của hình chữ nhật $ABCD$ \dien{song song} với $CD$ và \dien{vuông góc} với $BC$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\thenhieu{trùng}
+\loigiai{Hai cạnh đối song song, hai cạnh kề nhau vuông góc.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hình nào là hình chữ nhật?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-0.6){a1}
+\tkzDefPoint(0.65,-0.6){a2}
+\tkzDefPoint(1.2,0.6){a3}
+\tkzDefPoint(-0.65,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.6,-0.6){b1}
+\tkzDefPoint(3.8,-0.6){b2}
+\tkzDefPoint(3.8,0.6){b3}
+\tkzDefPoint(1.6,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.4,-0.6){c1}
+\tkzDefPoint(6.5,-0.6){c2}
+\tkzDefPoint(5.7,0.6){c3}
+\tkzDefPoint(4.4,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Hình này không có góc vuông.}}{Hình $3$ \sai{Hình này chỉ có hai góc vuông.}}
+\loigiai{Hình chữ nhật có bốn góc vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Hình chữ nhật $MNPQ$ có góc ở đỉnh $P$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){Q}
+\tkzDefPoint(1.54,-0.84){P}
+\tkzDefPoint(1.54,0.84){N}
+\tkzDefPoint(-1.54,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Góc của hình chữ nhật là góc vuông, không phải góc bẹt.}
+\saithuong{60}{$60^\circ$ là số đo góc của tam giác đều.}
+\loigiai{Bốn góc của hình chữ nhật đều bằng $90^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(2, 4)
+Hình chữ nhật $MNPQ$ có $MN={{a}}$ cm, $NP={{b}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){Q}
+\tkzDefPoint(1.54,-0.84){P}
+\tkzDefPoint(1.54,0.84){N}
+\tkzDefPoint(-1.54,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\dong{$PQ={{a}}$ cm.}
+\dongsai{$MQ={{a}}$ cm.}{$MQ$ đối diện với $NP$.}
+\dong{Góc ở đỉnh $Q$ bằng $90^\circ$.}
+\loigiai{$MQ=NP={{b}}$ cm.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Hình chữ nhật $EFGH$ có $EF={{a}}$ cm, $FG={{b}}$ cm. Điền độ dài hai cạnh còn lại theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){H}
+\tkzDefPoint(1.54,-0.84){G}
+\tkzDefPoint(1.54,0.84){F}
+\tkzDefPoint(-1.54,0.84){E}
+\tkzDrawPolygon(H,G,F,E)
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](G){$G$}
+\tkzLabelPoint[above right](F){$F$}
+\tkzLabelPoint[above left](E){$E$}
+\end{tikzpicture}
+\oso{$GH=$}{{{a}}}
+\oso{$EH=$}{{{b}}}
+\loigiai{Các cạnh đối bằng nhau nên $GH=EF$ và $EH=FG$.}
+\end{exfbs}
+
+\mannho{Đường chéo của hình chữ nhật}
+
+\begin{ex}
+\muc{1}
+Đường chéo của hình chữ nhật $ABCD$ là đoạn nào?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\choice{\True $AC$}{$AB$ \sai{$AB$ là một cạnh.}}{$AD$ \sai{$AD$ là một cạnh.}}
+\loigiai{Đường chéo nối hai đỉnh đối diện $A$ và $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 15)
+Hình chữ nhật $ABCD$ có $AC={{a}}$ cm. Đường chéo $BD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai đường chéo bằng nhau, không gấp đôi.}
+\loigiai{Hai đường chéo của hình chữ nhật bằng nhau nên $BD=AC={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình chữ nhật $MNPQ$ có $MN=4$ cm, $NP=3$ cm, $MP=5$ cm. Độ dài $NQ=$ \dien{$5$} cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){Q}
+\tkzDefPoint(1.54,-0.84){P}
+\tkzDefPoint(1.54,0.84){N}
+\tkzDefPoint(-1.54,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\thenhieu{$3$}{$4$}{$7$}
+\loigiai{$NQ$ và $MP$ là hai đường chéo nên $NQ=MP=5$ cm.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Hình chữ nhật $ABCD$. Nối các đoạn thẳng bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\pair{$AB$}{$CD$}
+\pair{$BC$}{$AD$}
+\pair{$AC$}{$BD$}
+\loigiai{Cạnh đối bằng nhau, hai đường chéo bằng nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Hình chữ nhật $ABCD$ có $AB=8$ cm, $BC=6$ cm, $AC=10$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{$CD=8$ cm.}
+\dong{$BD=10$ cm.}
+\dongsai{$AD=8$ cm.}{$AD$ đối diện với $BC$.}
+\loigiai{$AD=BC=6$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 20, 21, 25, 30)
+Khung cửa hình chữ nhật có một đường chéo dài ${{a}}$ dm. Tổng hai đường chéo dài bao nhiêu đềximét?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là độ dài một đường chéo.}
+\loigiai{Hai đường chéo bằng nhau nên tổng là $2\cdot {{a}}={{2*a}}$ dm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(5, 12)
+Một hình chữ nhật có hai đường chéo cùng dài ${{a}}$ cm, một cạnh dài ${{a+2}}$ cm. Bạn Mai đo đúng hay sai?
+\choice{\True Sai, vì đường chéo phải dài hơn cạnh}{Đúng, vì hai đường chéo bằng nhau \sai{Hãy so sánh đường chéo với cạnh.}}
+\loigiai{Đường chéo của hình chữ nhật dài hơn mỗi cạnh của nó.}
+\end{ex}
+
+\mannho{Cạnh và đường chéo của hình thoi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thoi $ABCD$ có $AB={{a}}$ cm. Cạnh $AD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Đó là tổng bốn cạnh.}
+\loigiai{Bốn cạnh của hình thoi bằng nhau nên $AD=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Hai đường chéo của hình thoi \dien{vuông góc} với nhau.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\thenhieu{song song}
+\loigiai{Đây là tính chất hai đường chéo của hình thoi.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Hình nào là hình thoi?
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,0){a1}
+\tkzDefPoint(0,-0.7){a2}
+\tkzDefPoint(1.15,0){a3}
+\tkzDefPoint(0,0.7){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.5,-0.6){b1}
+\tkzDefPoint(3.35,-0.6){b2}
+\tkzDefPoint(3.9,0.6){b3}
+\tkzDefPoint(2.05,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.25,-0.6){c1}
+\tkzDefPoint(6.55,-0.6){c2}
+\tkzDefPoint(6,0.6){c3}
+\tkzDefPoint(4.8,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $1$}{Hình $2$ \sai{Hai cạnh kề nhau của hình này dài khác nhau.}}{Hình $3$ \sai{Hai cạnh đáy của hình này dài khác nhau.}}
+\loigiai{Hình thoi có bốn cạnh bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hình thoi $MNPQ$ có hai đường chéo cắt nhau tại $O$. Góc $MON$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){M}
+\tkzDefPoint(0,-0.98){Q}
+\tkzDefPoint(1.61,0){P}
+\tkzDefPoint(0,0.98){N}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(M,Q,P,N)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](Q){$Q$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](N){$N$}
+\tkzLabelPoint[below right](O){$O$}
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Góc bẹt là góc $MOP$, không phải góc $MON$.}
+\saithuong{60}{Hai đường chéo của hình thoi vuông góc với nhau.}
+\loigiai{Hai đường chéo vuông góc nên góc $MON$ bằng $90^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thoi $ABCD$ có cạnh ${{a}}$ cm. Xếp mỗi phát biểu vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\nhom{Đúng}{$CD={{a}}$ cm \sai{Bốn cạnh của hình thoi bằng nhau.}}{$AC$ vuông góc với $BD$ \sai{Hai đường chéo của hình thoi vuông góc.}}
+\nhom{Sai}{$AB$ vuông góc với $BC$ \sai{Hình thoi này không có góc vuông.}}{$AC=BD$ \sai{Trong hình, $AC$ dài hơn $BD$.}}
+\loigiai{Hình thoi có bốn cạnh bằng nhau, hai đường chéo vuông góc.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thoi $ABCD$ có $AB={{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\dong{$BC={{a}}$ cm.}
+\dong{$AB$ song song với $CD$.}
+\dongsai{Bốn góc đều bằng $90^\circ$.}{Hình thoi này có hai góc nhọn và hai góc tù.}
+\loigiai{Chỉ hai góc đối của hình thoi bằng nhau.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(115, 117, 118, 120)
+Hình thoi $ABCD$ có góc ở đỉnh $B$ bằng ${{g}}^\circ$. Góc ở đỉnh $D$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{$B$ và $D$ là hai đỉnh đối diện, hai góc đối bằng nhau.}
+\loigiai{Hai góc đối của hình thoi bằng nhau, góc $D$ bằng ${{g}}^\circ$.}
+\end{exfb}
+
+\mannho{Hình chữ nhật hay hình thoi}
+
+\begin{expl}
+\muc{2}
+Đặc điểm nào luôn có ở mỗi hình? Xếp vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(1.55,0){b1}
+\tkzDefPoint(2.7,-0.7){b2}
+\tkzDefPoint(3.85,0){b3}
+\tkzDefPoint(2.7,0.7){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\end{tikzpicture}
+\nhom{Hình chữ nhật}{Bốn góc vuông \sai{Hình thoi có thể không có góc vuông.}}{Hai đường chéo bằng nhau \sai{Hai đường chéo của hình thoi có thể khác nhau.}}
+\nhom{Hình thoi}{Bốn cạnh bằng nhau \sai{Hình chữ nhật có thể có hai cạnh kề khác nhau.}}{Hai đường chéo vuông góc \sai{Hai đường chéo của hình chữ nhật có thể không vuông góc.}}
+\loigiai{Hình chữ nhật nói về góc vuông, hình thoi nói về cạnh bằng nhau.}
+\end{expl}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hình thoi có bốn cạnh bằng nhau.}
+\cokhi{Hình chữ nhật có bốn cạnh bằng nhau. \sai{Chỉ đúng khi hình chữ nhật là hình vuông.}}
+\khong{Hình chữ nhật có một góc nhọn.}
+\loigiai{Hình vuông vừa là hình chữ nhật vừa có bốn cạnh bằng nhau.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình bốn cạnh có bốn cạnh cùng dài ${{a}}$ cm nhưng không có góc vuông. Đó là hình gì?
+\choice{\True Hình thoi}{Hình chữ nhật \sai{Hình chữ nhật có bốn góc vuông.}}{Hình vuông \sai{Hình vuông có bốn góc vuông.}}
+\loigiai{Bốn cạnh bằng nhau nên là hình thoi.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hình với tên của nó.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,0){a1}
+\tkzDefPoint(0,-0.7){a2}
+\tkzDefPoint(1.15,0){a3}
+\tkzDefPoint(0,0.7){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.6,-0.6){b1}
+\tkzDefPoint(3.8,-0.6){b2}
+\tkzDefPoint(3.8,0.6){b3}
+\tkzDefPoint(1.6,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.6,-0.8){c1}
+\tkzDefPoint(6.2,-0.8){c2}
+\tkzDefPoint(6.2,0.8){c3}
+\tkzDefPoint(4.6,0.8){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{Hình thoi}
+\pair{Hình $2$}{Hình chữ nhật}
+\pair{Hình $3$}{Hình vuông}
+\loigiai{Dựa vào cạnh và góc của mỗi hình.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(4, 6)
+%@ b = ngaunhien(1, 3)
+Hình chữ nhật có hai cạnh kề ${{a}}$ cm và ${{b}}$ cm. Hình thoi có một cạnh ${{a}}$ cm. Tính tổng bốn cạnh của mỗi hình theo xentimét.
+\oso{Hình chữ nhật}{{{2*a+2*b}}}
+\oso{Hình thoi}{{{4*a}}}
+\loigiai{Hình chữ nhật có hai cạnh ${{a}}$ cm và hai cạnh ${{b}}$ cm. Hình thoi có bốn cạnh ${{a}}$ cm.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Hai đường chéo của một hình thoi dài ${{a}}$ cm và ${{a+4}}$ cm. Hình thoi đó có phải hình vuông không?
+\choice{\True Không, vì hai đường chéo khác nhau}{Có, vì bốn cạnh bằng nhau \sai{Hình vuông còn có hai đường chéo bằng nhau.}}
+\loigiai{Hình vuông có hai đường chéo bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hình thoi có thêm một góc vuông thì trở thành \dien{hình vuông}.
+\thenhieu{hình thang cân}{tam giác đều}
+\loigiai{Khi đó hình có bốn cạnh bằng nhau và bốn góc vuông.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Mô tả hình bình hành, hình thang cân}
+\muctieu{Nêu các cạnh, góc, đường chéo của hình bình hành và hình thang cân.}
+\yccd{6.H2 · Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\kinang{k6-b19:2}
+
+\mannho{Cạnh và góc của hình bình hành}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm. Cạnh $BC$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{a}}}{$BC$ đối diện với $AD$, không đối diện với $AB$.}
+\loigiai{$BC$ và $AD$ là hai cạnh đối nên $BC=AD={{b}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hình nào là hình bình hành?
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.7,-0.7){b1}
+\tkzDefPoint(3.6,-0.8){b2}
+\tkzDefPoint(3.3,0.5){b3}
+\tkzDefPoint(2.2,0.9){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.2,-0.6){c1}
+\tkzDefPoint(6.05,-0.6){c2}
+\tkzDefPoint(6.6,0.6){c3}
+\tkzDefPoint(4.75,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $3$}{Hình $1$ \sai{Hình này chỉ có một cặp cạnh song song.}}{Hình $2$ \sai{Hình này không có cặp cạnh nào song song.}}
+\loigiai{Hình bình hành có hai cặp cạnh đối song song.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hai cạnh đối của hình bình hành \dien{song song} và \dien{bằng nhau}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\thenhieu{vuông góc}{cắt nhau}
+\loigiai{Đây là đặc điểm về cạnh của hình bình hành.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(114, 115, 116)
+Hình bình hành $ABCD$ có góc ở đỉnh $A$ bằng ${{g}}^\circ$. Góc ở đỉnh $C$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{$A$ và $C$ là hai đỉnh đối diện, hai góc đối bằng nhau.}
+\loigiai{Hai góc đối của hình bình hành bằng nhau, góc $C$ bằng ${{g}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Hình bình hành $MNPQ$. Nối các cạnh, các góc bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){Q}
+\tkzDefPoint(0.91,-0.84){P}
+\tkzDefPoint(1.68,0.84){N}
+\tkzDefPoint(-0.91,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\pair{Cạnh $MN$}{Cạnh $PQ$}
+\pair{Cạnh $MQ$}{Cạnh $NP$}
+\pair{Góc $M$}{Góc $P$}
+\loigiai{Các cạnh đối bằng nhau, các góc đối bằng nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{$CD={{a}}$ cm.}
+\dong{$AB$ song song với $CD$.}
+\dongsai{Góc $A$ bằng góc $B$.}{$A$ và $B$ không phải hai đỉnh đối diện.}
+\loigiai{Góc $A$ bằng góc $C$, góc $B$ bằng góc $D$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(7, 10)
+%@ b = ngaunhien(4, 6)
+Hình bình hành $EFGH$ có $EF={{a}}$ cm, $FG={{b}}$ cm. Điền độ dài theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){H}
+\tkzDefPoint(0.91,-0.84){G}
+\tkzDefPoint(1.68,0.84){F}
+\tkzDefPoint(-0.91,0.84){E}
+\tkzDrawPolygon(H,G,F,E)
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](G){$G$}
+\tkzLabelPoint[above right](F){$F$}
+\tkzLabelPoint[above left](E){$E$}
+\end{tikzpicture}
+\oso{$GH=$}{{{a}}}
+\oso{$EH=$}{{{b}}}
+\loigiai{Các cạnh đối bằng nhau nên $GH=EF$ và $EH=FG$.}
+\end{exfbs}
+
+\mannho{Đường chéo của hình bình hành}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$ và $AC={{2*a}}$ cm. Độ dài $OA$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$OA$ chỉ là một nửa của $AC$.}
+\saithuong{{{4*a}}}{$OA$ ngắn hơn $AC$.}
+\loigiai{$O$ là trung điểm của $AC$ nên $OA={{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hai đường chéo của hình bình hành cắt nhau tại \dien{trung điểm} của mỗi đường.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\thenhieu{đỉnh}{một đầu}
+\loigiai{Điểm $O$ chia mỗi đường chéo thành hai phần bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 8)
+Hình bình hành $MNPQ$ có hai đường chéo cắt nhau tại $O$ và $ON={{a}}$ cm. Đường chéo $NQ$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){Q}
+\tkzDefPoint(0.91,-0.84){P}
+\tkzDefPoint(1.68,0.84){N}
+\tkzDefPoint(-0.91,0.84){M}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$NQ$ gồm hai đoạn $ON$ và $OQ$.}
+\loigiai{$NQ=2\cdot ON=2\cdot {{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Nối các đoạn thẳng bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\pair{$OA$}{$OC$}
+\pair{$OB$}{$OD$}
+\pair{$AB$}{$CD$}
+\loigiai{$O$ là trung điểm của $AC$ và $BD$. Hai cạnh đối bằng nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Hình bình hành $ABCD$ trong hình có hai đường chéo cắt nhau tại $O$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\dong{$OA=OC$.}
+\dong{$OB=OD$.}
+\dongsai{$AC=BD$.}{Trong hình, một đường chéo dài hơn đường chéo kia.}
+\loigiai{Hai đường chéo cắt nhau tại trung điểm mỗi đường nhưng có thể dài khác nhau.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(3, 4)
+%@ b = a + ngaunhien(1, 3)
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $AC={{2*a}}$ cm, $BD={{2*b}}$ cm. Điền độ dài theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\oso{$OC=$}{{{a}}}
+\oso{$OD=$}{{{b}}}
+\loigiai{$OC$ bằng nửa $AC$, $OD$ bằng nửa $BD$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Hình nào có hai đường chéo cắt nhau tại trung điểm của mỗi đường?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-0.6){a1}
+\tkzDefPoint(0.65,-0.6){a2}
+\tkzDefPoint(1.2,0.6){a3}
+\tkzDefPoint(-0.65,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.55,-0.6){b1}
+\tkzDefPoint(3.85,-0.6){b2}
+\tkzDefPoint(3.3,0.6){b3}
+\tkzDefPoint(2.1,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDrawSegments(a1,a3 a2,a4 b1,b3 b2,b4)
+\end{tikzpicture}
+\choice{\True Hình $1$}{Hình $2$ \sai{Giao điểm trong hình này gần đáy nhỏ hơn.}}
+\loigiai{Hình $1$ là hình bình hành.}
+\end{ex}
+
+\mannho{Đáy và cạnh bên của hình thang cân}
+
+\begin{exmatch}
+\muc{2}
+Hình thang cân $ABCD$ có $AB$ song song với $CD$. Nối mỗi đoạn thẳng với tên gọi.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\pair{$AB$, $CD$}{Hai đáy}
+\pair{$AD$, $BC$}{Hai cạnh bên}
+\pair{$AC$, $BD$}{Hai đường chéo}
+\loigiai{Hai đáy là hai cạnh song song.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$ và $AD={{a}}$ cm. Cạnh $BC$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai cạnh bên bằng nhau, không gấp đôi.}
+\loigiai{Hai cạnh bên bằng nhau nên $BC=AD={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hình nào là hình thang cân?
+\begin{tikzpicture}
+\tkzDefPoint(-1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(0.3,0.6){a3}
+\tkzDefPoint(-1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.55,-0.6){b1}
+\tkzDefPoint(3.85,-0.6){b2}
+\tkzDefPoint(3.3,0.6){b3}
+\tkzDefPoint(2.1,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.4,-0.7){c1}
+\tkzDefPoint(6.3,-0.8){c2}
+\tkzDefPoint(6,0.5){c3}
+\tkzDefPoint(4.9,0.9){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Hai cạnh bên của hình này dài khác nhau.}}{Hình $3$ \sai{Hình này không có hai cạnh song song.}}
+\loigiai{Hình thang cân có hai đáy song song và hai cạnh bên bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hình thang cân có hai đáy \dien{song song} và hai cạnh bên \dien{bằng nhau}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\thenhieu{vuông góc}
+\loigiai{Đây là đặc điểm về cạnh của hình thang cân.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+Hình thang cân $MNPQ$ có đáy nhỏ $MN={{a}}$ cm, đáy lớn $PQ={{a+4}}$ cm, $MQ={{a+1}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){Q}
+\tkzDefPoint(1.61,-0.84){P}
+\tkzDefPoint(0.84,0.84){N}
+\tkzDefPoint(-0.84,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\dong{$MN$ song song với $PQ$.}
+\dongsai{$NP={{a}}$ cm.}{$NP$ là cạnh bên, không phải đáy.}
+\dong{$PQ$ dài hơn $MN$.}
+\loigiai{$NP=MQ={{a+1}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+%@ b = a + chon(4, 6)
+Hình thang cân có hai đáy ${{a}}$ cm và ${{b}}$ cm, một cạnh bên $5$ cm. Tổng bốn cạnh là bao nhiêu xentimét?
+\shortans{{{a+b+10}}}
+\saithuong{{{a+b+5}}}{Hình thang cân có hai cạnh bên.}
+\loigiai{Tổng bốn cạnh là ${{a}}+{{b}}+5+5={{a+b+10}}$ cm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Hình thang cân $ABCD$ có hai đáy $AB$ và $CD$. Xếp mỗi phát biểu vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\nhom{Đúng}{$AD=BC$ \sai{Hai cạnh bên bằng nhau.}}{$AB$ song song với $CD$ \sai{Hai đáy song song.}}
+\nhom{Sai}{$AD$ song song với $BC$ \sai{Hai cạnh bên kéo dài sẽ cắt nhau.}}{$AB=CD$ \sai{Trong hình, đáy $CD$ dài hơn đáy $AB$.}}
+\loigiai{Hai đáy song song nhưng dài khác nhau, hai cạnh bên bằng nhau nhưng không song song.}
+\end{expl}
+
+\mannho{Góc, đường chéo của hình thang cân}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$ và $AC={{a}}$ cm. Đường chéo $BD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai đường chéo bằng nhau, không gấp đôi.}
+\loigiai{Hai đường chéo của hình thang cân bằng nhau nên $BD=AC={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ g = ngaunhien(63, 67)
+Hình thang cân $ABCD$ có đáy $CD$ và góc $D$ bằng ${{g}}^\circ$. Góc $C$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{Góc $C$ và góc $D$ cùng kề đáy $CD$ nên bằng nhau.}
+\loigiai{Hai góc kề đáy $CD$ bằng nhau, góc $C$ bằng ${{g}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Hình thang cân $MNPQ$ có hai đáy $MN$ và $PQ$. Nối các góc bằng nhau, các đường chéo bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){Q}
+\tkzDefPoint(1.61,-0.84){P}
+\tkzDefPoint(0.84,0.84){N}
+\tkzDefPoint(-0.84,0.84){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\pair{Góc $M$}{Góc $N$}
+\pair{Góc $P$}{Góc $Q$}
+\pair{Đường chéo $MP$}{Đường chéo $NQ$}
+\loigiai{Hai góc kề một đáy bằng nhau, hai đường chéo bằng nhau.}
+\end{exmatch}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$, $AD={{a}}$ cm. Mỗi ý sau đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\choiceTF{\True Góc $A$ bằng góc $B$.}{$AC={{a}}$ cm. \sai{Đề cho $AD$ là cạnh bên, trong hình đường chéo $AC$ dài hơn $AD$.}}
+\loigiai{Góc $A$ và góc $B$ cùng kề đáy $AB$. Đường chéo $AC$ dài hơn cạnh bên $AD$.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+Hình thang cân $EFGH$ có hai đáy $EF$, $GH$. Góc bằng góc $E$ là góc \dien{$F$}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){H}
+\tkzDefPoint(1.61,-0.84){G}
+\tkzDefPoint(0.84,0.84){F}
+\tkzDefPoint(-0.84,0.84){E}
+\tkzDrawPolygon(H,G,F,E)
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](G){$G$}
+\tkzLabelPoint[above right](F){$F$}
+\tkzLabelPoint[above left](E){$E$}
+\end{tikzpicture}
+\thenhieu{$G$}{$H$}
+\loigiai{Góc $E$ và góc $F$ cùng kề đáy $EF$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Hình thang cân $ABCD$ có hai đáy $AB$ và $CD$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{$AD=BC$.}
+\dong{$AC=BD$.}
+\dongsai{Góc $A$ bằng góc $D$.}{Góc $A$ và góc $D$ không cùng kề một đáy.}
+\loigiai{Góc $A$ bằng góc $B$, góc $C$ bằng góc $D$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai hình nào luôn có hai đường chéo bằng nhau?
+\choice{\True Hình chữ nhật và hình thang cân}{Hình thoi và hình bình hành \sai{Hai đường chéo của hình thoi có thể dài khác nhau.}}
+\loigiai{Hình chữ nhật và hình thang cân đều có hai đường chéo bằng nhau.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Vẽ hình chữ nhật, hình thoi, hình bình hành}
+\muctieu{Chọn đúng số đo và xếp đúng thứ tự các bước vẽ hình chữ nhật, hình thoi, hình bình hành.}
+\yccd{6.H2 · Vẽ được hình chữ nhật, hình thoi, hình bình hành bằng các dụng cụ học tập.}
+\kinang{k6-b19:3}
+
+\mannho{Đo bao nhiêu khi vẽ}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Vẽ hình thoi $ABCD$ cạnh ${{a}}$ cm. Đã vẽ $AB$, cần lấy điểm $C$ sao cho $BC$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$BC$ là một cạnh của hình thoi.}
+\loigiai{Bốn cạnh của hình thoi bằng nhau nên $BC={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(2, 4)
+Vẽ hình chữ nhật $ABCD$ có $AB={{a}}$ cm và $AD={{b}}$ cm. Điền độ dài hai cạnh còn lại theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){A}
+\tkzDefPoint(1.54,-0.84){B}
+\tkzDefPoint(1.54,0.84){C}
+\tkzDefPoint(-1.54,0.84){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\oso{$BC=$}{{{b}}}
+\oso{$CD=$}{{{a}}}
+\loigiai{Các cạnh đối bằng nhau nên $BC=AD$ và $CD=AB$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+Vẽ hình chữ nhật $ABCD$ có cạnh $AB$. Đường thẳng vẽ qua $A$ phải \dien{vuông góc} với $AB$.
+\thenhieu{song song}
+\loigiai{Góc ở đỉnh $A$ của hình chữ nhật là góc vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Vẽ hình bình hành $ABCD$, đã có $AB$ và $BC$. Qua $A$ vẽ đường thẳng nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(3.4,1.6){C}
+\tkzDrawSegments(A,B B,C)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\choice{\True Song song với $BC$}{Vuông góc với $BC$ \sai{Hai cạnh đối $AD$ và $BC$ phải song song.}}{Song song với $AB$ \sai{Đường thẳng qua $A$ không thể song song với $AB$.}}
+\loigiai{Cạnh $AD$ song song với cạnh $BC$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(2, 4)
+Vẽ hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Vẽ đúng thì $CD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){A}
+\tkzDefPoint(0.91,-0.84){B}
+\tkzDefPoint(1.68,0.84){C}
+\tkzDefPoint(-0.91,0.84){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{b}}}{$CD$ đối diện với $AB$.}
+\loigiai{$CD=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với việc cần làm khi vẽ.
+\pair{Hình chữ nhật}{Vẽ các góc vuông}
+\pair{Hình thoi}{Lấy bốn cạnh bằng nhau}
+\pair{Hình bình hành}{Vẽ các cạnh đối song song}
+\loigiai{Mỗi việc dựa vào đặc điểm chính của hình.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Vẽ hình chữ nhật cần dụng cụ nào?
+\choice{\True Thước thẳng và ê ke}{Chỉ compa \sai{Compa không giúp kẻ đoạn thẳng.}}
+\loigiai{Thước để đo cạnh, ê ke để vẽ góc vuông.}
+\end{ex}
+
+\mannho{Xếp các bước vẽ hình}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(2, 4)
+Xếp các bước vẽ hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){A}
+\tkzDefPoint(1.54,-0.84){B}
+\tkzDefPoint(1.54,0.84){C}
+\tkzDefPoint(-1.54,0.84){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $AB={{a}}$ cm.}
+\buoc{Vẽ $AD$, $BC$ vuông góc với $AB$ và cùng dài ${{b}}$ cm.}
+\buoc{Nối $C$ với $D$.}
+\loigiai{Vẽ $AB$, rồi hai cạnh vuông góc với $AB$, cuối cùng nối $CD$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+Vẽ hình thoi $ABCD$ cạnh ${{a}}$ cm. Xếp các bước.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\buoc{Vẽ $AB$ và $BC$ cùng dài ${{a}}$ cm.}
+\buoc{Qua $A$ vẽ đường thẳng song song với $BC$, qua $C$ vẽ đường thẳng song song với $AB$.}
+\buoc{Hai đường thẳng cắt nhau tại $D$.}
+\loigiai{Có hai cạnh trước, rồi vẽ hai đường thẳng song song để tìm $D$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+Vẽ hình bình hành $ABCD$, đã có $AB$, $BC$. Đường thẳng qua $C$ song song với \dien{$AB$}, đường thẳng qua $A$ song song với \dien{$BC$}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){A}
+\tkzDefPoint(0.91,-0.84){B}
+\tkzDefPoint(1.68,0.84){C}
+\tkzDefPoint(-0.91,0.84){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AC$}
+\loigiai{Các cạnh đối của hình bình hành song song.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(2, 4)
+Xếp các bước vẽ hình bình hành $MNPQ$ có $MN={{a}}$ cm, $NP={{b}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){M}
+\tkzDefPoint(0.91,-0.84){N}
+\tkzDefPoint(1.68,0.84){P}
+\tkzDefPoint(-0.91,0.84){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\buoc{Vẽ $MN={{a}}$ cm và $NP={{b}}$ cm.}
+\buoc{Qua $M$ vẽ đường thẳng song song với $NP$, qua $P$ vẽ đường thẳng song song với $MN$.}
+\buoc{Hai đường thẳng cắt nhau tại $Q$.}
+\loigiai{Có hai cạnh kề trước, rồi vẽ hai đường thẳng song song để tìm $Q$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Vẽ hình chữ nhật $ABCD$, đã có $AB$, $AD$ và $BC$. Việc còn lại là gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawSegments(A,B A,D B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Nối $C$ với $D$}{Nối $A$ với $C$ \sai{$AC$ là đường chéo.}}{Vẽ thêm một góc vuông tại $A$ \sai{Góc ở đỉnh $A$ đã có rồi.}}
+\loigiai{Còn thiếu cạnh $CD$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Vẽ hình bình hành $ABCD$ từ $AB$ và $BC$. Nối mỗi đường cần vẽ với cách vẽ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(3.4,1.6){C}
+\tkzDefPoint(0.8,1.6){D}
+\tkzDrawSegments(A,B B,C)
+\tkzDrawSegments[dashed](A,D C,D)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\pair{Đường thẳng qua $A$}{Song song với $BC$}
+\pair{Đường thẳng qua $C$}{Song song với $AB$}
+\loigiai{Hai đường thẳng này cắt nhau tại $D$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Vẽ hình thoi $ABCD$ như hình, hai đường nét đứt cắt nhau tại điểm nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,1.1){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(1.6,-1.1){d}
+\tkzDefPoint(1.92,-1.32){x}
+\tkzDefPoint(1.28,-1.32){y}
+\tkzDrawSegments(A,B B,C)
+\tkzDrawSegments[dashed](A,x C,y)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True Đỉnh $D$}{Đỉnh $B$ \sai{Đỉnh $B$ đã có từ bước đầu.}}{Trung điểm của $AC$ \sai{Hai đường nét đứt là hai cạnh, không phải đường chéo.}}
+\loigiai{Hai đường nét đứt chứa cạnh $AD$ và $CD$ nên cắt nhau tại $D$.}
+\end{ex}
+
+\mannho{Tìm bước vẽ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(2, 4)
+Vẽ hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm.}
+\dong{Vẽ $AD$ vuông góc với $AB$, $AD={{b}}$ cm.}
+\dongsai{Vẽ $BC$ vuông góc với $AB$, $BC={{a}}$ cm.}{$BC$ là cạnh đối của $AD$.}
+\dong{Nối $C$ với $D$.}
+\loigiai{Cần lấy $BC=AD={{b}}$ cm.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Vẽ hình bình hành $ABCD$ từ hai cạnh $AB$, $BC$. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm, $BC=3$ cm.}
+\dong{Qua $C$ vẽ đường thẳng song song với $AB$.}
+\dongsai{Qua $A$ vẽ đường thẳng vuông góc với $BC$.}{$AD$ và $BC$ là hai cạnh đối.}
+\dong{Hai đường thẳng cắt nhau tại $D$.}
+\loigiai{Qua $A$ phải vẽ đường thẳng song song với $BC$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Bạn An vẽ hình thoi có hai cạnh kề ${{a}}$ cm và ${{a+1}}$ cm. Bạn vẽ đúng hay sai?
+\choice{\True Sai, bốn cạnh phải bằng nhau}{Đúng, chỉ cần các cạnh đối bằng nhau \sai{Đó là đặc điểm chung của hình bình hành.}}
+\loigiai{Hai cạnh kề của hình thoi phải bằng nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Bạn Minh vẽ hình bốn cạnh $ABCD$. Xếp mỗi kết quả đo vào đúng nhóm.
+\nhom{Có thể là hình chữ nhật}{$AB=CD={{a}}$ cm \sai{Hai cạnh đối bằng nhau.}}{Góc $A$ bằng $90^\circ$ \sai{Góc của hình chữ nhật là góc vuông.}}
+\nhom{Không thể là hình chữ nhật}{Góc $B$ bằng $85^\circ$ \sai{Bốn góc phải bằng $90^\circ$.}}{$AD={{a}}$ cm, $BC={{a-1}}$ cm \sai{Hai cạnh đối phải bằng nhau.}}
+\loigiai{Hình chữ nhật có các cạnh đối bằng nhau và bốn góc $90^\circ$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Bạn Vy vẽ hình thoi cạnh ${{a}}$ cm. Vẽ đúng thì tổng bốn cạnh dài bao nhiêu xentimét?
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Hình thoi có bốn cạnh.}
+\loigiai{Tổng bốn cạnh là $4\cdot {{a}}={{4*a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Vẽ hình thoi $ABCD$ cạnh ${{a}}$ cm. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm.}
+\dongsai{Vẽ $BC={{a+2}}$ cm.}{Bốn cạnh của hình thoi bằng nhau.}
+\dong{Qua $C$ vẽ đường thẳng song song với $AB$.}
+\dong{Qua $A$ vẽ đường thẳng song song với $BC$.}
+\loigiai{Cần lấy $BC={{a}}$ cm.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Muốn vẽ hình chữ nhật, bạn Hà được hình như bên. Bạn đã vẽ sai góc ở đỉnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(2.3,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.2](B,A,D)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Đỉnh $B$ và đỉnh $C$}{Đỉnh $A$ và đỉnh $D$ \sai{Hai góc này đang là góc vuông.}}
+\loigiai{Hai góc ở đỉnh $B$ và $C$ không vuông.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b19:1}
+Nối mỗi đồ vật với hình phù hợp.
+\pair{Mặt bảng lớp học}{Hình chữ nhật}
+\pair{Cánh diều bốn cạnh bằng nhau}{Hình thoi}
+\pair{Mặt bàn có hai đáy song song, hai cạnh bên bằng nhau}{Hình thang cân}
+\loigiai{Dựa vào cạnh và góc của mỗi đồ vật.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b19:2}
+%@ a = ngaunhien(3, 9)
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $OB={{a}}$ cm. Tính $BD$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$BD$ gồm hai đoạn $OB$ và $OD$.}
+\loigiai{$BD=2\cdot {{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+\kn{k6-b19:1}
+Xếp mỗi hình vào nhóm theo hai đường chéo.
+\nhom{Hai đường chéo luôn bằng nhau}{Hình chữ nhật \sai{Hình chữ nhật có hai đường chéo bằng nhau.}}{Hình thang cân \sai{Hình thang cân có hai đường chéo bằng nhau.}}
+\nhom{Hai đường chéo luôn vuông góc}{Hình thoi \sai{Hình thoi có hai đường chéo vuông góc.}}
+\loigiai{Hình vuông có cả hai tính chất trên.}
+\end{expl}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b19:3}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Xếp các bước vẽ hình chữ nhật $EFGH$ có $EF={{a}}$ cm, $FG={{b}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){E}
+\tkzDefPoint(1.54,-0.84){F}
+\tkzDefPoint(1.54,0.84){G}
+\tkzDefPoint(-1.54,0.84){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $EF={{a}}$ cm.}
+\buoc{Vẽ $EH$, $FG$ vuông góc với $EF$ và cùng dài ${{b}}$ cm.}
+\buoc{Nối $G$ với $H$.}
+\loigiai{Vẽ $EF$, rồi hai cạnh vuông góc với $EF$, cuối cùng nối $GH$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b19:2}
+%@ a = chon(20, 24, 25, 30, 35)
+Chiếc thang có khung là hình thang cân. Một cạnh bên dài ${{a}}$ dm. Hai cạnh bên dài tổng cộng bao nhiêu đềximét?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Khung thang có hai cạnh bên.}
+\loigiai{Hai cạnh bên bằng nhau nên tổng là $2\cdot {{a}}={{2*a}}$ dm.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+\kn{k6-b19:1}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hình chữ nhật có hai đường chéo bằng nhau.}
+\cokhi{Hình thoi có một góc vuông. \sai{Chỉ đúng khi hình thoi là hình vuông.}}
+\khong{Hình thang cân có hai cạnh bên dài khác nhau. \sai{Hai cạnh bên của hình thang cân luôn bằng nhau.}}
+\loigiai{Hình vuông là hình thoi có góc vuông.}
+\end{exld}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b19:2}
+%@ a = ngaunhien(5, 9)
+Hình bình hành $ABCD$ có $AB={{a}}$ cm. Cạnh $AD$ ngắn hơn $AB$ là $2$ cm. Tổng bốn cạnh dài bao nhiêu xentimét?
+\shortans{{{4*a-4}}}
+\saithuong{{{2*a-2}}}{Đó mới là tổng của hai cạnh $AB$ và $AD$.}
+\saithuong{{{4*a}}}{Hai cạnh kề nhau dài khác nhau.}
+\loigiai{$AD={{a-2}}$ cm. Tổng bốn cạnh là $2\cdot ({{a}}+{{a-2}})={{4*a-4}}$ cm.}
+\end{exfb}
+
+\end{tram}
