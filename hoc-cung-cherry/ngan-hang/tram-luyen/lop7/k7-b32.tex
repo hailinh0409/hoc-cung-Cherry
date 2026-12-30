@@ -1,0 +1,1013 @@
+% =====================================================================
+% Toán 7 · Chương IX. Quan hệ giữa các yếu tố trong một tam giác
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b32 · phan: hinh-hoc
+% =====================================================================
+\chude{Quan hệ giữa đường vuông góc và đường xiên}
+
+\begin{tram}{So sánh đường vuông góc và đường xiên}
+\muctieu{Chỉ ra đường vuông góc, chân đường vuông góc, đường xiên và so sánh độ dài của chúng.}
+\yccd{7.T7 · Nhận biết được khái niệm đường vuông góc và đường xiên, khoảng cách từ một điểm đến một đường thẳng; giải thích được quan hệ giữa đường vuông góc và đường xiên.}
+\kinang{k7-b32:1}
+
+\mannho{Gọi tên}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đối tượng trong hình với tên gọi, xét các đoạn thẳng kẻ từ $A$ đến $d$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,1.8){A}
+\tkzDefPoint(0.8,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M)
+\tkzMarkRightAngle[size=.2](A,H,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\pair{$AH$}{Đường vuông góc}
+\pair{$AM$}{Đường xiên}
+\pair{Điểm $H$}{Chân đường vuông góc}
+\loigiai{$AH$ vuông góc với $d$ tại $H$. Điểm $M$ khác $H$ nên $AM$ là đường xiên.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đoạn thẳng nào là đường vuông góc kẻ từ $B$ đến $a$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.3,1.8){B}
+\tkzDefPoint(2.3,0){K}
+\tkzDefPoint(0.4,0){P}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y B,K B,P)
+\tkzMarkRightAngle[size=.2](B,K,P)
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[below](P){$P$}
+\node[above] at (3.5,0) {$a$};
+\end{tikzpicture}
+\choice{\True $BK$}{$BP$ \sai{Đoạn này không vuông góc với $a$.}}
+\loigiai{$BK$ vuông góc với $a$ tại $K$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi đoạn thẳng kẻ từ $M$ đến $d$ vào đúng nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.4,1.8){M}
+\tkzDefPoint(1.4,0){I}
+\tkzDefPoint(0.1,0){C}
+\tkzDefPoint(3,0){D}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y M,I M,C M,D)
+\tkzMarkRightAngle[size=.2](M,I,D)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\nhom{Đường vuông góc}{$MI$}
+\nhom{Đường xiên}{$MC$}{$MD$}
+\loigiai{Chỉ $MI$ vuông góc với $d$. $MC$ và $MD$ là hai đường xiên.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Trong hình, chân đường vuông góc kẻ từ $E$ đến $b$ là điểm \dien{$Q$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2,1.8){E}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(0.2,0){P}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y E,Q E,P E,R)
+\tkzMarkRightAngle[size=.2](E,Q,R)
+\tkzLabelPoint[above](E){$E$}
+\tkzLabelPoint[below](Q){$Q$}
+\tkzLabelPoint[below](P){$P$}
+\tkzLabelPoint[below](R){$R$}
+\node[above] at (3.5,0) {$b$};
+\end{tikzpicture}
+\thenhieu{$P$}{$R$}
+\loigiai{$EQ$ vuông góc với $b$ tại $Q$ nên $Q$ là chân đường vuông góc.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Quan sát hình. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,1.8){N}
+\tkzDefPoint(1,0){H}
+\tkzDefPoint(3,0){T}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y N,H N,T)
+\tkzMarkRightAngle[size=.2](N,H,T)
+\tkzLabelPoint[above](N){$N$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](T){$T$}
+\node[above] at (3.5,0) {$c$};
+\end{tikzpicture}
+\dong{$NH$ là đường vuông góc kẻ từ $N$ đến $c$.}
+\dongsai{$NH$ là một đường xiên.}{$NH$ vuông góc với $c$.}
+\dong{$NT$ là một đường xiên.}
+\loigiai{Đường xiên kẻ từ $N$ là đoạn thẳng nối $N$ với một điểm của $c$ khác $H$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Từ điểm $A$ nằm ngoài đường thẳng $d$, kẻ được bao nhiêu đường xiên đến $d$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.6,1.8){A}
+\tkzDefPoint(1.6,0){H}
+\tkzDefPoint(3,0){M}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M)
+\tkzMarkRightAngle[size=.2](A,H,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True Vô số}{$1$ \sai{Đó là số đường vuông góc.}}{$2$ \sai{Mỗi điểm trên $d$ khác chân đường vuông góc đều cho một đường xiên.}}
+\loigiai{Mỗi điểm $M$ trên $d$ khác chân đường vuông góc cho một đường xiên $AM$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $ABC$ vuông tại $B$. Kẻ từ $A$ đến đường thẳng $BC$ thì \dien{$AB$} là đường vuông góc, \dien{$AC$} là đường xiên.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.5,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{$BC$}
+\loigiai{$AB$ vuông góc với $BC$ tại $B$, còn $AC$ không vuông góc với $BC$.}
+\end{exdien}
+
+\mannho{Đoạn ngắn nhất}
+
+\begin{ex}
+\muc{1}
+Trong các đoạn thẳng $AM$, $AH$, $AN$, đoạn nào ngắn nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.7,1.8){A}
+\tkzDefPoint(1.7,0){H}
+\tkzDefPoint(0.6,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M A,N)
+\tkzMarkRightAngle[size=.2](A,H,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True $AH$}{$AM$ \sai{$AM$ là đường xiên.}}{$AN$ \sai{$AN$ là đường xiên.}}
+\loigiai{Đường vuông góc $AH$ ngắn hơn mọi đường xiên kẻ từ $A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Biết $BK$ vuông góc với $a$ tại $K$ và $BK={{a}}$ cm. Điền dấu, $BP$ \dien{$>$} ${{a}}$ cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.2,1.8){B}
+\tkzDefPoint(2.2,0){K}
+\tkzDefPoint(0.3,0){P}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y B,K B,P)
+\tkzMarkRightAngle[size=.2](B,K,P)
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[below](P){$P$}
+\node[above] at (3.5,0) {$a$};
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Đường xiên $BP$ dài hơn đường vuông góc $BK$ nên $BP>{{a}}$ cm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+Đường vuông góc kẻ từ $A$ đến $d$ dài ${{a}}$ cm. Độ dài nào có thể là độ dài một đường xiên kẻ từ $A$ đến $d$?
+\choice{\True ${{a+1}}$ cm}{${{a}}$ cm \sai{Đường xiên phải dài hơn đường vuông góc.}}{${{a-1}}$ cm \sai{Đường xiên không thể ngắn hơn đường vuông góc.}}
+\loigiai{Đường xiên dài hơn ${{a}}$ cm nên chọn ${{a+1}}$ cm.}
+\end{ex}
+
+\begin{extf}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Đường xiên $MC$ kẻ từ $M$ đến $d$ dài ${{a}}$ cm. Gọi $MI$ là đường vuông góc kẻ từ $M$ đến $d$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.7,1.8){M}
+\tkzDefPoint(0.7,0){I}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y M,I M,C)
+\tkzMarkRightAngle[size=.2](M,I,C)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[below](C){$C$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choiceTF{\True $MI$ có thể dài ${{a-2}}$ cm.}{$MI$ có thể dài ${{a+1}}$ cm. \sai{Đường vuông góc ngắn hơn đường xiên.}}
+\loigiai{Đường vuông góc $MI$ ngắn hơn ${{a}}$ cm.}
+\end{extf}
+
+\begin{exdien}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Trong các đoạn thẳng kẻ từ $C$ đến đường thẳng $AB$, đoạn ngắn nhất là \dien{$CA$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(0,2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\thenhieu{$CB$}
+\loigiai{$CA$ vuông góc với $AB$ tại $A$ nên $CA$ là đường vuông góc.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Biết $EQ$ vuông góc với $b$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.5,1.8){E}
+\tkzDefPoint(1.5,0){Q}
+\tkzDefPoint(0.8,0){P}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y E,Q E,P E,R)
+\tkzMarkRightAngle[size=.2](E,Q,R)
+\tkzLabelPoint[above](E){$E$}
+\tkzLabelPoint[below](Q){$Q$}
+\tkzLabelPoint[below](P){$P$}
+\tkzLabelPoint[below](R){$R$}
+\node[above] at (3.5,0) {$b$};
+\end{tikzpicture}
+\dong{$EQ<EP$.}
+\dong{$EQ<ER$.}
+\dongsai{$EP$ ngắn nhất.}{$EP$ là đường xiên.}
+\loigiai{Đường vuông góc $EQ$ ngắn nhất.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hình chữ nhật $ABCD$, điểm $M$ nằm giữa $C$ và $D$. So sánh $AD$ và $AM$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(2.8,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(1.3,0){M}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,M)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $AD<AM$}{$AD>AM$ \sai{Em hãy tìm đoạn vuông góc với $CD$.}}{$AD=AM$ \sai{Điểm $M$ khác điểm $D$ nên $AM$ là đường xiên.}}
+\loigiai{$AD$ vuông góc với $CD$, còn $AM$ là đường xiên nên $AD<AM$.}
+\end{ex}
+
+\mannho{So sánh hai đường xiên}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Các điểm $M$, $N$ nằm cùng phía đối với $H$ trên $d$, $HM={{a}}$, $HN={{a+3}}$. Đường xiên nào dài hơn?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.2,1.8){A}
+\tkzDefPoint(0.2,0){H}
+\tkzDefPoint(1.3,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M A,N)
+\tkzMarkRightAngle[size=.2](A,H,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True $AN$}{$AM$ \sai{$M$ gần chân đường vuông góc $H$ hơn.}}
+\loigiai{Điểm $N$ xa chân đường vuông góc $H$ hơn điểm $M$ nên $AN>AM$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Biết $HB={{a+2}}$, $HC={{a}}$ và $AH$ vuông góc với $BC$. Điền dấu, $AB$ \dien{$>$} $AC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.9,1.7){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.9,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Điểm $B$ xa chân đường vuông góc $H$ hơn điểm $C$ nên $AB>AC$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+Điểm $M$ nằm giữa $H$ và $N$, $AH$ vuông góc với $HN$. Góc $AMN$ là góc \dien{tù} nên trong tam giác $AMN$, cạnh dài nhất là \dien{$AN$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.2,1.8){A}
+\tkzDefPoint(0.2,0){H}
+\tkzDefPoint(1.4,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M A,N)
+\tkzMarkRightAngle[size=.2](A,H,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\thenhieu{nhọn}{$AM$}
+\loigiai{Góc $AMH$ nhọn nên góc $AMN$ kề bù với nó là góc tù. Cạnh đối diện với góc tù dài nhất.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Trên $d$ có $HM={{a}}$, $HN={{a+2}}$. Xếp các đoạn từ ngắn đến dài.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.4,1.8){A}
+\tkzDefPoint(1.4,0){H}
+\tkzDefPoint(0.4,0){M}
+\tkzDefPoint(3.1,0){N}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M A,N)
+\tkzMarkRightAngle[size=.2](A,H,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\buoc{$AH$}
+\buoc{$AM$}
+\buoc{$AN$}
+\loigiai{Đường vuông góc $AH$ ngắn nhất. $N$ xa $H$ hơn $M$ nên $AM<AN$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Biết $AH$ vuông góc với $d$ và $HP=HQ={{a}}$. So sánh $AP$ và $AQ$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.5,1.8){A}
+\tkzDefPoint(1.5,0){H}
+\tkzDefPoint(0.2,0){P}
+\tkzDefPoint(2.8,0){Q}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,P A,Q)
+\tkzMarkRightAngle[size=.2](A,H,Q)
+\tkzMarkSegments[mark=|,size=2.5pt](H,P H,Q)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](P){$P$}
+\tkzLabelPoint[below](Q){$Q$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True $AP=AQ$}{$AP>AQ$ \sai{Hai điểm $P$, $Q$ cách $H$ một khoảng bằng nhau.}}{$AP<AQ$ \sai{Hai điểm $P$, $Q$ cách $H$ một khoảng bằng nhau.}}
+\loigiai{Hai tam giác vuông $AHP$, $AHQ$ bằng nhau (hai cạnh góc vuông) nên $AP=AQ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ b = ngaunhien(2, 6)
+Biết $BK$ vuông góc với $a$, $KR={{b+2}}$, $KS={{b}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.1,1.8){B}
+\tkzDefPoint(2.1,0){K}
+\tkzDefPoint(0.1,0){R}
+\tkzDefPoint(3,0){S}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y B,K B,R B,S)
+\tkzMarkRightAngle[size=.2](B,K,S)
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[below](R){$R$}
+\tkzLabelPoint[below](S){$S$}
+\node[above] at (3.5,0) {$a$};
+\end{tikzpicture}
+\dong{$BK<BS$.}
+\dongsai{$BR<BS$.}{$R$ xa điểm $K$ hơn $S$.}
+\dong{$BK<BR$.}
+\loigiai{$R$ xa chân đường vuông góc hơn nên $BR>BS$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, $M$ nằm giữa $A$ và $C$. Xếp các đoạn từ dài đến ngắn.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.8){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.3,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,M)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\buoc{$BC$}
+\buoc{$BM$}
+\buoc{$BA$}
+\loigiai{$BA$ là đường vuông góc nên ngắn nhất. $C$ xa $A$ hơn $M$ nên $BC>BM$.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Tìm khoảng cách từ điểm đến đường thẳng}
+\muctieu{Chọn đúng đoạn vuông góc và nêu khoảng cách từ một điểm đến một đường thẳng.}
+\yccd{7.T7 · Nhận biết được khái niệm đường vuông góc và đường xiên, khoảng cách từ một điểm đến một đường thẳng; giải thích được quan hệ giữa đường vuông góc và đường xiên.}
+\kinang{k7-b32:2}
+
+\mannho{Chọn đoạn chỉ khoảng cách}
+
+\begin{ex}
+\muc{1}
+Khoảng cách từ $A$ đến $d$ là độ dài đoạn thẳng nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.4,1.8){A}
+\tkzDefPoint(2.4,0){H}
+\tkzDefPoint(0.5,0){M}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M)
+\tkzMarkRightAngle[size=.2](A,H,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True $AH$}{$AM$ \sai{$AM$ không vuông góc với $d$.}}
+\loigiai{Khoảng cách từ $A$ đến $d$ là độ dài đường vuông góc $AH$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $ABC$ có $AH$ vuông góc với $BC$. Khoảng cách từ $A$ đến đường thẳng $BC$ là độ dài đoạn thẳng \dien{$AH$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.1,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\thenhieu{$AB$}{$AC$}
+\loigiai{$AH$ là đường vuông góc kẻ từ $A$ đến $BC$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$. Khoảng cách từ $N$ đến đường thẳng $MP$ là độ dài đoạn thẳng nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(0,1.7){N}
+\tkzDefPoint(2.4,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.2](N,M,P)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[above](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\choice{\True $NM$}{$NP$ \sai{$NP$ không vuông góc với $MP$.}}
+\loigiai{$NM$ vuông góc với $MP$ tại $M$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Hình chữ nhật $ABCD$. Nối mỗi khoảng cách với đoạn thẳng thích hợp.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(2.8,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{Từ $A$ đến $CD$}{$AD$}
+\pair{Từ $A$ đến $BC$}{$AB$}
+\pair{Từ $C$ đến $AB$}{$CB$}
+\loigiai{$AD\perp CD$, $AB\perp BC$, $CB\perp AB$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Tam giác $DEF$ có $EK$ vuông góc với $DF$. Khoảng cách từ $E$ đến đường thẳng $DF$ là độ dài đoạn thẳng \dien{$EK$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.8,0){F}
+\tkzDefPoint(1.547,1.392){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(E,K)
+\tkzMarkRightAngle[size=.2](E,K,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](K){$K$}
+\end{tikzpicture}
+\thenhieu{$ED$}{$EF$}
+\loigiai{$EK$ là đường vuông góc kẻ từ $E$ đến $DF$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, $AH$ vuông góc với $BC$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.044,1.392){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDefPoint(1.044,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\dong{Khoảng cách từ $B$ đến $AC$ là $BA$.}
+\dong{Khoảng cách từ $A$ đến $BC$ là $AH$.}
+\dongsai{Khoảng cách từ $C$ đến $AB$ là $CB$.}{$CB$ không vuông góc với $AB$.}
+\loigiai{Khoảng cách từ $C$ đến $AB$ là $CA$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Điểm $O$ nằm trên đường thẳng $d$. Khoảng cách từ $O$ đến $d$ bằng bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(3,0){Y}
+\tkzDefPoint(1.4,0){O}
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](O){$O$}
+\node[above] at (3,0) {$d$};
+\end{tikzpicture}
+\shortans{0}
+\saithuong{1}{Điểm $O$ đã nằm trên $d$ rồi.}
+\loigiai{Điểm nằm trên đường thẳng cách đường thẳng đó một khoảng bằng $0$.}
+\end{exfb}
+
+\mannho{Đọc khoảng cách}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Biết $AH$ vuông góc với $d$, $AH={{a}}$ cm, $AM={{a+2}}$ cm. Khoảng cách từ $A$ đến $d$ là bao nhiêu xentimét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.7,1.8){A}
+\tkzDefPoint(0.7,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M)
+\tkzMarkRightAngle[size=.2](A,H,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{$AM$ là đường xiên.}
+\loigiai{Khoảng cách từ $A$ đến $d$ là $AH={{a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+%@ b = ngaunhien(4, 9)
+Biết $BK$ vuông góc với $a$, $BK={{b}}$ cm, $BP={{b+1}}$ cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.3,1.8){B}
+\tkzDefPoint(2.3,0){K}
+\tkzDefPoint(1.1,0){P}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y B,K B,P)
+\tkzMarkRightAngle[size=.2](B,K,P)
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below](K){$K$}
+\tkzLabelPoint[below](P){$P$}
+\node[above] at (3.5,0) {$a$};
+\end{tikzpicture}
+\choiceTF{\True Khoảng cách từ $B$ đến $a$ là ${{b}}$ cm.}{Khoảng cách từ $B$ đến $a$ là ${{b+1}}$ cm. \sai{$BP$ không vuông góc với $a$.}}
+\loigiai{Khoảng cách từ $B$ đến $a$ là độ dài đường vuông góc $BK$.}
+\end{extf}
+
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, $AB=3$ cm, $AC=4$ cm, $BC=5$ cm. Khoảng cách từ $B$ đến đường thẳng $AC$ là bao nhiêu xentimét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.8){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{5}{$BC$ không vuông góc với $AC$.}
+\saithuong{4}{$AC$ không đi qua điểm $B$.}
+\loigiai{$BA$ vuông góc với $AC$ nên khoảng cách cần tìm là $BA=3$ cm.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+Hình chữ nhật $ABCD$ có $AB={{a+3}}$ cm, $AD={{a}}$ cm. Điền khoảng cách theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(2.8,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\oso{Từ $A$ đến $CD$}{{{a}}}
+\oso{Từ $A$ đến $BC$}{{{a+3}}}
+\loigiai{$AD\perp CD$ nên khoảng cách từ $A$ đến $CD$ là ${{a}}$ cm. $AB\perp BC$ nên khoảng cách từ $A$ đến $BC$ là ${{a+3}}$ cm.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Hình vuông $MNPQ$ có cạnh ${{a}}$ cm. Khoảng cách từ $M$ đến đường thẳng $PQ$ là bao nhiêu xentimét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.8){M}
+\tkzDefPoint(1.8,1.8){N}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,0){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Em hãy tìm cạnh đi qua $M$ và vuông góc với $PQ$.}
+\loigiai{$MQ$ vuông góc với $PQ$ nên khoảng cách là $MQ={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+Khoảng cách từ $A$ đến $d$ là ${{a}}$ cm, điểm $M$ nằm trên $d$. Độ dài $AM$ có thể là bao nhiêu?
+\choice{\True ${{a+2}}$ cm}{${{a-1}}$ cm \sai{$AM$ không thể nhỏ hơn khoảng cách từ $A$ đến $d$.}}
+\loigiai{Khoảng cách là độ dài nhỏ nhất trong các đoạn nối $A$ với điểm của $d$, nên $AM\ge {{a}}$ cm.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+Biết $EQ$ vuông góc với $b$, $EQ={{a}}$ cm, $EP={{a+3}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,1.8){E}
+\tkzDefPoint(1,0){Q}
+\tkzDefPoint(3,0){P}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y E,Q E,P)
+\tkzMarkRightAngle[size=.2](E,Q,P)
+\tkzLabelPoint[above](E){$E$}
+\tkzLabelPoint[below](Q){$Q$}
+\tkzLabelPoint[below](P){$P$}
+\node[above] at (3.5,0) {$b$};
+\end{tikzpicture}
+\dong{$EP$ là đường xiên.}
+\dongsai{Khoảng cách từ $E$ đến $b$ là ${{a+3}}$ cm.}{Khoảng cách được tính theo đường vuông góc.}
+\dong{$EQ<EP$.}
+\loigiai{Khoảng cách từ $E$ đến $b$ là $EQ={{a}}$ cm.}
+\end{exloi}
+
+\mannho{Khoảng cách trong thực tế}
+
+\begin{ex}
+\muc{2}
+Từ nhà $A$ có ba lối đi thẳng ra bờ sông thẳng. Lối nào ngắn nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.5,1.7){A}
+\tkzDefPoint(0.3,0){B}
+\tkzDefPoint(1.5,0){H}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(-0.4,0){X}
+\tkzDefPoint(3.4,0){Y}
+\tkzDrawSegments(X,Y A,B A,H A,C)
+\tkzMarkRightAngle[size=.2](A,H,Y)
+\tkzDrawPoints[size=3](A,B,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](C){$C$}
+\node[above] at (3.1,0) {};
+\end{tikzpicture}
+\choice{\True $AH$}{$AB$ \sai{Lối này không vuông góc với bờ sông.}}{$AC$ \sai{Lối này không vuông góc với bờ sông.}}
+\loigiai{$AH$ vuông góc với bờ sông nên ngắn nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Bạn Nam bơi thẳng từ $M$ đến một thành bể thẳng. Để quãng đường ngắn nhất, Nam cần bơi theo hướng \dien{vuông góc} với thành bể.
+\thenhieu{song song}
+\loigiai{Đường vuông góc ngắn hơn mọi đường xiên kẻ từ $M$ đến thành bể.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(40, 50, 60, 80)
+Ba lối thẳng từ $A$ ra đường lớn dài ${{a+15}}$ m, ${{a}}$ m, ${{a+20}}$ m, trong đó có một lối vuông góc với đường lớn. Khoảng cách từ $A$ đến đường lớn là bao nhiêu mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.5,1.7){A}
+\tkzDefPoint(0.4,0){B}
+\tkzDefPoint(1.5,0){H}
+\tkzDefPoint(2.9,0){C}
+\tkzDefPoint(-0.4,0){X}
+\tkzDefPoint(3.4,0){Y}
+\tkzDrawSegments(X,Y A,B A,H A,C)
+\tkzDrawPoints[size=3](A,B,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](C){$C$}
+\node[above] at (3.1,0) {};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+20}}}{Lối vuông góc là lối ngắn nhất.}
+\saithuong{{{a+15}}}{Lối vuông góc là lối ngắn nhất.}
+\loigiai{Lối vuông góc ngắn nhất nên khoảng cách là ${{a}}$ m.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(100, 150, 200)
+Nhà bạn Lan cách một đường thẳng $d$ là ${{a}}$ m. Trạm xe buýt $B$ nằm trên $d$.
+\choiceTF{\True Quãng đường thẳng từ nhà Lan đến $B$ có thể dài ${{a+50}}$ m.}{Quãng đường thẳng từ nhà Lan đến $B$ có thể dài ${{a-20}}$ m. \sai{Khoảng cách đến $d$ là độ dài ngắn nhất.}}
+\loigiai{Quãng đường thẳng từ nhà Lan đến mọi điểm trên $d$ đều dài ít nhất ${{a}}$ m.}
+\end{extf}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Một chiếc thang dựa vào bức tường thẳng đứng, đỉnh thang cách mặt đất ${{a}}$ m. Thang có thể dài bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.9){A}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0.9,0){M}
+\tkzDefPoint(-0.2,0){X}
+\tkzDefPoint(2,0){Y}
+\tkzDefPoint(0,2.3){Z}
+\tkzDrawSegments(X,Y H,Z)
+\tkzDrawSegments[line width=1.4pt](A,M)
+\tkzMarkRightAngle[size=.2](A,H,M)
+\end{tikzpicture}
+\choice{\True ${{a+1}}$ m}{${{a}}$ m \sai{Thang nằm nghiêng nên là đường xiên.}}{${{a-1}}$ m \sai{Thang phải dài hơn khoảng cách từ đỉnh thang đến mặt đất.}}
+\loigiai{Thang là đường xiên nên dài hơn ${{a}}$ m.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tại $A$, ba dây được căng thẳng xuống mặt đất tại $H$, $M$, $N$. $AH$ vuông góc với mặt đất, $HM={{a}}$ m, $HN={{a+2}}$ m. Xếp ba dây từ ngắn đến dài.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.2,1.8){A}
+\tkzDefPoint(1.2,0){H}
+\tkzDefPoint(0.3,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y A,H A,M A,N)
+\tkzMarkRightAngle[size=.2](A,H,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\node[above] at (3.5,0) {$$};
+\end{tikzpicture}
+\buoc{$AH$}
+\buoc{$AM$}
+\buoc{$AN$}
+\loigiai{$AH$ là đường vuông góc nên ngắn nhất. $N$ xa $H$ hơn $M$ nên $AN$ dài nhất.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+Người ta đo khoảng cách từ cây $C$ đến mép đường thẳng. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,1.8){C}
+\tkzDefPoint(1,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y C,H C,M)
+\tkzMarkRightAngle[size=.2](C,H,M)
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[below](M){$M$}
+\node[above] at (3.5,0) {$$};
+\end{tikzpicture}
+\dong{Kẻ đoạn $CH$ vuông góc với mép đường.}
+\dong{Đo được $CH={{a}}$ m.}
+\dongsai{Đo $CM$ dài hơn nên khoảng cách là $CM$.}{Khoảng cách là độ dài đường vuông góc.}
+\loigiai{Khoảng cách từ $C$ đến mép đường là $CH={{a}}$ m.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k7-b32:1}
+Trong hình, đường xiên kẻ từ $P$ đến $d$ là đoạn thẳng nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.2,1.8){P}
+\tkzDefPoint(2.2,0){A}
+\tkzDefPoint(0.3,0){B}
+\tkzDefPoint(-0.5,0){X}
+\tkzDefPoint(3.5,0){Y}
+\tkzDrawSegments(X,Y P,A P,B)
+\tkzMarkRightAngle[size=.2](P,A,B)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\node[above] at (3.5,0) {$d$};
+\end{tikzpicture}
+\choice{\True $PB$}{$PA$ \sai{$PA$ vuông góc với $d$.}}
+\loigiai{$PB$ không vuông góc với $d$ nên là đường xiên.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b32:2}
+%@ a = ngaunhien(4, 8)
+Biết $AH$ vuông góc với $BC$, $AH={{a}}$ cm, $AB={{a+1}}$ cm, $AC={{a+4}}$ cm. Khoảng cách từ $A$ đến đường thẳng $BC$ là bao nhiêu xentimét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.7,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.7,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{$AB$ không vuông góc với $BC$.}
+\loigiai{Khoảng cách là độ dài đường vuông góc $AH={{a}}$ cm.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k7-b32:1}
+Tam giác $DEF$ vuông tại $D$, $K$ nằm giữa $D$ và $F$. Xếp các đoạn từ ngắn đến dài.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(3,0){F}
+\tkzDefPoint(1.5,0){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(E,K)
+\tkzMarkRightAngle[size=.2](E,D,F)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[above](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[below](K){$K$}
+\end{tikzpicture}
+\buoc{$ED$}
+\buoc{$EK$}
+\buoc{$EF$}
+\loigiai{$ED$ là đường vuông góc nên ngắn nhất. $F$ xa $D$ hơn $K$ nên $EK<EF$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b32:2}
+%@ a = chon(20, 30, 40)
+Vị trí $M$ cách bờ hồ thẳng ${{a}}$ m. Bạn Hà đi thẳng từ $M$ ra bờ hồ hết ${{a+5}}$ m. Hà có đi theo đường ngắn nhất không?
+\choice{\True Không}{Có \sai{Đường ngắn nhất dài đúng bằng khoảng cách từ $M$ đến bờ hồ.}}
+\loigiai{Đường ngắn nhất dài ${{a}}$ m, còn Hà đi ${{a+5}}$ m nên Hà đi theo đường xiên.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b32:1}
+%@ a = ngaunhien(2, 5)
+Tam giác $ABC$ có $AH$ vuông góc với $BC$, $HB={{a}}$, $HC={{a+4}}$. Điền dấu, $AB$ \dien{$<$} $AC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.9,1.7){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\thenhieu{$>$}{$=$}
+\loigiai{Điểm $B$ gần chân đường vuông góc $H$ hơn điểm $C$ nên $AB<AC$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b32:2}
+%@ a = ngaunhien(3, 8)
+Tam giác $MNP$ vuông tại $N$, $MN={{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.7){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.3,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.2](M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\dong{$MN\perp NP$.}
+\dongsai{Khoảng cách từ $M$ đến $NP$ lớn hơn ${{a}}$ cm.}{$MN$ chính là đường vuông góc kẻ từ $M$ đến $NP$.}
+\dong{$MP>{{a}}$ cm.}
+\loigiai{Khoảng cách từ $M$ đến $NP$ bằng $MN={{a}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b32:2}
+%@ a = ngaunhien(5, 12)
+Khoảng cách từ $A$ đến $d$ là ${{a}}$ cm. Điểm $M$ trên $d$ không trùng với chân đường vuông góc, $AM$ là số tự nhiên (cm). Giá trị nhỏ nhất của $AM$ là bao nhiêu xentimét?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{$AM$ là đường xiên nên phải lớn hơn khoảng cách từ $A$ đến $d$.}
+\loigiai{$AM>{{a}}$ và $AM$ là số tự nhiên nên $AM$ nhỏ nhất bằng ${{a+1}}$ cm.}
+\end{exfb}
+
+\end{tram}

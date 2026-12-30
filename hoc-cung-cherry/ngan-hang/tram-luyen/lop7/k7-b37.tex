@@ -1,0 +1,1178 @@
+% =====================================================================
+% Toán 7 · Chương X. Một số hình khối trong thực tiễn
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b37 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác}
+
+\begin{tram}{Mô tả lăng trụ đứng và hình khai triển}
+\muctieu{Chỉ ra mặt đáy, mặt bên, cạnh bên, chiều cao và nhận ra hình khai triển đúng.}
+\yccd{7.K1 · Mô tả được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác và tạo lập được các hình đó từ hình khai triển.}
+\kinang{k7-b37:1}
+
+\mannho{Gọi tên các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi yếu tố của hình lăng trụ đứng tam giác $ABC.A'B'C'$ với tên gọi.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\pair{$ABC$}{Mặt đáy}
+\pair{$ABB'A'$}{Mặt bên}
+\pair{$AA'$}{Cạnh bên}
+\loigiai{Hai mặt đáy là $ABC$ và $A'B'C'$. Cạnh bên nối hai đỉnh tương ứng của hai đáy.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Cạnh nào là cạnh bên của hình lăng trụ đứng $ABC.A'B'C'$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\choice{\True $BB'$}{$BC$ \sai{Cạnh này nằm trên mặt đáy.}}{$A'B'$ \sai{Cạnh này nằm trên mặt đáy.}}
+\loigiai{$BB'$ nối hai đỉnh tương ứng của hai đáy.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Hình lăng trụ đứng tam giác $MNP.DEF$. Kéo mỗi mặt vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$M$}
+\tkzLabelPoint[below](B){$N$}
+\tkzLabelPoint[right](C){$P$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[above right](F){$F$}
+\end{tikzpicture}
+\nhom{Mặt đáy}{$MNP$}{$DEF$}
+\nhom{Mặt bên}{$MNED$}{$NPFE$}
+\loigiai{Hai đáy là hai tam giác bằng nhau. Mặt bên là hình chữ nhật.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Hình lăng trụ đứng $ABCD.A'B'C'D'$ có hai mặt đáy là $ABCD$ và \dien{$A'B'C'D'$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzLabelPoint[left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\thenhieu{$ABB'A'$}{$BCC'B'$}
+\loigiai{Hai mặt đáy là hai tứ giác bằng nhau, nằm trên hai mặt phẳng song song.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Chiều cao của hình lăng trụ đứng $ABC.A'B'C'$ bằng độ dài cạnh \dien{$CC'$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\thenhieu{$AC$}{$BC$}
+\loigiai{Trong hình lăng trụ đứng, chiều cao bằng độ dài cạnh bên.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Hình lăng trụ đứng tam giác $DEF.MNP$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$D$}
+\tkzLabelPoint[below](B){$E$}
+\tkzLabelPoint[right](C){$F$}
+\tkzLabelPoint[above left](D){$M$}
+\tkzLabelPoint[below right](E){$N$}
+\tkzLabelPoint[above right](F){$P$}
+\end{tikzpicture}
+\dong{$DEF$ là một mặt đáy.}
+\dong{$EN$ là một cạnh bên.}
+\dongsai{$EF$ là một cạnh bên.}{$EF$ nằm trên mặt đáy $DEF$.}
+\loigiai{$EF$ là một cạnh đáy.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Chiếc lều có dạng hình lăng trụ đứng tam giác đặt nằm trên mặt đất. Mặt đáy của hình lăng trụ là mặt nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(0.8,1.3){S}
+\tkzDefPoint(2,0.7){D}
+\tkzDefPoint(3.6,0.7){E}
+\tkzDefPoint(2.8,2){T}
+\tkzDrawSegments(A,B B,S S,A B,E S,T T,E)
+\tkzDrawSegments[dashed](A,D D,E D,T)
+\end{tikzpicture}
+\choice{\True Mặt hình tam giác}{Mặt nằm trên mặt đất \sai{Mặt này là hình chữ nhật nên là mặt bên.}}
+\loigiai{Hai mặt đáy của hình lăng trụ đứng tam giác là hai tam giác, dù hình được đặt nằm.}
+\end{ex}
+
+\mannho{Đếm mặt, cạnh, đỉnh}
+
+\begin{exfbs}
+\muc{1}
+Hình lăng trụ đứng tam giác có bao nhiêu mặt đáy, bao nhiêu mặt bên?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\oso{Mặt đáy}{2}
+\oso{Mặt bên}{3}
+\loigiai{Có hai mặt đáy là tam giác. Mỗi cạnh đáy ứng với một mặt bên nên có ba mặt bên.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+Hình lăng trụ đứng tam giác có tất cả bao nhiêu cạnh?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\shortans{9}
+\saithuong{6}{Em hãy tính cả các cạnh bên.}
+\saithuong{12}{Đó là số cạnh của hình lăng trụ đứng tứ giác.}
+\loigiai{Mỗi đáy có $3$ cạnh, thêm $3$ cạnh bên nên có $9$ cạnh.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với số mặt.
+\pair{Hình lăng trụ đứng tam giác}{$5$ mặt}
+\pair{Hình lăng trụ đứng tứ giác}{$6$ mặt}
+\loigiai{Lấy số mặt bên cộng với hai mặt đáy.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hình lăng trụ đứng tứ giác có \dien{$4$} mặt bên và \dien{$8$} đỉnh.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\thenhieu{$3$}{$6$}
+\loigiai{Đáy là tứ giác nên có $4$ mặt bên. Hai đáy có $4+4=8$ đỉnh.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4, 5)
+Có ${{a}}$ khung hình lăng trụ đứng tam giác rời nhau, mỗi cạnh dùng một que. Cần tất cả bao nhiêu que?
+\shortans{{{9*a}}}
+\saithuong{{{6*a}}}{Em hãy tính cả hai đáy và các cạnh bên.}
+\loigiai{Mỗi khung có $9$ cạnh nên cần $9\cdot {{a}}={{9*a}}$ que.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hình lăng trụ đứng tam giác có bao nhiêu đỉnh?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\choice{\True $6$}{$3$ \sai{Em hãy đếm đỉnh của cả hai đáy.}}{$9$ \sai{Đó là số cạnh.}}
+\loigiai{Mỗi đáy có $3$ đỉnh nên có $6$ đỉnh.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Xét hình lăng trụ đứng tứ giác. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\dong{Có $2$ mặt đáy.}
+\dongsai{Có $9$ cạnh.}{Mỗi đáy có $4$ cạnh và còn các cạnh bên.}
+\dong{Có $8$ đỉnh.}
+\loigiai{Có $4+4+4=12$ cạnh.}
+\end{exloi}
+
+\mannho{Đặc điểm của mặt bên, cạnh bên}
+
+\begin{ex}
+\muc{1}
+Các mặt bên của hình lăng trụ đứng là hình gì?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\choice{\True Hình chữ nhật}{Hình tam giác \sai{Hình tam giác là mặt đáy của hình lăng trụ đứng tam giác.}}
+\loigiai{Cạnh bên vuông góc với hai đáy nên mỗi mặt bên là hình chữ nhật.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Hình lăng trụ đứng $ABC.A'B'C'$ có $AA'={{a}}$ cm. Tính $BB'$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Các cạnh bên của hình lăng trụ đứng bằng nhau.}
+\loigiai{$BB'=AA'={{a}}$ cm.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kéo các cạnh của hình lăng trụ đứng $ABC.A'B'C'$ vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\nhom{Bằng $AA'$}{$BB'$}{$CC'$}
+\nhom{Bằng $AB$}{$A'B'$}
+\loigiai{Ba cạnh bên bằng nhau. Hai đáy là hai tam giác bằng nhau.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5)
+%@ b = chon(6, 8, 10)
+Hình lăng trụ đứng $ABC.A'B'C'$ có $BC={{a}}$ cm, $BB'={{b}}$ cm. Mặt bên $BCC'B'$ là hình chữ nhật có diện tích \dien{${{a*b}}$} xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\thenhieu{${{a+b}}$}{${{2*(a+b)}}$}
+\loigiai{Diện tích là ${{a}}\cdot {{b}}={{a*b}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{extf}
+\muc{1}
+Xét hình lăng trụ đứng tứ giác bất kì.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\choiceTF{\True Các cạnh bên bằng nhau.}{Hai mặt đáy luôn là hình chữ nhật. \sai{Mặt đáy có thể là một tứ giác khác, chẳng hạn hình thang.}}
+\loigiai{Các mặt bên là hình chữ nhật, còn mặt đáy là tứ giác bất kì.}
+\end{extf}
+
+\begin{exld}
+\muc{1}
+Phát biểu về hình lăng trụ đứng tứ giác.
+\luon{Mặt bên là hình chữ nhật.}
+\cokhi{Hình đó là hình hộp chữ nhật.}
+\khong{Có mặt bên là hình tam giác.}
+\loigiai{Khi đáy là hình chữ nhật thì hình lăng trụ đứng tứ giác là hình hộp chữ nhật.}
+\end{exld}
+
+\begin{exloi}
+\muc{1}
+%@ h = ngaunhien(6, 9)
+Hình lăng trụ đứng tam giác có đáy là tam giác cạnh $3$, $4$, $5$ (cm), chiều cao ${{h}}$ cm. Chạm vào dòng sai.
+\dong{Mỗi cạnh bên dài ${{h}}$ cm.}
+\dongsai{Ba mặt bên luôn bằng nhau.}{Các cạnh đáy dài khác nhau.}
+\loigiai{Ba mặt bên có một kích thước là ${{h}}$ cm, kích thước còn lại là $3$, $4$, $5$ (cm).}
+\end{exloi}
+
+\mannho{Hình khai triển}
+
+\begin{ex}
+\muc{1}
+Hình nào gấp được thành hình lăng trụ đứng tam giác?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.7,1.1);
+\draw (0.7,0) rectangle (1.4,1.1);
+\draw (1.4,0) rectangle (2.1,1.1);
+\draw (0.7,1.1) -- (1.05,1.7) -- (1.4,1.1);
+\draw (0.7,0) -- (1.05,-0.6) -- (1.4,0);
+\node at (1.05,-1) {Hình 1};
+\draw (2.9,0) rectangle (3.6,1.1);
+\draw (3.6,0) rectangle (4.3,1.1);
+\draw (4.3,0) rectangle (5,1.1);
+\draw (2.9,1.1) -- (3.25,1.7) -- (3.6,1.1);
+\draw (4.3,1.1) -- (4.65,1.7) -- (5,1.1);
+\node at (3.95,-1) {Hình 2};
+\end{tikzpicture}
+\choice{\True Hình 1}{Hình 2 \sai{Hai tam giác nằm cùng một phía nên chúng chồng lên nhau và một đáy còn trống.}}
+\loigiai{Ba hình chữ nhật tạo mặt bên, hai tam giác ở hai phía tạo hai đáy.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+Hình khai triển của hình lăng trụ đứng tam giác gồm bao nhiêu hình mỗi loại?
+\oso{Hình tam giác}{2}
+\oso{Hình chữ nhật}{3}
+\loigiai{Hai tam giác là hai đáy, ba hình chữ nhật là ba mặt bên.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Hình khai triển sau gấp lại được hình nào?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.6,1.1);
+\draw (0.6,0) rectangle (1.6,1.1);
+\draw (1.6,0) rectangle (2.4,1.1);
+\draw (0.6,1.1) -- (0.96,1.58) -- (1.6,1.1);
+\draw (0.6,0) -- (0.96,-0.48) -- (1.6,0);
+\end{tikzpicture}
+\choice{\True Hình lăng trụ đứng tam giác}{Hình lăng trụ đứng tứ giác \sai{Em hãy đếm số cạnh của mỗi mặt đáy.}}
+\loigiai{Có hai tam giác là hai đáy nên đó là hình lăng trụ đứng tam giác.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình khai triển của hình lăng trụ đứng tam giác có đáy cạnh $3$, $4$, $5$ (cm). Ba mặt bên ghép thành hình chữ nhật có một cạnh dài \dien{$12$} cm, cạnh kia bằng \dien{chiều cao}.
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.75,1.1);
+\draw (0.75,0) rectangle (1.75,1.1);
+\draw (1.75,0) rectangle (3,1.1);
+\end{tikzpicture}
+\thenhieu{$60$}{cạnh đáy}
+\loigiai{Cạnh dài bằng chu vi đáy $3+4+5=12$ cm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hình sau có gấp được thành hình lăng trụ đứng tam giác không?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.8,1.1);
+\draw (0.8,0) rectangle (1.6,1.1);
+\draw (0,1.1) -- (0.4,1.7) -- (0.8,1.1);
+\draw (0,0) -- (0.4,-0.6) -- (0.8,0);
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Em hãy đếm số mặt bên.}}
+\loigiai{Đáy là tam giác có ba cạnh nên cần ba hình chữ nhật, hình này chỉ có hai.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi tấm bìa vào hình gấp được.
+\nhom{Hình lăng trụ đứng tam giác}{$2$ tam giác bằng nhau và $3$ hình chữ nhật}
+\nhom{Hình lăng trụ đứng tứ giác}{$2$ hình thang bằng nhau và $4$ hình chữ nhật}{$6$ hình chữ nhật của hình hộp}
+\loigiai{Số hình chữ nhật ở mặt bên bằng số cạnh của đáy.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ h = ngaunhien(4, 9)
+Gấp hình khai triển của hình lăng trụ đứng tam giác, chiều cao ${{h}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.7,1.1);
+\draw (0.7,0) rectangle (1.4,1.1);
+\draw (1.4,0) rectangle (2.1,1.1);
+\draw (0.7,1.1) -- (1.05,1.7) -- (1.4,1.1);
+\draw (0.7,0) -- (1.05,-0.6) -- (1.4,0);
+\end{tikzpicture}
+\dong{Hai tam giác trở thành hai mặt đáy.}
+\dongsai{Hai tam giác có thể khác nhau.}{Hai mặt đáy của hình lăng trụ bằng nhau.}
+\dong{Mỗi hình chữ nhật có một cạnh dài ${{h}}$ cm.}
+\loigiai{Hai tam giác phải bằng nhau.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích xung quanh}
+\muctieu{Tính chu vi đáy rồi nhân với chiều cao của hình lăng trụ đứng.}
+\yccd{7.K2 · Tính được diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác và giải quyết một số vấn đề thực tiễn.}
+\kinang{k7-b37:2}
+
+\mannho{Chu vi đáy}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Đáy của hình lăng trụ đứng là tam giác có ba cạnh ${{a}}$ cm, ${{a+1}}$ cm, ${{a+2}}$ cm. Tính chu vi đáy theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\shortans{{{3*a+3}}}
+\saithuong{{{2*a+1}}}{Em hãy cộng cả ba cạnh.}
+\loigiai{Chu vi đáy là ${{a}}+{{a+1}}+{{a+2}}={{3*a+3}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5, 6, 8)
+Đáy của hình lăng trụ đứng là tam giác đều cạnh ${{a}}$ cm. Tính chu vi đáy theo xentimét.
+\shortans{{{3*a}}}
+\saithuong{{{a*a}}}{Em hãy cộng độ dài ba cạnh.}
+\saithuong{{{2*a}}}{Tam giác đều có ba cạnh bằng nhau.}
+\loigiai{Chu vi đáy là $3\cdot {{a}}={{3*a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Hình lăng trụ đứng có đáy là hình thoi cạnh ${{a}}$ cm. Phép tính nào cho chu vi đáy?
+\choice{\True $4\cdot {{a}}$}{${{a}}\cdot {{a}}$ \sai{Chu vi là tổng độ dài các cạnh.}}
+\loigiai{Hình thoi có bốn cạnh bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7, 9, 11)
+Đáy của hình lăng trụ đứng là hình thang có các cạnh $3$, $5$, $5$, ${{a}}$ (cm). Chu vi đáy là \dien{${{a+13}}$} cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\thenhieu{${{a+8}}$}{${{a+10}}$}
+\loigiai{Chu vi đáy là $3+5+5+{{a}}={{a+13}}$ cm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ h = ngaunhien(7, 10)
+Hình lăng trụ đứng $ABC.A'B'C'$ có $AB=6$, $BC=5$, $CA=4$, $AA'={{h}}$ (cm). Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$A'$}
+\tkzLabelPoint[below right](E){$B'$}
+\tkzLabelPoint[above right](F){$C'$}
+\end{tikzpicture}
+\dong{Đáy là tam giác $ABC$.}
+\dongsai{Chu vi đáy là $AB+BC+AA'$.}{$AA'$ là cạnh bên.}
+\loigiai{Chu vi đáy là $6+5+4=15$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Đáy là tam giác cân có cạnh bên $5$ cm, cạnh đáy ${{a}}$ cm. Tính chu vi đáy của hình lăng trụ đứng theo xentimét.
+\shortans{{{a+10}}}
+\saithuong{{{a+5}}}{Tam giác cân có hai cạnh bên bằng nhau.}
+\loigiai{Chu vi đáy là $5+5+{{a}}={{a+10}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối ba cạnh của đáy tam giác với chu vi đáy.
+\pair{$3$, $4$, $5$ (cm)}{$12$ cm}
+\pair{$5$, $5$, $6$ (cm)}{$16$ cm}
+\pair{$6$, $6$, $6$ (cm)}{$18$ cm}
+\loigiai{Cộng độ dài ba cạnh của đáy.}
+\end{exmatch}
+
+\mannho{Chu vi đáy nhân chiều cao}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(12, 15, 18)
+Hình lăng trụ đứng tam giác có chu vi đáy ${{p}}$ cm, chiều cao $10$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\shortans{{{10*p}}}
+\saithuong{{{p+10}}}{Em hãy nhân chu vi đáy với chiều cao.}
+\saithuong{{{5*p}}}{Không chia cho $2$ trong công thức này.}
+\loigiai{Diện tích xung quanh là ${{p}}\cdot 10={{10*p}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(6, 8, 10)
+Hình lăng trụ đứng có đáy là tam giác cạnh $3$, $4$, $5$ (cm), chiều cao ${{h}}$ cm. Chu vi đáy là \dien{$12$} cm, diện tích xung quanh là \dien{${{12*h}}$} xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\thenhieu{$60$}{${{12+h}}$}
+\loigiai{$3+4+5=12$ và $12\cdot {{h}}={{12*h}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 4, 6, 10)
+Hình lăng trụ đứng có đáy là tam giác đều cạnh $5$ cm, chiều cao ${{h}}$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{15*h}}}
+\saithuong{{{5*h}}}{Đó là diện tích một mặt bên.}
+\saithuong{{{10*h}}}{Có ba mặt bên bằng nhau.}
+\loigiai{Chu vi đáy là $15$ cm nên diện tích xung quanh là $15\cdot {{h}}={{15*h}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ h = chon(6, 7, 9)
+Hình lăng trụ đứng tứ giác có các cạnh đáy $3$, $4$, $5$, $8$ (cm), chiều cao ${{h}}$ cm. Phép tính nào cho diện tích xung quanh?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\choice{\True $(3+4+5+8)\cdot {{h}}$}{$3\cdot 4\cdot 5\cdot 8\cdot {{h}}$ \sai{Em hãy cộng các cạnh đáy trước.}}{$3+4+5+8+{{h}}$ \sai{Em hãy nhân chu vi đáy với chiều cao.}}
+\loigiai{Lấy chu vi đáy nhân với chiều cao.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(4, 5, 7, 9)
+Hình lăng trụ đứng có diện tích xung quanh ${{20*h}}$ xentimét vuông, chu vi đáy $20$ cm. Tính chiều cao theo xentimét.
+\shortans{{{h}}}
+\saithuong{{{20*h-20}}}{Em hãy chia diện tích xung quanh cho chu vi đáy.}
+\loigiai{Chiều cao là ${{20*h}}:20={{h}}$ cm.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ h = chon(5, 10)
+Tính diện tích xung quanh của hình lăng trụ đứng có đáy cạnh $6$, $8$, $10$ (cm), cao ${{h}}$ cm. Xếp các bước.
+\buoc{Tính chu vi đáy $6+8+10=24$ (cm)}
+\buoc{Nhân với chiều cao, được phép tính $24\cdot {{h}}$}
+\buoc{Kết quả là ${{24*h}}$ xentimét vuông}
+\loigiai{Tính chu vi đáy trước, rồi nhân với chiều cao.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(20, 30, 40)
+Hộp quà dạng hình lăng trụ đứng tam giác có ba mặt bên bằng nhau, mỗi mặt có diện tích ${{s}}$ xentimét vuông. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{3*s}}}
+\saithuong{{{5*s}}}{Diện tích xung quanh không gồm hai đáy.}
+\saithuong{{{s}}}{Đó là diện tích một mặt bên.}
+\loigiai{Diện tích xung quanh là $3\cdot {{s}}={{3*s}}$ xentimét vuông.}
+\end{exfb}
+
+\mannho{Lỗi hay gặp}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(5, 7, 10)
+Hình lăng trụ đứng có đáy là tam giác vuông cạnh $3$, $4$, $5$ (cm), cao ${{h}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\dong{Diện tích đáy là $6$ xentimét vuông.}
+\dongsai{Diện tích xung quanh là $6\cdot {{h}}$ xentimét vuông.}{Em cần dùng chu vi đáy.}
+\loigiai{Diện tích xung quanh là $12\cdot {{h}}={{12*h}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Dán giấy các mặt bên của lịch để bàn dạng hình lăng trụ đứng tam giác. Cần tính diện tích nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(0.8,1.3){S}
+\tkzDefPoint(2,0.7){D}
+\tkzDefPoint(3.6,0.7){E}
+\tkzDefPoint(2.8,2){T}
+\tkzDrawSegments(A,B B,S S,A B,E S,T T,E)
+\tkzDrawSegments[dashed](A,D D,E D,T)
+\end{tikzpicture}
+\choice{\True Diện tích xung quanh}{Diện tích hai đáy \sai{Hai đáy là hai mặt tam giác, không phải mặt bên.}}
+\loigiai{Tổng diện tích các mặt bên là diện tích xung quanh.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ s = chon(60, 84, 96)
+Hình lăng trụ đứng tam giác có diện tích xung quanh ${{s}}$ xentimét vuông, mỗi đáy có diện tích $6$ xentimét vuông. Điền kết quả theo xentimét vuông.
+\oso{Diện tích hai đáy}{12}
+\oso{Diện tích tất cả các mặt}{{{s+12}}}
+\loigiai{Hai đáy có diện tích $2\cdot 6=12$. Tất cả các mặt có diện tích ${{s}}+12={{s+12}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Hình lăng trụ đứng có đáy là tam giác đều cạnh ${{a}}$ cm, chiều cao $10$ cm. Chạm vào dòng sai.
+\dong{Có $3$ mặt bên bằng nhau.}
+\dongsai{Mỗi mặt bên có diện tích ${{a}}\cdot 10:2$ xentimét vuông.}{Mặt bên là hình chữ nhật, không phải tam giác.}
+\loigiai{Mỗi mặt bên có diện tích ${{a}}\cdot 10={{10*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 30, 50)
+Giữ nguyên đáy, tăng chiều cao của hình lăng trụ đứng gấp \dien{$3$ lần} thì diện tích xung quanh tăng từ ${{a}}$ lên ${{3*a}}$ xentimét vuông.
+\thenhieu{$6$ lần}{$9$ lần}
+\loigiai{Chu vi đáy không đổi nên diện tích xung quanh và chiều cao tăng cùng số lần.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Lều cắm trại dạng hình lăng trụ đứng tam giác có hai mái là hai hình chữ nhật dài $3$ m, rộng $2$ m. Hai mái cần bao nhiêu mét vuông vải?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(0.8,1.3){S}
+\tkzDefPoint(2,0.7){D}
+\tkzDefPoint(3.6,0.7){E}
+\tkzDefPoint(2.8,2){T}
+\tkzDrawSegments(A,B B,S S,A B,E S,T T,E)
+\tkzDrawSegments[dashed](A,D D,E D,T)
+\tkzDrawSegments[line width=1.5pt](B,S S,T T,E B,E)
+\end{tikzpicture}
+\shortans{12}
+\saithuong{6}{Lều có hai mái bằng nhau.}
+\saithuong{10}{Em hãy tính diện tích, không tính chu vi.}
+\loigiai{Mỗi mái có diện tích $3\cdot 2=6$ mét vuông, hai mái là $12$ mét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ p = chon(12, 14, 16)
+Hai hình lăng trụ đứng cùng chiều cao. Đáy thứ nhất có chu vi ${{p}}$ cm, đáy thứ hai có chu vi ${{p+4}}$ cm. Hình nào có diện tích xung quanh lớn hơn?
+\choice{\True Hình thứ hai}{Hình thứ nhất \sai{Cùng chiều cao thì chu vi đáy lớn hơn cho diện tích xung quanh lớn hơn.}}
+\loigiai{Chiều cao bằng nhau nên hình có chu vi đáy lớn hơn có diện tích xung quanh lớn hơn.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tính thể tích}
+\muctieu{Tính diện tích đáy rồi nhân với chiều cao, giải bài toán thực tiễn.}
+\yccd{7.K2 · Tính được diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác và giải quyết một số vấn đề thực tiễn.}
+\kinang{k7-b37:3}
+
+\mannho{Diện tích đáy}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Đáy của hình lăng trụ đứng là tam giác vuông có hai cạnh góc vuông $4$ cm và ${{a}}$ cm. Tính diện tích đáy theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,1.5){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{4*a}}}{Em hãy chia tích hai cạnh góc vuông cho $2$.}
+\saithuong{{{a+4}}}{Em hãy nhân hai cạnh góc vuông rồi chia cho $2$.}
+\loigiai{Diện tích đáy là $4\cdot {{a}}:2={{2*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 7, 8)
+Đáy của hình lăng trụ đứng là tam giác có một cạnh ${{a}}$ cm, chiều cao ứng với cạnh đó $6$ cm. Tính diện tích đáy theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.6,0){C}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{Em hãy chia tích cho $2$.}
+\loigiai{Diện tích đáy là ${{a}}\cdot 6:2={{3*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Đáy là hình thang vuông có hai đáy ${{a}}$ cm, ${{a+2}}$ cm và chiều cao $4$ cm. Phép tính nào cho diện tích đáy của hình lăng trụ?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.4){A}
+\tkzDefPoint(1.7,1.4){B}
+\tkzDefPoint(2.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\end{tikzpicture}
+\choice{\True $({{a}}+{{a+2}})\cdot 4:2$}{$({{a}}+{{a+2}})\cdot 4$ \sai{Em hãy nhớ chia cho $2$.}}{${{a}}\cdot {{a+2}}\cdot 4$ \sai{Em hãy cộng hai đáy của hình thang.}}
+\loigiai{Diện tích hình thang bằng tổng hai đáy nhân chiều cao rồi chia cho $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Đáy của hình lăng trụ đứng là hình thoi có hai đường chéo $6$ cm và ${{2*a}}$ cm. Diện tích đáy là \dien{${{6*a}}$} xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0.8){A}
+\tkzDefPoint(1.4,1.6){B}
+\tkzDefPoint(2.8,0.8){C}
+\tkzDefPoint(1.4,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,C B,D)
+\end{tikzpicture}
+\thenhieu{${{12*a}}$}{${{2*a+6}}$}
+\loigiai{Diện tích hình thoi là $6\cdot {{2*a}}:2={{6*a}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối hai cạnh góc vuông của đáy tam giác vuông với diện tích đáy.
+\pair{$3$ cm và $4$ cm}{$6$ xentimét vuông}
+\pair{$5$ cm và $4$ cm}{$10$ xentimét vuông}
+\pair{$6$ cm và $8$ cm}{$24$ xentimét vuông}
+\loigiai{Lấy tích hai cạnh góc vuông chia cho $2$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Đáy của hình lăng trụ đứng là hình vuông cạnh ${{a}}$ cm. Tính diện tích đáy theo xentimét vuông.
+\shortans{{{a*a}}}
+\saithuong{{{4*a}}}{Đó là chu vi đáy.}
+\loigiai{Diện tích đáy là ${{a}}\cdot {{a}}={{a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Đáy là tam giác vuông có ba cạnh $6$, $8$, $10$ (cm). Tính diện tích đáy. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.8){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\end{tikzpicture}
+\dong{Hai cạnh góc vuông là $6$ cm và $8$ cm.}
+\dongsai{Diện tích đáy là $8\cdot 10:2$.}{$10$ cm là độ dài cạnh huyền.}
+\loigiai{Diện tích đáy là $6\cdot 8:2=24$ xentimét vuông.}
+\end{exloi}
+
+\mannho{Diện tích đáy nhân chiều cao}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(6, 8, 10, 12)
+Hình lăng trụ đứng tam giác có diện tích đáy ${{s}}$ xentimét vuông, chiều cao $5$ cm. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\shortans{{{5*s}}}
+\saithuong{{{s+5}}}{Em hãy nhân diện tích đáy với chiều cao.}
+\loigiai{Thể tích là ${{s}}\cdot 5={{5*s}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(5, 7, 10)
+Hình lăng trụ đứng có đáy là tam giác vuông, hai cạnh góc vuông $3$ cm và $4$ cm, chiều cao ${{h}}$ cm. Diện tích đáy là \dien{$6$} xentimét vuông, thể tích là \dien{${{6*h}}$} xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\thenhieu{$12$}{${{12*h}}$}
+\loigiai{$3\cdot 4:2=6$ và $6\cdot {{h}}={{6*h}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(4, 6, 7)
+Hình lăng trụ đứng tứ giác có diện tích đáy $20$ xentimét vuông, chiều cao ${{h}}$ cm. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,-0.1){B}
+\tkzDefPoint(2.3,0.75){C}
+\tkzDefPoint(0.9,0.7){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(2.6,1.5){F}
+\tkzDefPoint(2.3,2.35){G}
+\tkzDefPoint(0.9,2.3){H}
+\tkzDrawSegments(A,B A,E B,F E,F F,G G,H H,E)
+\tkzDrawSegments[dashed](B,C C,D D,A C,G D,H)
+\end{tikzpicture}
+\shortans{{{20*h}}}
+\saithuong{{{10*h}}}{Không chia cho $2$ trong công thức này.}
+\saithuong{{{20+h}}}{Em hãy nhân diện tích đáy với chiều cao.}
+\loigiai{Thể tích là $20\cdot {{h}}={{20*h}}$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông ${{a}}$ cm, $6$ cm, chiều cao $10$ cm. Phép tính nào cho thể tích?
+\choice{\True ${{a}}\cdot 6:2\cdot 10$}{${{a}}\cdot 6\cdot 10$ \sai{Đáy là tam giác, không phải hình chữ nhật.}}{$({{a}}+6)\cdot 10$ \sai{Em hãy tính diện tích đáy trước.}}
+\loigiai{Lấy diện tích đáy ${{a}}\cdot 6:2$ nhân với chiều cao $10$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(3, 4, 6, 8)
+Hình lăng trụ đứng có thể tích ${{15*h}}$ xentimét khối, diện tích đáy $15$ xentimét vuông. Tính chiều cao theo xentimét.
+\shortans{{{h}}}
+\saithuong{{{15*h-15}}}{Em hãy chia thể tích cho diện tích đáy.}
+\loigiai{Chiều cao là ${{15*h}}:15={{h}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(9, 14, 25)
+Hình lăng trụ đứng có thể tích ${{10*s}}$ xentimét khối, chiều cao $10$ cm. Tính diện tích đáy theo xentimét vuông.
+\shortans{{{s}}}
+\saithuong{{{10*s-10}}}{Em hãy chia thể tích cho chiều cao.}
+\loigiai{Diện tích đáy là ${{10*s}}:10={{s}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ h = chon(3, 5, 9)
+Tính thể tích hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $5$ cm, $8$ cm, chiều cao ${{h}}$ cm. Xếp các bước.
+\buoc{Tính $5\cdot 8=40$}
+\buoc{Diện tích đáy là $40:2=20$ (xentimét vuông)}
+\buoc{Thể tích là $20\cdot {{h}}={{20*h}}$ (xentimét khối)}
+\loigiai{Tính diện tích đáy trước, rồi nhân với chiều cao.}
+\end{exsx}
+
+\mannho{Lỗi hay gặp}
+
+\begin{exloi}
+\muc{2}
+%@ s = chon(10, 15, 20)
+Hình lăng trụ đứng có diện tích đáy ${{s}}$ xentimét vuông, chiều cao $6$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\dong{Thể tích bằng diện tích đáy nhân chiều cao.}
+\dongsai{Thể tích là ${{s}}\cdot 6:3={{2*s}}$ xentimét khối.}{Công thức của hình lăng trụ đứng không chia cho $3$.}
+\loigiai{Thể tích là ${{s}}\cdot 6={{6*s}}$ xentimét khối.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Một hình hộp chữ nhật được cắt theo mặt chéo thành hai hình lăng trụ đứng tam giác bằng nhau. Thể tích mỗi phần bằng bao nhiêu thể tích hình hộp?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H A,C)
+\tkzDrawSegments(E,G)
+\end{tikzpicture}
+\choice{\True $\dfrac{1}{2}$}{$\dfrac{1}{3}$ \sai{Hình hộp được chia thành hai phần bằng nhau.}}
+\loigiai{Hai phần bằng nhau nên mỗi phần chiếm một nửa thể tích.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(3, 6, 9)
+Hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $5$ cm, $4$ cm, cao ${{h}}$ cm. Chạm vào dòng sai.
+\dongsai{Diện tích đáy là $5\cdot 4=20$ xentimét vuông.}{Đáy là tam giác nên phải chia cho $2$.}
+\dong{Thể tích bằng diện tích đáy nhân ${{h}}$.}
+\loigiai{Diện tích đáy là $5\cdot 4:2=10$ xentimét vuông, thể tích là ${{10*h}}$ xentimét khối.}
+\end{exloi}
+
+\begin{extf}
+\muc{2}
+Hai hình lăng trụ đứng tam giác và tứ giác có cùng diện tích đáy và cùng chiều cao.
+\choiceTF{\True Thể tích hai hình bằng nhau.}{Hình lăng trụ đứng tứ giác có thể tích lớn hơn. \sai{Thể tích chỉ phụ thuộc diện tích đáy và chiều cao.}}
+\loigiai{Cả hai thể tích đều bằng diện tích đáy nhân chiều cao.}
+\end{extf}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi công thức vào đại lượng tương ứng của hình lăng trụ đứng.
+\nhom{Thể tích}{Diện tích đáy nhân chiều cao}
+\nhom{Diện tích xung quanh}{Chu vi đáy nhân chiều cao}{Tổng diện tích các mặt bên}
+\loigiai{Thể tích dùng diện tích đáy, diện tích xung quanh dùng chu vi đáy.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(7, 8, 9)
+Hình lăng trụ đứng có đáy cạnh $3$, $4$, $5$ (cm) là tam giác vuông, cao ${{h}}$ cm. Để tính thể tích, ta nhân \dien{$6$} với ${{h}}$.
+\thenhieu{$12$}{$60$}
+\loigiai{Diện tích đáy là $3\cdot 4:2=6$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(30, 45, 60)
+Giữ nguyên chiều cao, tăng diện tích đáy của hình lăng trụ đứng gấp đôi. Thể tích ban đầu là ${{v}}$ xentimét khối. Tính thể tích mới theo xentimét khối.
+\shortans{{{2*v}}}
+\saithuong{{{4*v}}}{Chiều cao không đổi nên thể tích chỉ gấp đôi.}
+\saithuong{{{v+2}}}{Gấp đôi là nhân với $2$.}
+\loigiai{Thể tích mới là $2\cdot {{v}}={{2*v}}$ xentimét khối.}
+\end{exfb}
+
+\mannho{Bài toán thực tế}
+
+\begin{exfb}
+\muc{3}
+%@ l = chon(3, 4, 5)
+Chiếc lều dạng hình lăng trụ đứng tam giác, mặt đáy là tam giác có cạnh $2$ m, chiều cao tương ứng $2$ m. Lều dài ${{l}}$ m. Tính thể tích lều theo mét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(0.8,1.6){S}
+\tkzDefPoint(2,0.7){D}
+\tkzDefPoint(3.6,0.7){E}
+\tkzDefPoint(2.8,2.3){T}
+\tkzDrawSegments(A,B B,S S,A B,E S,T T,E)
+\tkzDrawSegments[dashed](A,D D,E D,T)
+\end{tikzpicture}
+\shortans{{{2*l}}}
+\saithuong{{{4*l}}}{Diện tích tam giác phải chia cho $2$.}
+\loigiai{Diện tích đáy là $2\cdot 2:2=2$ mét vuông, thể tích là $2\cdot {{l}}={{2*l}}$ mét khối.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ l = chon(12, 20, 30)
+Hộp sô-cô-la dạng hình lăng trụ đứng tam giác có diện tích đáy $5$ xentimét vuông, dài ${{l}}$ cm. Tính thể tích hộp theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.9,0){B}
+\tkzDefPoint(0.45,0.8){S}
+\tkzDefPoint(2.6,0.5){D}
+\tkzDefPoint(3.5,0.5){E}
+\tkzDefPoint(3.05,1.3){T}
+\tkzDrawSegments(A,B B,S S,A B,E S,T T,E)
+\tkzDrawSegments[dashed](A,D D,E D,T)
+\end{tikzpicture}
+\shortans{{{5*l}}}
+\saithuong{{{l+5}}}{Em hãy nhân diện tích đáy với chiều dài hộp.}
+\loigiai{Chiều dài hộp là chiều cao hình lăng trụ, nên thể tích là $5\cdot {{l}}={{5*l}}$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ s = chon(3, 4, 6)
+Đoạn kênh dài $100$ m, mặt cắt là hình thang có diện tích ${{s}}$ mét vuông. Lượng nước nhiều nhất trong đoạn kênh là bao nhiêu?
+\choice{\True ${{100*s}}$ mét khối}{${{100+s}}$ mét khối \sai{Em hãy nhân diện tích mặt cắt với chiều dài.}}{${{50*s}}$ mét khối \sai{Diện tích hình thang đã được tính sẵn.}}
+\loigiai{Đoạn kênh có dạng hình lăng trụ đứng tứ giác, thể tích là ${{s}}\cdot 100={{100*s}}$ mét khối.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ h = chon(4, 5, 6)
+Khối gỗ dạng hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $2$ dm, $3$ dm, cao ${{h}}$ dm. Thể tích khối gỗ là \dien{${{3*h}}$} đề-xi-mét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(2.5,0.1){C}
+\tkzDefPoint(0,1.9){D}
+\tkzDefPoint(1,1.15){E}
+\tkzDefPoint(2.5,2){F}
+\tkzDrawSegments(A,B B,C A,D B,E C,F D,E E,F F,D)
+\tkzDrawSegments[dashed](A,C)
+\end{tikzpicture}
+\thenhieu{${{6*h}}$}{${{5*h}}$}
+\loigiai{Diện tích đáy là $2\cdot 3:2=3$ đề-xi-mét vuông nên thể tích là ${{3*h}}$ đề-xi-mét khối.}
+\end{exdien}
+
+\end{tram}

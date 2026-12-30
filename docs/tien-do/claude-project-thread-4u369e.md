@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-4u369e`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- Trạng thái: soạn và soát xong, đang nạp lên app
 
 ## Bắt đầu từ đâu
 Bài soạn nằm ở `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-b31.tex` đến `k7-b37.tex`; màn nhỏ ở `docs/ban-do-tram/man-nho/k7.md` (Chương IX, X).
@@ -16,10 +16,13 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - Mỗi màn 7 câu, mỗi câu một bước, không quá 10 giây; số nhỏ, đẹp; thuật ngữ GDPT 2018; hình TikZ + tkz-euclide.
 
 ## Đã xong (đã commit)
-- (chưa có)
+- Màn nhỏ Chương IX, X trong `docs/ban-do-tram/man-nho/k7.md` (khớp với file bài).
+- 7 file bài, 443 câu: Bài 31 (60), 32 (49), 33 (67), 34 (56), 35 (49), 36 (88), 37 (74). Khoảng 280 câu có hình.
+- Bài 35 và Bài 37 là bài cuối chương nên không có rương.
+- Kiểm: `kiem-tram.mjs` 0 lỗi; mọi hình dịch được bằng pdflatex; câu có tham số thử 60 bộ số, không có đáp số lẻ hay phương án trùng đáp án; `npm test` 486 đạt. Chưa chơi thử trong app.
 
 ## Việc tiếp theo
-Soạn lần lượt Bài 31 đến 37, soát, rồi nạp lên app một lượt.
+Nạp 7 bài lên app một lượt từ máy thầy (skill nap-bai-cho-cherry), rồi ghi slug vào đây. Sau đó thầy xem và gộp PR.
 
 ## File liên quan
 - `AGENTS.md`, `docs/ban-do-tram/tram-luyen.md`, `docs/ban-do-tram/man-nho/README.md`, `docs/ban-do-tram/khung-tram/k7.md`
