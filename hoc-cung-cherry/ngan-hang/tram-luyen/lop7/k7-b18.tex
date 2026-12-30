@@ -1,0 +1,1321 @@
+% =====================================================================
+% Toán 7 · Chương V. Thu thập và biểu diễn dữ liệu
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b18 · phan: thong-ke
+% =====================================================================
+\chude{Biểu đồ hình quạt tròn}
+
+\begin{tram}{Đọc và tính từ biểu đồ hình quạt}
+\muctieu{Đọc tỉ lệ phần trăm của từng phần và đổi phần trăm thành số lượng.}
+\yccd{7.S2 · Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ hình quạt tròn.}
+\kinang{k7-b18:1}
+
+\mannho{Đọc phần trăm}
+
+\begin{ex}
+\muc{1}
+Bao nhiêu phần trăm học sinh thích bơi?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,0.170) {$45\%$};
+\node[anchor=west] at (1.778,0.282) {Bóng đá};
+\node at (-0.640,-0.880) {$30\%$};
+\node[anchor=east] at (-1.058,-1.456) {Bơi};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Cầu lông};
+\node[font=\small\bfseries] at (0,2.2) {Môn thể thao yêu thích};
+\end{tikzpicture}
+\choice{$45\%$ \sai{Đây là tỉ lệ của bóng đá.}}{\True $30\%$}{$25\%$ \sai{Đây là tỉ lệ của cầu lông.}}
+\loigiai{Phần ghi tên Bơi có số $30\%$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi loại quả với tỉ lệ bán được.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-216,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,0.999) arc[start angle=-216,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Cam};
+\node at (-0.969,-0.494) {$35\%$};
+\node[anchor=east] at (-1.604,-0.817) {Táo};
+\node at (-0.494,0.969) {$15\%$};
+\node[anchor=east] at (-0.817,1.604) {Lê};
+\node[font=\small\bfseries] at (0,2.2) {Quả bán trong ngày};
+\end{tikzpicture}
+\pair{Cam}{$50\%$}
+\pair{Táo}{$35\%$}
+\pair{Lê}{$15\%$}
+\loigiai{Đọc số ghi trên từng hình quạt.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Tỉ lệ sách khoa học là bao nhiêu phần trăm?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,-0.170) {$55\%$};
+\node[anchor=west] at (1.778,-0.282) {Truyện};
+\node at (-0.880,-0.640) {$20\%$};
+\node[anchor=east] at (-1.456,-1.058) {Khoa học};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Lịch sử};
+\node[font=\small\bfseries] at (0,2.2) {Sách trong tủ};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{25}{Đây là tỉ lệ sách lịch sử.}
+\saithuong{55}{Đây là tỉ lệ truyện.}
+\loigiai{Phần Khoa học ghi $20\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Loại nước uống chiếm $40\%$ là \dien{nước cam}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-54,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,-1.375) arc[start angle=-54,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,0.336) {$40\%$};
+\node[anchor=west] at (1.712,0.556) {Nước cam};
+\node at (-0.494,-0.969) {$35\%$};
+\node[anchor=east] at (-0.817,-1.604) {Sữa};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Trà};
+\node[font=\small\bfseries] at (0,2.2) {Đồ uống được chọn};
+\end{tikzpicture}
+\thenhieu{sữa}{trà}
+\loigiai{Hình quạt ghi $40\%$ có tên Nước cam.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Cả hình tròn trong biểu đồ hình quạt tròn biểu diễn bao nhiêu phần trăm dữ liệu?
+\begin{tikzpicture}[font=\small]
+\draw[gray] (0,0)--(0.000,1.600);
+\draw[gray] (0,0)--(1.600,0.000);
+\draw[gray] (0,0)--(0.000,-1.600);
+\draw[gray] (0,0)--(-1.600,-0.000);
+\draw (0,0) circle (1.6);
+\node[font=\small\bfseries] at (0,2.1) {Biểu đồ chưa tô màu};
+\end{tikzpicture}
+\choice{$50\%$ \sai{$50\%$ chỉ là một nửa hình tròn.}}{\True $100\%$}
+\loigiai{Cả hình tròn biểu diễn toàn bộ dữ liệu, tức là $100\%$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Đọc biểu đồ và chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=54,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,1.375) arc[start angle=54,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (0.336,1.035) {$10\%$};
+\node[anchor=south] at (0.556,1.712) {Đi bộ};
+\node at (0.640,-0.880) {$60\%$};
+\node[anchor=west] at (1.058,-1.456) {Xe đạp};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Xe buýt};
+\node[font=\small\bfseries] at (0,2.7) {Cách đến trường};
+\end{tikzpicture}
+\dong{Xe đạp chiếm $60\%$.}
+\dongsai{Đi bộ chiếm $30\%$.}{Phần Đi bộ ghi $10\%$.}
+\loigiai{$30\%$ là tỉ lệ đi xe buýt.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+Điền tỉ lệ phần trăm của mỗi loại.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-36,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.375,-0.999) arc[start angle=-36,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (0.969,0.494) {$35\%$};
+\node[anchor=west] at (1.604,0.817) {Mèo};
+\node at (-0.494,-0.969) {$45\%$};
+\node[anchor=east] at (-0.817,-1.604) {Chó};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Cá};
+\node[font=\small\bfseries] at (0,2.2) {Vật nuôi yêu thích};
+\end{tikzpicture}
+\oso{Mèo (\%)}{35}
+\oso{Chó (\%)}{45}
+\loigiai{Đọc số ghi trên hình quạt Mèo và hình quạt Chó.}
+\end{exfbs}
+
+\mannho{Nửa hình tròn, một phần tư hình tròn}
+
+\begin{exfb}
+\muc{1}
+Phần Toán là nửa hình tròn. Phần đó ứng với bao nhiêu phần trăm?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.800,0.000) {Toán};
+\node[anchor=east] at (-1.456,-1.058) {Văn};
+\node[anchor=east] at (-1.058,1.456) {Anh};
+\node[font=\small\bfseries] at (0,2.2) {Môn học yêu thích};
+\end{tikzpicture}
+\shortans{50}
+\saithuong{2}{Hãy lấy một nửa của $100\%$.}
+\saithuong{180}{Số này là số đo góc, câu hỏi cần phần trăm.}
+\loigiai{Nửa hình tròn biểu diễn $100\%:2=50\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Phần Trà đá là một phần tư hình tròn. Phần đó ứng với tỉ lệ nào?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=0,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.700,0.000) arc[start angle=0,end angle=-144,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,-0.999) arc[start angle=-144,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.273,1.273) {Trà đá};
+\node[anchor=north] at (0.556,-1.712) {Nước lọc};
+\node[anchor=east] at (-1.604,0.817) {Nước ép};
+\node[font=\small\bfseries] at (0,2.2) {Đồ uống};
+\end{tikzpicture}
+\choice{\True $25\%$}{$40\%$ \sai{Một phần tư của $100\%$ nhỏ hơn thế.}}
+\loigiai{Một phần tư hình tròn biểu diễn $100\%:4=25\%$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của hình tròn với tỉ lệ tương ứng.
+\pair{Ba phần tư hình tròn}{$75\%$}
+\pair{Nửa hình tròn}{$50\%$}
+\pair{Một phần mười hình tròn}{$10\%$}
+\loigiai{Lấy $100\%$ nhân với mỗi phần.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai hình quạt Hoa hồng và Hoa cúc bằng nhau. Hoa cúc chiếm \dien{$30\%$}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,-0.525) arc[start angle=-18,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,0.640) {$30\%$};
+\node[anchor=west] at (1.456,1.058) {Hoa hồng};
+\node[anchor=north] at (0.556,-1.712) {Hoa cúc};
+\node at (-1.035,0.336) {$40\%$};
+\node[anchor=east] at (-1.712,0.556) {Hoa lan};
+\node[font=\small\bfseries] at (0,2.2) {Hoa bán được};
+\end{tikzpicture}
+\thenhieu{$40\%$}{$60\%$}
+\loigiai{Hai hình quạt bằng nhau biểu diễn cùng một tỉ lệ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Phần nào chiếm đúng một phần tư số học sinh?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.778,0.282) {Vẽ};
+\node[anchor=east] at (-0.817,-1.604) {Hát};
+\node[anchor=east] at (-1.456,1.058) {Múa};
+\node[font=\small\bfseries] at (0,2.2) {Câu lạc bộ};
+\end{tikzpicture}
+\choice{Vẽ \sai{Hình quạt này gần bằng nửa hình tròn.}}{\True Hát}{Múa \sai{Hình quạt này lớn hơn một phần tư hình tròn.}}
+\loigiai{Hình quạt Hát có góc vuông ở tâm, đúng bằng một phần tư hình tròn.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Hình tròn chia thành $5$ phần bằng nhau. Mỗi phần biểu diễn bao nhiêu phần trăm?
+\begin{tikzpicture}[font=\small]
+\draw[gray] (0,0)--(0.000,1.600);
+\draw[gray] (0,0)--(1.522,0.494);
+\draw[gray] (0,0)--(0.940,-1.294);
+\draw[gray] (0,0)--(-0.940,-1.294);
+\draw[gray] (0,0)--(-1.522,0.494);
+\draw (0,0) circle (1.6);
+\end{tikzpicture}
+\shortans{20}
+\saithuong{5}{Đây là số phần. Hãy chia $100\%$ cho số phần.}
+\loigiai{Mỗi phần biểu diễn $100\%:5=20\%$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.800,0.000) {Xanh};
+\node[anchor=east] at (-1.273,-1.273) {Đỏ};
+\node[anchor=east] at (-1.273,1.273) {Vàng};
+\node[font=\small\bfseries] at (0,2.2) {Màu yêu thích};
+\end{tikzpicture}
+\dong{Phần Xanh chiếm nửa hình tròn.}
+\dong{Phần Đỏ và phần Vàng bằng nhau.}
+\dongsai{Phần Đỏ chiếm $50\%$.}{Phần Đỏ chỉ là một phần tư hình tròn.}
+\loigiai{Phần Đỏ chiếm $25\%$.}
+\end{exloi}
+
+\mannho{Đổi phần trăm ra số lượng}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(20, 40, 60)
+Khảo sát ${{n}}$ bạn. Có bao nhiêu bạn chọn bóng đá?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Bóng đá};
+\node at (-0.880,-0.640) {$30\%$};
+\node[anchor=east] at (-1.456,-1.058) {Bơi};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Cầu lông};
+\node[font=\small\bfseries] at (0,2.2) {Môn thể thao};
+\end{tikzpicture}
+\shortans{{{n/2}}}
+\saithuong{50}{Đây là phần trăm. Hãy lấy $50\%$ của tổng số bạn.}
+\loigiai{$50\%$ của ${{n}}$ là ${{n}}:2={{n/2}}$ bạn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(200, 300, 400)
+Thư viện có ${{n}}$ quyển. Số sách lịch sử là \dien{${{n/10}}$} quyển.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Truyện};
+\node at (-1.088,-0.000) {$30\%$};
+\node[anchor=east] at (-1.800,-0.000) {Khoa học};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Lịch sử};
+\node[font=\small\bfseries] at (0,2.7) {Sách thư viện};
+\end{tikzpicture}
+\thenhieu{${{n/10+10}}$}{${{n*3/10}}$}
+\loigiai{$10\%$ của ${{n}}$ là ${{n}}:10={{n/10}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(12, 16, 32)
+Có ${{n}}$ bạn trả lời. Bao nhiêu bạn thích mèo?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,0.170) {$45\%$};
+\node[anchor=west] at (1.778,0.282) {Chó};
+\node at (-0.494,-0.969) {$25\%$};
+\node[anchor=east] at (-0.817,-1.604) {Mèo};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Chim};
+\node[font=\small\bfseries] at (0,2.2) {Vật nuôi};
+\end{tikzpicture}
+\choice{\True ${{n/4}}$ bạn}{$25$ bạn \sai{$25$ là số phần trăm, chưa phải số bạn.}}
+\loigiai{$25\%$ của ${{n}}$ là ${{n}}:4={{n/4}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(100, 200)
+Cửa hàng bán ${{n}}$ cốc. Điền số cốc mỗi loại.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,0.170) {$45\%$};
+\node[anchor=west] at (1.778,0.282) {Trà};
+\node at (-0.769,-0.769) {$35\%$};
+\node[anchor=east] at (-1.273,-1.273) {Sữa};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Cà phê};
+\node[font=\small\bfseries] at (0,2.2) {Đồ uống};
+\end{tikzpicture}
+\oso{Trà}{{{n*45/100}}}
+\oso{Sữa}{{{n*35/100}}}
+\loigiai{Trà có ${{n}}\cdot45\%={{n*45/100}}$ cốc, sữa có ${{n}}\cdot35\%={{n*35/100}}$ cốc.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(300, 400, 500)
+Có ${{n}}$ cây giống. Nối mỗi loại cây với số cây.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Xoài};
+\node at (-1.088,-0.000) {$30\%$};
+\node[anchor=east] at (-1.800,-0.000) {Ổi};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Na};
+\node[font=\small\bfseries] at (0,2.7) {Cây trong vườn};
+\end{tikzpicture}
+\pair{Xoài}{${{n*6/10}}$ cây}
+\pair{Ổi}{${{n*3/10}}$ cây}
+\pair{Na}{${{n/10}}$ cây}
+\loigiai{Tính $10\%$ của ${{n}}$ là ${{n/10}}$ rồi nhân $6$, nhân $3$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(50, 70, 90)
+Tính số bạn chọn vẽ trong ${{n}}$ bạn. Chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Hát};
+\node at (-0.640,-0.880) {$20\%$};
+\node[anchor=east] at (-1.058,-1.456) {Vẽ};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Múa};
+\node[font=\small\bfseries] at (0,2.2) {Câu lạc bộ};
+\end{tikzpicture}
+\dong{Vẽ chiếm $20\%$.}
+\dong{Phép tính là ${{n}}\cdot \dfrac{20}{100}$.}
+\dongsai{Có $20$ bạn chọn vẽ.}{$20$ là số phần trăm.}
+\loigiai{${{n}}\cdot \dfrac{20}{100}={{n/5}}$ bạn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$10\%$ số bạn là ${{k}}$ bạn. Có bao nhiêu bạn đi xe đạp?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,-0.640) {$70\%$};
+\node[anchor=west] at (1.456,-1.058) {Xe đạp};
+\node at (-1.035,0.336) {$20\%$};
+\node[anchor=east] at (-1.712,0.556) {Đi bộ};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Xe buýt};
+\node[font=\small\bfseries] at (0,2.7) {Cách đến trường};
+\end{tikzpicture}
+\shortans{{{7*k}}}
+\saithuong{{{2*k}}}{Đây là số bạn đi bộ.}
+\saithuong{70}{$70$ là số phần trăm.}
+\loigiai{$70\%$ gấp $7$ lần $10\%$ nên có $7\cdot{{k}}={{7*k}}$ bạn.}
+\end{exfb}
+
+\mannho{Hơn kém nhau bao nhiêu}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(20, 30, 40)
+Khảo sát ${{n}}$ bạn. Số bạn chọn bơi nhiều hơn số bạn chọn cờ vua bao nhiêu?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Bơi};
+\node at (-0.880,-0.640) {$10\%$};
+\node[anchor=east] at (-1.456,-1.058) {Cờ vua};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Bóng rổ};
+\node[font=\small\bfseries] at (0,2.2) {Hoạt động hè};
+\end{tikzpicture}
+\shortans{{{n/2}}}
+\saithuong{50}{Đây là phần trăm chênh lệch. Hãy lấy $50\%$ của số bạn.}
+\loigiai{Chênh lệch $60\%-10\%=50\%$, tức là ${{n}}:2={{n/2}}$ bạn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ n = chon(200, 300, 400)
+Có ${{n}}$ quyển. Truyện nhiều hơn báo \dien{${{n*3/10}}$} quyển.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,-0.170) {$55\%$};
+\node[anchor=west] at (1.778,-0.282) {Truyện};
+\node at (-0.969,-0.494) {$25\%$};
+\node[anchor=east] at (-1.604,-0.817) {Báo};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Từ điển};
+\node[font=\small\bfseries] at (0,2.2) {Sách báo};
+\end{tikzpicture}
+\thenhieu{${{n*55/100}}$}{${{n/4}}$}
+\loigiai{Chênh lệch $55\%-25\%=30\%$, tức là ${{n}}\cdot30\%={{n*3/10}}$ quyển.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(10, 20, 30)
+Bán ${{n}}$ bánh. Tổng số bánh kem và bánh nướng là bao nhiêu?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-144,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,-0.999) arc[start angle=-144,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,0.170) {$45\%$};
+\node[anchor=west] at (1.778,0.282) {Bánh kem};
+\node at (-0.336,-1.035) {$20\%$};
+\node[anchor=north] at (-0.556,-1.712) {Bánh mì};
+\node at (-0.969,0.494) {$35\%$};
+\node[anchor=east] at (-1.604,0.817) {Bánh nướng};
+\node[font=\small\bfseries] at (0,2.2) {Bánh đã bán};
+\end{tikzpicture}
+\shortans{{{n*8/10}}}
+\saithuong{80}{Đây là số phần trăm. Hãy lấy $80\%$ của số bánh.}
+\loigiai{$45\%+35\%=80\%$, tức là ${{n}}\cdot80\%={{n*8/10}}$ bánh.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+%@ n = chon(40, 60, 80)
+Tính số cây cam nhiều hơn cây chanh trong ${{n}}$ cây. Chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-252,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.525,1.617) arc[start angle=-252,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Cam};
+\node at (-1.075,0.170) {$35\%$};
+\node[anchor=east] at (-1.778,0.282) {Chanh};
+\node at (-0.207,1.310) {$5\%$};
+\node[anchor=south] at (-0.282,1.778) {Quất};
+\node[font=\small\bfseries] at (0,2.7) {Cây trong vườn};
+\end{tikzpicture}
+\dong{Chênh lệch là $60\%-35\%=25\%$.}
+\dongsai{Số cây là ${{n}}:25$.}{Cần lấy $25\%$ của số cây, tức là chia cho $4$.}
+\loigiai{$25\%$ của ${{n}}$ là ${{n}}:4={{n/4}}$ cây.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Hoàn thiện biểu đồ hình quạt}
+\muctieu{Điền tỉ lệ còn thiếu và ghép số liệu với đúng hình quạt.}
+\yccd{7.S2 · Biểu diễn được dữ liệu vào biểu đồ hình quạt tròn (cho sẵn).}
+\kinang{k7-b18:2}
+
+\mannho{Phần còn thiếu}
+
+\begin{exfb}
+\muc{1}
+Tính tỉ lệ phần trăm của phần có dấu ?.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-54,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,-1.375) arc[start angle=-54,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,0.336) {$40\%$};
+\node[anchor=west] at (1.712,0.556) {Bút};
+\node at (-0.494,-0.969) {$35\%$};
+\node[anchor=east] at (-0.817,-1.604) {Vở};
+\node at (-0.769,0.769) {?};
+\node[anchor=east] at (-1.273,1.273) {Thước};
+\node[font=\small\bfseries] at (0,2.2) {Đồ dùng đã mua};
+\end{tikzpicture}
+\shortans{25}
+\saithuong{75}{Đây là tổng hai phần đã biết. Lấy $100\%$ trừ đi tổng đó.}
+\loigiai{$100\%-40\%-35\%=25\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Phần Vàng chiếm \dien{$55\%$}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,-0.170) {?};
+\node[anchor=west] at (1.778,-0.282) {Vàng};
+\node at (-0.880,-0.640) {$20\%$};
+\node[anchor=east] at (-1.456,-1.058) {Xanh};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Đỏ};
+\node[font=\small\bfseries] at (0,2.2) {Màu yêu thích};
+\end{tikzpicture}
+\thenhieu{$45\%$}{$65\%$}
+\loigiai{$100\%-20\%-25\%=55\%$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(20, 25, 30)
+Biểu đồ có hai phần. Phần A chiếm ${{a}}\%$. Phần còn lại chiếm bao nhiêu?
+\choice{\True ${{100-a}}\%$}{${{a}}\%$ \sai{Hai phần không bằng nhau vì phần A khác $50\%$.}}
+\loigiai{$100\%-{{a}}\%={{100-a}}\%$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 30, 40)
+Ba phần của biểu đồ là $50\%$, ${{a-10}}\%$ và $x\%$. Tìm $x$.
+\shortans{{{60-a}}}
+\saithuong{{{40+a}}}{Đây là tổng hai phần đã biết.}
+\loigiai{$x=100-50-{{a-10}}={{60-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Phần Tối chiếm bao nhiêu phần trăm?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Sáng};
+\node at (-1.088,-0.000) {$30\%$};
+\node[anchor=east] at (-1.800,-0.000) {Chiều};
+\node at (-0.336,1.035) {?};
+\node[anchor=south] at (-0.556,1.712) {Tối};
+\node[font=\small\bfseries] at (0,2.7) {Giờ học bài};
+\end{tikzpicture}
+\choice{$90\%$ \sai{Đây là tổng của phần Sáng và phần Chiều.}}{\True $10\%$}
+\loigiai{$100\%-60\%-30\%=10\%$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(15, 25, 35)
+Biểu đồ có ba phần gồm $40\%$, ${{a}}\%$ và phần còn lại. Chạm vào dòng sai.
+\dong{Tổng hai phần đã biết là ${{a+40}}\%$.}
+\dongsai{Phần còn lại là $100\%-40\%$.}{Còn phải trừ cả ${{a}}\%$.}
+\loigiai{Phần còn lại là $100\%-{{a+40}}\%={{60-a}}\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(30, 40, 50)
+Hai hình quạt bằng nhau, phần thứ ba chiếm ${{a}}\%$. Mỗi hình quạt bằng nhau đó chiếm bao nhiêu phần trăm?
+\shortans{{{50-a/2}}}
+\saithuong{{{100-a}}}{Đây là tổng của hai hình quạt, còn phải chia $2$.}
+\loigiai{$(100\%-{{a}}\%):2={{50-a/2}}\%$.}
+\end{exfb}
+
+\mannho{Ghép số liệu với hình quạt}
+
+\begin{exmatch}
+\muc{1}
+Bảng cho tỉ lệ từng loại. Nối mỗi loại với hình quạt của nó.
+$$\begin{array}{l|ccc}\text{Loại} & \text{Truyện} & \text{Báo} & \text{Tranh}\\ \hline \text{Tỉ lệ} & 60\% & 30\% & 10\%\end{array}$$
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.712,-0.556) {(1)};
+\node[anchor=east] at (-1.456,-1.058) {(2)};
+\node[anchor=east] at (-1.456,1.058) {(3)};
+\node[font=\small\bfseries] at (0,2.2) {Chưa ghi tên};
+\end{tikzpicture}
+\pair{Truyện}{Hình quạt (1)}
+\pair{Tranh}{Hình quạt (2)}
+\pair{Báo}{Hình quạt (3)}
+\loigiai{Tỉ lệ lớn nhất ứng với hình quạt lớn nhất.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Bơi chiếm $50\%$. Bơi ứng với hình quạt nào?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,0.525) arc[start angle=18,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.058,1.456) {(1)};
+\node[anchor=north] at (0.556,-1.712) {(2)};
+\node[anchor=east] at (-1.456,1.058) {(3)};
+\node[font=\small\bfseries] at (0,2.2) {Môn thể thao};
+\end{tikzpicture}
+\choice{Hình quạt (1) \sai{Hình quạt này nhỏ nhất.}}{\True Hình quạt (2)}{Hình quạt (3) \sai{Hình quạt này nhỏ hơn nửa hình tròn.}}
+\loigiai{$50\%$ là nửa hình tròn.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Mỗi phần nhỏ biểu diễn $10\%$. Cần tô bao nhiêu phần để biểu diễn $40\%$?
+\begin{tikzpicture}[font=\small]
+\draw[gray] (0,0)--(0.000,1.600);
+\draw[gray] (0,0)--(0.940,1.294);
+\draw[gray] (0,0)--(1.522,0.494);
+\draw[gray] (0,0)--(1.522,-0.494);
+\draw[gray] (0,0)--(0.940,-1.294);
+\draw[gray] (0,0)--(0.000,-1.600);
+\draw[gray] (0,0)--(-0.940,-1.294);
+\draw[gray] (0,0)--(-1.522,-0.494);
+\draw[gray] (0,0)--(-1.522,0.494);
+\draw[gray] (0,0)--(-0.940,1.294);
+\draw (0,0) circle (1.6);
+\end{tikzpicture}
+\shortans{4}
+\saithuong{40}{Mỗi phần nhỏ đã là $10\%$, không phải $1\%$.}
+\loigiai{$40\%:10\%=4$ phần.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Mỗi phần nhỏ biểu diễn $10\%$. Phần tô màu biểu diễn \dien{$30\%$}.
+\begin{tikzpicture}[font=\small]
+\fill[blue!38] (0,0)--(0.000,1.600) arc[start angle=90,end angle=-18,radius=1.6]--cycle;
+\draw[gray] (0,0)--(0.000,1.600);
+\draw[gray] (0,0)--(0.940,1.294);
+\draw[gray] (0,0)--(1.522,0.494);
+\draw[gray] (0,0)--(1.522,-0.494);
+\draw[gray] (0,0)--(0.940,-1.294);
+\draw[gray] (0,0)--(0.000,-1.600);
+\draw[gray] (0,0)--(-0.940,-1.294);
+\draw[gray] (0,0)--(-1.522,-0.494);
+\draw[gray] (0,0)--(-1.522,0.494);
+\draw[gray] (0,0)--(-0.940,1.294);
+\draw (0,0) circle (1.6);
+\end{tikzpicture}
+\thenhieu{$3\%$}{$70\%$}
+\loigiai{Có $3$ phần được tô nên biểu diễn $3\cdot10\%=30\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7, 8, 9)
+Hình tròn chia thành $20$ phần bằng nhau, mỗi phần $5\%$. Cần tô bao nhiêu phần để biểu diễn ${{5*a}}\%$?
+\shortans{{{a}}}
+\saithuong{{{5*a}}}{Mỗi phần nhỏ biểu diễn $5\%$, không phải $1\%$.}
+\loigiai{${{5*a}}\%:5\%={{a}}$ phần.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Dựa vào biểu đồ, xếp mỗi loại vào đúng nhóm.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.778,-0.282) {Kẹo};
+\node[anchor=east] at (-1.604,-0.817) {Bánh};
+\node[anchor=east] at (-1.058,1.456) {Mứt};
+\node[font=\small\bfseries] at (0,2.2) {Hàng bán Tết};
+\end{tikzpicture}
+\nhom{Hơn nửa hình tròn}{Kẹo}
+\nhom{Chưa đến nửa hình tròn}{Bánh}{Mứt}
+\loigiai{Chỉ hình quạt Kẹo lớn hơn nửa hình tròn.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Bảng nào khớp với biểu đồ?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.800,0.000) {A};
+\node[anchor=east] at (-1.273,-1.273) {B};
+\node[anchor=east] at (-1.273,1.273) {C};
+\end{tikzpicture}
+\choice{\True A chiếm $50\%$, B chiếm $25\%$, C chiếm $25\%$}{A chiếm $40\%$, B chiếm $30\%$, C chiếm $30\%$ \sai{Phần A là nửa hình tròn nên phải là $50\%$.}}
+\loigiai{A là nửa hình tròn. B và C đều là một phần tư hình tròn.}
+\end{ex}
+
+\mannho{Tính tỉ lệ từ số liệu}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Có $20$ bạn, ${{k}}$ bạn thích hát. Tỉ lệ bạn thích hát là bao nhiêu phần trăm?
+\shortans{{{5*k}}}
+\saithuong{{{k}}}{Đây là số bạn. Hãy chia cho $20$ rồi nhân $100\%$.}
+\loigiai{$\dfrac{{{k}}}{20}\cdot100\%={{5*k}}\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(7, 8, 9)
+Có $50$ phiếu, ${{k}}$ phiếu chọn Cam. Cam chiếm \dien{${{2*k}}\%$}.
+\thenhieu{${{k}}\%$}{${{50-k}}\%$}
+\loigiai{$\dfrac{{{k}}}{50}\cdot100\%={{2*k}}\%$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(10, 15, 30)
+Có ${{a}}$ bạn nam và ${{4*a}}$ bạn nữ. Tính tỉ lệ bạn nam. Chạm vào dòng sai.
+\dong{Có tất cả ${{5*a}}$ bạn.}
+\dongsai{Tỉ lệ bạn nam là $\dfrac{{{a}}}{{{4*a}}}=25\%$.}{Phải chia cho tổng số bạn, không chia cho số bạn nữ.}
+\loigiai{Tỉ lệ bạn nam là $\dfrac{{{a}}}{{{5*a}}}=20\%$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 6)
+Tổ có ${{a}}$ cây hồng và ${{a}}$ cây cúc. Cây hồng chiếm bao nhiêu phần trăm?
+\choice{$100\%$ \sai{$100\%$ là tất cả các cây.}}{\True $50\%$}
+\loigiai{$\dfrac{{{a}}}{{{2*a}}}=\dfrac{1}{2}=50\%$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Có $10$ quả bóng. Nối mỗi màu với tỉ lệ.
+$$\begin{array}{l|ccc}\text{Màu} & \text{Đỏ} & \text{Xanh} & \text{Vàng}\\ \hline \text{Số bóng} & 6 & 3 & 1\end{array}$$
+\pair{Đỏ}{$60\%$}
+\pair{Xanh}{$30\%$}
+\pair{Vàng}{$10\%$}
+\loigiai{Mỗi quả bóng ứng với $100\%:10=10\%$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(1, 3)
+Có $4$ đội, ${{k}}$ đội được vào vòng sau. Tỉ lệ đội vào vòng sau là bao nhiêu phần trăm?
+\shortans{{{25*k}}}
+\saithuong{{{100-25*k}}}{Đây là tỉ lệ đội bị loại.}
+\loigiai{$\dfrac{{{k}}}{4}\cdot100\%={{25*k}}\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(11, 13, 17)
+Có $25$ bạn, ${{k}}$ bạn đi xe đạp. Phép tính tỉ lệ đúng là \dien{$\dfrac{{{k}}}{25}\cdot100\%$}.
+\thenhieu{$\dfrac{25}{{{k}}}\cdot100\%$}
+\loigiai{Lấy số bạn đi xe đạp chia cho tổng số bạn rồi nhân $100\%$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rút ra nhận xét từ biểu đồ}
+\muctieu{So sánh các phần, tìm phần lớn nhất, nhận xét và dự đoán từ biểu đồ hình quạt tròn.}
+\yccd{7.S3 · Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ hình quạt tròn.}
+\kinang{k7-b18:3}
+
+\mannho{Phần lớn nhất, phần nhỏ nhất}
+
+\begin{ex}
+\muc{1}
+Môn nào được nhiều bạn chọn nhất?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-36,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.375,-0.999) arc[start angle=-36,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.604,0.817) {Toán};
+\node[anchor=west] at (0.817,-1.604) {Văn};
+\node[anchor=east] at (-1.800,-0.000) {Anh};
+\node[font=\small\bfseries] at (0,2.2) {Môn yêu thích};
+\end{tikzpicture}
+\choice{Toán \sai{Hình quạt Toán nhỏ hơn hình quạt Anh.}}{\True Anh}{Văn \sai{Hình quạt Văn nhỏ nhất.}}
+\loigiai{Hình quạt lớn nhất là Anh.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+Sắp các loại theo tỉ lệ tăng dần.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-36,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.375,-0.999) arc[start angle=-36,end angle=-216,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,0.999) arc[start angle=-216,end angle=-270,radius=1.7]--cycle;
+\node at (0.969,0.494) {$35\%$};
+\node[anchor=west] at (1.604,0.817) {Giấy};
+\node at (-0.640,-0.880) {$50\%$};
+\node[anchor=east] at (-1.058,-1.456) {Nhựa};
+\node at (-0.494,0.969) {$15\%$};
+\node[anchor=east] at (-0.817,1.604) {Kim loại};
+\node[font=\small\bfseries] at (0,2.2) {Rác thu gom};
+\end{tikzpicture}
+\buoc{Kim loại}
+\buoc{Giấy}
+\buoc{Nhựa}
+\loigiai{$15\%<35\%<50\%$, hình quạt càng lớn thì tỉ lệ càng cao.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+Loại quả bán được ít nhất là \dien{dưa}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-54,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,-1.375) arc[start angle=-54,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=red!32] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.712,0.556) {Xoài};
+\node[anchor=north] at (0.556,-1.712) {Dưa};
+\node[anchor=east] at (-1.058,-1.456) {Nho};
+\node[anchor=east] at (-1.456,1.058) {Cam};
+\node[font=\small\bfseries] at (0,2.2) {Quả bán trong ngày};
+\end{tikzpicture}
+\thenhieu{nho}{xoài}
+\loigiai{Hình quạt Dưa nhỏ nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Phần nào chiếm hơn một nửa?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.778,-0.282) {Ngủ};
+\node[anchor=east] at (-1.604,-0.817) {Chơi};
+\node[anchor=east] at (-1.058,1.456) {Học};
+\node[font=\small\bfseries] at (0,2.2) {Một ngày nghỉ};
+\end{tikzpicture}
+\choice{\True Ngủ}{Chơi \sai{Hình quạt này chỉ là một phần tư hình tròn.}}
+\loigiai{Hình quạt Ngủ lớn hơn nửa hình tròn.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,0.525) arc[start angle=18,end angle=-144,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,-0.999) arc[start angle=-144,end angle=-270,radius=1.7]--cycle;
+\node at (0.640,0.880) {$20\%$};
+\node[anchor=west] at (1.058,1.456) {Đi bộ};
+\node at (0.494,-0.969) {$45\%$};
+\node[anchor=west] at (0.817,-1.604) {Xe đạp};
+\node at (-0.969,0.494) {$35\%$};
+\node[anchor=east] at (-1.604,0.817) {Ô tô};
+\node[font=\small\bfseries] at (0,2.2) {Cách đến trường};
+\end{tikzpicture}
+\dong{Xe đạp được chọn nhiều nhất.}
+\dongsai{Ô tô được chọn ít nhất.}{Đi bộ chỉ chiếm $20\%$, ít hơn ô tô.}
+\loigiai{Phần nhỏ nhất là Đi bộ.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hai loại nào có tỉ lệ bằng nhau?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-54,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,-1.375) arc[start angle=-54,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.712,0.556) {Kem};
+\node[anchor=north] at (0.000,-1.800) {Chè};
+\node[anchor=east] at (-1.712,0.556) {Sữa chua};
+\node[font=\small\bfseries] at (0,2.2) {Món tráng miệng};
+\end{tikzpicture}
+\choice{Kem và Chè \sai{Hình quạt Chè nhỏ hơn hình quạt Kem.}}{\True Kem và Sữa chua}
+\loigiai{Hai hình quạt bằng nhau biểu diễn cùng một tỉ lệ.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi mô tả với loại nhạc phù hợp.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Nhạc trẻ};
+\node at (-1.088,-0.000) {$30\%$};
+\node[anchor=east] at (-1.800,-0.000) {Dân ca};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Nhạc rock};
+\node[font=\small\bfseries] at (0,2.7) {Loại nhạc yêu thích};
+\end{tikzpicture}
+\pair{Nhiều bạn chọn nhất}{Nhạc trẻ}
+\pair{Ít bạn chọn nhất}{Nhạc rock}
+\loigiai{$60\%$ lớn nhất, $10\%$ nhỏ nhất.}
+\end{exmatch}
+
+\mannho{So sánh hai phần}
+
+\begin{exdien}
+\muc{1}
+Tỉ lệ Truyện \dien{gấp đôi} tỉ lệ Báo.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Truyện};
+\node at (-0.769,-0.769) {$25\%$};
+\node[anchor=east] at (-1.273,-1.273) {Báo};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Thơ};
+\node[font=\small\bfseries] at (0,2.2) {Sách được mượn};
+\end{tikzpicture}
+\thenhieu{bằng}{bằng một nửa}
+\loigiai{$50\%=2\cdot25\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Tỉ lệ Bơi gấp mấy lần tỉ lệ Võ?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,0.170) {$45\%$};
+\node[anchor=west] at (1.778,0.282) {Bơi};
+\node at (-0.170,-1.075) {$15\%$};
+\node[anchor=north] at (-0.282,-1.778) {Võ};
+\node at (-1.035,0.336) {$40\%$};
+\node[anchor=east] at (-1.712,0.556) {Chạy};
+\node[font=\small\bfseries] at (0,2.2) {Môn tập hè};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{30}{Đây là hiệu hai tỉ lệ. Hỏi “gấp mấy lần” thì làm phép chia.}
+\loigiai{$45\%:15\%=3$ (lần).}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Bút chì so với bút mực thế nào?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,0.525) arc[start angle=18,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-270,radius=1.7]--cycle;
+\node at (0.640,0.880) {$20\%$};
+\node[anchor=west] at (1.058,1.456) {Bút chì};
+\node at (0.640,-0.880) {$40\%$};
+\node[anchor=west] at (1.058,-1.456) {Bút mực};
+\node at (-1.035,0.336) {$40\%$};
+\node[anchor=east] at (-1.712,0.556) {Bút bi};
+\node[font=\small\bfseries] at (0,2.2) {Bút trong hộp};
+\end{tikzpicture}
+\choice{Gấp đôi \sai{Bút chì ít hơn bút mực.}}{\True Bằng một nửa}
+\loigiai{$20\%=40\%:2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tỉ lệ Mưa hơn tỉ lệ Nắng bao nhiêu phần trăm?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,-0.170) {$55\%$};
+\node[anchor=west] at (1.778,-0.282) {Mưa};
+\node at (-1.075,-0.170) {$35\%$};
+\node[anchor=east] at (-1.778,-0.282) {Nắng};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Nhiều mây};
+\node[font=\small\bfseries] at (0,2.7) {Thời tiết trong tháng};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{90}{Đây là tổng hai tỉ lệ.}
+\loigiai{$55\%-35\%=20\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Tổng tỉ lệ Hát và Múa \dien{bằng} tỉ lệ Vẽ.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Vẽ};
+\node at (-0.880,-0.640) {$30\%$};
+\node[anchor=east] at (-1.456,-1.058) {Hát};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Múa};
+\node[font=\small\bfseries] at (0,2.2) {Câu lạc bộ};
+\end{tikzpicture}
+\thenhieu{lớn hơn}{nhỏ hơn}
+\loigiai{$30\%+20\%=50\%$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Lúa};
+\node at (-1.088,-0.000) {$30\%$};
+\node[anchor=east] at (-1.800,-0.000) {Ngô};
+\node at (-0.336,1.035) {$10\%$};
+\node[anchor=south] at (-0.556,1.712) {Khoai};
+\node[font=\small\bfseries] at (0,2.7) {Cây trồng của xã};
+\end{tikzpicture}
+\dong{Lúa gấp đôi ngô.}
+\dong{Ngô gấp ba khoai.}
+\dongsai{Lúa gấp $50$ lần khoai.}{$50\%$ là hiệu, cần lấy $60\%$ chia $10\%$.}
+\loigiai{$60\%:10\%=6$ nên lúa gấp $6$ lần khoai.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+So sánh với tỉ lệ Tôm.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Cá};
+\node at (-0.969,-0.494) {$15\%$};
+\node[anchor=east] at (-1.604,-0.817) {Tôm};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Mực};
+\node[font=\small\bfseries] at (0,2.2) {Hải sản đánh bắt};
+\end{tikzpicture}
+\oso{Cá gấp số lần là}{4}
+\oso{Mực hơn số phần trăm là}{10}
+\loigiai{$60\%:15\%=4$ và $25\%-15\%=10\%$.}
+\end{exfbs}
+
+\mannho{Nhận xét và dự đoán}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(200, 300, 400)
+Khối $7$ có ${{n}}$ bạn. Dự đoán có khoảng bao nhiêu bạn thích đọc sách?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,-0.525) arc[start angle=-18,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,0.640) {$30\%$};
+\node[anchor=west] at (1.456,1.058) {Đọc sách};
+\node at (-0.170,-1.075) {$45\%$};
+\node[anchor=north] at (-0.282,-1.778) {Xem phim};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Chơi cờ};
+\node[font=\small\bfseries] at (0,2.2) {Kết quả khảo sát khối 7};
+\end{tikzpicture}
+\choice{\True ${{n*3/10}}$ bạn}{$30$ bạn \sai{$30$ là số phần trăm. Hãy lấy $30\%$ của ${{n}}$ bạn.}}
+\loigiai{${{n}}\cdot30\%={{n*3/10}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Căng tin nên nhập nhiều nhất là \dien{sữa}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-108,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.525,-1.617) arc[start angle=-108,end angle=-216,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.375,0.999) arc[start angle=-216,end angle=-270,radius=1.7]--cycle;
+\node at (1.075,-0.170) {$55\%$};
+\node[anchor=west] at (1.778,-0.282) {Sữa};
+\node at (-1.035,-0.336) {$30\%$};
+\node[anchor=east] at (-1.712,-0.556) {Nước cam};
+\node at (-0.494,0.969) {$15\%$};
+\node[anchor=east] at (-0.817,1.604) {Trà};
+\node[font=\small\bfseries] at (0,2.2) {Đồ uống học sinh chọn};
+\end{tikzpicture}
+\thenhieu{trà}{nước cam}
+\loigiai{Sữa được chọn nhiều nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Biểu đồ hình quạt tròn giúp thấy rõ điều gì nhất?
+\choice{\True Tỉ lệ của mỗi phần so với toàn bộ}{Sự thay đổi theo từng tháng \sai{Biểu đồ này không có trục thời gian.}}
+\loigiai{Mỗi hình quạt là một phần của toàn bộ dữ liệu.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Dựa vào biểu đồ, xếp mỗi nhận xét vào đúng nhóm.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,-0.640) {$70\%$};
+\node[anchor=west] at (1.456,-1.058) {Bình thường};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Cận thị};
+\node[font=\small\bfseries] at (0,2.2) {Mắt học sinh khối 7};
+\end{tikzpicture}
+\nhom{Đúng}{Đa số bạn mắt bình thường}
+\nhom{Sai}{Một nửa số bạn bị cận thị}{Không bạn nào bị cận thị}
+\loigiai{Cận thị chiếm $30\%$, ít hơn một nửa nhưng khác $0$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(400, 500, 600)
+Trường có ${{n}}$ bạn. Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (0.640,-0.880) {$80\%$};
+\node[anchor=west] at (1.058,-1.456) {Đi học bán trú};
+\node at (-0.640,0.880) {$20\%$};
+\node[anchor=east] at (-1.058,1.456) {Không bán trú};
+\node[font=\small\bfseries] at (0,2.2) {Khảo sát bán trú};
+\end{tikzpicture}
+\dong{Đa số các bạn học bán trú.}
+\dong{Khoảng ${{n/5}}$ bạn không bán trú.}
+\dongsai{Chỉ có $80$ bạn học bán trú.}{$80\%$ là tỉ lệ, không phải số bạn.}
+\loigiai{Số bạn bán trú khoảng ${{n}}\cdot80\%={{n*8/10}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(20, 30, 40)
+Khảo sát ${{n}}$ bạn. Nối mỗi việc với phép tính.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,-0.640) {$70\%$};
+\node[anchor=west] at (1.456,-1.058) {Thích};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Không thích};
+\node[font=\small\bfseries] at (0,2.2) {Ý kiến về món mới};
+\end{tikzpicture}
+\pair{Số bạn thích}{${{n}}\cdot70\%$}
+\pair{Số bạn không thích}{${{n}}\cdot30\%$}
+\loigiai{Lấy tổng số bạn nhân với tỉ lệ tương ứng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(50, 100, 150)
+Cửa hàng sắp nhập ${{n}}$ đôi giày theo tỉ lệ đã bán. Nên nhập bao nhiêu đôi cỡ $38$?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,-0.525) arc[start angle=-18,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (0.880,0.640) {$30\%$};
+\node[anchor=west] at (1.456,1.058) {Cỡ 37};
+\node at (0.000,-1.088) {$40\%$};
+\node[anchor=north] at (0.000,-1.800) {Cỡ 38};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Cỡ 39};
+\node[font=\small\bfseries] at (0,2.2) {Giày đã bán};
+\end{tikzpicture}
+\shortans{{{n*4/10}}}
+\saithuong{{{n*3/10}}}{Đây là số giày cỡ $37$ hoặc $39$.}
+\loigiai{${{n}}\cdot40\%={{n*4/10}}$ đôi.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b18:2}
+Tính tỉ lệ phần trăm của phần có dấu ?.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-36,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.375,-0.999) arc[start angle=-36,end angle=-198,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;
+\node at (0.969,0.494) {$35\%$};
+\node[anchor=west] at (1.604,0.817) {Thịt};
+\node at (-0.494,-0.969) {$45\%$};
+\node[anchor=east] at (-0.817,-1.604) {Rau};
+\node at (-0.640,0.880) {?};
+\node[anchor=east] at (-1.058,1.456) {Quả};
+\node[font=\small\bfseries] at (0,2.2) {Thức ăn đã mua};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{80}{Đây là tổng hai phần đã biết.}
+\loigiai{$100\%-35\%-45\%=20\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b18:3}
+Cây được trồng nhiều nhất là \dien{keo}.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.778,0.282) {Keo};
+\node[anchor=east] at (-1.058,-1.456) {Thông};
+\node[anchor=east] at (-1.273,1.273) {Bạch đàn};
+\node[font=\small\bfseries] at (0,2.2) {Cây rừng đã trồng};
+\end{tikzpicture}
+\thenhieu{thông}{bạch đàn}
+\loigiai{Hình quạt Keo lớn nhất.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b18:1}
+%@ n = chon(40, 60, 80)
+Câu lạc bộ có ${{n}}$ bạn. Có bao nhiêu bạn lớp $7$?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=18,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,0.525) arc[start angle=18,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (0.640,0.880) {$20\%$};
+\node[anchor=west] at (1.058,1.456) {Lớp 6};
+\node at (0.336,-1.035) {$50\%$};
+\node[anchor=north] at (0.556,-1.712) {Lớp 7};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Lớp 8};
+\node[font=\small\bfseries] at (0,2.2) {Thành viên câu lạc bộ};
+\end{tikzpicture}
+\shortans{{{n/2}}}
+\saithuong{50}{$50$ là số phần trăm.}
+\loigiai{$50\%$ của ${{n}}$ là ${{n/2}}$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b18:2}
+%@ k = chon(6, 7, 9)
+Có $25$ bạn, ${{k}}$ bạn thích cờ vua. Cờ vua chiếm bao nhiêu phần trăm?
+\choice{${{k}}\%$ \sai{${{k}}$ là số bạn, cần chia cho tổng số bạn.}}{\True ${{4*k}}\%$}
+\loigiai{$\dfrac{{{k}}}{25}\cdot100\%={{4*k}}\%$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b18:1}
+%@ n = chon(300, 600, 900)
+Nhà bạn Hà chi ${{n}}$ nghìn đồng. Chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;
+\node at (1.035,-0.336) {$60\%$};
+\node[anchor=west] at (1.712,-0.556) {Ăn uống};
+\node at (-0.880,-0.640) {$10\%$};
+\node[anchor=east] at (-1.456,-1.058) {Đi lại};
+\node at (-0.880,0.640) {$30\%$};
+\node[anchor=east] at (-1.456,1.058) {Học tập};
+\node[font=\small\bfseries] at (0,2.2) {Tiền chi trong tuần};
+\end{tikzpicture}
+\dong{Tiền đi lại là ${{n/10}}$ nghìn đồng.}
+\dongsai{Tiền học tập là $30$ nghìn đồng.}{$30$ là số phần trăm.}
+\dong{Ăn uống chi nhiều nhất.}
+\loigiai{Tiền học tập là ${{n}}\cdot30\%={{n*3/10}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b18:3}
+%@ k = chon(15, 18, 24)
+Có ${{k}}$ bạn thích múa. Có bao nhiêu bạn thích đàn?
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-90,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.000,-1.700) arc[start angle=-90,end angle=-180,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.700,-0.000) arc[start angle=-180,end angle=-270,radius=1.7]--cycle;
+\node at (1.088,0.000) {$50\%$};
+\node[anchor=west] at (1.800,0.000) {Đàn};
+\node at (-0.769,-0.769) {$25\%$};
+\node[anchor=east] at (-1.273,-1.273) {Múa};
+\node at (-0.769,0.769) {$25\%$};
+\node[anchor=east] at (-1.273,1.273) {Kịch};
+\node[font=\small\bfseries] at (0,2.2) {Tiết mục yêu thích};
+\end{tikzpicture}
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Hình quạt Đàn lớn hơn hình quạt Múa.}
+\loigiai{Tỉ lệ Đàn gấp đôi tỉ lệ Múa nên có $2\cdot{{k}}={{2*k}}$ bạn.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k7-b18:2}
+Nối mỗi khối với hình quạt của nó.
+$$\begin{array}{l|ccc}\text{Khối} & \text{Khối 6} & \text{Khối 7} & \text{Khối 8}\\ \hline \text{Số bạn} & 20 & 10 & 70\end{array}$$
+\begin{tikzpicture}[font=\small]
+\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-162,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-234,radius=1.7]--cycle;
+\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;
+\node[anchor=west] at (1.456,-1.058) {(1)};
+\node[anchor=east] at (-1.712,0.556) {(2)};
+\node[anchor=south] at (-0.556,1.712) {(3)};
+\node[font=\small\bfseries] at (0,2.7) {Số bạn dự thi};
+\end{tikzpicture}
+\pair{Khối 6}{Hình quạt (2)}
+\pair{Khối 7}{Hình quạt (3)}
+\pair{Khối 8}{Hình quạt (1)}
+\loigiai{Số bạn càng nhiều thì hình quạt càng lớn.}
+\end{exmatch}
+
+\end{tram}

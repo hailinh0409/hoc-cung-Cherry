@@ -1,0 +1,1899 @@
+% =====================================================================
+% Toán 7 · Chương V. Thu thập và biểu diễn dữ liệu
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b19 · phan: thong-ke
+% =====================================================================
+\chude{Biểu đồ đoạn thẳng}
+
+\begin{tram}{Đọc biểu đồ đoạn thẳng}
+\muctieu{Đọc giá trị ở từng mốc, tìm mốc cao nhất, thấp nhất và tính độ chênh lệch.}
+\yccd{7.S2 · Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ đoạn thẳng.}
+\kinang{k7-b19:1}
+
+\mannho{Đọc một mốc}
+
+\begin{exfb}
+\muc{1}
+Lúc $10$ giờ nhiệt độ là bao nhiêu độ C?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[gray!35] (0,3.1)--(4.85,3.1);
+\node[left] at (0,3.1) {$25$};
+\draw[gray!35] (0,3.72)--(4.85,3.72);
+\node[left] at (0,3.72) {$30$};
+\draw[->] (0,0)--(0,4.22);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,2.48) (1.84,2.48)--(2.99,3.1) (2.99,3.1)--(4.14,3.72);
+\fill[blue!75!black] (0.69,1.86) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {6};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {8};
+\fill[blue!75!black] (2.99,3.1) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {10};
+\fill[blue!75!black] (4.14,3.72) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {12};
+\node[anchor=south west] at (-.6,4.22) {Độ C};
+\node[below] at (2.425,-.5) {Giờ};
+\node[font=\small\bfseries] at (2.425,5.07) {Nhiệt độ buổi sáng};
+\end{tikzpicture}
+\shortans{25}
+\saithuong{20}{Đây là nhiệt độ lúc $8$ giờ.}
+\saithuong{30}{Đây là nhiệt độ lúc $12$ giờ.}
+\loigiai{Từ mốc $10$ giờ dóng lên điểm rồi dóng sang trục đứng, được $25$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Thứ Tư cửa hàng bán bao nhiêu xe?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,0.62) (1.84,0.62)--(2.99,2.48) (2.99,2.48)--(4.14,1.86);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\node[anchor=south west] at (-.6,2.98) {Xe};
+\node[below] at (2.425,-.5) {Thứ};
+\node[font=\small\bfseries] at (2.425,3.83) {Số xe đạp bán được};
+\end{tikzpicture}
+\choice{$2$ xe \sai{Đây là số xe bán ngày thứ Ba.}}{\True $8$ xe}{$6$ xe \sai{Đây là số xe bán ngày thứ Năm.}}
+\loigiai{Điểm ở mốc thứ Tư ngang với vạch $8$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tháng với lượng mưa.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$40$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$60$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$80$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48) (2.99,2.48)--(4.14,1.86);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {mm};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Lượng mưa};
+\end{tikzpicture}
+\pair{Tháng 1}{$20$ mm}
+\pair{Tháng 3}{$80$ mm}
+\pair{Tháng 4}{$60$ mm}
+\loigiai{Dóng từng điểm sang trục đứng để đọc giá trị.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Trục ngang biểu diễn \dien{ngày}, trục đứng biểu diễn \dien{chiều cao}.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$1$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$2$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$3$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$4$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.86) (2.99,1.86)--(4.14,1.86) (4.14,1.86)--(5.29,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {3};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {4};
+\fill[blue!75!black] (5.29,2.48) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {5};
+\node[anchor=south west] at (-.6,2.98) {cm};
+\node[below] at (3,-.5) {Ngày};
+\node[font=\small\bfseries] at (3,3.83) {Chiều cao cây đậu};
+\end{tikzpicture}
+\loigiai{Mỗi điểm cho biết chiều cao của cây ở một ngày.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Ngày $3$ cây đậu cao bao nhiêu xentimét?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[gray!35] (0,3.1)--(6,3.1);
+\node[left] at (0,3.1) {$10$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.24) (2.99,1.24)--(4.14,1.86) (4.14,1.86)--(5.29,3.1);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {3};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {4};
+\fill[blue!75!black] (5.29,3.1) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {5};
+\node[anchor=south west] at (-.6,3.6) {cm};
+\node[below] at (3,-.5) {Ngày};
+\node[font=\small\bfseries] at (3,4.45) {Chiều cao cây đậu};
+\end{tikzpicture}
+\shortans{4}
+\saithuong{3}{$3$ là số ngày trên trục ngang.}
+\saithuong{6}{Đây là chiều cao ở ngày $4$.}
+\loigiai{Điểm ở ngày $3$ ngang với vạch $4$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Đọc biểu đồ và chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48) (2.99,2.48)--(4.14,1.86);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {8};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {10};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {12};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {14};
+\node[anchor=south west] at (-.6,2.98) {Người};
+\node[below] at (2.425,-.5) {Giờ};
+\node[font=\small\bfseries] at (2.425,3.83) {Số khách đến quán};
+\end{tikzpicture}
+\dong{Lúc $10$ giờ có $20$ khách.}
+\dongsai{Lúc $12$ giờ có $30$ khách.}{Điểm ở mốc $12$ ngang với vạch $40$.}
+\dong{Lúc $14$ giờ có $30$ khách.}
+\loigiai{Lúc $12$ giờ có $40$ khách.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Điểm của năm 2023 nằm giữa vạch $4$ và vạch $6$. Năm 2023 trường có bao nhiêu câu lạc bộ?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.55) (2.99,1.55)--(4.14,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {2021};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2022};
+\fill[blue!75!black] (2.99,1.55) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {2023};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {2024};
+\node[anchor=south west] at (-.6,2.98) {Câu lạc bộ};
+\node[below] at (2.425,-.5) {Năm};
+\node[font=\small\bfseries] at (2.425,3.83) {Số câu lạc bộ};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{4}{Điểm nằm phía trên vạch $4$.}
+\saithuong{6}{Điểm nằm phía dưới vạch $6$.}
+\loigiai{Chính giữa vạch $4$ và vạch $6$ là $5$.}
+\end{exfb}
+
+\mannho{Cao nhất, thấp nhất}
+
+\begin{ex}
+\muc{1}
+Tháng nào có nhiệt độ cao nhất?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$15$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$25$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$35$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.86) (2.99,1.86)--(4.14,2.48) (4.14,2.48)--(5.29,1.86);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T3};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T4};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T5};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T6};
+\fill[blue!75!black] (5.29,1.86) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {T7};
+\node[anchor=south west] at (-.6,2.98) {Độ C};
+\node[below] at (3,-.5) {Tháng};
+\node[font=\small\bfseries] at (3,3.83) {Nhiệt độ trung bình};
+\end{tikzpicture}
+\choice{Tháng 5 \sai{Điểm tháng 5 thấp hơn điểm tháng 6.}}{\True Tháng 6}{Tháng 7 \sai{Đây là tháng cuối của biểu đồ, không phải điểm cao nhất.}}
+\loigiai{Điểm cao nhất trên biểu đồ là điểm của tháng 6.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Giá trị lớn nhất trên biểu đồ là bao nhiêu?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,0.62) (1.84,0.62)--(2.99,1.86) (2.99,1.86)--(4.14,2.48) (4.14,2.48)--(5.29,1.24);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\fill[blue!75!black] (5.29,1.24) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {Sáu};
+\node[anchor=south west] at (-.6,2.98) {Quyển};
+\node[below] at (3,-.5) {Thứ};
+\node[font=\small\bfseries] at (3,3.83) {Số sách mượn};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{10}{Đây là số sách mượn ngày thứ Hai và thứ Sáu.}
+\loigiai{Điểm cao nhất là thứ Năm, ứng với $20$ quyển.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Quán bán được ít kem nhất vào \dien{thứ Tư}.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,1.24) (1.84,1.24)--(2.99,0.62) (2.99,0.62)--(4.14,2.48);
+\fill[blue!75!black] (0.69,1.86) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,0.62) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\node[anchor=south west] at (-.6,2.98) {Cây};
+\node[below] at (2.425,-.5) {Thứ};
+\node[font=\small\bfseries] at (2.425,3.83) {Số cây kem bán được};
+\end{tikzpicture}
+\thenhieu{thứ Hai}{thứ Năm}
+\loigiai{Điểm thấp nhất là điểm của thứ Tư.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Sắp các ngày theo lượng nước dùng tăng dần.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$50$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$100$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$150$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$200$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,2.48) (1.84,2.48)--(2.99,0.62);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,0.62) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\node[anchor=south west] at (-.6,2.98) {Lít};
+\node[below] at (1.85,-.5) {Thứ};
+\node[font=\small\bfseries] at (1.85,3.83) {Lượng nước dùng};
+\end{tikzpicture}
+\buoc{Thứ Tư}
+\buoc{Thứ Hai}
+\buoc{Thứ Ba}
+\loigiai{$50<100<200$.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Có mấy ngày đạt đúng $6$ điểm tốt?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,0.62) (1.84,0.62)--(2.99,1.86) (2.99,1.86)--(4.14,2.48) (4.14,2.48)--(5.29,1.86);
+\fill[blue!75!black] (0.69,1.86) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\fill[blue!75!black] (5.29,1.86) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {Sáu};
+\node[anchor=south west] at (-.6,2.98) {Điểm tốt};
+\node[below] at (3,-.5) {Thứ};
+\node[font=\small\bfseries] at (3,3.83) {Số điểm tốt của tổ};
+\end{tikzpicture}
+\choice{$2$ ngày \sai{Đếm lại các điểm nằm trên vạch $6$.}}{\True $3$ ngày}
+\loigiai{Thứ Hai, thứ Tư, thứ Sáu đều ở vạch $6$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi mô tả với năm phù hợp.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,0.62) (1.84,0.62)--(2.99,1.86) (2.99,1.86)--(4.14,2.48);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {2021};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2022};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {2023};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {2024};
+\node[anchor=south west] at (-.6,2.98) {Bạn};
+\node[below] at (2.425,-.5) {Năm};
+\node[font=\small\bfseries] at (2.425,3.83) {Số học sinh giỏi};
+\end{tikzpicture}
+\pair{Nhiều nhất}{Năm 2024}
+\pair{Ít nhất}{Năm 2022}
+\loigiai{Điểm cao nhất ở năm 2024, điểm thấp nhất ở năm 2022.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,2.48) (1.84,2.48)--(2.99,1.86) (2.99,1.86)--(4.14,0.62);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,0.62) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Trận};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số trận thắng};
+\end{tikzpicture}
+\dong{Tháng 2 thắng nhiều nhất.}
+\dong{Tháng 4 thắng ít nhất.}
+\dongsai{Tháng 3 thắng $8$ trận.}{Điểm tháng 3 ngang với vạch $6$.}
+\loigiai{Tháng 3 thắng $6$ trận.}
+\end{exloi}
+
+\mannho{Hơn kém giữa hai mốc}
+
+\begin{exfb}
+\muc{2}
+Tháng 2 bán nhiều hơn tháng 1 bao nhiêu xe?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,2.48) (1.84,2.48)--(2.99,1.86);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\node[anchor=south west] at (-.6,2.98) {Xe};
+\node[below] at (1.85,-.5) {Tháng};
+\node[font=\small\bfseries] at (1.85,3.83) {Số xe bán được};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{40}{Đây là số xe bán trong tháng 2.}
+\saithuong{50}{Hỏi “nhiều hơn bao nhiêu” thì lấy hiệu.}
+\loigiai{$40-10=30$ (xe).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Từ $6$ giờ đến $8$ giờ, nhiệt độ tăng \dien{$2$} độ C.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$18$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$22$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$24$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$26$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {6};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {8};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {10};
+\node[anchor=south west] at (-.6,2.98) {Độ C};
+\node[below] at (1.85,-.5) {Giờ};
+\node[font=\small\bfseries] at (1.85,3.83) {Nhiệt độ buổi sáng};
+\end{tikzpicture}
+\thenhieu{$22$}{$4$}
+\loigiai{$22-20=2$ (độ C).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Từ thứ Ba sang thứ Tư, số khách giảm bao nhiêu người?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$40$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$60$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$80$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,2.48) (1.84,2.48)--(2.99,0.62) (2.99,0.62)--(4.14,1.86);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,0.62) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\node[anchor=south west] at (-.6,2.98) {Người};
+\node[below] at (2.425,-.5) {Thứ};
+\node[font=\small\bfseries] at (2.425,3.83) {Số khách đến bảo tàng};
+\end{tikzpicture}
+\shortans{60}
+\saithuong{20}{Đây là số khách ngày thứ Tư.}
+\saithuong{40}{Hãy đọc lại số khách của ngày thứ Ba.}
+\loigiai{$80-20=60$ (người).}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Điểm cao nhất hơn điểm thấp nhất bao nhiêu?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$5$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$6$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$7$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$8$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$9$};
+\draw[gray!35] (0,3.1)--(4.85,3.1);
+\node[left] at (0,3.1) {$10$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,3.1) (2.99,3.1)--(4.14,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Bài 1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Bài 2};
+\fill[blue!75!black] (2.99,3.1) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Bài 3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Bài 4};
+\node[anchor=south west] at (-.6,3.6) {Điểm};
+\node[font=\small\bfseries] at (2.425,4.45) {Điểm kiểm tra của Minh};
+\end{tikzpicture}
+\choice{\True $4$ điểm}{$3$ điểm \sai{Đây là hiệu của Bài $4$ và Bài $1$.}}
+\loigiai{$10-6=4$ (điểm).}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Cả ba ngày quán bán được bao nhiêu cốc?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\node[anchor=south west] at (-.6,2.98) {Cốc};
+\node[below] at (1.85,-.5) {Thứ};
+\node[font=\small\bfseries] at (1.85,3.83) {Số cốc nước mía};
+\end{tikzpicture}
+\shortans{40}
+\saithuong{20}{Đây chỉ là số cốc của ngày thứ Tư.}
+\saithuong{35}{Còn thiếu số cốc của ngày thứ Hai.}
+\loigiai{$5+15+20=40$ (cốc).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tính cân nặng tăng từ tháng 1 đến tháng 3. Chạm vào dòng sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$3$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$4$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$5$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$7$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\node[anchor=south west] at (-.6,2.98) {kg};
+\node[below] at (1.85,-.5) {Tháng};
+\node[font=\small\bfseries] at (1.85,3.83) {Cân nặng của bé};
+\end{tikzpicture}
+\dong{Tháng 1 nặng $4$ kg.}
+\dong{Tháng 3 nặng $7$ kg.}
+\dongsai{Bé tăng $7-5=2$ kg.}{$5$ kg là cân nặng của tháng 2.}
+\loigiai{Bé tăng $7-4=3$ kg.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Số cây trồng năm 2024 gấp mấy lần năm 2022?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$100$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$200$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$300$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$400$};
+\draw[gray!35] (0,3.1)--(3.7,3.1);
+\node[left] at (0,3.1) {$500$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,3.1);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {2022};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2023};
+\fill[blue!75!black] (2.99,3.1) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {2024};
+\node[anchor=south west] at (-.6,3.6) {Cây};
+\node[below] at (1.85,-.5) {Năm};
+\node[font=\small\bfseries] at (1.85,4.45) {Số cây trồng được};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{400}{Đây là hiệu. Hỏi “gấp mấy lần” thì làm phép chia.}
+\loigiai{$500:100=5$ (lần).}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Vẽ biểu đồ đoạn thẳng}
+\muctieu{Sắp đúng các bước vẽ, đặt đúng điểm và phát hiện điểm đặt sai.}
+\yccd{7.S2 · Biểu diễn được dữ liệu vào biểu đồ đoạn thẳng.}
+\kinang{k7-b19:2}
+
+\mannho{Các bước vẽ}
+
+\begin{exsx}
+\muc{1}
+Sắp các bước vẽ biểu đồ đoạn thẳng.
+\buoc{Vẽ hai trục và chia vạch}
+\buoc{Đánh dấu các điểm}
+\buoc{Nối các điểm liên tiếp}
+\loigiai{Có trục mới đặt được điểm, có điểm mới nối được.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Bảng ghi chiều cao cây theo tuần. Trục ngang biểu diễn gì?
+$$\begin{array}{l|ccc}\text{Tuần} & 1 & 2 & 3\\ \hline \text{Chiều cao (cm)} & 4 & 6 & 9\end{array}$$
+\choice{\True Tuần}{Chiều cao \sai{Đại lượng cần theo dõi đặt trên trục đứng.}}
+\loigiai{Trục ngang biểu diễn thời gian.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hai điểm liên tiếp trên biểu đồ được nối bằng một \dien{đoạn thẳng}.
+\thenhieu{đường cong}{hình quạt}
+\loigiai{Vì vậy biểu đồ có tên là biểu đồ đoạn thẳng.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Bảng ghi số khách theo giờ. Nối mỗi trục với nội dung của nó.
+$$\begin{array}{l|ccc}\text{Giờ} & 8 & 10 & 12\\ \hline \text{Số khách} & 15 & 25 & 40\end{array}$$
+\pair{Trục ngang}{Giờ}
+\pair{Trục đứng}{Số khách}
+\loigiai{Thời gian ở trục ngang, đại lượng quan tâm ở trục đứng.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(70, 80, 90)
+Số liệu là $20$; $40$; ${{a}}$. Trục đứng nên chia vạch thế nào?
+\choice{$1$; $2$; $3$; $4$; $5$ \sai{Trục này quá ngắn, không đến được ${{a}}$.}}{\True $20$; $40$; $60$; $80$; $100$}
+\loigiai{Vạch lớn nhất phải không nhỏ hơn số liệu lớn nhất là ${{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Bạn Tú vẽ biểu đồ đoạn thẳng. Chạm vào việc làm sai.
+\dong{Ghi thời gian trên trục ngang.}
+\dongsai{Nối điểm đầu với mọi điểm còn lại.}{Chỉ nối hai điểm liên tiếp với nhau.}
+\dong{Ghi tên biểu đồ ở phía trên.}
+\loigiai{Các điểm được nối lần lượt theo thời gian.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi dữ liệu vào biểu đồ phù hợp.
+\nhom{Biểu đồ đoạn thẳng}{Nhiệt độ trong ngày}{Dân số qua các năm}
+\nhom{Biểu đồ hình quạt tròn}{Tỉ lệ các loại sách}
+\loigiai{Biểu đồ đoạn thẳng biểu diễn sự thay đổi theo thời gian.}
+\end{expl}
+
+\mannho{Đặt điểm đúng chỗ}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 8)
+Vẽ biểu đồ từ bảng. Điểm của thứ Ba ngang với giá trị nào trên trục đứng?
+$$\begin{array}{l|ccc}\text{Thứ} & \text{Hai} & \text{Ba} & \text{Tư}\\ \hline \text{Số bạn vắng} & 3 & {{a}} & 5\end{array}$$
+\shortans{{{a}}}
+\saithuong{3}{Đây là số bạn vắng ngày thứ Hai.}
+\saithuong{5}{Đây là số bạn vắng ngày thứ Tư.}
+\loigiai{Cột thứ Ba trong bảng ghi ${{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(30, 40, 50)
+Từ mốc $9$ giờ trên trục ngang, em dóng lên ngang vạch nào?
+$$\begin{array}{l|ccc}\text{Giờ} & 7 & 9 & 11\\ \hline \text{Số xe} & 20 & {{a}} & 60\end{array}$$
+\choice{\True Vạch ${{a}}$}{Vạch $9$ \sai{$9$ là mốc giờ trên trục ngang.}}
+\loigiai{Lúc $9$ giờ có ${{a}}$ xe.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm của tháng 3 còn thiếu cần đặt ngang vạch \dien{$30$}.
+$$\begin{array}{l|cccc}\text{Tháng} & 1 & 2 & 3 & 4\\ \hline \text{Số ti vi} & 20 & 10 & 30 & 40\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,0.62);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Chiếc};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số ti vi bán được};
+\end{tikzpicture}
+\thenhieu{$20$}{$40$}
+\loigiai{Bảng ghi tháng 3 bán $30$ chiếc.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 14, 16)
+Nối mỗi mốc với vạch trên trục đứng cần đặt điểm.
+$$\begin{array}{l|ccc}\text{Ngày} & 1 & 2 & 3\\ \hline \text{Số trang} & {{a}} & {{a+8}} & {{a+4}}\end{array}$$
+\pair{Ngày $1$}{Vạch ${{a}}$}
+\pair{Ngày $2$}{Vạch ${{a+8}}$}
+\pair{Ngày $3$}{Vạch ${{a+4}}$}
+\loigiai{Đọc số trang ở cột của từng ngày.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Chưa có điểm của thứ Năm. Theo bảng, điểm này ngang vạch nào?
+$$\begin{array}{l|cccc}\text{Thứ} & \text{Hai} & \text{Ba} & \text{Tư} & \text{Năm}\\ \hline \text{Số vé} & 15 & 10 & 20 & 5\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,1.24) (1.84,1.24)--(2.99,2.48);
+\fill[blue!75!black] (0.69,1.86) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\node[anchor=south west] at (-.6,2.98) {Vé};
+\node[below] at (2.425,-.5) {Thứ};
+\node[font=\small\bfseries] at (2.425,3.83) {Số vé bán được};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{20}{Đây là số vé của thứ Tư.}
+\loigiai{Bảng ghi thứ Năm bán $5$ vé.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Trục đứng chia vạch cách nhau $2$ đơn vị, bắt đầu từ $0$. Điểm có giá trị ${{a+1}}$ nằm ở đâu?
+\choice{Đúng vạch ${{a}}$ \sai{Giá trị cần đặt lớn hơn ${{a}}$.}}{\True Chính giữa vạch ${{a}}$ và vạch ${{a+2}}$}
+\loigiai{${{a+1}}$ cách đều ${{a}}$ và ${{a+2}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 6)
+Trục đứng có các vạch $0$; $10$; $20$; … Giá trị ${{10*a}}$ ở vạch thứ mấy phía trên vạch $0$?
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{Mỗi khoảng giữa hai vạch là $10$ đơn vị.}
+\loigiai{${{10*a}}:10={{a}}$.}
+\end{exfb}
+
+\mannho{Tìm điểm đặt sai}
+
+\begin{ex}
+\muc{2}
+Biểu đồ vẽ từ bảng có một điểm sai. Điểm nào đặt sai?
+$$\begin{array}{l|cccc}\text{Tháng} & 1 & 2 & 3 & 4\\ \hline \text{Số tủ} & 10 & 30 & 20 & 40\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,1.86) (2.99,1.86)--(4.14,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Chiếc};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số tủ lạnh bán được};
+\end{tikzpicture}
+\choice{Tháng 2 \sai{Bảng ghi $30$, điểm cũng ở vạch $30$.}}{\True Tháng 3}{Tháng 4 \sai{Bảng ghi $40$, điểm cũng ở vạch $40$.}}
+\loigiai{Tháng 3 bảng ghi $20$ nhưng điểm ở vạch $30$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một điểm bị đặt sai. Điểm đó phải ở vạch nào mới đúng?
+$$\begin{array}{l|ccc}\text{Thứ} & \text{Hai} & \text{Ba} & \text{Tư}\\ \hline \text{Số bạn} & 4 & 8 & 6\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,2.48) (1.84,2.48)--(2.99,1.86);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\node[anchor=south west] at (-.6,2.98) {Bạn};
+\node[below] at (1.85,-.5) {Thứ};
+\node[font=\small\bfseries] at (1.85,3.83) {Số bạn đi thư viện};
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Đây là vạch đang đặt sai.}
+\loigiai{Thứ Hai bảng ghi $4$ nhưng điểm lại ở vạch $2$.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+So biểu đồ với bảng. Mỗi câu sau đúng hay sai?
+$$\begin{array}{l|ccc}\text{Giờ} & 6 & 9 & 12\\ \hline \text{Độ C} & 18 & 24 & 30\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$12$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$18$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$24$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[->] (0,0)--(0,2.36);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.24);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {6};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {9};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {12};
+\node[anchor=south west] at (-.6,2.36) {Độ C};
+\node[below] at (1.85,-.5) {Giờ};
+\node[font=\small\bfseries] at (1.85,3.21) {Nhiệt độ buổi sáng};
+\end{tikzpicture}
+\choiceTF{\True Điểm lúc $9$ giờ đặt đúng}{Điểm lúc $12$ giờ đặt đúng \sai{Bảng ghi $30$ nhưng điểm ở vạch $24$.}}
+\loigiai{Chỉ điểm lúc $12$ giờ bị đặt sai.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+Biểu đồ khớp với bảng khi số sách của tháng 2 là \dien{$60$}.
+$$\begin{array}{l|ccc}\text{Tháng} & 1 & 2 & 3\\ \hline \text{Số sách} & 20 & ? & 40\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$40$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$60$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$80$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,1.24);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\node[anchor=south west] at (-.6,2.98) {Quyển};
+\node[below] at (1.85,-.5) {Tháng};
+\node[font=\small\bfseries] at (1.85,3.83) {Số sách quyên góp};
+\end{tikzpicture}
+\thenhieu{$40$}{$80$}
+\loigiai{Điểm tháng 2 ngang với vạch $60$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Dãy số liệu nào khớp với biểu đồ?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$1$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$2$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$3$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$4$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,0.62) (1.84,0.62)--(2.99,2.48);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Trận 1};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Trận 2};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Trận 3};
+\node[anchor=south west] at (-.6,2.98) {Bàn};
+\node[font=\small\bfseries] at (1.85,3.83) {Số bàn thắng};
+\end{tikzpicture}
+\choice{\True $2$; $1$; $4$}{$1$; $2$; $4$ \sai{Phải ghi theo thứ tự Trận $1$, Trận $2$, Trận $3$.}}
+\loigiai{Đọc lần lượt từ trái sang phải.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Từ biểu đồ, Hoa lập bảng. Chạm vào dòng ghi sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,2.48) (2.99,2.48)--(4.14,1.24);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T4};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T5};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T6};
+\fill[blue!75!black] (4.14,1.24) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T7};
+\node[anchor=south west] at (-.6,2.98) {Chiếc};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số quạt bán được};
+\end{tikzpicture}
+\dong{Tháng 5 bán $15$ chiếc.}
+\dong{Tháng 6 bán $20$ chiếc.}
+\dongsai{Tháng 7 bán $15$ chiếc.}{Điểm tháng 7 ngang với vạch $10$.}
+\loigiai{Tháng 7 bán $10$ chiếc.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Biểu đồ chưa ghi tên các tháng. Nối mỗi điểm với tháng của nó.
+$$\begin{array}{l|ccc}\text{Tháng} & 7 & 8 & 9\\ \hline \text{Số áo} & 50 & 30 & 40\end{array}$$
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[gray!35] (0,3.1)--(3.7,3.1);
+\node[left] at (0,3.1) {$50$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,3.1)--(1.84,1.86) (1.84,1.86)--(2.99,2.48);
+\fill[blue!75!black] (0.69,3.1) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {(1)};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {(2)};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {(3)};
+\node[anchor=south west] at (-.6,3.6) {Chiếc};
+\node[font=\small\bfseries] at (1.85,4.45) {Số áo bán được};
+\end{tikzpicture}
+\pair{Điểm (1)}{Tháng 7}
+\pair{Điểm (2)}{Tháng 8}
+\pair{Điểm (3)}{Tháng 9}
+\loigiai{Điểm (1) ở vạch $50$, điểm (2) ở vạch $30$, điểm (3) ở vạch $40$.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Nhận ra xu hướng tăng, giảm}
+\muctieu{Mô tả sự thay đổi theo thời gian và tìm khoảng tăng, giảm nhiều nhất.}
+\yccd{7.S3 · Nhận ra được quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ đoạn thẳng.}
+\kinang{k7-b19:3}
+
+\mannho{Tăng, giảm hay không đổi}
+
+\begin{ex}
+\muc{1}
+Từ thứ Hai đến thứ Ba, số khách tăng hay giảm?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,2.48) (1.84,2.48)--(2.99,1.86);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\node[anchor=south west] at (-.6,2.98) {Người};
+\node[below] at (1.85,-.5) {Thứ};
+\node[font=\small\bfseries] at (1.85,3.83) {Số khách của quán};
+\end{tikzpicture}
+\choice{\True Tăng}{Giảm \sai{Điểm thứ Ba cao hơn điểm thứ Hai.}}
+\loigiai{Đoạn thẳng đi lên từ $20$ đến $40$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi khoảng thời gian vào đúng nhóm.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$15$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$25$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$35$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48) (2.99,2.48)--(4.14,1.86) (4.14,1.86)--(5.29,0.62);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {6};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {9};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {12};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {15};
+\fill[blue!75!black] (5.29,0.62) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {18};
+\node[anchor=south west] at (-.6,2.98) {Độ C};
+\node[below] at (3,-.5) {Giờ};
+\node[font=\small\bfseries] at (3,3.83) {Nhiệt độ trong ngày};
+\end{tikzpicture}
+\nhom{Nhiệt độ tăng}{Từ $6$ giờ đến $9$ giờ}{Từ $9$ giờ đến $12$ giờ}
+\nhom{Nhiệt độ giảm}{Từ $15$ giờ đến $18$ giờ}
+\loigiai{Đoạn thẳng đi lên là tăng, đi xuống là giảm.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Từ tháng 2 đến tháng 3, số học sinh \dien{không đổi}.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.24)--(1.84,1.86) (1.84,1.86)--(2.99,1.86) (2.99,1.86)--(4.14,2.48);
+\fill[blue!75!black] (0.69,1.24) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Bạn};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số học sinh câu lạc bộ};
+\end{tikzpicture}
+\thenhieu{tăng}{giảm}
+\loigiai{Hai điểm cùng ở vạch $15$ nên đoạn thẳng nằm ngang.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Giữa hai tháng nào lượng mưa giảm?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$50$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$100$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$150$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$200$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,2.48) (2.99,2.48)--(4.14,1.24);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T6};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T7};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T8};
+\fill[blue!75!black] (4.14,1.24) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T9};
+\node[anchor=south west] at (-.6,2.98) {mm};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Lượng mưa};
+\end{tikzpicture}
+\choice{Tháng 7 và tháng 8 \sai{Đoạn thẳng ở đây đi lên.}}{\True Tháng 8 và tháng 9}
+\loigiai{Từ $200$ mm xuống $100$ mm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hướng của đoạn thẳng với sự thay đổi.
+\pair{Đi lên từ trái sang phải}{Tăng}
+\pair{Đi xuống từ trái sang phải}{Giảm}
+\pair{Nằm ngang}{Không đổi}
+\loigiai{Độ cao của điểm cho biết giá trị của đại lượng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,1.24) (1.84,1.24)--(2.99,1.24) (2.99,1.24)--(4.14,2.48);
+\fill[blue!75!black] (0.69,1.86) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Nghìn đồng};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Giá một cân cam};
+\end{tikzpicture}
+\dong{Từ tháng 1 đến tháng 2 giá giảm.}
+\dongsai{Từ tháng 2 đến tháng 3 giá tăng.}{Hai điểm cùng ở vạch $20$.}
+\dong{Từ tháng 3 đến tháng 4 giá tăng.}
+\loigiai{Từ tháng 2 đến tháng 3 giá không đổi.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu lần số xe tăng từ ngày này sang ngày kế tiếp?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,1.24) (2.99,1.24)--(4.14,1.86) (4.14,1.86)--(5.29,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {Năm};
+\fill[blue!75!black] (5.29,2.48) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {Sáu};
+\node[anchor=south west] at (-.6,2.98) {Xe};
+\node[below] at (3,-.5) {Thứ};
+\node[font=\small\bfseries] at (3,3.83) {Số xe gửi ở bãi};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Có một đoạn thẳng đi xuống.}
+\saithuong{1}{Đây là số lần giảm.}
+\loigiai{Đoạn thẳng đi lên từ Hai đến Ba, từ Tư đến Năm và từ Năm đến Sáu.}
+\end{exfb}
+
+\mannho{Xu hướng chung}
+
+\begin{ex}
+\muc{1}
+Từ năm 2020 đến năm 2024, số máy tính của trường có xu hướng thế nào?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(6,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(6,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(6,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(6,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[gray!35] (0,3.1)--(6,3.1);
+\node[left] at (0,3.1) {$50$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(6.25,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.86) (2.99,1.86)--(4.14,2.48) (4.14,2.48)--(5.29,3.1);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {2020};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2021};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {2022};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {2023};
+\fill[blue!75!black] (5.29,3.1) circle (2.3pt);
+\draw (5.29,.06)--(5.29,-.06);
+\node[below] at (5.29,-.05) {2024};
+\node[anchor=south west] at (-.6,3.6) {Máy};
+\node[below] at (3,-.5) {Năm};
+\node[font=\small\bfseries] at (3,4.45) {Số máy tính của trường};
+\end{tikzpicture}
+\choice{\True Tăng dần}{Giảm dần \sai{Các điểm ngày càng cao.}}{Không đổi \sai{Các điểm không cùng một vạch.}}
+\loigiai{Năm sau luôn nhiều máy hơn năm trước.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Thời gian chạy $100$ m của An có xu hướng \dien{giảm}, tức là An chạy \dien{nhanh hơn}.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$14$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$15$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$16$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$17$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$18$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,2.48)--(1.84,1.86) (1.84,1.86)--(2.99,1.24) (2.99,1.24)--(4.14,0.62);
+\fill[blue!75!black] (0.69,2.48) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,0.62) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Giây};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Thời gian chạy của An};
+\end{tikzpicture}
+\thenhieu{tăng}{chậm hơn}
+\loigiai{Chạy cùng quãng đường mà hết ít thời gian hơn là chạy nhanh hơn.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 14, 16)
+Nối mỗi dãy số liệu theo các tháng với xu hướng của nó.
+\pair{${{a}}$; ${{a+3}}$; ${{a+7}}$}{Tăng dần}
+\pair{${{a+7}}$; ${{a+3}}$; ${{a}}$}{Giảm dần}
+\loigiai{So sánh từng số với số đứng trước.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Dự đoán tuần 5 cây cao khoảng bao nhiêu?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[gray!35] (0,3.1)--(4.85,3.1);
+\node[left] at (0,3.1) {$25$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.86) (2.99,1.86)--(4.14,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {1};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {3};
+\fill[blue!75!black] (4.14,2.48) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {4};
+\node[anchor=south west] at (-.6,3.6) {cm};
+\node[below] at (2.425,-.5) {Tuần};
+\node[font=\small\bfseries] at (2.425,4.45) {Chiều cao cây};
+\end{tikzpicture}
+\choice{$15$ cm \sai{Cây đang cao dần, tuần $4$ đã $20$ cm.}}{\True $25$ cm}
+\loigiai{Mỗi tuần cây cao thêm $5$ cm.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$5$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$10$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$15$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$20$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,2.48)--(1.84,1.86) (1.84,1.86)--(2.99,1.24) (2.99,1.24)--(4.14,0.62);
+\fill[blue!75!black] (0.69,2.48) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.24) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,0.62) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {kg};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Lượng rác nhựa của trường};
+\end{tikzpicture}
+\dong{Lượng rác nhựa giảm dần.}
+\dong{Mỗi tháng giảm $5$ kg.}
+\dongsai{Tháng 4 có nhiều rác nhựa nhất.}{Điểm tháng 4 là điểm thấp nhất.}
+\loigiai{Tháng 1 có nhiều rác nhựa nhất.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Số vé bán được \dien{tăng rồi giảm}.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$40$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$60$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$80$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,2.48) (2.99,2.48)--(4.14,1.24);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,1.24) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Vé};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số vé xem phim};
+\end{tikzpicture}
+\thenhieu{tăng dần}{giảm dần}
+\loigiai{Số vé tăng đến tháng 3 rồi giảm ở tháng 4.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(20, 30, 40)
+Số học sinh cận thị qua ba năm là ${{a}}$; ${{a+6}}$; ${{a+15}}$. Trường nên làm gì?
+\choice{\True Nhắc các bạn giữ gìn mắt nhiều hơn}{Không cần làm gì vì số bạn cận thị giảm \sai{${{a}}<{{a+6}}<{{a+15}}$ nên số bạn cận thị tăng.}}
+\loigiai{Số bạn cận thị tăng dần qua các năm.}
+\end{ex}
+
+\mannho{Tăng nhiều nhất, giảm nhiều nhất}
+
+\begin{ex}
+\muc{2}
+Số khách tăng nhiều nhất giữa hai ngày nào?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[gray!35] (0,3.1)--(3.7,3.1);
+\node[left] at (0,3.1) {$50$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,3.1);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {Hai};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {Ba};
+\fill[blue!75!black] (2.99,3.1) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {Tư};
+\node[anchor=south west] at (-.6,3.6) {Người};
+\node[below] at (1.85,-.5) {Thứ};
+\node[font=\small\bfseries] at (1.85,4.45) {Số khách tham quan};
+\end{tikzpicture}
+\choice{Thứ Hai và thứ Ba \sai{Ở đây chỉ tăng $10$ người.}}{\True Thứ Ba và thứ Tư}
+\loigiai{Từ $20$ lên $50$, tăng $30$ người.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Lần tăng nhiều nhất là tăng bao nhiêu độ C?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$16$};
+\draw[gray!35] (0,0.62)--(3.7,0.62);
+\node[left] at (0,0.62) {$20$};
+\draw[gray!35] (0,1.24)--(3.7,1.24);
+\node[left] at (0,1.24) {$24$};
+\draw[gray!35] (0,1.86)--(3.7,1.86);
+\node[left] at (0,1.86) {$28$};
+\draw[gray!35] (0,2.48)--(3.7,2.48);
+\node[left] at (0,2.48) {$32$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(3.95,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48);
+\fill[blue!75!black] (0.69,0.62) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {6};
+\fill[blue!75!black] (1.84,1.24) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {8};
+\fill[blue!75!black] (2.99,2.48) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {10};
+\node[anchor=south west] at (-.6,2.98) {Độ C};
+\node[below] at (1.85,-.5) {Giờ};
+\node[font=\small\bfseries] at (1.85,3.83) {Nhiệt độ buổi sáng};
+\end{tikzpicture}
+\shortans{8}
+\saithuong{4}{Đây là độ tăng từ $6$ giờ đến $8$ giờ.}
+\saithuong{12}{Đây là độ tăng từ $6$ giờ đến $10$ giờ.}
+\loigiai{Từ $8$ giờ đến $10$ giờ tăng $32-24=8$ độ C.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Đoạn thẳng đi lên càng dốc thì đại lượng tăng càng \dien{nhanh}.
+\thenhieu{chậm}
+\loigiai{Trong cùng một khoảng thời gian, đoạn dốc hơn có độ tăng lớn hơn.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+Sắp các khoảng thời gian theo độ tăng từ ít đến nhiều.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[gray!35] (0,3.1)--(4.85,3.1);
+\node[left] at (0,3.1) {$50$};
+\draw[gray!35] (0,3.72)--(4.85,3.72);
+\node[left] at (0,3.72) {$60$};
+\draw[->] (0,0)--(0,4.22);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,0)--(1.84,0.62) (1.84,0.62)--(2.99,1.86) (2.99,1.86)--(4.14,3.72);
+\fill[blue!75!black] (0.69,0) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,0.62) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,1.86) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,3.72) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,4.22) {Bạn};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,5.07) {Số bạn đăng kí};
+\end{tikzpicture}
+\buoc{Tháng 1 đến tháng 2}
+\buoc{Tháng 2 đến tháng 3}
+\buoc{Tháng 3 đến tháng 4}
+\loigiai{Độ tăng lần lượt là $10$; $20$; $30$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Số sách mỗi tháng là $20$; ${{20+a}}$; ${{23+a}}$. Lần tăng nhiều nhất là bao nhiêu quyển?
+\shortans{{{a}}}
+\saithuong{{{a+3}}}{Đây là độ tăng của cả hai lần cộng lại.}
+\saithuong{3}{Đây là lần tăng ít hơn.}
+\loigiai{Hai lần tăng là ${{a}}$ và $3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$2$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$4$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$6$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$8$};
+\draw[gray!35] (0,3.1)--(4.85,3.1);
+\node[left] at (0,3.1) {$10$};
+\draw[->] (0,0)--(0,3.6);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,3.1)--(1.84,2.48) (1.84,2.48)--(2.99,0.62) (2.99,0.62)--(4.14,1.86);
+\fill[blue!75!black] (0.69,3.1) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,2.48) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,0.62) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,1.86) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,3.6) {m};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,4.45) {Mực nước hồ};
+\end{tikzpicture}
+\dong{Từ tháng 1 đến tháng 2 giảm $2$ m.}
+\dong{Mực nước giảm nhiều nhất từ tháng 2 đến tháng 3.}
+\dongsai{Tháng 4 mực nước tiếp tục giảm.}{Từ tháng 3 đến tháng 4 đoạn thẳng đi lên.}
+\loigiai{Từ tháng 3 đến tháng 4 mực nước tăng $4$ m.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Số xe bán giảm nhiều nhất giữa hai tháng nào?
+\begin{tikzpicture}[font=\small]
+\node[left] at (0,0) {$0$};
+\draw[gray!35] (0,0.62)--(4.85,0.62);
+\node[left] at (0,0.62) {$10$};
+\draw[gray!35] (0,1.24)--(4.85,1.24);
+\node[left] at (0,1.24) {$20$};
+\draw[gray!35] (0,1.86)--(4.85,1.86);
+\node[left] at (0,1.86) {$30$};
+\draw[gray!35] (0,2.48)--(4.85,2.48);
+\node[left] at (0,2.48) {$40$};
+\draw[->] (0,0)--(0,2.98);
+\draw[->] (0,0)--(5.1,0);
+\draw[blue!75!black,line width=1.1pt] (0.69,2.48)--(1.84,1.86) (1.84,1.86)--(2.99,0.62) (2.99,0.62)--(4.14,1.24);
+\fill[blue!75!black] (0.69,2.48) circle (2.3pt);
+\draw (0.69,.06)--(0.69,-.06);
+\node[below] at (0.69,-.05) {T1};
+\fill[blue!75!black] (1.84,1.86) circle (2.3pt);
+\draw (1.84,.06)--(1.84,-.06);
+\node[below] at (1.84,-.05) {T2};
+\fill[blue!75!black] (2.99,0.62) circle (2.3pt);
+\draw (2.99,.06)--(2.99,-.06);
+\node[below] at (2.99,-.05) {T3};
+\fill[blue!75!black] (4.14,1.24) circle (2.3pt);
+\draw (4.14,.06)--(4.14,-.06);
+\node[below] at (4.14,-.05) {T4};
+\node[anchor=south west] at (-.6,2.98) {Xe};
+\node[below] at (2.425,-.5) {Tháng};
+\node[font=\small\bfseries] at (2.425,3.83) {Số xe máy bán được};
+\end{tikzpicture}
+\choice{Tháng 1 và tháng 2 \sai{Ở đây chỉ giảm $10$ xe.}}{\True Tháng 2 và tháng 3}{Tháng 3 và tháng 4 \sai{Ở đây số xe tăng.}}
+\loigiai{Từ $30$ xuống $10$, giảm $20$ xe.}
+\end{ex}
+
+\end{tram}
