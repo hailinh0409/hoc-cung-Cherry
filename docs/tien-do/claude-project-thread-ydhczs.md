@@ -3,7 +3,7 @@
 - Nhánh: `claude/project-thread-ydhczs`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
 - PR: #330
-- Trạng thái: soạn và soát xong, chờ nạp lên app
+- Trạng thái: xong, 5 bài đã lên app 30/12, PR chờ gộp
 
 ## Bắt đầu từ đâu
 Màn nhỏ của từng trạm ở `docs/ban-do-tram/man-nho/k6.md` (Chương IV, V). Mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-bNN.tex`. Soát: `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b18.tex`.
@@ -21,7 +21,8 @@ Thầy nhắn 30/12: "Mở các thread song song để soạn lại các màn ch
 - [x] `kiem-tram.mjs` 0 lỗi; thử 120 bộ số mỗi câu tham số, không trùng đáp án; dịch thử 184 hình bằng xelatex, không lỗi; `npm test` đạt
 
 ## Còn lại
-- [ ] Nạp 5 bài lên app (ghi đè đúng slug đang dùng)
+- [x] Đã ghi đè lên D1 ngày 30/12 (slug lop6-b18-tam-giac-deu-hinh-vuong-luc-giac-deu, lop6-b19-hcn-hinh-thoi-hbh-hinh-thang-can, lop6-b20-chu-vi-dien-tich-tu-giac, lop6-b21-hinh-co-truc-doi-xung, lop6-b22-hinh-co-tam-doi-xung), hình đã dịch đủ
+- [ ] Gộp PR #330
 
 ## Lưu ý cho người tiếp quản
 - Bài 20 và Bài 22 là bài cuối chương nên không có `\ruong`.
