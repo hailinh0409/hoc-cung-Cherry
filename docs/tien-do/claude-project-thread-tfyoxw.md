@@ -23,11 +23,16 @@ Thầy yêu cầu (30/12): "Mở các thread song song để soạn lại các m
 - [x] Kiểm: `kiem-tram.mjs` 0 lỗi; thử mọi bộ tham số (đáp số nguyên, không trùng trong màn); dịch thử mọi bản hình; đọc lại cả 598 câu; `npm test` đạt. Chưa chơi thử trong app.
 
 ## Còn lại
-- [ ] Nạp 9 bài lên app một lượt (bài đã có: ghi đè, giữ `ban_truoc`)
-- [ ] Bài mới: giao cho học sinh khi hình đã dịch đủ (thầy chốt 30/12)
+- [x] Nạp lên app 30/12: ghi đè Bài 8–12, 14–16 (đều đang giao, giữ `ban_truoc`)
+- [ ] Ghi đè Bài 13 vào chủ đề đang giao (30 câu cũ); bản nháp đuôi `-2` để nguyên
+- [ ] Dịch đủ hình (workflow `tu-dich-hinh.yml`)
 - [ ] Thầy xem và gộp PR
 
+## Slug trên app
+`lop7-b8-goc-o-vi-tri-dac-biet-tia-phan-giac-cua-mot-goc`, `lop7-b9-goc-o-vi-tri-dac-biet-tia-phan-giac-cua-mot-goc`, `lop7-b10-tien-de-euclid-tinh-chat-cua-hai-duong-thang-song-song`, `lop7-b11-dinh-li-va-chung-minh-dinh-li`, `lop7-b12-tong-cac-goc-trong-mot-tam-giac`, `lop7-b13-hai-tam-giac-bang-nhau-truong-hop-bang-nhau-thu-nhat-cua-tam`, `lop7-b14-truong-hop-bang-nhau-thu-hai-va-thu-ba-cua-tam-giac`, `lop7-b15-cac-truong-hop-bang-nhau-cua-tam-giac-vuong`, `lop7-b16-tam-giac-can-duong-trung-truc-cua-doan-thang`
+
 ## Lưu ý cho người tiếp quản
+- Số trạm đổi so với bài cũ (Bài 11: 3 còn 2, Bài 12: 3 lên 4, Bài 14 và 15: 5 còn 4, Bài 16: 5 còn 3). App giữ tiến độ theo số thứ tự trạm nên em đã học bài cũ có thể thấy tiến độ lệch.
 - Hình dùng tham số `{{a}}` (lib/params.js cho phép, tối đa 60 bản hình mỗi câu) để số đo hiện ngay trên hình.
 - `kiem-tram.mjs` báo dấu ":" ở toạ độ cực TikZ `(60:2)`: không phải lỗi.
 - Không dùng tên "hai góc trong cùng phía": yêu cầu cần đạt chỉ có so le trong, đồng vị.
