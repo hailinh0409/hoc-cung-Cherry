@@ -46,10 +46,10 @@ Bài làm ra: `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b8.tex` … `k6-b17.
 #### T1. Phân biệt số nguyên tố và hợp số
 - Đếm số ước | Số, Ô, Nối | 🔢 | $7$ có mấy ước?
 - Số nguyên tố hay hợp số | Nhóm, TN | 🔢 | Kéo số vào nhóm
-- Các số đặc biệt 0, 1, 2 | Nhóm, LCK, Lỗi | | $1$ không là số nguyên tố, không là hợp số
+- Các số đặc biệt | Nhóm, LCK, Lỗi | | $1$ không là số nguyên tố, không là hợp số
 
 #### T2. Phân tích ra thừa số nguyên tố
-- Đã là phân tích ra thừa số nguyên tố chưa | Nhóm, TN, Lỗi | 🔢 | $2\cdot 6$ chưa xong vì $6$ là hợp số
+- Đã phân tích xong chưa | Nhóm, TN, Lỗi | 🔢 | $2\cdot 6$ chưa xong vì $6$ là hợp số
 - Sơ đồ cây | Số, Thẻ | 🖼 | Điền số còn thiếu trên cây
 - Sơ đồ cột | Số, Thẻ, Lỗi | 🖼 | Chia lần lượt cho số nguyên tố nhỏ nhất
 - Viết gọn bằng lũy thừa | Thẻ, Nối, Số | 🔢 | $2\cdot2\cdot3=2^2\cdot3$
@@ -85,7 +85,7 @@ Bài làm ra: `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b8.tex` … `k6-b17.
 - Bội chung nhỏ nhất | Số, Thẻ | 🔢 |
 
 #### T2. Tìm BCNN bằng phân tích ra thừa số nguyên tố
-- Chọn thừa số nguyên tố chung và riêng | TN, Thẻ, Nhóm | 🔢 |
+- Chọn thừa số chung và riêng | TN, Thẻ, Nhóm | 🔢 |
 - Chọn số mũ lớn nhất | Thẻ, Số, Lỗi | 🔢 |
 - Tính BCNN | Số, Xếp | 🔢 |
 - Trường hợp đặc biệt | TN, Số, Nối | 🔢 |
@@ -164,7 +164,7 @@ Bài làm ra: `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b8.tex` … `k6-b17.
 #### T3. Tính nhanh nhờ tính chất phép nhân
 - Nhóm thừa số để tính nhanh | Thẻ, Số | 🔢 |
 - Đặt thừa số chung | Số, Thẻ, Lỗi | 🔢 |
-- Bài toán lãi, lỗ, điểm thưởng | TN, Số | 🔢 |
+- Bài toán lãi, lỗ và điểm thưởng | TN, Số | 🔢 |
 
 ### Bài 17. Phép chia hết. Ước và bội của một số nguyên
 

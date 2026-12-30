@@ -17,9 +17,10 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] Danh sách màn nhỏ Chương II–III
 
 ## Còn lại
-- [ ] Soạn Bài 8–12
-- [ ] Soạn Bài 13–17
-- [ ] Soát, chạy kiểm tra
+- [x] Soạn Bài 8–12
+- [x] Soạn Bài 13–17
+- [x] Soát, chạy kiểm tra
+- Bài mới (app chưa có) thì giao luôn cho học sinh khi hình đã hiện đủ (thầy chốt 30/12/2026).
 - [ ] Nạp lên app (ghi đè, giữ bản cũ)
 
 ## Lưu ý cho người tiếp quản
