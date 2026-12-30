@@ -22,11 +22,21 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(0.9,1.2){A}\n\\tkzDefPoint(0.9,-1.2){B}\n\\tkzDefPoint(2.5,0){M}\n\\tkzDrawCircle(O,A)\n\\tkzDrawSegment(O,A)\n\\tkzDrawSegment(O,B)\n\\tkzDrawSegment(M,A)\n\\tkzDrawSegment(M,B)\n\\tkzDrawSegment(O,M)\n\\tkzMarkRightAngle[size=.15](O,A,M)\n\\tkzMarkRightAngle[size=.15](M,B,O)\n\\tkzMarkAngle[size=.24](A,M,B)\n\\tkzDrawPoints(O,A,B,M)\n\\tkzLabelPoints[below left](O)\n\\tkzLabelPoints[above](A)\n\\tkzLabelPoints[below](B)\n\\tkzLabelPoints[right](M)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "04fa2ce98c9e4662903295e981013832243230a5": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.76cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (4.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-3,0) circle (2.2pt); \\node[above] at (-3,0.08) {$A$};\n\\end{tikzpicture}"
+ },
  "054a0a4252b64d45c9c632a70f3878fea33b1822": {
   "bai": "k9-b17",
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){OA}\n\\tkzDefPoint(0.488,0){BA}\n\\tkzDefPoint(0.915,0){UA}\n\\tkzDrawCircle(OA,UA)\n\\tkzDrawCircle(BA,UA)\n\\node at (0,-1.2) {Hình A};\n\\tkzDefPoint(3.15,0){OB}\n\\tkzDefPoint(4.0528,0){BB}\n\\tkzDefPoint(3.15,0.8235){UB}\n\\tkzDefPoint(4.6018,0){VB}\n\\tkzDrawCircle(OB,UB)\n\\tkzDrawCircle(BB,VB)\n\\node at (3.46415,-1.2) {Hình B};\n\\tkzDefPoint(6.3,0){OC}\n\\tkzDefPoint(7.6176,0){BC}\n\\tkzDefPoint(7.1235,0){UC}\n\\tkzDrawCircle(OC,UC)\n\\tkzDrawCircle(BC,UC)\n\\node at (6.7941,-1.2) {Hình C};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "05584193475e9a916e95848f6040a6e57edcb161": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tx}\n\\tkzDefPoint(2.506,2.987){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
  },
  "056450065b2c0ff7bfd9a652929ee4f692240c88": {
   "bai": "k9-b12",
@@ -67,6 +77,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(2.2,0){H}\n\\tkzDefPoint(2.2,3.81){T}\n\\tkzDefPoint(2.2,-1.27){C}\n\\tkzDrawSegment(O,T)\n\\tkzDrawSegment(O,C)\n\\tkzDrawSegment(T,C)\n\\tkzDrawSegment[dashed](O,H)\n\\tkzMarkRightAngle[size=.14](O,H,T)\n\\tkzMarkAngle[size=.39](H,O,T)\n\\tkzMarkAngle[size=.62](C,O,H)\n\\tkzLabelPoints[left](O)\n\\tkzLabelPoints[above](T)\n\\tkzLabelPoints[right](H)\n\\tkzLabelPoints[below](C)\n\\tkzLabelAngle[pos=.8](H,O,T){$60^\\circ$}\n\\tkzLabelAngle[pos=1.03](C,O,H){$30^\\circ$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "09323e30cea2d08a642872b9ead2c50e6d33e762": {
+  "bai": "k6-b21",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\LARGE]\n\\tkzDefPoint(-1.1,-0.6){a1}\n\\tkzDefPoint(1.1,-0.6){a2}\n\\tkzDefPoint(1.1,0.6){a3}\n\\tkzDefPoint(-1.1,0.6){a4}\n\\tkzDrawPolygon(a1,a2,a3,a4)\n\\draw[dashed] (0,-1.15) -- (0,1.15);\n\\node at (0,-1.65) {Hình $1$};\n\\tkzDefPoint(1.45,-0.6){b1}\n\\tkzDefPoint(3.3,-0.6){b2}\n\\tkzDefPoint(3.85,0.6){b3}\n\\tkzDefPoint(2,0.6){b4}\n\\tkzDrawPolygon(b1,b2,b3,b4)\n\\draw[dashed] (2.65,-1.15) -- (2.65,1.15);\n\\node at (2.65,-1.65) {Hình $2$};\n\\tkzDefPoint(4.2,-0.6){c1}\n\\tkzDefPoint(6.4,-0.6){c2}\n\\tkzDefPoint(6.4,0.6){c3}\n\\tkzDefPoint(4.2,0.6){c4}\n\\tkzDrawPolygon(c1,c2,c3,c4)\n\\draw[dashed] (4,-0.71) -- (6.6,0.71);\n\\node at (5.3,-1.65) {Hình $3$};\n\\tkzDefPoint(6.8,0){d1}\n\\tkzDefPoint(7.95,-0.7){d2}\n\\tkzDefPoint(9.1,0){d3}\n\\tkzDefPoint(7.95,0.7){d4}\n\\tkzDrawPolygon(d1,d2,d3,d4)\n\\draw[dashed] (7.95,-1.15) -- (7.95,1.15);\n\\node at (7.95,-1.65) {Hình $4$};\n\\end{tikzpicture}"
  },
  "097f692237a0cad0689d439993de74bcc3361f30": {
   "bai": "k7-b18",
@@ -154,6 +169,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(1.4,0){A}\n\\tkzDefPoint(0.0,1.4){B}\n\\fill[teal!22] (O) -- (A) arc[start angle=0,end angle=90,radius=1.4] -- cycle;\n\\tkzDrawArc(O,A)(B)\n\\tkzDrawSegments(O,A O,B)\n\\tkzMarkRightAngle[size=.17](A,O,B)\n\\tkzDrawPoints(O,A,B)\n\\tkzLabelPoints[right](A)\n\\tkzLabelPoints[above](B)\n\\tkzLabelPoints[below left](O)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "1102cf23745bc2ac8785c6102ff75dc7b08d3707": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (0.95,-.12) {$5$};\n\\node[below] at (1.91,-.12) {$10$};\n\\fill (4.77,0) circle (2.2pt); \\node[above] at (4.77,.12) {$M$};\n\\fill (6.68,0) circle (2.2pt); \\node[above] at (6.68,.12) {$N$};\n\\fill (7.64,0) circle (2.2pt); \\node[above] at (7.64,.12) {$P$};\n\\end{tikzpicture}"
+ },
  "1102e2ccf33ea797ce09bd5404ba4817b543303f": {
   "bai": "k9-b13",
   "ngay": "2026-12-15",
@@ -191,10 +211,20 @@
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=18,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.617,0.525) arc[start angle=18,end angle=-162,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;\n\\node at (0.640,0.880) {$20\\%$};\n\\node[anchor=west] at (1.058,1.456) {Lớp 6};\n\\node at (0.336,-1.035) {$50\\%$};\n\\node[anchor=north] at (0.556,-1.712) {Lớp 7};\n\\node at (-0.880,0.640) {$30\\%$};\n\\node[anchor=east] at (-1.456,1.058) {Lớp 8};\n\\node[font=\\small\\bfseries] at (0,2.2) {Thành viên câu lạc bộ};\n\\end{tikzpicture}"
  },
+ "1547ec06fbe38b364c254465f0e95cfdff6750b9": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$a$};\n\\fill (-2,0) circle (2.2pt); \\node[above] at (-2,0.08) {$b$};\n\\fill (1,0) circle (2.2pt); \\node[above] at (1,0.08) {$c$};\n\\end{tikzpicture}"
+ },
  "15a85e5b6c70b397767c5a28d1aeba4f75834082": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$0$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$2$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$4$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$6$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$8$};\n\\draw[->] (0,0)--(0,2.98);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.55) (2.99,1.55)--(4.14,2.48);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {2021};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {2022};\n\\fill[blue!75!black] (2.99,1.55) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {2023};\n\\fill[blue!75!black] (4.14,2.48) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {2024};\n\\node[anchor=south west] at (-.6,2.98) {Câu lạc bộ};\n\\node[below] at (2.425,-.5) {Năm};\n\\node[font=\\small\\bfseries] at (2.425,3.83) {Số câu lạc bộ};\n\\end{tikzpicture}"
+ },
+ "1600774fd0f8af0dfa4a08962f99f0d716fe5c6e": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {10};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {20};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {30};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {40};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {50};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {60};\n\\fill[blue!52] (0.95,0) rectangle (1.53,3);\n\\fill[blue!52] (2.19,0) rectangle (2.77,5);\n\\fill[blue!52] (3.43,0) rectangle (4.01,2);\n\\fill[blue!52] (4.67,0) rectangle (5.25,4);\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số vé};\n\\node[below] at (1.24,0) {Ngày 1};\n\\node[below] at (2.48,0) {Ngày 2};\n\\node[below] at (3.72,0) {Ngày 3};\n\\node[below] at (4.96,0) {Ngày 4};\n\\end{tikzpicture}"
  },
  "187390b43e90eb019809e1978daeb287da375160": {
   "bai": "k7-b18",
@@ -213,6 +243,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(2.4,0){B}\n\\tkzDefPoint(0,1.1){U}\n\\tkzDefPoint(3.12,0){V}\n\\tkzDrawCircle(O,U)\n\\tkzDrawCircle(B,V)\n\\tkzDrawSegments(O,U B,V)\n\\tkzLabelSegment[left](O,U){$R$}\n\\tkzLabelSegment[above](B,V){$r$}\n\\tkzDrawPoints(O,B)\n\\tkzLabelPoint[below left](O){$O$}\n\\tkzLabelPoint[below right](B){$O'$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "1c7eb821177d3d0177127d81f6a29b15b51d3c42": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$a$};\n\\fill (-1,0) circle (2.2pt); \\node[above] at (-1,0.08) {$b$};\n\\end{tikzpicture}"
+ },
  "1c8f10d760a6ab4a0e7f25d1dd2a76bfd056ae33": {
   "bai": "k9-b16",
   "ngay": "2026-12-15",
@@ -230,6 +265,11 @@
   "tikz": "\\begin{tikzpicture}[scale=.7]\n\\draw[gray!30] (-1,-1) grid (4,4);\n\\draw[->] (-1,0)--(4.5,0) node[below]{$x$};\n\\draw[->] (0,-1)--(0,4.5) node[left]{$y$};\n\\node[below left] at (0,0) {$O$};\n\\node[below] at (1,0) {$1$}; \\node[below] at (3,0) {$3$};\n\\node[left] at (0,1) {$1$}; \\node[left] at (0,3) {$3$};\n\\draw[thick,blue] (-1,3)--(3,-1);\n\\fill (0,2) circle (2.5pt) node[above right]{$2$};\n\\fill (2,0) circle (2.5pt) node[above right]{$2$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "1db65629aa4e4fdc172d54be3074d25e2fb54fb7": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {12};\n\\draw[gray!26] (0,7)--(5.51,7);\n\\node[left] at (0,7) {14};\n\\draw[gray!26] (0,8)--(5.51,8);\n\\node[left] at (0,8) {16};\n\\fill[blue!52] (0.95,0) rectangle (1.53,4);\n\\fill[blue!52] (2.19,0) rectangle (2.77,7);\n\\fill[blue!52] (3.43,0) rectangle (4.01,5);\n\\fill[blue!52] (4.67,0) rectangle (5.25,3);\n\\draw[->] (0,0)--(0,8.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,8.68) {Số cây};\n\\node[below] at (1.24,0) {6A1};\n\\node[below] at (2.48,0) {6A2};\n\\node[below] at (3.72,0) {6A3};\n\\node[below] at (4.96,0) {6A4};\n\\end{tikzpicture}"
+ },
  "1dbfd2b77bc09c6a82d97d5354cdbba84293aa12": {
   "bai": "k9-b17",
   "ngay": "2026-12-15",
@@ -246,10 +286,20 @@
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-162,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;\n\\node[anchor=west] at (1.712,-0.556) {(1)};\n\\node[anchor=east] at (-1.456,-1.058) {(2)};\n\\node[anchor=east] at (-1.456,1.058) {(3)};\n\\node[font=\\small\\bfseries] at (0,2.2) {Chưa ghi tên};\n\\end{tikzpicture}"
  },
+ "1fd218319b894ad9721e05fdeb6d233f8451d4da": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (0.95,-.12) {$1$};\n\\node[below] at (1.91,-.12) {$2$};\n\\node[below] at (2.86,-.12) {$3$};\n\\fill (4.77,0) circle (2.2pt); \\node[above] at (4.77,.12) {$A$};\n\\end{tikzpicture}"
+ },
  "200ff08601864d1615524544286520ee21a4acfa": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$0$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$5$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$10$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$15$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$20$};\n\\draw[->] (0,0)--(0,2.98);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.86) (1.84,1.86)--(2.99,2.48) (2.99,2.48)--(4.14,1.24);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {T4};\n\\fill[blue!75!black] (1.84,1.86) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {T5};\n\\fill[blue!75!black] (2.99,2.48) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {T6};\n\\fill[blue!75!black] (4.14,1.24) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {T7};\n\\node[anchor=south west] at (-.6,2.98) {Chiếc};\n\\node[below] at (2.425,-.5) {Tháng};\n\\node[font=\\small\\bfseries] at (2.425,3.83) {Số quạt bán được};\n\\end{tikzpicture}"
+ },
+ "20321bfdf62ab31659a4e9fc61f24641dfc5cc9b": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (7.64,-.12) {$40$};\n\\fill (5.73,0) circle (2.2pt); \\node[above] at (5.73,.12) {$A$};\n\\end{tikzpicture}"
  },
  "20d96dd7d39b79edf095a8a94bab5734231c4bd7": {
   "bai": "k9-b6",
@@ -380,6 +430,21 @@
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\tkzDefPoint(0,0){A}\n\\tkzDefPoint(2.4,0){B}\n\\tkzDefPoint(2.4,2.4){C}\n\\tkzDefPoint(0,2.4){D}\n\\tkzDefPoint(3.2,0){E}\n\\tkzDefPoint(4,0){F}\n\\tkzDefPoint(4,.8){G}\n\\tkzDefPoint(3.2,.8){H}\n\\tkzDrawPolygon(A,B,C,D)\n\\tkzDrawPolygon(E,F,G,H)\n\\tkzLabelPoints[below](A,B,E,F)\n\\node at (1.2,1.2) {$36$};\n\\node at (3.6,.4) {$4$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "2daf16cea8212a20eb10ff54315a9ed6b85a425a": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (4.77,-.12) {$50$};\n\\fill (5.73,0) circle (2.2pt); \\node[above] at (5.73,.12) {$P$};\n\\end{tikzpicture}"
+ },
+ "2db893b0c73628fc8f5ac3881efdb779ef050cc9": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (0.95,-.12) {$2$};\n\\node[below] at (1.91,-.12) {$4$};\n\\fill (3.82,0) circle (2.2pt); \\node[above] at (3.82,.12) {$B$};\n\\end{tikzpicture}"
+ },
+ "2e3c1511a559320d2124620e4d14afa6e674a40d": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tx}\n\\tkzDefPoint(2.987,2.506){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
+ },
  "2ec24341acaa58845bdb1ad3d55fb1e3cc054fc1": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
@@ -389,6 +454,11 @@
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$5$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$6$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$7$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$8$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$9$};\n\\draw[gray!35] (0,3.1)--(4.85,3.1);\n\\node[left] at (0,3.1) {$10$};\n\\draw[->] (0,0)--(0,3.6);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,3.1) (2.99,3.1)--(4.14,2.48);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {Bài 1};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {Bài 2};\n\\fill[blue!75!black] (2.99,3.1) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {Bài 3};\n\\fill[blue!75!black] (4.14,2.48) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {Bài 4};\n\\node[anchor=south west] at (-.6,3.6) {Điểm};\n\\node[font=\\small\\bfseries] at (2.425,4.45) {Điểm kiểm tra của Minh};\n\\end{tikzpicture}"
+ },
+ "32aec6291377912983783cd17d16f040c912fa90": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tz}\n\\tkzDefPoint(1.009,3.766){tt}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tz)\n\\tkzDrawSegment[red,thick](O,tt)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tz){$z$}\n\\tkzLabelPoint[above](tt){$t$}\n\\end{tikzpicture}"
  },
  "32f94e7155f386224f6072a71e75e1463b5ee48f": {
   "bai": "k7-b18",
@@ -439,6 +509,11 @@
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$0$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$5$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$10$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$15$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$20$};\n\\draw[gray!35] (0,3.1)--(4.85,3.1);\n\\node[left] at (0,3.1) {$25$};\n\\draw[->] (0,0)--(0,3.6);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.86) (2.99,1.86)--(4.14,2.48);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {1};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {2};\n\\fill[blue!75!black] (2.99,1.86) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {3};\n\\fill[blue!75!black] (4.14,2.48) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {4};\n\\node[anchor=south west] at (-.6,3.6) {cm};\n\\node[below] at (2.425,-.5) {Tuần};\n\\node[font=\\small\\bfseries] at (2.425,4.45) {Chiều cao cây};\n\\end{tikzpicture}"
  },
+ "38a23b910dfd0c5eeed120ab1225200b87df72bc": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tx}\n\\tkzDefPoint(3.377,1.95){ta}\n\\tkzDefPoint(0.677,3.84){tb}\n\\tkzDefPoint(-3.377,1.95){tc}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ta)\n\\tkzDrawSegment[red,thick](O,tb)\n\\tkzDrawSegment[red,thick](O,tc)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ta){$a$}\n\\tkzLabelPoint[above](tb){$b$}\n\\tkzLabelPoint[above](tc){$c$}\n\\end{tikzpicture}"
+ },
  "3958d06745ba3df20925091a1f9deba66f099d77": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
@@ -465,6 +540,16 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}[scale=.65]\n\\draw[gray!25,very thin] (-2,-2) grid (4,4);\n\\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};\n\\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};\n\\node[below right] at (0,0) {$O$};\n\\node[below] at (-2,0) {$-2$}; \\node[left] at (0,-2) {$-2$};\n\\node[below] at (-1,0) {$-1$}; \\node[left] at (0,-1) {$-1$};\n\\node[below] at (1,0) {$1$}; \\node[left] at (0,1) {$1$};\n\\node[below] at (2,0) {$2$}; \\node[left] at (0,2) {$2$};\n\\node[below] at (3,0) {$3$}; \\node[left] at (0,3) {$3$};\n\\tkzDefPoint(-2,0){D1}\n\\tkzDefPoint(4,0){E1}\n\\tkzDrawSegment[thick,red](D1,E1)\n\\tkzDefPoint(-1,-2){D2}\n\\tkzDefPoint(3,2){E2}\n\\tkzDrawSegment[thick,blue](D2,E2)\n\\tkzDefPoint(1,0){M}\n\\tkzDrawPoint[size=4](M)\n\\tkzLabelPoint[above right](M){$M$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "3c639a4ef321a036f7082277b39fd93be01eee67": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (0.95,-.12) {$1$};\n\\node[below] at (3.82,-.12) {$4$};\n\\node[below] at (6.68,-.12) {$7$};\n\\end{tikzpicture}"
+ },
+ "3d16572b3c1a4ea462ab16c409efaa4bba3d3bca": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.29,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (1.08,.12)--(1.08,-.12);\n\\draw[thick] (2.15,.12)--(2.15,-.12);\n\\draw[thick] (3.23,.12)--(3.23,-.12);\n\\draw[thick] (4.31,.12)--(4.31,-.12);\n\\draw[thick] (5.38,.12)--(5.38,-.12);\n\\draw[thick] (6.46,.12)--(6.46,-.12);\n\\draw[thick] (7.54,.12)--(7.54,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\fill (1.08,0) circle (2.2pt); \\node[above] at (1.08,.12) {$m$};\n\\fill (3.23,0) circle (2.2pt); \\node[above] at (3.23,.12) {$n$};\n\\fill (6.46,0) circle (2.2pt); \\node[above] at (6.46,.12) {$p$};\n\\end{tikzpicture}"
  },
  "3d6c948d1a7e3e42a618e2e99752076d1ed634a8": {
   "bai": "k7-b18",
@@ -546,6 +631,11 @@
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};\n\\tkzDefPoint(0,0){MA}\n\\tkzDefPoint(3.8,0){PA}\n\\tkzDrawSegment[blue,very thick](MA,PA)\n\\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);\n\\node[below right] at (0,0) {$O$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "464b3c98924088923418de9d388502feb6f26aab": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {5};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {10};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {15};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {20};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {25};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {30};\n\\draw[gray!26] (0,7)--(5.51,7);\n\\node[left] at (0,7) {35};\n\\fill[blue!52] (0.95,0) rectangle (1.53,1);\n\\fill[blue!52] (2.19,0) rectangle (2.77,2);\n\\fill[blue!52] (3.43,0) rectangle (4.01,5);\n\\fill[blue!52] (4.67,0) rectangle (5.25,6);\n\\draw[->] (0,0)--(0,7.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,7.68) {Số xe};\n\\node[below] at (1.24,0) {Một};\n\\node[below] at (2.48,0) {Hai};\n\\node[below] at (3.72,0) {Ba};\n\\node[below] at (4.96,0) {Tư};\n\\end{tikzpicture}"
+ },
  "471ccd8e69e1d7521bab082d4a346e821d4011d2": {
   "bai": "k9-b13",
   "ngay": "2026-12-15",
@@ -569,6 +659,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(0.9,1.2){A}\n\\tkzDefPoint(0.9,-1.2){B}\n\\tkzDefPoint(2.5,0){M}\n\\tkzDrawCircle(O,A)\n\\tkzDrawSegment(O,A)\n\\tkzDrawSegment(O,B)\n\\tkzDrawSegment(M,A)\n\\tkzDrawSegment(M,B)\n\\tkzDrawSegment(O,M)\n\\tkzMarkRightAngle[size=.15](O,A,M)\n\\tkzMarkRightAngle[size=.15](M,B,O)\n\\tkzMarkAngle[size=.37](O,M,B)\n\\tkzDrawPoints(O,A,B,M)\n\\tkzLabelPoints[below left](O)\n\\tkzLabelPoints[above](A)\n\\tkzLabelPoints[below](B)\n\\tkzLabelPoints[right](M)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "48ea746f0193cebb19d1f3a21f5912a649cf4eab": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {10};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {20};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {30};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {40};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {50};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {60};\n\\fill[blue!52] (0.95,0) rectangle (1.53,2);\n\\fill[blue!52] (2.19,0) rectangle (2.77,3);\n\\fill[blue!52] (3.43,0) rectangle (4.01,5);\n\\fill[blue!52] (4.67,0) rectangle (5.25,4);\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số khách};\n\\node[below] at (1.24,0) {Hai};\n\\node[below] at (2.48,0) {Ba};\n\\node[below] at (3.72,0) {Tư};\n\\node[below] at (4.96,0) {Năm};\n\\end{tikzpicture}"
  },
  "4929fb678b80ab23542d1f887b33dd508af07421": {
   "bai": "k9-b12",
@@ -657,6 +752,11 @@
   "ngay": "2026-12-10",
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\tkzDefPoints{-2/1/A,2/-1/B,-1.5/-1.2/C,1.5/1.2/D,0/0/O}\n\\tkzDrawSegments(A,B C,D A,D B,C)\n\\tkzMarkSegments[mark=|](O,A O,B)\n\\tkzMarkSegments[mark=||](O,C O,D)\n\\tkzLabelPoints[left](A,C)\n\\tkzLabelPoints[right](B,D)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}"
  },
+ "51442f1ccf1e20410a02ec607ecfbd4b27715aac": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$M$};\n\\fill (-1,0) circle (2.2pt); \\node[above] at (-1,0.08) {$N$};\n\\fill (2,0) circle (2.2pt); \\node[above] at (2,0.08) {$P$};\n\\end{tikzpicture}"
+ },
  "517c5bfdd0fef56481c8466b91dc66b5f31acc82": {
   "bai": "k9-b9",
   "ngay": "2026-12-15",
@@ -678,6 +778,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){D}\n\\tkzDefPoint(3,0){E}\n\\tkzDefPoint(0,1.73){F}\n\\tkzDrawPolygon(D,E,F)\n\\tkzMarkRightAngle[size=.18](E,D,F)\n\\tkzLabelPoints[below left](D)\n\\tkzLabelPoints[below right](E)\n\\tkzLabelPoints[above](F)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "536caee3538766b640c1e1576f9e58ec217aadf1": {
+  "bai": "k6-b20",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){p0}\n\\tkzDefPoint(3.6,0){p1}\n\\tkzDefPoint(3.6,1.2){p2}\n\\tkzDefPoint(1.5,1.2){p3}\n\\tkzDefPoint(1.5,2.7){p4}\n\\tkzDefPoint(0,2.7){p5}\n\\tkzDefPoint(1.5,0){q}\n\\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)\n\\tkzDrawSegments[dashed](p3,q)\n\\node at (0.75,1.35) {$12$ $\\text{m}^2$};\n\\node at (2.55,0.6) {$8$ $\\text{m}^2$};\n\\end{tikzpicture}"
  },
  "537927af4514ad144f1c1caa69a6fba35cfca877": {
   "bai": "k9-b15",
@@ -702,6 +807,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}[scale=.65]\n\\draw[gray!25,very thin] (-2,-2) grid (4,4);\n\\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};\n\\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};\n\\node[below right] at (0,0) {$O$};\n\\node[below] at (-2,0) {$-2$}; \\node[left] at (0,-2) {$-2$};\n\\node[below] at (-1,0) {$-1$}; \\node[left] at (0,-1) {$-1$};\n\\node[below] at (1,0) {$1$}; \\node[left] at (0,1) {$1$};\n\\node[below] at (2,0) {$2$}; \\node[left] at (0,2) {$2$};\n\\node[below] at (3,0) {$3$}; \\node[left] at (0,3) {$3$};\n\\tkzDefPoint(2,-2){D1}\n\\tkzDefPoint(2,4){E1}\n\\tkzDrawSegment[thick,blue](D1,E1)\n\\tkzDefPoint(-2,1){D2}\n\\tkzDefPoint(4,1){E2}\n\\tkzDrawSegment[thick,red](D2,E2)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "568c9e464546a3ec8feaab57bc9714d3c29ef476": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\\large]\n\\draw[gray!26] (0,1)--(3.08,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(3.08,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(3.08,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(3.08,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(3.08,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(3.08,6);\n\\node[left] at (0,6) {12};\n\\fill[blue!52] (0.88,0) rectangle (1.24,3);\n\\fill[orange!85] (1.24,0) rectangle (1.6,4);\n\\node[below] at (1.24,0) {6A};\n\\fill[blue!52] (2.12,0) rectangle (2.48,2);\n\\node[below] at (2.48,0) {6B};\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(3.2,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số cây};\n\\fill[blue!52] (.3,-2.7) rectangle ++(.24,.6);\n\\node[right] at (.56,-2.4) {Xoài};\n\\fill[orange!85] (1.9,-2.7) rectangle ++(.24,.6);\n\\node[right] at (2.16,-2.4) {Bưởi};\n\\end{tikzpicture}"
  },
  "577de977310f540ff5c40b72d8925b0e22326357": {
   "bai": "k9-b13",
@@ -739,6 +849,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){M}\n\\tkzDefPoint(2.8,0){N}\n\\tkzDefPoint(0,2.1){P}\n\\tkzDrawPolygon(M,N,P)\n\\tkzMarkRightAngle[size=.18](N,M,P)\n\\tkzLabelPoints[below left](M)\n\\tkzLabelPoints[below right](N)\n\\tkzLabelPoints[above](P)\n\\tkzLabelSegment[left](M,P){$12$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "5a1cb6f673c7ce6b3e9de501e1732870ce836c49": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}"
+ },
  "5ab0cb16eac1bcd551959178b9c2752ec2c49a91": {
   "bai": "k7-b18",
   "ngay": "2026-12-30",
@@ -749,6 +864,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(0,1.35){M}\n\\tkzDrawCircle(O,M)\n\\foreach \\a in {0,30,...,330} {\\draw[rotate=\\a] (1.23,0) -- (1.35,0);}\n\\draw[very thick,->] (O) -- (0,1.13);\n\\tkzDrawPoints(O)\n\\tkzLabelPoints[below left](O)\n\\node[above] at (M) {$12$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "5b0e53fc613c837f7cfd5ac4fb81a12effc03243": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.32,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.78,.12)--(0.78,-.12);\n\\draw[thick] (1.56,.12)--(1.56,-.12);\n\\draw[thick] (2.33,.12)--(2.33,-.12);\n\\draw[thick] (3.11,.12)--(3.11,-.12);\n\\draw[thick] (3.89,.12)--(3.89,-.12);\n\\draw[thick] (4.67,.12)--(4.67,-.12);\n\\draw[thick] (5.44,.12)--(5.44,-.12);\n\\draw[thick] (6.22,.12)--(6.22,-.12);\n\\draw[thick] (7.00,.12)--(7.00,-.12);\n\\draw[thick] (7.78,.12)--(7.78,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (3.89,-.12) {$50$};\n\\node[below] at (7.78,-.12) {$100$};\n\\fill (6.22,0) circle (2.2pt); \\node[above] at (6.22,.12) {$B$};\n\\end{tikzpicture}"
  },
  "5b98ba897588459c0caf73e3bf676301a427956d": {
   "bai": "k9-b12",
@@ -772,6 +892,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};\n\\tkzDefPoint(0,0){MA}\n\\tkzDefPoint(3.8,0){PA}\n\\tkzDrawSegment[blue,very thick](MA,PA)\n\\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);\n\\node[left] at (-3.15,0) {A};\n\\node[below right] at (0,0) {$O$};\n\\draw[->] (-3.05,-1)--(4.1,-1) node[right] {$x$};\n\\tkzDefPoint(0,-1){MB}\n\\tkzDefPoint(-2.85,-1){PB}\n\\tkzDrawSegment[blue,very thick](MB,PB)\n\\filldraw[draw=blue,fill=blue,thick] (MB) circle (2pt);\n\\node[left] at (-3.15,-1) {B};\n\\node[below right] at (0,-1) {$O$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "5f57b5cc237434825b5007807b52612e35fa43c4": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.29,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (1.08,.12)--(1.08,-.12);\n\\draw[thick] (2.15,.12)--(2.15,-.12);\n\\draw[thick] (3.23,.12)--(3.23,-.12);\n\\draw[thick] (4.31,.12)--(4.31,-.12);\n\\draw[thick] (5.38,.12)--(5.38,-.12);\n\\draw[thick] (6.46,.12)--(6.46,-.12);\n\\draw[thick] (7.54,.12)--(7.54,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (2.15,-.12) {$10$};\n\\fill (5.38,0) circle (2.2pt); \\node[above] at (5.38,.12) {$M$};\n\\end{tikzpicture}"
  },
  "5fa0411cbdf23d8c7ceb33190668dea8cae8985f": {
   "bai": "k7-b13",
@@ -897,10 +1022,20 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){P}\n\\tkzDefPoint(2.5,0){Q}\n\\tkzDefPoint(0,2.3){R}\n\\tkzDrawPolygon(P,Q,R)\n\\tkzMarkRightAngle[size=.18](Q,P,R)\n\\tkzLabelPoints[below left](P)\n\\tkzLabelPoints[below right](Q)\n\\tkzLabelPoints[above](R)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "6cf71a44df2534c197fafe8425e175d7debe7f01": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\\large]\n\\draw[gray!26] (0,1)--(3.08,1);\n\\node[left] at (0,1) {5};\n\\draw[gray!26] (0,2)--(3.08,2);\n\\node[left] at (0,2) {10};\n\\draw[gray!26] (0,3)--(3.08,3);\n\\node[left] at (0,3) {15};\n\\draw[gray!26] (0,4)--(3.08,4);\n\\node[left] at (0,4) {20};\n\\draw[gray!26] (0,5)--(3.08,5);\n\\node[left] at (0,5) {25};\n\\draw[gray!26] (0,6)--(3.08,6);\n\\node[left] at (0,6) {30};\n\\fill[blue!52] (0.88,0) rectangle (1.24,4);\n\\fill[orange!85] (1.24,0) rectangle (1.6,1);\n\\node[below] at (1.24,0) {Tổ Một};\n\\fill[blue!52] (2.12,0) rectangle (2.48,2);\n\\fill[orange!85] (2.48,0) rectangle (2.84,5);\n\\node[below] at (2.48,0) {Tổ Hai};\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(3.2,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số quyển};\n\\fill[blue!52] (.3,-2.7) rectangle ++(.24,.6);\n\\node[right] at (.56,-2.4) {Sách};\n\\fill[orange!85] (1.9,-2.7) rectangle ++(.24,.6);\n\\node[right] at (2.16,-2.4) {Vở};\n\\end{tikzpicture}"
+ },
  "6daf8e9eb5d29d4b081ab5037ba5d3a355e6b93e": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$15$};\n\\draw[gray!35] (0,0.62)--(6,0.62);\n\\node[left] at (0,0.62) {$20$};\n\\draw[gray!35] (0,1.24)--(6,1.24);\n\\node[left] at (0,1.24) {$25$};\n\\draw[gray!35] (0,1.86)--(6,1.86);\n\\node[left] at (0,1.86) {$30$};\n\\draw[gray!35] (0,2.48)--(6,2.48);\n\\node[left] at (0,2.48) {$35$};\n\\draw[->] (0,0)--(0,2.98);\n\\draw[->] (0,0)--(6.25,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,2.48) (2.99,2.48)--(4.14,1.86) (4.14,1.86)--(5.29,0.62);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {6};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {9};\n\\fill[blue!75!black] (2.99,2.48) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {12};\n\\fill[blue!75!black] (4.14,1.86) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {15};\n\\fill[blue!75!black] (5.29,0.62) circle (2.3pt);\n\\draw (5.29,.06)--(5.29,-.06);\n\\node[below] at (5.29,-.05) {18};\n\\node[anchor=south west] at (-.6,2.98) {Độ C};\n\\node[below] at (3,-.5) {Giờ};\n\\node[font=\\small\\bfseries] at (3,3.83) {Nhiệt độ trong ngày};\n\\end{tikzpicture}"
+ },
+ "6e04e7a61f25882f14ff5bb7bc15a6e783ed6985": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(3.08,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(3.08,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(3.08,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(3.08,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(3.08,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(3.08,6);\n\\node[left] at (0,6) {12};\n\\fill[blue!52] (0.88,0) rectangle (1.24,5);\n\\fill[orange!85] (1.24,0) rectangle (1.6,3);\n\\node[below] at (1.24,0) {6A};\n\\fill[blue!52] (2.12,0) rectangle (2.48,2);\n\\fill[orange!85] (2.48,0) rectangle (2.84,3);\n\\node[below] at (2.48,0) {6B};\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(3.2,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số bạn};\n\\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);\n\\node[right] at (.56,-2) {Nam};\n\\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);\n\\node[right] at (2.16,-2) {Nữ};\n\\end{tikzpicture}"
  },
  "6e5474a09d4c80116ede295e26d3618b9216d625": {
   "bai": "k9-b9",
@@ -936,11 +1071,21 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){OA}\n\\tkzDefPoint(0.488,0){BA}\n\\tkzDefPoint(0.915,0){UA}\n\\tkzDrawCircle(OA,UA)\n\\tkzDrawCircle(BA,UA)\n\\node at (0,-1.2) {Hình A};\n\\tkzDefPoint(3.15,0){OB}\n\\tkzDefPoint(4.4676,0){BB}\n\\tkzDefPoint(3.9735,0){UB}\n\\tkzDrawCircle(OB,UB)\n\\tkzDrawCircle(BB,UB)\n\\node at (3.6441,-1.2) {Hình B};\n\\tkzDefPoint(6.3,0){OC}\n\\tkzDefPoint(7.2028,0){BC}\n\\tkzDefPoint(6.3,0.8235){UC}\n\\tkzDefPoint(7.7518,0){VC}\n\\tkzDrawCircle(OC,UC)\n\\tkzDrawCircle(BC,VC)\n\\node at (6.61415,-1.2) {Hình C};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "743eb6b727280898801219dc56a4de584ba45045": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-6.6,0) -- (4.8,0);\n\\foreach \\i in {-6,-5,-4,-3,-2,-1,0,1,2,3,4} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-5,0) circle (2.2pt); \\node[above] at (-5,0.08) {$A$};\n\\fill (3,0) circle (2.2pt); \\node[above] at (3,0.08) {$B$};\n\\end{tikzpicture}"
+ },
  "755cb4f129d0f94d16b6ff8b6cfb82fb54b7414d": {
   "bai": "k9-b1",
   "ngay": "2026-12-11",
   "tikz": "\\begin{tikzpicture}[scale=.7]\n\\draw[gray!30] (-1,-3) grid (4,4);\n\\draw[->] (-1,0)--(4.5,0) node[below]{$x$};\n\\draw[->] (0,-3)--(0,4.5) node[left]{$y$};\n\\node[below left] at (0,0) {$O$};\n\\node[below] at (1,0) {$1$}; \\node[below] at (2,0) {$2$};\n\\node[left] at (0,1) {$1$}; \\node[left] at (0,2) {$2$}; \\node[left] at (0,3) {$3$};\n\\node[left] at (0,-1) {$-1$}; \\node[left] at (0,-2) {$-2$};\n\\draw[thick,blue] (-1,1)--(4.5,1);\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "76c5bbfae386966c6fd80e5072c120b44bb4abb0": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tx}\n\\tkzDefPoint(-2.506,2.987){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
  },
  "77da0dfff4e9c7720647cf86faa2570190836997": {
   "bai": "k9-b12",
@@ -1043,6 +1188,11 @@
   "ngay": "2026-12-10",
   "tikz": "\\begin{tikzpicture}[scale=.6]\n\\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}\n\\tkzDrawPolygons(A,B,C D,E,F)\n\\tkzMarkSegments[mark=|](B,C E,F)\n\\tkzMarkAngles[size=.6](C,B,A F,E,D)\n\\tkzMarkAngles[size=.9,mark=|](A,C,B D,F,E)\n\\tkzLabelPoints[above](A,D)\n\\tkzLabelPoints[below left](B,E)\n\\tkzLabelPoints[below right](C,F)\n\\end{tikzpicture}"
  },
+ "7f49584b2cb36426d2c481fcc51320a7279cc2bf": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$A$};\n\\fill (-3,0) circle (2.2pt); \\node[above] at (-3,0.08) {$B$};\n\\fill (4,0) circle (2.2pt); \\node[above] at (4,0.08) {$C$};\n\\end{tikzpicture}"
+ },
  "7f880b4915ad84c12cd8a13b51b97d8fabe2a88b": {
   "bai": "k9-b1",
   "ngay": "2026-12-15",
@@ -1059,6 +1209,11 @@
   "bai": "k8-b1",
   "ngay": "2026-12-01",
   "tikz": "\\begin{tikzpicture}[line join=round,font=\\Large]\n\\foreach \\y/\\n/\\ai in {2/3/An, 0/5/Bình} {\n\\begin{scope}[yshift=\\y cm]\n\\pgfmathsetmacro\\d{1.1*\\n}\n\\coordinate (A) at (0,0); \\coordinate (B) at (\\d,0); \\coordinate (C) at (\\d,1.1); \\coordinate (D) at (0,1.1);\n\\coordinate (C1) at (\\d+0.5,1.5); \\coordinate (D1) at (0.5,1.5); \\coordinate (B1) at (\\d+0.5,0.4);\n\\fill[orange!12] (A)--(B)--(C)--(D)--cycle;\n\\fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;\n\\fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;\n\\foreach \\k in {1,...,\\n} {\\node at ({1.1*\\k-0.55},0.55) {$x$};}\n\\foreach \\k in {1,...,\\numexpr\\n-1\\relax} {\\draw ({1.1*\\k},0)--({1.1*\\k},1.1)--({1.1*\\k+0.5},1.5);}\n\\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);\n\\node[left] at (-0.1,0.55) {\\ai};\n\\end{scope}}\n\\end{tikzpicture}"
+ },
+ "808774ac174f0fe83ad6af3d2d0d9d65f2a1ebfa": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-2,0) circle (2.2pt); \\node[above] at (-2,0.08) {$A$};\n\\fill (2,0) circle (2.2pt); \\node[above] at (2,0.08) {$B$};\n\\fill (-5,0) circle (2.2pt); \\node[above] at (-5,0.08) {$C$};\n\\end{tikzpicture}"
  },
  "827d5e362cb510f26445aef513f9ee60465b4ba9": {
   "bai": "k9-b12",
@@ -1102,6 +1257,11 @@
   "bai": "k7-b18",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-126,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-234,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,1.375) arc[start angle=-234,end angle=-270,radius=1.7]--cycle;\n\\node at (1.035,-0.336) {$60\\%$};\n\\node[anchor=west] at (1.712,-0.556) {Truyện};\n\\node at (-1.088,-0.000) {$30\\%$};\n\\node[anchor=east] at (-1.800,-0.000) {Khoa học};\n\\node at (-0.336,1.035) {$10\\%$};\n\\node[anchor=south] at (-0.556,1.712) {Lịch sử};\n\\node[font=\\small\\bfseries] at (0,2.7) {Sách thư viện};\n\\end{tikzpicture}"
+ },
+ "85013ca4480660d9c95c4eb892f321b41736f629": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {50};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {100};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {150};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {200};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {250};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {300};\n\\draw[gray!26] (0,7)--(5.51,7);\n\\node[left] at (0,7) {350};\n\\fill[blue!52] (0.95,0) rectangle (1.53,2);\n\\fill[blue!52] (2.19,0) rectangle (2.77,5);\n\\fill[blue!52] (3.43,0) rectangle (4.01,6);\n\\fill[blue!52] (4.67,0) rectangle (5.25,4);\n\\draw[->] (0,0)--(0,7.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,7.68) {Lượng mưa (mm)};\n\\node[below] at (1.24,0) {Sáu};\n\\node[below] at (2.48,0) {Bảy};\n\\node[below] at (3.72,0) {Tám};\n\\node[below] at (4.96,0) {Chín};\n\\end{tikzpicture}"
  },
  "8559d7ffe89ff279d70a1cd8191394ac9900ba17": {
   "bai": "k9-b12",
@@ -1207,6 +1367,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(-1.35,0){A}\n\\tkzDefPoint(1.35,0){B}\n\\tkzDefPoint(-0.81,1.08){C}\n\\tkzDefPoint(0.81,1.08){D}\n\\tkzDrawCircle(O,B)\n\\tkzDrawSegment(A,B)\n\\tkzDrawSegment(C,D)\n\\tkzDrawSegment(B,D)\n\\tkzDrawPoints(A,B,C,D,O)\n\\tkzLabelPoints[left](A)\n\\tkzLabelPoints[right](B)\n\\tkzLabelPoints[above left](C)\n\\tkzLabelPoints[above right](D)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "91b8e5755fb0a27e37df93e4703390de6e1df0c2": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (3.82,-.12) {$20$};\n\\fill (6.68,0) circle (2.2pt); \\node[above] at (6.68,.12) {$M$};\n\\end{tikzpicture}"
+ },
  "91c52304f0bdbfef90958b459a009771b7c8ae38": {
   "bai": "k7-b18",
   "ngay": "2026-12-30",
@@ -1217,6 +1382,16 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(1.35,0){A}\n\\tkzDefPoint(0.77432819,1.10585526){B}\n\\tkzDrawCircle(O,A)\n\\tkzDrawSegment(O,A)\n\\tkzDrawSegment(O,B)\n\\tkzDrawArc[very thick](O,A)(B)\n\\tkzMarkAngle[size=.42](A,O,B)\n\\tkzDrawPoints(O,A,B)\n\\tkzLabelPoints[right](A)\n\\tkzLabelPoints[above right](B)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "92485002a2b4d7d8fa14576af490922d13cb671c": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {5};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {10};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {15};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {20};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {25};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {30};\n\\draw[gray!26] (0,7)--(5.51,7);\n\\node[left] at (0,7) {35};\n\\fill[blue!52] (0.95,0) rectangle (1.53,5);\n\\fill[blue!52] (2.19,0) rectangle (2.77,3);\n\\fill[blue!52] (3.43,0) rectangle (4.01,6);\n\\fill[blue!52] (4.67,0) rectangle (5.25,4);\n\\draw[->] (0,0)--(0,7.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,7.68) {Số bạn};\n\\node[below] at (1.24,0) {6A1};\n\\node[below] at (2.48,0) {6A2};\n\\node[below] at (3.72,0) {6A3};\n\\node[below] at (4.96,0) {6A4};\n\\end{tikzpicture}"
+ },
+ "929dc25938b0233daa47564ae4e19d03e0cf7a2c": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.56,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(5.56,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(5.56,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(5.56,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(5.56,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(5.56,6);\n\\node[left] at (0,6) {12};\n\\draw[gray!26] (0,7)--(5.56,7);\n\\node[left] at (0,7) {14};\n\\draw[gray!26] (0,8)--(5.56,8);\n\\node[left] at (0,8) {16};\n\\fill[blue!52] (0.88,0) rectangle (1.24,4);\n\\fill[orange!85] (1.24,0) rectangle (1.6,5);\n\\node[below] at (1.24,0) {Ngày 1};\n\\fill[blue!52] (2.12,0) rectangle (2.48,6);\n\\fill[orange!85] (2.48,0) rectangle (2.84,3);\n\\node[below] at (2.48,0) {Ngày 2};\n\\fill[blue!52] (3.36,0) rectangle (3.72,3);\n\\fill[orange!85] (3.72,0) rectangle (4.08,7);\n\\node[below] at (3.72,0) {Ngày 3};\n\\fill[blue!52] (4.6,0) rectangle (4.96,5);\n\\fill[orange!85] (4.96,0) rectangle (5.32,4);\n\\node[below] at (4.96,0) {Ngày 4};\n\\draw[->] (0,0)--(0,8.65);\n\\draw[->] (0,0)--(5.68,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,8.68) {Số hộp};\n\\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);\n\\node[right] at (.56,-2) {Sữa tươi};\n\\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);\n\\node[right] at (3.24,-2) {Sữa chua};\n\\end{tikzpicture}"
  },
  "94b54dc0c0a387f5585fa25fcb1f72051b44d511": {
   "bai": "k9-b16",
@@ -1229,6 +1404,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(2.16,0){B}\n\\tkzDefPoint(1.35,0){U}\n\\tkzDrawCircle(O,U)\n\\tkzDrawCircle(B,U)\n\\tkzDrawSegments(O,U B,U)\n\\tkzDrawPoints(O,B,U)\n\\tkzLabelPoint[below left](O){$O$}\n\\tkzLabelPoint[below right](B){$O'$}\n\\tkzLabelPoint[above](U){$T$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "94c78a6ccf2ea51c22ea6b05c880df128f8a0491": {
+  "bai": "k6-b14",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$A$};\n\\end{tikzpicture}"
  },
  "94d27ba96151606fea5ad9a70b88c0a375d69669": {
   "bai": "k9-b16",
@@ -1300,6 +1480,11 @@
   "bai": "k7-b14",
   "ngay": "2026-12-10",
   "tikz": "\\begin{tikzpicture}[scale=.6]\n\\tkzDefPoints{1/3/A,0/0/B,4/0/C,7/3/D,6/0/E,10/0/F}\n\\tkzDrawPolygons(A,B,C D,E,F)\n\\tkzMarkSegments[mark=|](A,B D,E)\n\\tkzMarkAngles[size=.6](B,A,C E,D,F)\n\\tkzMarkAngles[size=.6,mark=|](C,B,A F,E,D)\n\\tkzLabelPoints[above](A,D)\n\\tkzLabelPoints[below left](B,E)\n\\tkzLabelPoints[below right](C,F)\n\\end{tikzpicture}"
+ },
+ "9bf48d199bb6961a94c67e40dc482188b02c9092": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.30,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (0.95,.12)--(0.95,-.12);\n\\draw[thick] (1.91,.12)--(1.91,-.12);\n\\draw[thick] (2.86,.12)--(2.86,-.12);\n\\draw[thick] (3.82,.12)--(3.82,-.12);\n\\draw[thick] (4.77,.12)--(4.77,-.12);\n\\draw[thick] (5.73,.12)--(5.73,-.12);\n\\draw[thick] (6.68,.12)--(6.68,-.12);\n\\draw[thick] (7.64,.12)--(7.64,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\node[below] at (0.95,-.12) {$10$};\n\\fill (1.91,0) circle (2.2pt); \\node[above] at (1.91,.12) {$C$};\n\\fill (4.77,0) circle (2.2pt); \\node[above] at (4.77,.12) {$D$};\n\\fill (6.68,0) circle (2.2pt); \\node[above] at (6.68,.12) {$E$};\n\\end{tikzpicture}"
  },
  "9c2e2f20c16fa715ff690a9d09be0c2204632392": {
   "bai": "k7-b13",
@@ -1380,6 +1565,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){M}\n\\tkzDefPoint(2.8,0){N}\n\\tkzDefPoint(0,2.1){P}\n\\tkzDrawPolygon(M,N,P)\n\\tkzMarkRightAngle[size=.18](N,M,P)\n\\tkzLabelPoints[below left](M)\n\\tkzLabelPoints[below right](N)\n\\tkzLabelPoints[above](P)\n\\tkzLabelSegment[above right](N,P){$13$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "a209cf0e188de19678a22cb6584d9897b41520b0": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(1.3,0){A}\n\\tkzDefPoint(4.3,0){tx}\n\\tkzDefPoint(2.326,3.853){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](A,tx)\n\\tkzDrawSegment[red,thick](A,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O,A)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoints[below](A)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
+ },
  "a2911fbaecea2f8d6d5bc53ffbef6d38f5beee17": {
   "bai": "k7-b19",
   "ngay": "2026-12-30",
@@ -1395,6 +1585,16 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(1.35,0){A}\n\\tkzDrawCircle(O,A)\n\\tkzDrawSegment(O,A)\n\\tkzDrawPoints(O,A)\n\\tkzLabelPoints[below left](O)\n\\tkzLabelPoints[right](A)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "a3dc70740550a043f2d6f907d8a56016a139ef7f": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(-3.899,0){tx}\n\\tkzDefPoint(-2.987,2.506){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
+ },
+ "a3f536e5ebd0acb190231ebc2bee89ceaef7120d": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(-3.899,0){tm}\n\\tkzDefPoint(-1.95,3.377){tn}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tm)\n\\tkzDrawSegment[red,thick](O,tn)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tm){$m$}\n\\tkzLabelPoint[above](tn){$n$}\n\\end{tikzpicture}"
  },
  "a48ff3ed325d0dd773779df2cbb39246a48bc057": {
   "bai": "k9-b12",
@@ -1423,6 +1623,11 @@
   "bai": "k7-b18",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-36,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(1.375,-0.999) arc[start angle=-36,end angle=-198,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,0.525) arc[start angle=-198,end angle=-270,radius=1.7]--cycle;\n\\node at (0.969,0.494) {$35\\%$};\n\\node[anchor=west] at (1.604,0.817) {Thịt};\n\\node at (-0.494,-0.969) {$45\\%$};\n\\node[anchor=east] at (-0.817,-1.604) {Rau};\n\\node at (-0.640,0.880) {?};\n\\node[anchor=east] at (-1.058,1.456) {Quả};\n\\node[font=\\small\\bfseries] at (0,2.2) {Thức ăn đã mua};\n\\end{tikzpicture}"
+ },
+ "a5b0e8f761f92009831c99006589abd043a28546": {
+  "bai": "k6-b20",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\tkzDefPoint(0,0){p0}\n\\tkzDefPoint(3,0){p1}\n\\tkzDefPoint(3,1.2){p2}\n\\tkzDefPoint(1.2,1.2){p3}\n\\tkzDefPoint(1.2,3){p4}\n\\tkzDefPoint(0,3){p5}\n\\tkzDefPoint(1.2,0){q}\n\\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)\n\\tkzDrawSegments[dashed](p3,q)\n\\node at (0.6,1.6) {$1$};\n\\node at (2.1,0.6) {$2$};\n\\node at (-0.5,1.5) {$5$ m};\n\\node at (0.6,3.35) {$2$ m};\n\\node at (2.1,1.5) {$3$ m};\n\\node at (3.55,0.6) {$2$ m};\n\\end{tikzpicture}"
  },
  "a65f1e430f9736ca2e272b92d3d6f41ec89916fe": {
   "bai": "k9-b15",
@@ -1470,10 +1675,20 @@
   "ngay": "2026-12-02",
   "tikz": "\\begin{tikzpicture}[line join=round,font=\\Large]\n\\foreach \\y/\\v/\\b/\\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {\n\\node[left] at (-0.2,\\y+0.37) {\\ai};\n\\foreach \\k in {1,...,\\v} {\n\\pgfmathsetmacro\\x{(\\k-1)*1.08}\n\\fill[blue!12] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x+0.16,\\y)--++(0,0.75);\n\\node at (\\x+0.5,\\y+0.37) {$x$};}\n\\foreach \\k in {1,...,\\b} {\n\\pgfmathsetmacro\\x{\\v*1.08+0.2+(\\k-1)*0.98}\n\\fill[orange!30] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick,fill=gray!30] (\\x,\\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);\n\\node[right] at (\\x+0.26,\\y+0.47) {$y$};}}\n\\end{tikzpicture}"
  },
+ "a978b805f5ed5c1ec11f6e229b3a7ce495711fb8": {
+  "bai": "k6-b14",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.76cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-7.6,0) -- (2.8,0);\n\\foreach \\i in {-7,-6,-5,-4,-3,-2,-1,0,1,2} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-2,0) circle (2.2pt); \\node[above] at (-2,0.08) {$A$};\n\\end{tikzpicture}"
+ },
  "a97c2bbd8705707ee36aa956dfdcb2b628b370bf": {
   "bai": "k7-b18",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-72,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.525,-1.617) arc[start angle=-72,end angle=-126,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-0.999,-1.375) arc[start angle=-126,end angle=-270,radius=1.7]--cycle;\n\\node at (1.075,0.170) {$45\\%$};\n\\node[anchor=west] at (1.778,0.282) {Bơi};\n\\node at (-0.170,-1.075) {$15\\%$};\n\\node[anchor=north] at (-0.282,-1.778) {Võ};\n\\node at (-1.035,0.336) {$40\\%$};\n\\node[anchor=east] at (-1.712,0.556) {Chạy};\n\\node[font=\\small\\bfseries] at (0,2.2) {Môn tập hè};\n\\end{tikzpicture}"
+ },
+ "a9dcb30a6050c24d7975142e70a0f2feaea21200": {
+  "bai": "k6-b3",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large]\n\\draw[->,thick] (0,0)--(8.29,0);\n\\draw[thick] (0.00,.12)--(0.00,-.12);\n\\draw[thick] (1.08,.12)--(1.08,-.12);\n\\draw[thick] (2.15,.12)--(2.15,-.12);\n\\draw[thick] (3.23,.12)--(3.23,-.12);\n\\draw[thick] (4.31,.12)--(4.31,-.12);\n\\draw[thick] (5.38,.12)--(5.38,-.12);\n\\draw[thick] (6.46,.12)--(6.46,-.12);\n\\draw[thick] (7.54,.12)--(7.54,-.12);\n\\node[below] at (0.00,-.12) {$0$};\n\\fill (2.15,0) circle (2.2pt); \\node[above] at (2.15,.12) {$a$};\n\\fill (5.38,0) circle (2.2pt); \\node[above] at (5.38,.12) {$b$};\n\\end{tikzpicture}"
  },
  "aa536ba3d3e1fb3a2fae1db55863fc91540fdf9b": {
   "bai": "k9-b15",
@@ -1515,6 +1730,11 @@
   "ngay": "2026-12-10",
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\tkzDefPoints{-2/1/A,2/-1/B,-1.5/-1.2/D,1.5/1.2/C,0/0/O}\n\\tkzDrawSegments(A,B C,D A,C B,D)\n\\tkzMarkSegments[mark=|](O,A O,B)\n\\tkzMarkSegments[mark=||](O,C O,D)\n\\tkzLabelPoints[left](A,D)\n\\tkzLabelPoints[right](B,C)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}"
  },
+ "ae306cc182e3f107a22ddff8a8bde964db537166": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.56,1);\n\\node[left] at (0,1) {5};\n\\draw[gray!26] (0,2)--(5.56,2);\n\\node[left] at (0,2) {10};\n\\draw[gray!26] (0,3)--(5.56,3);\n\\node[left] at (0,3) {15};\n\\draw[gray!26] (0,4)--(5.56,4);\n\\node[left] at (0,4) {20};\n\\draw[gray!26] (0,5)--(5.56,5);\n\\node[left] at (0,5) {25};\n\\draw[gray!26] (0,6)--(5.56,6);\n\\node[left] at (0,6) {30};\n\\draw[gray!26] (0,7)--(5.56,7);\n\\node[left] at (0,7) {35};\n\\fill[blue!52] (0.88,0) rectangle (1.24,4);\n\\fill[orange!85] (1.24,0) rectangle (1.6,3);\n\\node[below] at (1.24,0) {6A1};\n\\fill[blue!52] (2.12,0) rectangle (2.48,6);\n\\fill[orange!85] (2.48,0) rectangle (2.84,5);\n\\node[below] at (2.48,0) {6A2};\n\\fill[blue!52] (3.36,0) rectangle (3.72,3);\n\\fill[orange!85] (3.72,0) rectangle (4.08,4);\n\\node[below] at (3.72,0) {6A3};\n\\fill[blue!52] (4.6,0) rectangle (4.96,5);\n\\fill[orange!85] (4.96,0) rectangle (5.32,2);\n\\node[below] at (4.96,0) {6A4};\n\\draw[->] (0,0)--(0,7.65);\n\\draw[->] (0,0)--(5.68,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,7.68) {Số bạn};\n\\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);\n\\node[right] at (.56,-2) {Bơi};\n\\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);\n\\node[right] at (3.24,-2) {Chạy};\n\\end{tikzpicture}"
+ },
  "ae97601ffe6efd45bdffa5cb58d4db839a204531": {
   "bai": "k9-b15",
   "ngay": "2026-12-15",
@@ -1543,6 +1763,11 @@
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$12$};\n\\draw[gray!35] (0,0.62)--(3.7,0.62);\n\\node[left] at (0,0.62) {$18$};\n\\draw[gray!35] (0,1.24)--(3.7,1.24);\n\\node[left] at (0,1.24) {$24$};\n\\draw[gray!35] (0,1.86)--(3.7,1.86);\n\\node[left] at (0,1.86) {$30$};\n\\draw[->] (0,0)--(0,2.36);\n\\draw[->] (0,0)--(3.95,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,0.62)--(1.84,1.24) (1.84,1.24)--(2.99,1.24);\n\\fill[blue!75!black] (0.69,0.62) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {6};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {9};\n\\fill[blue!75!black] (2.99,1.24) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {12};\n\\node[anchor=south west] at (-.6,2.36) {Độ C};\n\\node[below] at (1.85,-.5) {Giờ};\n\\node[font=\\small\\bfseries] at (1.85,3.21) {Nhiệt độ buổi sáng};\n\\end{tikzpicture}"
+ },
+ "b143e8d5f789ec663567350dcb6f935f6f011286": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(-3.899,0){tu}\n\\tkzDefPoint(2.506,2.987){tv}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tu)\n\\tkzDrawSegment[red,thick](O,tv)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tu){$u$}\n\\tkzLabelPoint[above](tv){$v$}\n\\end{tikzpicture}"
  },
  "b1bb73c6422630cf9cc48e7f0749a845f46c3921": {
   "bai": "k7-b18",
@@ -1584,6 +1809,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(-1.35,0){A}\n\\tkzDefPoint(1.35,0){B}\n\\tkzDrawCircle(O,B)\n\\tkzDrawSegment(A,B)\n\\tkzDrawPoints(A,O,B)\n\\tkzLabelPoints[left](A)\n\\tkzLabelPoints[right](B)\n\\tkzLabelPoints[below](O)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "b948e411c35bf8ac50f7520affb38af15537742a": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {4};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {8};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {12};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {16};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {20};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {24};\n\\fill[blue!52] (0.95,0) rectangle (1.53,3);\n\\fill[blue!52] (2.19,0) rectangle (2.77,5);\n\\fill[blue!52] (3.43,0) rectangle (4.01,2);\n\\fill[blue!52] (4.67,0) rectangle (5.25,4);\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số bạn};\n\\node[below] at (1.24,0) {6A1};\n\\node[below] at (2.48,0) {6A2};\n\\node[below] at (3.72,0) {6A3};\n\\node[below] at (4.96,0) {6A4};\n\\end{tikzpicture}"
+ },
  "bb34b56997b83bdcbf76ea9984045397baf93c4c": {
   "bai": "k7-b18",
   "ngay": "2026-12-30",
@@ -1606,6 +1836,11 @@
   "ngay": "2026-12-11",
   "tikz": "\\begin{tikzpicture}[scale=.7]\n\\draw[gray!30] (-1,-1) grid (4,4);\n\\draw[->] (-1,0)--(4.5,0) node[below]{$x$};\n\\draw[->] (0,-1)--(0,4.5) node[left]{$y$};\n\\node[below left] at (0,0) {$O$};\n\\node[below] at (1,0) {$1$}; \\node[below] at (2,0) {$2$}; \\node[below] at (3,0) {$3$};\n\\node[left] at (0,1) {$1$}; \\node[left] at (0,2) {$2$}; \\node[left] at (0,3) {$3$};\n\\draw[dashed] (2,0)--(2,1)--(0,1);\n\\fill[red] (2,1) circle (3pt) node[above right]{$M$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "bcb4f8bd11dfc67c57ac8e2f428c85dbe9532ea1": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$C$};\n\\fill (-2,0) circle (2.2pt); \\node[above] at (-2,0.08) {$D$};\n\\fill (4,0) circle (2.2pt); \\node[above] at (4,0.08) {$E$};\n\\end{tikzpicture}"
  },
  "bce74105d12522de1f3045c1ce1c60609d330986": {
   "bai": "k9-b11",
@@ -1703,6 +1938,11 @@
   "tikz": "\\begin{tikzpicture}[scale=.8]\n\\draw[->] (-1.55,0)--(3.65,0);\n\\foreach \\x in {-1,0,1,2,3}{\\draw (\\x,.08)--(\\x,-.08);}\n\\foreach \\x in {-1,1,2,3}{\\node[below] at (\\x,-.08) {$\\x$};}\n\\node[below right] at (0,-.08) {$O$};\n\\tkzDefPoint(-1,0){A}\n\\tkzDefPoint(3,0){B}\n\\tkzDrawPoints[blue,size=5](A,B)\n\\tkzLabelPoints[above](A,B)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "c954d145bcff79a42d6a2f89cdfed10bc46b0ad8": {
+  "bai": "k6-b41",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.56,1);\n\\node[left] at (0,1) {4};\n\\draw[gray!26] (0,2)--(5.56,2);\n\\node[left] at (0,2) {8};\n\\draw[gray!26] (0,3)--(5.56,3);\n\\node[left] at (0,3) {12};\n\\draw[gray!26] (0,4)--(5.56,4);\n\\node[left] at (0,4) {16};\n\\draw[gray!26] (0,5)--(5.56,5);\n\\node[left] at (0,5) {20};\n\\draw[gray!26] (0,6)--(5.56,6);\n\\node[left] at (0,6) {24};\n\\fill[blue!52] (0.88,0) rectangle (1.24,3);\n\\fill[orange!85] (1.24,0) rectangle (1.6,4);\n\\node[below] at (1.24,0) {6A1};\n\\fill[blue!52] (2.12,0) rectangle (2.48,2);\n\\fill[orange!85] (2.48,0) rectangle (2.84,5);\n\\node[below] at (2.48,0) {6A2};\n\\fill[blue!52] (3.36,0) rectangle (3.72,4);\n\\fill[orange!85] (3.72,0) rectangle (4.08,3);\n\\node[below] at (3.72,0) {6A3};\n\\fill[blue!52] (4.6,0) rectangle (4.96,5);\n\\fill[orange!85] (4.96,0) rectangle (5.32,2);\n\\node[below] at (4.96,0) {6A4};\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(5.68,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số bạn};\n\\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);\n\\node[right] at (.56,-2) {Hát};\n\\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);\n\\node[right] at (3.24,-2) {Vẽ};\n\\end{tikzpicture}"
+ },
  "c95ed52b5c25e5b8070e074813a1b4cf14f052ef": {
   "bai": "k9-b17",
   "ngay": "2026-12-15",
@@ -1758,6 +1998,11 @@
   "bai": "k7-b18",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=54,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(0.999,1.375) arc[start angle=54,end angle=-162,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=teal!38] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;\n\\node at (0.336,1.035) {$10\\%$};\n\\node[anchor=south] at (0.556,1.712) {Đi bộ};\n\\node at (0.640,-0.880) {$60\\%$};\n\\node[anchor=west] at (1.058,-1.456) {Xe đạp};\n\\node at (-0.880,0.640) {$30\\%$};\n\\node[anchor=east] at (-1.456,1.058) {Xe buýt};\n\\node[font=\\small\\bfseries] at (0,2.7) {Cách đến trường};\n\\end{tikzpicture}"
+ },
+ "cfef311bd623d1e9f1820b2ec80bbf46fd8a7429": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){ta}\n\\tkzDefPoint(-1.333,3.664){tb}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,ta)\n\\tkzDrawSegment[red,thick](O,tb)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](ta){$a$}\n\\tkzLabelPoint[above](tb){$b$}\n\\end{tikzpicture}"
  },
  "d0ac22bbf5398dbdb24edd200c838420576848be": {
   "bai": "k7-b18",
@@ -1816,6 +2061,11 @@
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){X}\n\\tkzDefPoint(1.73,0){Y}\n\\tkzDefPoint(0,3){Z}\n\\tkzDrawPolygon(X,Y,Z)\n\\tkzMarkRightAngle[size=.18](Y,X,Z)\n\\tkzLabelPoints[below left](X)\n\\tkzLabelPoints[below right](Y)\n\\tkzLabelPoints[above](Z)\n\\tkzLabelSegment[above right](Y,Z){$14$}\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
  },
+ "d62cb612a2488aaf2b500986ee601559da52373e": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {12};\n\\fill[blue!52] (0.95,0) rectangle (1.53,5);\n\\fill[blue!52] (2.19,0) rectangle (2.77,4);\n\\fill[blue!52] (3.43,0) rectangle (4.01,2);\n\\fill[blue!52] (4.67,0) rectangle (5.25,3);\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số bàn};\n\\node[below] at (1.24,0) {Hổ};\n\\node[below] at (2.48,0) {Báo};\n\\node[below] at (3.72,0) {Voi};\n\\node[below] at (4.96,0) {Sư tử};\n\\end{tikzpicture}"
+ },
  "d6c716873730ada84eade63faf26ee10eb8738a5": {
   "bai": "k9-b16",
   "ngay": "2026-12-15",
@@ -1868,6 +2118,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){D}\n\\tkzDefPoint(2.8,0){E}\n\\tkzDefPoint(0,2.1){F}\n\\tkzDrawPolygon(D,E,F)\n\\tkzMarkRightAngle[size=.18](E,D,F)\n\\tkzLabelPoints[below left](D)\n\\tkzLabelPoints[below right](E)\n\\tkzLabelPoints[above](F)\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "dbf0a111ef71028d285328c8513454a8859f7b6d": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\\large]\n\\draw[gray!26] (0,1)--(4.27,1);\n\\node[left] at (0,1) {2};\n\\draw[gray!26] (0,2)--(4.27,2);\n\\node[left] at (0,2) {4};\n\\draw[gray!26] (0,3)--(4.27,3);\n\\node[left] at (0,3) {6};\n\\draw[gray!26] (0,4)--(4.27,4);\n\\node[left] at (0,4) {8};\n\\draw[gray!26] (0,5)--(4.27,5);\n\\node[left] at (0,5) {10};\n\\draw[gray!26] (0,6)--(4.27,6);\n\\node[left] at (0,6) {12};\n\\fill[blue!52] (0.95,0) rectangle (1.53,2);\n\\fill[blue!52] (2.19,0) rectangle (2.77,3);\n\\fill[blue!52] (3.43,0) rectangle (4.01,5);\n\\draw[->] (0,0)--(0,6.65);\n\\draw[->] (0,0)--(4.39,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,6.68) {Số giờ};\n\\node[below] at (1.24,0) {Hai};\n\\node[below] at (2.48,0) {Ba};\n\\node[below] at (3.72,0) {Tư};\n\\end{tikzpicture}"
  },
  "dc007dd698703df0dbf6fd03de3062cc8238f67a": {
   "bai": "k9-b3",
@@ -1969,6 +2224,11 @@
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$0$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$10$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$20$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$30$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$40$};\n\\draw[->] (0,0)--(0,2.98);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,1.86)--(1.84,1.24) (1.84,1.24)--(2.99,1.24) (2.99,1.24)--(4.14,2.48);\n\\fill[blue!75!black] (0.69,1.86) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {T1};\n\\fill[blue!75!black] (1.84,1.24) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {T2};\n\\fill[blue!75!black] (2.99,1.24) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {T3};\n\\fill[blue!75!black] (4.14,2.48) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {T4};\n\\node[anchor=south west] at (-.6,2.98) {Nghìn đồng};\n\\node[below] at (2.425,-.5) {Tháng};\n\\node[font=\\small\\bfseries] at (2.425,3.83) {Giá một cân cam};\n\\end{tikzpicture}"
  },
+ "e9e85dc06febc98b277578b79dd927195c9eef12": {
+  "bai": "k6-b37",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(3.899,0){tx}\n\\tkzDefPoint(0,3.899){ty}\n\\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;\n\\draw[gray] (2.3,0) arc (0:180:2.3) (-3.5,0)--(3.5,0);\n\\foreach \\a in {0,10,...,180} \\draw (\\a:3.5)--(\\a:3.33) (\\a:2.3)--(\\a:2.42);\n\\foreach \\a in {5,15,...,175} \\draw (\\a:3.5)--(\\a:3.4);\n\\tkzDrawSegment[red,thick](O,tx)\n\\tkzDrawSegment[red,thick](O,ty)\n\\foreach \\a [evaluate=\\a as \\b using int(180-\\a)] in {0,10,...,180} {\\node[scale=.8,blue!70!black,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:2.68){$\\a$};\\node[scale=.86,rotate=\\a-90,fill=cyan!10,inner sep=.3pt] at (\\a:3.12){$\\b$};}\n\\tkzDrawPoints[fill=black,size=3](O)\n\\tkzLabelPoints[below](O)\n\\tkzLabelPoint[below](tx){$x$}\n\\tkzLabelPoint[above](ty){$y$}\n\\end{tikzpicture}"
+ },
  "ea71d0dd3e7c1dcb76e5a3f4c2a098dca034a04c": {
   "bai": "k9-b16",
   "ngay": "2026-12-15",
@@ -2030,6 +2290,11 @@
   "ngay": "2026-12-15",
   "tikz": "\\begin{tikzpicture}\n\\tkzDefPoint(0,0){O}\n\\tkzDefPoint(1.35,0){X}\n\\tkzDrawCircle(O,X)\n\\tkzDrawPoints(O)\n\\tkzLabelPoints[above left](O)\n\\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};\n\\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};\n\\end{tikzpicture}",
   "loi": "Lỗi biên dịch TikZ"
+ },
+ "ef9694a21a8ea8200e9e93dfe917bd65c00cf60d": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.8cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {10};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {20};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {30};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {40};\n\\fill[blue!52] (0.95,0) rectangle (1.53,1.5);\n\\fill[blue!52] (2.19,0) rectangle (2.77,3);\n\\fill[blue!52] (3.43,0) rectangle (4.01,2.5);\n\\fill[blue!52] (4.67,0) rectangle (5.25,1);\n\\draw[->] (0,0)--(0,4.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,4.68) {Số hộp};\n\\node[below] at (1.24,0) {6A1};\n\\node[below] at (2.48,0) {6A2};\n\\node[below] at (3.72,0) {6A3};\n\\node[below] at (4.96,0) {6A4};\n\\end{tikzpicture}"
  },
  "efd70857c3267b2c5bc21ddfd48202f83a2440f0": {
   "bai": "k9-b1",
@@ -2105,6 +2370,11 @@
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\filldraw[draw=white,line width=1pt,fill=blue!38] (0,0)--(0.000,1.700) arc[start angle=90,end angle=-162,radius=1.7]--cycle;\n\\filldraw[draw=white,line width=1pt,fill=orange!50] (0,0)--(-1.617,-0.525) arc[start angle=-162,end angle=-270,radius=1.7]--cycle;\n\\node at (0.880,-0.640) {$70\\%$};\n\\node[anchor=west] at (1.456,-1.058) {Thích};\n\\node at (-0.880,0.640) {$30\\%$};\n\\node[anchor=east] at (-1.456,1.058) {Không thích};\n\\node[font=\\small\\bfseries] at (0,2.2) {Ý kiến về món mới};\n\\end{tikzpicture}"
  },
+ "fda28e1b9574e6c96ee01e9e14d27ad484d9d42f": {
+  "bai": "k6-b13",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[font=\\large,x=0.69cm,y=1cm]\n\\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);\n\\foreach \\i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \\draw[thick] (\\i,0.1) -- (\\i,-0.1);\n\\node[below] at (0,-0.1) {$0$};\n\\node[below] at (1,-0.1) {$1$};\n\\fill (-4,0) circle (2.2pt); \\node[above] at (-4,0.08) {$A$};\n\\fill (-3,0) circle (2.2pt); \\node[above] at (-3,0.08) {$B$};\n\\fill (2,0) circle (2.2pt); \\node[above] at (2,0.08) {$C$};\n\\fill (3,0) circle (2.2pt); \\node[above] at (3,0.08) {$D$};\n\\end{tikzpicture}"
+ },
  "fe07cf474dd7af87c1494c85f7e3c12d392928bc": {
   "bai": "k7-b18",
   "ngay": "2026-12-30",
@@ -2120,5 +2390,10 @@
   "bai": "k7-b19",
   "ngay": "2026-12-30",
   "tikz": "\\begin{tikzpicture}[font=\\small]\n\\node[left] at (0,0) {$0$};\n\\draw[gray!35] (0,0.62)--(4.85,0.62);\n\\node[left] at (0,0.62) {$2$};\n\\draw[gray!35] (0,1.24)--(4.85,1.24);\n\\node[left] at (0,1.24) {$4$};\n\\draw[gray!35] (0,1.86)--(4.85,1.86);\n\\node[left] at (0,1.86) {$6$};\n\\draw[gray!35] (0,2.48)--(4.85,2.48);\n\\node[left] at (0,2.48) {$8$};\n\\draw[gray!35] (0,3.1)--(4.85,3.1);\n\\node[left] at (0,3.1) {$10$};\n\\draw[->] (0,0)--(0,3.6);\n\\draw[->] (0,0)--(5.1,0);\n\\draw[blue!75!black,line width=1.1pt] (0.69,3.1)--(1.84,2.48) (1.84,2.48)--(2.99,0.62) (2.99,0.62)--(4.14,1.86);\n\\fill[blue!75!black] (0.69,3.1) circle (2.3pt);\n\\draw (0.69,.06)--(0.69,-.06);\n\\node[below] at (0.69,-.05) {T1};\n\\fill[blue!75!black] (1.84,2.48) circle (2.3pt);\n\\draw (1.84,.06)--(1.84,-.06);\n\\node[below] at (1.84,-.05) {T2};\n\\fill[blue!75!black] (2.99,0.62) circle (2.3pt);\n\\draw (2.99,.06)--(2.99,-.06);\n\\node[below] at (2.99,-.05) {T3};\n\\fill[blue!75!black] (4.14,1.86) circle (2.3pt);\n\\draw (4.14,.06)--(4.14,-.06);\n\\node[below] at (4.14,-.05) {T4};\n\\node[anchor=south west] at (-.6,3.6) {m};\n\\node[below] at (2.425,-.5) {Tháng};\n\\node[font=\\small\\bfseries] at (2.425,4.45) {Mực nước hồ};\n\\end{tikzpicture}"
+ },
+ "ffe62009bf1aee43339e52185a73e68f2217c85c": {
+  "bai": "k6-b40",
+  "ngay": "2026-12-30",
+  "tikz": "\\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\\large]\n\\draw[gray!26] (0,1)--(5.51,1);\n\\node[left] at (0,1) {5};\n\\draw[gray!26] (0,2)--(5.51,2);\n\\node[left] at (0,2) {10};\n\\draw[gray!26] (0,3)--(5.51,3);\n\\node[left] at (0,3) {15};\n\\draw[gray!26] (0,4)--(5.51,4);\n\\node[left] at (0,4) {20};\n\\draw[gray!26] (0,5)--(5.51,5);\n\\node[left] at (0,5) {25};\n\\draw[gray!26] (0,6)--(5.51,6);\n\\node[left] at (0,6) {30};\n\\draw[gray!26] (0,7)--(5.51,7);\n\\node[left] at (0,7) {35};\n\\fill[blue!52] (0.95,0) rectangle (1.53,3);\n\\fill[blue!52] (2.19,0) rectangle (2.77,6);\n\\fill[blue!52] (3.43,0) rectangle (4.01,4);\n\\fill[blue!52] (4.67,0) rectangle (5.25,2);\n\\draw[->] (0,0)--(0,7.65);\n\\draw[->] (0,0)--(5.63,0);\n\\node[below left] at (0,0) {0};\n\\node[anchor=south west] at (0,7.68) {Số lượng};\n\\node[below] at (1.24,0) {Bút chì};\n\\node[below] at (2.48,0) {Vở};\n\\node[below] at (3.72,0) {Thước};\n\\node[below] at (4.96,0) {Tẩy};\n\\end{tikzpicture}"
  }
 }

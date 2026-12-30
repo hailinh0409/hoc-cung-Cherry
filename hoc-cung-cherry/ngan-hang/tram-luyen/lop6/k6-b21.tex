@@ -50,35 +50,35 @@ Gấp hình theo đường thẳng $d$, hai nửa chồng khít lên nhau. Khi �
 \begin{expl}
 \muc{1}
 Gấp mỗi hình theo đường nét đứt. Xếp vào đúng nhóm.
-\begin{tikzpicture}
+\begin{tikzpicture}[font=\LARGE]
 \tkzDefPoint(-1.1,-0.6){a1}
 \tkzDefPoint(1.1,-0.6){a2}
 \tkzDefPoint(1.1,0.6){a3}
 \tkzDefPoint(-1.1,0.6){a4}
 \tkzDrawPolygon(a1,a2,a3,a4)
 \draw[dashed] (0,-1.15) -- (0,1.15);
-\node at (0,-1.55) {Hình $1$};
-\tkzDefPoint(1.7,-0.6){b1}
-\tkzDefPoint(3.55,-0.6){b2}
-\tkzDefPoint(4.1,0.6){b3}
-\tkzDefPoint(2.25,0.6){b4}
+\node at (0,-1.65) {Hình $1$};
+\tkzDefPoint(1.45,-0.6){b1}
+\tkzDefPoint(3.3,-0.6){b2}
+\tkzDefPoint(3.85,0.6){b3}
+\tkzDefPoint(2,0.6){b4}
 \tkzDrawPolygon(b1,b2,b3,b4)
-\draw[dashed] (2.9,-1.15) -- (2.9,1.15);
-\node at (2.9,-1.55) {Hình $2$};
-\tkzDefPoint(-1.1,-3.6){c1}
-\tkzDefPoint(1.1,-3.6){c2}
-\tkzDefPoint(1.1,-2.4){c3}
-\tkzDefPoint(-1.1,-2.4){c4}
+\draw[dashed] (2.65,-1.15) -- (2.65,1.15);
+\node at (2.65,-1.65) {Hình $2$};
+\tkzDefPoint(4.2,-0.6){c1}
+\tkzDefPoint(6.4,-0.6){c2}
+\tkzDefPoint(6.4,0.6){c3}
+\tkzDefPoint(4.2,0.6){c4}
 \tkzDrawPolygon(c1,c2,c3,c4)
-\draw[dashed] (-1.4,-3.7636) -- (1.4,-2.2364);
-\node at (0,-4.55) {Hình $3$};
-\tkzDefPoint(1.75,-3){d1}
-\tkzDefPoint(2.9,-3.7){d2}
-\tkzDefPoint(4.05,-3){d3}
-\tkzDefPoint(2.9,-2.3){d4}
+\draw[dashed] (4,-0.71) -- (6.6,0.71);
+\node at (5.3,-1.65) {Hình $3$};
+\tkzDefPoint(6.8,0){d1}
+\tkzDefPoint(7.95,-0.7){d2}
+\tkzDefPoint(9.1,0){d3}
+\tkzDefPoint(7.95,0.7){d4}
 \tkzDrawPolygon(d1,d2,d3,d4)
-\draw[dashed] (2.9,-4.15) -- (2.9,-1.85);
-\node at (2.9,-4.55) {Hình $4$};
+\draw[dashed] (7.95,-1.15) -- (7.95,1.15);
+\node at (7.95,-1.65) {Hình $4$};
 \end{tikzpicture}
 \nhom{Hai nửa chồng khít}{Hình $1$ \sai{Đường nét đứt đi qua chính giữa hình chữ nhật.}}{Hình $4$ \sai{Đường nét đứt đi qua chính giữa hình thoi.}}
 \nhom{Hai nửa không chồng khít}{Hình $2$ \sai{Gấp hình bình hành theo đường này thì các góc lệch nhau.}}{Hình $3$ \sai{Gấp hình chữ nhật theo đường chéo thì hai góc vuông không trùng nhau.}}
@@ -446,7 +446,7 @@ Xếp các hình theo số trục đối xứng tăng dần.
 \begin{exfb}
 \muc{2}
 %@ a = ngaunhien(6, 15)
-Hình có trục đối xứng $d$. Nửa bên phải của $d$ có diện tích ${{a}}$ cm$^2$. Cả hình có diện tích bao nhiêu xentimét vuông?
+Hình có trục đối xứng $d$. Nửa bên phải của $d$ có diện tích ${{a}}$ $\text{cm}^2$. Cả hình có diện tích bao nhiêu xentimét vuông?
 \begin{tikzpicture}
 \begin{scope}[shift={(0,0)}]
 \draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
@@ -457,7 +457,7 @@ Hình có trục đối xứng $d$. Nửa bên phải của $d$ có diện tích
 \end{tikzpicture}
 \shortans{{{2*a}}}
 \saithuong{{{a}}}{Đó mới là một nửa.}
-\loigiai{Hai nửa có diện tích bằng nhau nên cả hình rộng $2\cdot {{a}}={{2*a}}$ cm$^2$.}
+\loigiai{Hai nửa có diện tích bằng nhau nên cả hình rộng $2\cdot {{a}}={{2*a}}$ $\text{cm}^2$.}
 \end{exfb}
 
 \begin{exdien}
@@ -933,10 +933,10 @@ Chữ cái nào không có trục đối xứng?
 \muc{2}
 \kn{k6-b21:1}
 %@ a = ngaunhien(7, 15)
-Một hình tô trên giấy kẻ ô có trục đối xứng $d$. Nửa trái có ${{a}}$ ô vuông, mỗi ô rộng $1$ cm$^2$. Diện tích cả hình là bao nhiêu xentimét vuông?
+Một hình tô trên giấy kẻ ô có trục đối xứng $d$. Nửa trái có ${{a}}$ ô vuông, mỗi ô rộng $1$ $\text{cm}^2$. Diện tích cả hình là bao nhiêu xentimét vuông?
 \shortans{{{2*a}}}
 \saithuong{{{a}}}{Đó mới là diện tích một nửa.}
-\loigiai{Cả hình có $2\cdot {{a}}={{2*a}}$ ô, rộng ${{2*a}}$ cm$^2$.}
+\loigiai{Cả hình có $2\cdot {{a}}={{2*a}}$ ô, rộng ${{2*a}}$ $\text{cm}^2$.}
 \end{exfb}
 
 \begin{exmatch}
