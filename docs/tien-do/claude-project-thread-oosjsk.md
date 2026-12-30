@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-oosjsk` · PR: #334
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- Trạng thái: soạn, soát, nạp app xong (nháp), chờ thầy duyệt cho học sinh
 
 ## Bắt đầu từ đâu
 Khung màn ở `docs/ban-do-tram/man-nho/k6.md` mục Chương VIII; bài soạn ở `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b32.tex` … `k6-b37.tex`. Kiểm: `cd hoc-cung-cherry && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b32.tex`.
@@ -19,14 +19,14 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] Khung màn nhỏ 6 bài, 14 trạm
 
 ## Đang làm dở
-- Soát lại toàn bộ rồi nạp lên app
+- Không có
 
 ## Việc tiếp theo
-- Soạn, soát, dịch thử hình, nạp lên app một lượt.
+- Hình tự dịch trên GitHub Actions (15 phút một lượt), sau đó thầy bấm Duyệt cho học sinh.
 
 ## Còn lại
 - [x] Bài 32–37: 344 câu, mọi hình đã dịch thử
-- [ ] Nạp lên app
+- [x] Nạp lên app 30/12: tạo mới 6 bài ở trạng thái nháp (app chưa có bài cũ nào mang các mã này)
 
 ## File liên quan
 - `AGENTS.md`, `docs/ban-do-tram/tram-luyen.md`, `docs/ban-do-tram/man-nho/k6.md`
@@ -37,3 +37,4 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 
 ## Lưu ý cho người tiếp quản
 - Hình không dùng tham số. Câu có hình và số đổi thì hình vẽ đúng tỉ lệ theo một đơn vị chung.
+- D1 (30/12/2026), `ltt_topics` tạo mới, nháp: lop6-b32-diem-va-duong-thang (70 câu), lop6-b33-diem-nam-giua-hai-diem-tia (49), lop6-b34-doan-thang-do-dai-doan-thang (53), lop6-b35-trung-diem-cua-doan-thang (53), lop6-b36-goc (56), lop6-b37-so-do-goc (63).
