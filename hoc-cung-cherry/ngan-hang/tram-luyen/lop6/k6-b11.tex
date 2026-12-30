@@ -1,0 +1,1029 @@
+% =====================================================================
+% Toán 6 · Chương II. Tính chia hết trong tập hợp các số tự nhiên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b11 · phan: dai-so
+% =====================================================================
+\chude{Ước chung. Ước chung lớn nhất}
+
+\begin{tram}{Tìm ước chung bằng liệt kê}
+\muctieu{Liệt kê ước của từng số rồi lấy các số có mặt ở mọi danh sách.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b11:1}
+
+\mannho{Có là ước chung không}
+
+\begin{ex}
+\muc{1}
+%@ d = ngaunhien(3, 8)
+%@ h = ngaunhien(2, 4)
+%@ k = ngaunhien(5, 7)
+%@ r = ngaunhien(0, 1)
+${{d}}$ có là ước chung của ${{d*h}}$ và ${{d*k+r}}$ không?
+\choice{\Neu{r == 0} Có \sai{${{d*k+r}}$ không chia hết cho ${{d}}$.}}{\Neu{r == 1} Không \sai{Cả hai số đều chia hết cho ${{d}}$.}}
+\loigiai{${{d*h}}\,\vdots\,{{d}}$, còn ${{d*k+r}}$ chia ${{d}}$ dư ${{r}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ d = ngaunhien(3, 9)
+%@ h = ngaunhien(2, 4)
+%@ k = ngaunhien(5, 7)
+${{d*h}}\,\vdots\,{{d}}$ và ${{d*k}}\,\vdots\,{{d}}$ nên ${{d}}$ là \dien{ước chung} của ${{d*h}}$ và ${{d*k}}$.
+\thenhieu{bội chung}{số dư}
+\loigiai{${{d}}$ là ước của cả hai số.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(12, 18, 24)
+%@ b = chon(30, 42)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Ước chung của ${{a}}$ và ${{b}}$}{$1$ \sai{$1$ là ước của mọi số.}}{$2$}{$6$}
+\nhom{Không là ước chung}{$5$ \sai{${{a}}\,\not\vdots\,5$.}}{$4$ \sai{${{b}}\,\not\vdots\,4$.}}
+\loigiai{Ước chung phải là ước của cả hai số.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(3, 5, 7)
+Chạm vào dòng sai.
+\dong{$2$ là ước chung của $8$ và ${{4*k}}$}
+\dong{$4$ là ước chung của $8$ và ${{4*k}}$}
+\dongsai{$8$ là ước chung của $8$ và ${{4*k}}$}{${{4*k}}$ không chia hết cho $8$.}
+\loigiai{${{4*k}}\,\not\vdots\,8$ nên $8$ không là ước chung.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ d = chon(3, 5, 7)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5)
+Số nào là ước chung của ${{d*h}}$ và ${{d*k}}$?
+\choice{\True ${{d}}$}{${{h}}$ \sai{${{d*k}}$ không chia hết cho ${{h}}$.}}{${{d*h}}$ \sai{${{d*k}}$ không chia hết cho ${{d*h}}$.}}
+\loigiai{${{d*h}}={{d}}\cdot {{h}}$ và ${{d*k}}={{d}}\cdot {{k}}$.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+Với hai số tự nhiên $a$, $b$ khác $0$ bất kì, xếp mỗi câu vào đúng nhóm.
+\luon{$1$ là ước chung của $a$ và $b$}
+\cokhi{$2$ là ước chung của $a$ và $b$ \sai{Đúng với $4$ và $6$, sai với $4$ và $5$.}}
+\khong{$0$ là ước chung của $a$ và $b$ \sai{Không chia được cho $0$.}}
+\loigiai{Số $1$ là ước của mọi số.}
+\end{exld}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7, 11)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5, 9)
+Tìm ước chung lớn hơn $1$ của ${{p}}$ và ${{p*h}}$.
+\shortans{{{p}}}
+\saithuong{{{h}}}{${{p}}$ không chia hết cho ${{h}}$.}
+\saithuong{1}{Đề cần ước chung lớn hơn $1$.}
+\loigiai{${{p}}$ chỉ có ước là $1$ và ${{p}}$, mà ${{p*h}}\,\vdots\,{{p}}$.}
+\end{exfb}
+
+\mannho{Lấy phần chung của hai danh sách}
+
+\begin{exfbs}
+\muc{1}
+Phần chung còn thiếu hai số lớn hơn $2$. Điền từ bé đến lớn.
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (1.5); \draw[thick] (1.9,0) circle (1.5);
+\node[above] at (-0.4,1.45) {\text{Ư}(12)}; \node[above] at (2.3,1.45) {\text{Ư}(18)};
+\node at (-0.70,0.25) {$4$};
+\node at (-0.70,-0.25) {$12$};
+\node at (0.68,0.25) {$1$};
+\node at (1.22,0.25) {$2$};
+\node at (0.68,-0.25) {$?$};
+\node at (1.22,-0.25) {$?$};
+\node at (2.60,0.25) {$9$};
+\node at (2.60,-0.25) {$18$};
+\end{tikzpicture}
+\oso{Số bé}{3}
+\oso{Số lớn}{6}
+\loigiai{$12$ và $18$ đều chia hết cho $3$ và cho $6$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Dựa vào hình, chọn tập hợp các ước chung của $8$ và $20$.
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (1.5); \draw[thick] (1.9,0) circle (1.5);
+\node[above] at (-0.4,1.45) {\text{Ư}(8)}; \node[above] at (2.3,1.45) {\text{Ư}(20)};
+\node at (-0.70,0.00) {$8$};
+\node at (0.95,0.50) {$1$};
+\node at (0.95,0.00) {$2$};
+\node at (0.95,-0.50) {$4$};
+\node at (2.60,0.50) {$5$};
+\node at (2.60,0.00) {$10$};
+\node at (2.60,-0.50) {$20$};
+\end{tikzpicture}
+\choice{\True $\{1; 2; 4\}$}{$\{8; 5; 10; 20\}$ \sai{Đây là các số chỉ nằm ở một bên.}}{$\{1; 2; 4; 8\}$ \sai{$20\,\not\vdots\,8$.}}
+\loigiai{Lấy các số ở phần chung của hai vòng tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+$\text{Ư}(10)=\{1; 2; 5; 10\}$ và $\text{Ư}(15)=\{1; 3; 5; 15\}$. Vậy $\text{ƯC}(10, 15)=$ \dien{$\{1; 5\}$}
+\thenhieu{$\{5\}$}{$\{1; 2; 3; 5\}$}
+\loigiai{Hai số có mặt ở cả hai danh sách là $1$ và $5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+$\text{Ư}(9)=\{1; 3; 9\}$ và $\text{Ư}({{3*p}})=\{1; 3; {{p}}; {{3*p}}\}$. Hai số $9$ và ${{3*p}}$ có bao nhiêu ước chung?
+\shortans{2}
+\saithuong{1}{Em nhớ đếm cả số $1$.}
+\saithuong{3}{Chỉ đếm số có mặt ở cả hai danh sách.}
+\loigiai{Các ước chung là $1$ và $3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Tìm $\text{ƯC}(6, 14)$. Chạm vào dòng sai.
+\dong{$\text{Ư}(6)=\{1; 2; 3; 6\}$}
+\dong{$\text{Ư}(14)=\{1; 2; 7; 14\}$}
+\dongsai{$\text{ƯC}(6, 14)=\{2\}$}{Thiếu số $1$.}
+\loigiai{$\text{ƯC}(6, 14)=\{1; 2\}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Số nào đặt nhầm vào phần chung?
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (1.5); \draw[thick] (1.9,0) circle (1.5);
+\node[above] at (-0.4,1.45) {\text{Ư}(16)}; \node[above] at (2.3,1.45) {\text{Ư}(24)};
+\node at (-0.70,0.00) {$16$};
+\node at (0.68,0.50) {$1$};
+\node at (1.22,0.50) {$2$};
+\node at (0.68,0.00) {$3$};
+\node at (1.22,0.00) {$4$};
+\node at (0.68,-0.50) {$8$};
+\node at (2.60,0.50) {$6$};
+\node at (2.60,0.00) {$12$};
+\node at (2.60,-0.50) {$24$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{8}{$16$ và $24$ đều chia hết cho $8$.}
+\saithuong{4}{$16$ và $24$ đều chia hết cho $4$.}
+\loigiai{$16\,\not\vdots\,3$ nên $3$ chỉ là ước của $24$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chỉ thuộc $\text{Ư}(10)$}{$10$}{$2$}
+\nhom{Thuộc cả $\text{Ư}(10)$ và $\text{Ư}(25)$}{$1$}{$5$}
+\nhom{Chỉ thuộc $\text{Ư}(25)$}{$25$}
+\loigiai{$\text{Ư}(10)=\{1; 2; 5; 10\}$ và $\text{Ư}(25)=\{1; 5; 25\}$.}
+\end{expl}
+
+\mannho{Ước chung lớn nhất}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(3, 5, 7, 11, 13)
+Các ước chung của hai số là $1$, $2$, ${{d}}$, ${{2*d}}$. Tìm ước chung lớn nhất của hai số đó.
+\shortans{{{2*d}}}
+\saithuong{{{d}}}{Còn ước chung lớn hơn.}
+\saithuong{1}{Đây là ước chung nhỏ nhất.}
+\loigiai{Số lớn nhất trong các ước chung là ${{2*d}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ d = chon(4, 6, 9, 10)
+Ước chung lớn nhất của hai số là ${{d}}$ thì các ước chung của hai số đó là các \dien{ước} của ${{d}}$.
+\thenhieu{bội}
+\loigiai{Mọi ước chung của hai số đều là ước của ước chung lớn nhất.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(4, 5, 6, 7, 8, 9)
+%@ k = chon(2, 4)
+Tìm $\text{ƯCLN}({{d*k}}, {{d*(k+1)}})$ bằng cách liệt kê ước.
+\shortans{{{d}}}
+\saithuong{1}{Hai số cùng chia hết cho một số lớn hơn $1$.}
+\saithuong{{{d*k}}}{${{d*(k+1)}}$ không chia hết cho ${{d*k}}$.}
+\loigiai{${{d*k}}={{d}}\cdot {{k}}$ và ${{d*(k+1)}}={{d}}\cdot {{k+1}}$. Hai số không có ước chung nào lớn hơn ${{d}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Biết $\text{ƯC}(12, 30)=\{1; 2; 3; 6\}$. Tìm $\text{ƯCLN}(12, 30)$.
+\choice{\True $6$}{$1$ \sai{Đây là ước chung nhỏ nhất.}}{$12$ \sai{$30$ không chia hết cho $12$.}}
+\loigiai{Số lớn nhất trong tập hợp ước chung là $6$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(4, 6, 9, 10, 14, 15)
+%@ u = 4 - (d==4) - (d==9)
+Biết $\text{ƯCLN}(a, b)={{d}}$. Hai số $a$ và $b$ có bao nhiêu ước chung?
+\shortans{{{u}}}
+\saithuong{1}{Mọi ước của ${{d}}$ đều là ước chung của $a$ và $b$.}
+\saithuong{2}{Em nhớ đếm mọi ước của ${{d}}$.}
+\loigiai{Đếm các ước của ${{d}}$, được ${{u}}$ ước chung.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+Tìm $\text{ƯCLN}(12, {{8*p}})$. Chạm vào dòng sai.
+\dong{$\text{Ư}(12)=\{1; 2; 3; 4; 6; 12\}$}
+\dong{${{8*p}}\,\vdots\,4$}
+\dongsai{$\text{ƯCLN}(12, {{8*p}})=2$}{Còn ước chung $4$ lớn hơn $2$.}
+\loigiai{$4$ là số lớn nhất mà cả hai số cùng chia hết.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2, 3, 4, 5)
+%@ b = chon(6, 7, 8, 9)
+Tìm $\text{ƯCLN}({{b}}, {{b*k}})$.
+\shortans{{{b}}}
+\saithuong{{{k}}}{Hãy xét xem ${{b*k}}$ có chia hết cho ${{b}}$ không.}
+\saithuong{{{b*k}}}{${{b}}$ không chia hết cho ${{b*k}}$.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên ${{b}}$ là ước chung lớn nhất.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm ƯCLN bằng phân tích ra thừa số nguyên tố}
+\muctieu{Phân tích ra thừa số nguyên tố, chọn thừa số chung với số mũ nhỏ nhất.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b11:2}
+
+\mannho{Chọn thừa số nguyên tố chung}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+%@ q = chon(13, 17)
+Cho $a=2\cdot 3\cdot {{p}}$ và $b=3\cdot {{q}}$. Thừa số nguyên tố chung là số nào?
+\choice{\True $3$}{$2$ \sai{Số $b$ không có thừa số $2$.}}{${{q}}$ \sai{Số $a$ không có thừa số ${{q}}$.}}
+\loigiai{Chỉ có $3$ xuất hiện ở cả hai dạng phân tích.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2^2\cdot {{p}}$ và $b=2\cdot 3\cdot {{p}}$. Các thừa số nguyên tố chung là \dien{$2$} và \dien{${{p}}$}
+\thenhieu{$3$}
+\loigiai{Thừa số $3$ chỉ có ở $b$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ p = chon(7, 11, 13)
+Cho $a=2^3\cdot 3\cdot 5$ và $b=2\cdot 5^2\cdot {{p}}$. Xếp mỗi thừa số nguyên tố vào đúng nhóm.
+\nhom{Thừa số chung}{$2$}{$5$}
+\nhom{Thừa số riêng}{$3$ \sai{Chỉ có ở $a$.}}{${{p}}$ \sai{Chỉ có ở $b$.}}
+\loigiai{Thừa số chung xuất hiện ở cả hai dạng phân tích.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7)
+%@ q = chon(11, 13)
+Cho $a=2\cdot {{p}}$ và $b={{p}}\cdot {{q}}$. Tìm $\text{ƯCLN}(a, b)$.
+\shortans{{{p}}}
+\saithuong{{{2*p*q}}}{Chỉ lấy thừa số chung.}
+\saithuong{2}{Số $b$ không có thừa số $2$.}
+\loigiai{Thừa số nguyên tố chung duy nhất là ${{p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(3, 5, 7)
+Cho $a=2^2\cdot {{p}}$ và $b=11\cdot 13$. Tìm $\text{ƯCLN}(a, b)$.
+\choice{\True $1$}{$0$ \sai{Mọi cặp số đều có ước chung là $1$.}}{$2$ \sai{Số $b$ không có thừa số $2$.}}
+\loigiai{Hai số không có thừa số nguyên tố chung nên $\text{ƯCLN}(a, b)=1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3\cdot {{p}}$ và $b=2\cdot {{p}}$. Chạm vào dòng sai.
+\dong{$2$ là thừa số chung}
+\dongsai{$3$ là thừa số chung}{Số $b$ không có thừa số $3$.}
+\dong{${{p}}$ là thừa số chung}
+\loigiai{Các thừa số chung là $2$ và ${{p}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7, 11)
+%@ q = chon(13, 17)
+Cho $a=2\cdot {{p}}\cdot {{q}}$ và $b=2\cdot {{p}}$. Tìm $\text{ƯCLN}(a, b)$.
+\shortans{{{2*p}}}
+\saithuong{{{p}}}{Còn thừa số chung $2$.}
+\saithuong{2}{Còn thừa số chung ${{p}}$.}
+\loigiai{Các thừa số chung là $2$ và ${{p}}$ nên $\text{ƯCLN}(a, b)=2\cdot {{p}}={{2*p}}$.}
+\end{exfb}
+
+\mannho{Chọn số mũ nhỏ nhất}
+
+\begin{exdien}
+\muc{1}
+%@ m = ngaunhien(3, 5)
+%@ n = ngaunhien(1, 2)
+%@ p = chon(3, 5, 7)
+Cho $a=2^{{m}}\cdot {{p}}$ và $b=2^2$. Trong $\text{ƯCLN}(a, b)$, thừa số $2$ có số mũ là \dien{$2$}
+\thenhieu{${{m}}$}{${{m+2}}$}
+\loigiai{Chọn số mũ nhỏ nhất trong hai số mũ ${{m}}$ và $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ m = ngaunhien(2, 3)
+%@ k = ngaunhien(4, 5)
+%@ p = chon(3, 5, 7)
+Cho $a=2^{{m}}\cdot {{p}}^2$ và $b=2^{{k}}\cdot {{p}}$. Tìm $\text{ƯCLN}(a, b)$.
+\choice{\True $2^{{m}}\cdot {{p}}$}{$2^{{k}}\cdot {{p}}^2$ \sai{Em đã chọn số mũ lớn nhất.}}{$2^{{m}}\cdot {{p}}^2$ \sai{Với thừa số ${{p}}$ chưa chọn số mũ nhỏ nhất.}}
+\loigiai{Số mũ nhỏ nhất của $2$ là ${{m}}$, của ${{p}}$ là $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ m = ngaunhien(1, 5)
+%@ k = ngaunhien(1, 5)
+%@ dieukien: m != k
+%@ p = chon(3, 5, 7)
+Cho $a={{p}}^{{{m}}}$ và $b={{p}}^{{{k}}}$. Biết $\text{ƯCLN}(a, b)={{p}}^x$. Tìm $x$.
+\shortans{{{min(m, k)}}}
+\saithuong{{{max(m, k)}}}{Cần chọn số mũ nhỏ nhất.}
+\saithuong{{{m+k}}}{Không cộng hai số mũ.}
+\loigiai{Số mũ nhỏ nhất trong ${{m}}$ và ${{k}}$ là ${{min(m, k)}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ m = ngaunhien(3, 5)
+Cho $a=2^{{m}}\cdot 3$ và $b=2\cdot 3^2$. Chạm vào dòng sai.
+\dong{Thừa số chung là $2$ và $3$}
+\dong{Số mũ nhỏ nhất của $3$ là $1$}
+\dongsai{Số mũ nhỏ nhất của $2$ là ${{m}}$}{Trong $b$, thừa số $2$ có số mũ $1$.}
+\loigiai{$\text{ƯCLN}(a, b)=2\cdot 3=6$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7)
+%@ k = ngaunhien(3, 5)
+Cho $a=2^2\cdot {{p}}^2$ và $b=2^{{k}}$. Tìm $\text{ƯCLN}(a, b)$.
+\shortans{4}
+\saithuong{{{2^k}}}{Cần chọn số mũ nhỏ nhất của $2$.}
+\saithuong{2}{Số mũ nhỏ nhất của $2$ là $2$, không phải $1$.}
+\loigiai{Thừa số chung là $2$ với số mũ nhỏ nhất là $2$, nên $\text{ƯCLN}(a, b)=2^2=4$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = ngaunhien(3, 5)
+Nối mỗi cặp số với ước chung lớn nhất.
+\pair{$2^{{k}}$ và $2^2$}{$2^2$}
+\pair{$2^{{k}}\cdot 3$ và $3^2$}{$3$}
+\pair{$2^{{k}}\cdot 3$ và $2\cdot 3^2$}{$2\cdot 3$}
+\loigiai{Lấy thừa số chung với số mũ nhỏ nhất.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = ngaunhien(2, 4)
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3^{{k}}$ và $b=3^{{k+1}}\cdot {{p}}$. Biết $\text{ƯCLN}(a, b)=3^x$. Tìm $x$.
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Cần chọn số mũ nhỏ nhất.}
+\loigiai{Số mũ nhỏ nhất của $3$ trong ${{k}}$ và ${{k+1}}$ là ${{k}}$.}
+\end{exfb}
+
+\mannho{Tính ƯCLN}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+$12=2^2\cdot 3$ và ${{6*p}}=2\cdot 3\cdot {{p}}$. Tìm $\text{ƯCLN}(12, {{6*p}})$.
+\shortans{6}
+\saithuong{12}{Số mũ nhỏ nhất của $2$ là $1$.}
+\saithuong{3}{Còn thừa số chung $2$.}
+\loigiai{$\text{ƯCLN}(12, {{6*p}})=2\cdot 3=6$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+Tìm $\text{ƯCLN}(20, {{8*p}})$. Xếp các bước đúng thứ tự.
+\buoc{Phân tích hai số ra thừa số nguyên tố}
+\buoc{Chọn các thừa số nguyên tố chung}
+\buoc{Lấy số mũ nhỏ nhất rồi nhân lại}
+\loigiai{Phân tích, chọn thừa số chung, lấy số mũ nhỏ nhất.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(3, 7, 11, 13)
+$50=2\cdot 5^2$ và ${{25*p}}=5^2\cdot {{p}}$. Tìm $\text{ƯCLN}(50, {{25*p}})$.
+\shortans{25}
+\saithuong{5}{Số mũ nhỏ nhất của $5$ là $2$.}
+\saithuong{50}{Số ${{25*p}}$ không có thừa số $2$.}
+\loigiai{$\text{ƯCLN}(50, {{25*p}})=5^2=25$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ p = chon(5, 7)
+$24=2^3\cdot 3$ và ${{4*p}}=2^2\cdot {{p}}$. Tìm $\text{ƯCLN}(24, {{4*p}})$.
+\choice{\True $4$}{$8$ \sai{Số mũ nhỏ nhất của $2$ là $2$.}}{$12$ \sai{$3$ không là thừa số chung.}}
+\loigiai{$\text{ƯCLN}(24, {{4*p}})=2^2=4$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+$18=2\cdot 3^2$ và ${{9*p}}=3^2\cdot {{p}}$ nên $\text{ƯCLN}(18, {{9*p}})=$ \dien{$9$}
+\thenhieu{$3$}{$18$}{$6$}
+\loigiai{Thừa số chung là $3$ với số mũ nhỏ nhất là $2$, nên $3^2=9$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(6, 10, 14, 15)
+%@ k = chon(2, 4)
+%@ h = chon(3, 5, 7, 9)
+Tìm $\text{ƯCLN}({{d*k}}, {{d*(k+1)}})$.
+\shortans{{{d}}}
+\saithuong{{{2*d}}}{${{d*(k+1)}}$ không chia hết cho ${{2*d}}$.}
+\loigiai{${{d*k}}={{d}}\cdot {{k}}$ và ${{d*(k+1)}}={{d}}\cdot {{k+1}}$, mà ${{k}}$ và ${{k+1}}$ không có thừa số nguyên tố chung.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ p = chon(5, 7)
+Tìm $\text{ƯCLN}(36, {{12*p}})$. Chạm vào dòng sai.
+\dong{$36=2^2\cdot 3^2$}
+\dong{${{12*p}}=2^2\cdot 3\cdot {{p}}$}
+\dongsai{$\text{ƯCLN}(36, {{12*p}})=2^2\cdot 3^2$}{Số mũ nhỏ nhất của $3$ là $1$.}
+\loigiai{$\text{ƯCLN}(36, {{12*p}})=2^2\cdot 3=12$.}
+\end{exloi}
+
+\mannho{Trường hợp đặc biệt}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(6, 15)
+%@ k = ngaunhien(2, 5)
+Biết ${{b*k}}\,\vdots\,{{b}}$. Tìm $\text{ƯCLN}({{b*k}}, {{b}})$.
+\shortans{{{b}}}
+\saithuong{{{b*k}}}{${{b}}$ không chia hết cho ${{b*k}}$.}
+\saithuong{1}{${{b}}$ là ước chung của hai số.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên ước chung lớn nhất là số bé, tức là ${{b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8, 14, 16, 20)
+%@ b = chon(9, 15, 21, 25)
+%@ g = ucln(a, b)
+Hai số ${{a}}$ và ${{b}}$ có nguyên tố cùng nhau không?
+\choice{\Neu{g == 1} Có \sai{Hai số có ước chung ${{g}}$.}}{\Neu{g != 1} Không \sai{Hai số chỉ có ước chung là $1$.}}
+\loigiai{$\text{ƯCLN}({{a}}, {{b}})={{g}}$. Hai số nguyên tố cùng nhau khi ước chung lớn nhất bằng $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(11, 60)
+Tìm $\text{ƯCLN}(1, {{n}})$.
+\shortans{1}
+\saithuong{{{n}}}{Số $1$ không chia hết cho ${{n}}$.}
+\loigiai{Số $1$ chỉ có một ước là $1$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ p = chon(7, 11, 13)
+Xếp mỗi cặp số vào đúng nhóm.
+\nhom{Nguyên tố cùng nhau}{$8$ và $9$}{$4$ và ${{p}}$}
+\nhom{Không nguyên tố cùng nhau}{$6$ và $9$ \sai{Hai số có ước chung $3$.}}{$2$ và ${{2*p}}$ \sai{Hai số có ước chung $2$.}}
+\loigiai{Hai số nguyên tố cùng nhau có ước chung lớn nhất bằng $1$.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+%@ b = chon(7, 11, 13)
+%@ k = chon(2, 3)
+Nối mỗi cặp số với ước chung lớn nhất.
+\pair{${{b}}$ và ${{b*k}}$}{${{b}}$}
+\pair{$8$ và $9$}{$1$}
+\pair{$10$ và $20$}{$10$}
+\loigiai{Số lớn chia hết cho số bé thì ước chung lớn nhất là số bé.}
+\end{exmatch}
+
+\begin{exld}
+\muc{2}
+Với hai số tự nhiên $a$, $b$ khác $0$, xếp mỗi câu vào đúng nhóm.
+\luon{$a\,\vdots\,b$ thì $\text{ƯCLN}(a, b)=b$}
+\cokhi{Hai hợp số có $\text{ƯCLN}$ bằng $1$ \sai{Đúng với $4$ và $9$, sai với $4$ và $6$.}}
+\khong{$\text{ƯCLN}(a, b)=0$ \sai{Ước chung lớn nhất luôn lớn hơn hoặc bằng $1$.}}
+\loigiai{Hai số nguyên tố cùng nhau không nhất thiết là hai số nguyên tố.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(4, 5, 7, 8)
+%@ k = ngaunhien(2, 4)
+Tìm $\text{ƯCLN}({{d}}, {{d*k}}, {{d*5}})$.
+\shortans{{{d}}}
+\saithuong{1}{Cả ba số cùng chia hết cho ${{d}}$.}
+\loigiai{${{d*k}}$ và ${{5*d}}$ đều chia hết cho ${{d}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rút gọn về phân số tối giản}
+\muctieu{Nhận ra phân số tối giản; chia cả tử và mẫu cho ƯCLN.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b11:3}
+
+\mannho{Tối giản hay chưa}
+
+\begin{expl}
+\muc{1}
+%@ p = chon(7, 11, 13)
+Xếp mỗi phân số vào đúng nhóm.
+\nhom{Tối giản}{$\dfrac{3}{{{p}}}$}{$\dfrac{8}{9}$}
+\nhom{Chưa tối giản}{$\dfrac{4}{6}$ \sai{Tử và mẫu cùng chia hết cho $2$.}}{$\dfrac{{{p}}}{{{2*p}}}$ \sai{Tử và mẫu cùng chia hết cho ${{p}}$.}}
+\loigiai{Phân số tối giản khi ước chung lớn nhất của tử và mẫu bằng $1$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+%@ b = chon(10, 14, 15, 16, 21)
+%@ g = ucln(a, b)
+Phân số $\dfrac{{{a}}}{{{b}}}$ tối giản chưa?
+\choice{\Neu{g == 1} Tối giản \sai{Tử và mẫu cùng chia hết cho ${{g}}$.}}{\Neu{g != 1} Chưa tối giản \sai{Tử và mẫu chỉ có ước chung là $1$.}}
+\loigiai{$\text{ƯCLN}({{a}}, {{b}})={{g}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 7)
+%@ b = chon(8, 11, 13)
+$\text{ƯCLN}({{a}}, {{b}})=1$ nên phân số $\dfrac{{{a}}}{{{b}}}$ là phân số \dien{tối giản}.
+\thenhieu{chưa tối giản}
+\loigiai{Tử và mẫu không có ước chung nào khác $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ d = chon(3, 5, 7)
+%@ k = chon(2, 4)
+Phân số nào tối giản?
+\choice{\True $\dfrac{{{k}}}{{{d}}}$}{$\dfrac{{{d}}}{{{d*k}}}$ \sai{Tử và mẫu cùng chia hết cho ${{d}}$.}}{$\dfrac{{{2*k}}}{{{2*d}}}$ \sai{Tử và mẫu cùng chia hết cho $2$.}}
+\loigiai{$\text{ƯCLN}({{k}}, {{d}})=1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Chạm vào dòng sai.
+\dong{$\dfrac{2}{{{p}}}$ là phân số tối giản}
+\dongsai{$\dfrac{9}{15}$ là phân số tối giản}{$9$ và $15$ cùng chia hết cho $3$.}
+\dong{$\dfrac{4}{8}$ chưa tối giản}
+\loigiai{$\text{ƯCLN}(9, 15)=3$ nên phân số chưa tối giản.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(4, 5, 6, 7)
+%@ a = chon(2, 3)
+Phân số $\dfrac{{{g*a}}}{{{g*7}}}$ chưa tối giản. Tìm $\text{ƯCLN}({{g*a}}, {{g*7}})$.
+\shortans{{{g}}}
+\saithuong{{{g*a}}}{Mẫu ${{g*7}}$ không chia hết cho ${{g*a}}$.}
+\saithuong{1}{Tử và mẫu có ước chung lớn hơn $1$.}
+\loigiai{${{g*a}}={{g}}\cdot {{a}}$ và ${{g*7}}={{g}}\cdot 7$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ d = chon(3, 5, 7, 11)
+Tử và mẫu của $\dfrac{{{2*d}}}{{{3*d}}}$ có ước chung lớn nhất là \dien{${{d}}$}
+\thenhieu{$6$}{$1$}
+\loigiai{${{2*d}}=2\cdot {{d}}$ và ${{3*d}}=3\cdot {{d}}$.}
+\end{exdien}
+
+\mannho{Chia cả tử và mẫu}
+
+\begin{exfbs}
+\muc{1}
+%@ g = chon(2, 3, 4, 5)
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 7)
+Chia cả tử và mẫu của $\dfrac{{{g*a}}}{{{g*b}}}$ cho ${{g}}$.
+\oso{Tử mới}{{{a}}}
+\oso{Mẫu mới}{{{b}}}
+\loigiai{${{g*a}}:{{g}}={{a}}$ và ${{g*b}}:{{g}}={{b}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(3, 4, 5)
+%@ b = chon(5, 7)
+Rút gọn $\dfrac{{{2*g}}}{{{g*b}}}$. Chạm vào dòng sai.
+\dong{$\text{ƯCLN}({{2*g}}, {{g*b}})={{g}}$}
+\dong{${{2*g}}:{{g}}=2$}
+\dongsai{Phân số rút gọn là $\dfrac{2}{{{g*b}}}$}{Phải chia cả mẫu cho ${{g}}$.}
+\loigiai{Phân số rút gọn là $\dfrac{2}{{{b}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(3, 4, 5, 6)
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 7)
+$\dfrac{{{g*a}}}{{{g*b}}}=\dfrac{{{a}}}{?}$. Tìm số thích hợp ở ô $?$
+\shortans{{{b}}}
+\saithuong{{{g*b-g*a+a}}}{Hãy chia mẫu, không trừ.}
+\loigiai{Tử đã chia cho ${{g}}$ nên mẫu cũng chia cho ${{g}}$, được ${{g*b}}:{{g}}={{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(4, 6, 8, 9)
+%@ b = chon(5, 7)
+Muốn rút gọn $\dfrac{{{2*g}}}{{{g*b}}}$ một lần về phân số tối giản, em chia cả tử và mẫu cho \dien{${{g}}$}
+\thenhieu{$2$}{$1$}
+\loigiai{$\text{ƯCLN}({{2*g}}, {{g*b}})={{g}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(2, 3, 4, 5)
+%@ a = chon(3, 4, 5)
+%@ b = chon(7, 11)
+%@ dieukien: a != g
+$\dfrac{{{g*a}}}{{{g*b}}}=\dfrac{?}{{{b}}}$. Tìm số thích hợp ở ô $?$
+\shortans{{{a}}}
+\saithuong{{{g}}}{Đây là số đã chia, không phải tử mới.}
+\loigiai{Mẫu đã chia cho ${{g}}$ nên tử cũng chia cho ${{g}}$, được ${{g*a}}:{{g}}={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ b = chon(5, 7, 11, 13)
+Nối mỗi phân số với số cần chia để được phân số tối giản.
+\pair{$\dfrac{6}{{{3*b}}}$}{$3$}
+\pair{$\dfrac{4}{{{4*b}}}$}{$4$}
+\pair{$\dfrac{10}{{{10*b}}}$}{$10$}
+\loigiai{Chia cả tử và mẫu cho ước chung lớn nhất của chúng.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(5, 7, 11, 13)
+Bạn Hoa rút gọn $\dfrac{12}{{{12*b}}}$ thành $\dfrac{6}{{{6*b}}}$. Phân số mới tối giản chưa?
+\choice{\True Chưa tối giản}{Tối giản \sai{$6$ và ${{6*b}}$ còn cùng chia hết cho $6$.}}
+\loigiai{Chia tiếp cho $6$ được $\dfrac{1}{{{b}}}$.}
+\end{ex}
+
+\mannho{Rút gọn về phân số tối giản}
+
+\begin{exfbs}
+\muc{2}
+%@ g = chon(3, 4, 5, 6)
+%@ a = chon(1, 2, 3)
+%@ b = chon(5, 7)
+Rút gọn $\dfrac{{{g*a}}}{{{g*b}}}$ về phân số tối giản.
+\oso{Tử số}{{{a}}}
+\oso{Mẫu số}{{{b}}}
+\loigiai{Chia cả tử và mẫu cho ${{g}}$, được ${{ps(a, b)}}$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(3, 5, 7)
+Nối mỗi phân số với phân số tối giản bằng nó.
+\pair{$\dfrac{{{2*k}}}{{{3*k}}}$}{$\dfrac{2}{3}$}
+\pair{$\dfrac{{{k}}}{{{4*k}}}$}{$\dfrac{1}{4}$}
+\pair{$\dfrac{{{3*k}}}{{{4*k}}}$}{$\dfrac{3}{4}$}
+\loigiai{Chia cả tử và mẫu cho ${{k}}$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ g = chon(6, 8, 9, 10)
+%@ b = chon(3, 4, 5)
+Rút gọn $\dfrac{{{g}}}{{{g*b}}}$ về phân số tối giản.
+\oso{Tử số}{1}
+\oso{Mẫu số}{{{b}}}
+\loigiai{Chia cả tử và mẫu cho ${{g}}$, được ${{ps(1, b)}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(4, 6, 8)
+Rút gọn $\dfrac{{{3*g}}}{{{5*g}}}$ về phân số tối giản.
+\choice{\True $\dfrac{3}{5}$}{$\dfrac{{{3*g/2}}}{{{5*g/2}}}$ \sai{Tử và mẫu còn ước chung lớn hơn $1$.}}
+\loigiai{$\text{ƯCLN}({{3*g}}, {{5*g}})={{g}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(9, 15, 21, 27)
+%@ b = chon(10, 20, 40)
+Rút gọn $\dfrac{{{2*a}}}{{{2*b}}}$ về phân số tối giản.
+\oso{Tử số}{{{a/ucln(a, b)}}}
+\oso{Mẫu số}{{{b/ucln(a, b)}}}
+\loigiai{$\text{ƯCLN}({{2*a}}, {{2*b}})={{2*ucln(a, b)}}$, chia cả tử và mẫu cho số này được ${{ps(a, b)}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 3, 5)
+$\dfrac{{{4*k}}}{{{7*k}}}$ rút gọn về phân số tối giản là \dien{$\dfrac{4}{7}$}
+\thenhieu{$\dfrac{7}{4}$}{$\dfrac{4}{{{7*k}}}$}
+\loigiai{Chia cả tử và mẫu cho ${{k}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(15, 20, 30, 40, 45)
+Đổi ${{n}}$ phút ra giờ, viết kết quả dưới dạng phân số tối giản.
+\oso{Tử số}{{{n/ucln(n, 60)}}}
+\oso{Mẫu số}{{{60/ucln(n, 60)}}}
+\loigiai{$1$ giờ có $60$ phút nên ${{n}}$ phút bằng $\dfrac{{{n}}}{60}={{ps(n, 60)}}$ giờ.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán chia nhóm nhiều nhất}
+\muctieu{Nhận ra bài toán cần ƯCLN và tìm số nhóm nhiều nhất.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+\kinang{k6-b11:4}
+
+\mannho{Bài toán cần tìm gì}
+
+\begin{ex}
+\muc{1}
+%@ d = chon(4, 6, 8)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5)
+Chia đều ${{d*h}}$ bút và ${{d*k}}$ vở thành các phần thưởng như nhau. Số phần thưởng phải là gì?
+\choice{\True Ước chung của ${{d*h}}$ và ${{d*k}}$}{Một số bất kì nhỏ hơn ${{d*h}}$ \sai{Cả bút và vở đều phải chia hết.}}
+\loigiai{Số bút và số vở đều chia hết cho số phần thưởng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ d = chon(4, 6, 8)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5)
+Chia ${{d*h}}$ nam và ${{d*k}}$ nữ thành các tổ như nhau, số tổ nhiều nhất. Số tổ là \dien{ước chung lớn nhất} của ${{d*h}}$ và ${{d*k}}$.
+\thenhieu{ước chung nhỏ nhất}{tổng}
+\loigiai{Số tổ là ước chung, nhiều nhất nên là ước chung lớn nhất.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Khi chia đều hai loại đồ vật thành các túi như nhau, xếp mỗi điều vào đúng nhóm.
+\nhom{Tìm bằng ƯCLN}{Số túi nhiều nhất}
+\nhom{Tìm bằng phép chia}{Số bút trong mỗi túi}{Số vở trong mỗi túi}
+\loigiai{Tìm số túi trước, rồi lấy số đồ vật chia cho số túi.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ d = chon(5, 7, 8, 10, 11)
+Có ${{2*d}}$ cam và ${{3*d}}$ quýt, chia đều vào các đĩa như nhau. Chia được thành mấy đĩa?
+\choice{\True ${{d}}$ đĩa}{${{2*d}}$ đĩa \sai{${{3*d}}$ quả quýt không chia đều được.}}{$3$ đĩa \sai{${{2*d}}$ quả cam không chia đều được.}}
+\loigiai{${{2*d}}$ và ${{3*d}}$ đều chia hết cho ${{d}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ d = chon(4, 5, 7)
+%@ h = chon(2, 3)
+Có ${{d*h}}$ táo và ${{5*d}}$ lê chia vào các giỏ như nhau, số giỏ nhiều nhất. Nối cho đúng.
+\pair{Số giỏ}{${{d}}$}
+\pair{Số táo mỗi giỏ}{${{h}}$}
+\pair{Tổng số quả}{${{d*h+5*d}}$}
+\loigiai{$\text{ƯCLN}({{d*h}}, {{5*d}})={{d}}$ và ${{d*h}}:{{d}}={{h}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 5, 7, 9)
+Chia đều $4$ bạn nam và ${{k*2}}$ bạn nữ vào các nhóm như nhau, có nhiều hơn một nhóm. Chia được mấy nhóm?
+\shortans{2}
+\saithuong{4}{${{2*k}}$ bạn nữ không chia đều được cho $4$ nhóm.}
+\loigiai{Ước chung lớn hơn $1$ của $4$ và ${{2*k}}$ là $2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ d = chon(5, 7)
+Chia ${{2*d}}$ kẹo và ${{3*d}}$ bánh thành các gói như nhau, số gói nhiều nhất. Chạm vào dòng sai.
+\dong{Số gói là ước chung của ${{2*d}}$ và ${{3*d}}$}
+\dong{Số gói nhiều nhất là ${{d}}$}
+\dongsai{Mỗi gói có ${{d}}$ cái kẹo}{Mỗi gói có ${{2*d}}:{{d}}=2$ cái kẹo.}
+\loigiai{Mỗi gói có $2$ kẹo và $3$ bánh.}
+\end{exloi}
+
+\mannho{Số nhóm nhiều nhất}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(5, 6, 7, 8, 9)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5)
+%@ dieukien: h + k != d
+Chia ${{d*h}}$ bút và ${{d*k}}$ vở thành các phần thưởng như nhau, số phần thưởng nhiều nhất. Có bao nhiêu phần thưởng?
+\shortans{{{d}}}
+\saithuong{{{h+k}}}{Đây là số đồ vật trong một phần thưởng.}
+\loigiai{$\text{ƯCLN}({{d*h}}, {{d*k}})={{d}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ d = chon(4, 6, 8, 9)
+%@ k = chon(3, 5)
+Cắt hai sợi dây dài ${{2*d}}$ dm và ${{k*d}}$ dm thành các đoạn bằng nhau, không thừa. Mỗi đoạn dài nhất là \dien{${{d}}$ dm}.
+\thenhieu{${{2*d}}$ dm}{${{d-1}}$ dm}
+\loigiai{$\text{ƯCLN}({{2*d}}, {{k*d}})={{d}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(10, 11, 12, 13, 15)
+%@ k = chon(3, 5)
+Có ${{d*2}}$ nam và ${{d*k}}$ nữ chia thành các đội như nhau, số đội nhiều nhất. Có bao nhiêu đội?
+\shortans{{{d}}}
+\saithuong{{{2+k}}}{Đây là số người trong một đội.}
+\loigiai{$\text{ƯCLN}({{2*d}}, {{k*d}})={{d}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(4, 6, 8)
+%@ k = chon(3, 5)
+Lát kín nền hình chữ nhật ${{2*g}}$ dm $\times$ ${{k*g}}$ dm bằng gạch hình vuông, không cắt gạch. Cạnh viên gạch lớn nhất là bao nhiêu?
+\choice{\True ${{g}}$ dm}{${{2*g}}$ dm \sai{${{k*g}}$ không chia hết cho ${{2*g}}$.}}{${{g/2}}$ dm \sai{Còn chọn được viên gạch lớn hơn.}}
+\loigiai{$\text{ƯCLN}({{2*g}}, {{k*g}})={{g}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(6, 7, 8, 9, 10)
+%@ k = chon(2, 3, 4)
+Chia ${{b}}$ hoa hồng và ${{b*k}}$ hoa cúc vào các lọ như nhau, số lọ nhiều nhất. Có bao nhiêu lọ?
+\shortans{{{b}}}
+\saithuong{{{k}}}{Đây là số hoa cúc trong mỗi lọ.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên $\text{ƯCLN}({{b}}, {{b*k}})={{b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(3, 5, 7)
+Chia ${{4*g}}$ bút và ${{6*g}}$ tẩy thành các phần như nhau, số phần nhiều nhất. Chạm vào dòng sai.
+\dong{${{4*g}}$ và ${{6*g}}$ cùng chia hết cho ${{g}}$}
+\dongsai{Số phần nhiều nhất là ${{g}}$}{Hai số còn cùng chia hết cho ${{2*g}}$.}
+\loigiai{$\text{ƯCLN}({{4*g}}, {{6*g}})={{2*g}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(3, 5, 7, 9)
+Chia đều ${{4*g}}$ sách và ${{10*g}}$ vở cho nhiều bạn nhất. Có bao nhiêu bạn?
+\shortans{{{2*g}}}
+\saithuong{{{g}}}{Còn ước chung lớn hơn.}
+\saithuong{{{4*g}}}{${{10*g}}$ không chia hết cho ${{4*g}}$.}
+\loigiai{$\text{ƯCLN}({{4*g}}, {{10*g}})={{2*g}}$.}
+\end{exfb}
+
+\mannho{Mỗi nhóm có bao nhiêu}
+
+\begin{exfb}
+\muc{3}
+%@ d = chon(5, 6, 7, 8)
+%@ h = chon(2, 4)
+%@ k = chon(3, 5)
+%@ dieukien: k != d
+Chia ${{d*h}}$ nam và ${{d*k}}$ nữ thành các tổ như nhau, số tổ nhiều nhất. Mỗi tổ có bao nhiêu bạn nam?
+\shortans{{{h}}}
+\saithuong{{{d}}}{Đây là số tổ.}
+\saithuong{{{k}}}{Đây là số bạn nữ mỗi tổ.}
+\loigiai{Có $\text{ƯCLN}({{d*h}}, {{d*k}})={{d}}$ tổ, mỗi tổ có ${{d*h}}:{{d}}={{h}}$ bạn nam.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+%@ d = chon(5, 6, 7, 8, 9)
+Chia ${{2*d}}$ bút và ${{5*d}}$ vở thành các phần như nhau, số phần nhiều nhất. Mỗi phần có gì?
+\oso{Số bút}{2}
+\oso{Số vở}{5}
+\loigiai{Có $\text{ƯCLN}({{2*d}}, {{5*d}})={{d}}$ phần. Mỗi phần có $2$ bút và $5$ vở.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ d = chon(4, 6, 8, 9)
+%@ k = chon(3, 5)
+Cắt hai sợi dây ${{2*d}}$ m và ${{k*d}}$ m thành các đoạn dài nhất bằng nhau, không thừa. Được tất cả mấy đoạn?
+\shortans{{{2+k}}}
+\saithuong{{{d}}}{Đây là độ dài mỗi đoạn.}
+\loigiai{Mỗi đoạn dài ${{d}}$ m. Số đoạn là $2+{{k}}={{2+k}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ d = chon(5, 7)
+Tìm số kẹo trong mỗi túi khi chia ${{2*d}}$ kẹo và ${{3*d}}$ bánh vào các túi như nhau, số túi nhiều nhất. Xếp các bước.
+\buoc{Tìm $\text{ƯCLN}({{2*d}}, {{3*d}})={{d}}$}
+\buoc{Kết luận có ${{d}}$ túi}
+\buoc{Tính ${{2*d}}:{{d}}=2$ kẹo}
+\loigiai{Tìm số túi trước, rồi tìm số kẹo mỗi túi.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b11:1}
+%@ d = chon(5, 7, 11, 13)
+Tìm ước chung lớn hơn $1$ của ${{2*d}}$ và ${{3*d}}$.
+\shortans{{{d}}}
+\saithuong{6}{${{2*d}}$ không chia hết cho $6$.}
+\loigiai{${{2*d}}=2\cdot {{d}}$ và ${{3*d}}=3\cdot {{d}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+\kn{k6-b11:3}
+%@ p = chon(5, 7, 11, 13)
+Xếp mỗi phân số vào đúng nhóm.
+\nhom{Tối giản}{$\dfrac{4}{{{p}}}$}{$\dfrac{9}{10}$}
+\nhom{Chưa tối giản}{$\dfrac{9}{12}$ \sai{Tử và mẫu cùng chia hết cho $3$.}}{$\dfrac{2}{{{2*p}}}$ \sai{Tử và mẫu cùng chia hết cho $2$.}}
+\loigiai{Tối giản khi tử và mẫu chỉ có ước chung là $1$.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b11:2}
+%@ k = ngaunhien(3, 5)
+Cho $a=2^{{k}}\cdot 5$ và $b=2^2\cdot 5^2$ thì $\text{ƯCLN}(a, b)=$ \dien{$2^2\cdot 5$}
+\thenhieu{$2^{{k}}\cdot 5^2$}{$2^2\cdot 5^2$}
+\loigiai{Lấy thừa số chung với số mũ nhỏ nhất.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+\kn{k6-b11:3}
+%@ n = chon(12, 18, 24, 36, 48)
+${{n}}$ phút bằng bao nhiêu giờ? Viết phân số tối giản.
+\oso{Tử số}{{{n/ucln(n, 60)}}}
+\oso{Mẫu số}{{{60/ucln(n, 60)}}}
+\loigiai{$\dfrac{{{n}}}{60}={{ps(n, 60)}}$ giờ.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b11:4}
+%@ d = chon(6, 8, 9, 10)
+%@ h = chon(3, 5)
+Chia ${{2*d}}$ vở và ${{h*d}}$ bút cho nhiều bạn nhất, mỗi bạn nhận như nhau. Có bao nhiêu bạn?
+\shortans{{{d}}}
+\saithuong{{{2+h}}}{Đây là số đồ vật mỗi bạn nhận.}
+\loigiai{$\text{ƯCLN}({{2*d}}, {{h*d}})={{d}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b11:1}
+Tìm $\text{ƯC}(9, 15)$. Chạm vào dòng sai.
+\dong{$\text{Ư}(9)=\{1; 3; 9\}$}
+\dong{$\text{Ư}(15)=\{1; 3; 5; 15\}$}
+\dongsai{$\text{ƯC}(9, 15)=\{1; 3; 5; 9; 15\}$}{Chỉ lấy số có mặt ở cả hai danh sách.}
+\loigiai{$\text{ƯC}(9, 15)=\{1; 3\}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b11:4}
+%@ g = chon(4, 8, 9)
+%@ k = chon(3, 5)
+Lát kín nền hình chữ nhật ${{2*g}}$ dm $\times$ ${{k*g}}$ dm bằng gạch hình vuông lớn nhất, không cắt gạch. Cần bao nhiêu viên?
+\shortans{{{2*k}}}
+\saithuong{{{g}}}{Đây là độ dài cạnh viên gạch.}
+\saithuong{{{2+k}}}{Hãy nhân số viên theo hai chiều.}
+\loigiai{Cạnh viên gạch là ${{g}}$ dm. Số viên là $2\cdot {{k}}={{2*k}}$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,754 @@
+% =====================================================================
+% Toán 7 · Chương VII. Biểu thức đại số và đa thức một biến
+% Mã bài: k7-b26 · phan: dai-so
+% Claude soạn và soát (30/12/2026), theo màn nhỏ
+% =====================================================================
+\chude{Phép cộng và phép trừ đa thức một biến}
+
+\begin{tram}{Cộng hai đa thức}
+\muctieu{Bỏ ngoặc rồi cộng các hạng tử cùng bậc.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b26:1}
+
+\mannho{Cộng hạng tử cùng bậc}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 5)
+%@ b = chon(4, 6, 7)
+$({{a}}x+1)+(3x-{{b}})=$ \dien{${{a+3}}x$} \dien{$-{{b-1}}$}
+\thenhieu{${{3*a}}x$}{$+{{b-1}}$}
+\loigiai{${{a}}x+3x={{a+3}}x$ và $1-{{b}}={{1-b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(2, 3, 6)
+Hệ số của $x$ trong tổng $({{k}}x+1)+(4x-5)$ là
+\shortans{{{k+4}}}
+\saithuong{{{4*k}}}{Cộng hai hệ số, không nhân.}
+\loigiai{${{k}}x+4x={{k+4}}x$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(3, 4, 6)
+Nối mỗi tổng với kết quả.
+\pair{$2x+{{k}}x$}{${{k+2}}x$}
+\pair{$2x^2+{{k}}x^2$}{${{k+2}}x^2$}
+\pair{$2+{{k}}$}{${{k+2}}$}
+\loigiai{Cộng hệ số, giữ nguyên phần biến.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(2, 5, 8)
+$(x+{{k}})+(x-{{k}})$ bằng
+\choice{\True $2x$}{$2x+{{2*k}}$ \sai{Hai số ${{k}}$ và $-{{k}}$ đối nhau.}}{$x^2$ \sai{Đây là phép cộng, không phải phép nhân.}}
+\loigiai{$x+x=2x$ và ${{k}}-{{k}}=0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(5, 7, 8)
+Hệ số tự do của tổng $(x+3)+(2x-{{k}})$ là
+\shortans{{{3-k}}}
+\saithuong{{{3+k}}}{Số ${{k}}$ mang dấu trừ.}
+\loigiai{$3-{{k}}={{3-k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$(x^2+x)+{{k}}x=x^2$ \dien{$+{{k+1}}x$}
+\thenhieu{$+{{k}}x$}{$+{{k+1}}x^2$}
+\loigiai{$x+{{k}}x={{k+1}}x$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Xếp các bước cộng hai đa thức.
+\buoc{Bỏ dấu ngoặc.}
+\buoc{Nhóm các hạng tử cùng bậc.}
+\buoc{Cộng các hệ số trong mỗi nhóm.}
+\loigiai{Bỏ ngoặc, nhóm, rồi thu gọn.}
+\end{exsx}
+
+\mannho{Kết quả}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 5, 6)
+$(x^2+x)+(x^2-{{k}}x)$ bằng
+\choice{\True $2x^2-{{k-1}}x$}{$2x^2+{{k+1}}x$ \sai{Hạng tử ${{k}}x$ mang dấu trừ.}}{$x^4-{{k-1}}x$ \sai{Khi cộng, số mũ giữ nguyên.}}
+\loigiai{$x^2+x^2=2x^2$ và $x-{{k}}x={{1-k}}x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$(x^3+2x)+({{k}}x-1)=x^3$ \dien{$+{{k+2}}x$} \dien{$-1$}
+\thenhieu{$+{{2*k}}x$}{$+1$}
+\loigiai{$2x+{{k}}x={{k+2}}x$, hạng tử $-1$ giữ nguyên.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép cộng với kết quả.
+\pair{$(x+1)+(x+2)$}{$2x+3$}
+\pair{$(x+1)+(x-2)$}{$2x-1$}
+\pair{$(x-1)+(x-2)$}{$2x-3$}
+\loigiai{Cộng hai hạng tử $x$, rồi cộng hai số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 7)
+$(x^2-{{k}})+(2x+{{k}})$ bằng
+\choice{\True $x^2+2x$}{$3x^2$ \sai{Hai hạng tử $x^2$ và $2x$ khác bậc nên không cộng được.}}{$x^2+2x+{{2*k}}$ \sai{Hai số $-{{k}}$ và ${{k}}$ đối nhau.}}
+\loigiai{Chỉ có $-{{k}}+{{k}}=0$, hai hạng tử còn lại khác bậc.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $({{k}}x+3)+(2x-5)$. Chạm vào dòng sai.
+\dong{$=({{k}}x+2x)+(3-5)$}
+\dongsai{$={{k+2}}x+2$}{Tính lại hiệu của hai số.}
+\loigiai{$3-5=-2$ nên kết quả là ${{k+2}}x-2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(6, 8, 9)
+$(5x-2)+(-5x+{{k}})=$ \dien{${{k-2}}$}
+\thenhieu{$10x+{{k-2}}$}{${{k+2}}$}
+\loigiai{$5x-5x=0$ và $-2+{{k}}={{k-2}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Điền các hệ số của tổng $(x^2-{{k}}x+1)+(3x^2+x)$.
+\oso{Hệ số của $x^2$}{4}
+\oso{Hệ số của $x$}{{{1-k}}}
+\loigiai{$x^2+3x^2=4x^2$ và $-{{k}}x+x={{1-k}}x$.}
+\end{exfbs}
+
+\mannho{Hệ số}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(5, 7, 8)
+Hệ số của $x^2$ trong tổng $(3x^2+x)+(x-{{k}}x^2)$ là
+\shortans{{{3-k}}}
+\saithuong{2}{Đây là hệ số của $x$.}
+\loigiai{$3x^2-{{k}}x^2={{3-k}}x^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tổng $(x^2+{{k}}x)+(-x^2+6)$ có bậc bao nhiêu?
+\shortans{1}
+\saithuong{2}{Hai hạng tử bậc hai có tổng bằng $0$.}
+\loigiai{Tổng bằng ${{k}}x+6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 4, 5)
+Biết $P(x)=x+{{k}}$ và $P(x)+Q(x)=3x$. Vậy $Q(x)=$ \dien{$2x-{{k}}$}
+\thenhieu{$2x+{{k}}$}{$4x+{{k}}$}
+\loigiai{$Q(x)=3x-(x+{{k}})=2x-{{k}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tổng của hai đa thức bậc $2$ luôn là đa thức bậc $2$.
+\choice{\True Sai}{Đúng \sai{Thử cộng $x^2+x$ với $-x^2$.}}
+\loigiai{$(x^2+x)+(-x^2)=x$ có bậc $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(2, 3, 6)
+Cho $A=({{k}}x^2-x)+(x^2+3x+5)$. Nối mỗi hệ số của $A$ với giá trị.
+\pair{Hệ số của $x^2$}{${{k+1}}$}
+\pair{Hệ số của $x$}{$2$}
+\pair{Hệ số tự do}{$5$}
+\loigiai{$A={{k+1}}x^2+2x+5$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Hệ số tự do của tổng $(2x-3)+(x^2-{{k}})$ là
+\choice{\True $-{{k+3}}$}{${{k-3}}$ \sai{Cả hai số đều mang dấu trừ.}}{$2$ \sai{Đây là hệ số của $x$.}}
+\loigiai{$-3-{{k}}=-{{k+3}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Cho $A(x)=x+{{k}}$ và $B(x)=x-1$. Hệ số tự do của $A(x)+B(x)$ là
+\shortans{{{k-1}}}
+\saithuong{{{k+1}}}{Số $1$ mang dấu trừ.}
+\loigiai{${{k}}+(-1)={{k-1}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Trừ hai đa thức}
+\muctieu{Đổi dấu mọi hạng tử của đa thức trừ rồi thu gọn.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b26:2}
+
+\mannho{Đổi dấu}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$-({{k}}x-2)$ bằng
+\choice{\True $-{{k}}x+2$}{$-{{k}}x-2$ \sai{Phải đổi dấu cả hạng tử thứ hai.}}
+\loigiai{Bỏ ngoặc có dấu trừ đằng trước thì đổi dấu mọi hạng tử.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 5, 7)
+$-(x^2+3x-{{k}})=-x^2$ \dien{$-3x$} \dien{$+{{k}}$}
+\thenhieu{$+3x$}{$-{{k}}$}
+\loigiai{Đổi dấu cả ba hạng tử.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(2, 4, 6)
+Nối mỗi đa thức với đa thức đối của nó.
+\pair{$x-{{k}}$}{$-x+{{k}}$}
+\pair{$x+{{k}}$}{$-x-{{k}}$}
+\pair{${{k}}-x^2$}{$x^2-{{k}}$}
+\loigiai{Đổi dấu mọi hạng tử thì được đa thức đối.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 6)
+Điền số vào ô trống trong $5x-({{k}}x-9)=5x-{{k}}x+\square$.
+\shortans{9}
+\saithuong{-9}{Hạng tử $-9$ trong ngoặc phải đổi dấu.}
+\loigiai{$-(-9)=+9$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Xếp mỗi phép bỏ ngoặc vào đúng nhóm.
+\nhom{Đúng}{$-(x+{{k}})=-x-{{k}}$}{$-(x-2)=-x+2$}
+\nhom{Sai}{$-(x-{{k}})=-x-{{k}}$}{$-(2-x)=-2-x$}
+\loigiai{Mọi hạng tử trong ngoặc đều phải đổi dấu.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(4, 5, 6)
+$({{k}}x+1)-(2x+3)={{k}}x+1$ \dien{$-2x$} \dien{$-3$}
+\thenhieu{$+2x$}{$+3$}
+\loigiai{Dấu trừ trước ngoặc đổi dấu cả $2x$ và $3$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 5, 6)
+$7-(x^2-{{k}}x)$ bằng
+\choice{\True $7-x^2+{{k}}x$}{$7-x^2-{{k}}x$ \sai{Hạng tử $-{{k}}x$ phải đổi dấu.}}
+\loigiai{Đổi dấu $x^2$ thành $-x^2$ và $-{{k}}x$ thành $+{{k}}x$.}
+\end{ex}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Tính $(5x+1)-(2x-{{k}})$. Chạm vào dòng sai.
+\dong{$(5x+1)-(2x-{{k}})$}
+\dongsai{$=5x+1-2x-{{k}}$}{Còn một hạng tử chưa đổi dấu.}
+\loigiai{Bỏ ngoặc đúng là $5x+1-2x+{{k}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $(x^2+{{k}}x)-(x^2-x)$. Chạm vào dòng sai.
+\dong{$=x^2+{{k}}x-x^2+x$}
+\dongsai{$={{k-1}}x$}{Hạng tử cuối mang dấu cộng.}
+\loigiai{${{k}}x+x={{k+1}}x$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Minh viết $(3x+2)-(x+{{k}})=2x+2+{{k}}$. Minh sai vì
+\choice{\True chưa đổi dấu ${{k}}$}{tính sai $3x-x$ \sai{$3x-x=2x$ là đúng.}}
+\loigiai{Kết quả đúng là $2x+2-{{k}}=2x-{{k-2}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Tính $({{k}}x-1)-({{k}}x-4)$. Chạm vào dòng sai.
+\dong{$={{k}}x-1-{{k}}x+4$}
+\dong{$=({{k}}x-{{k}}x)+(-1+4)$}
+\dongsai{$=-5$}{Tính lại tổng hai số.}
+\loigiai{$-1+4=3$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(5, 6, 7)
+Hoa viết $(6x-2)-(4x-{{k}})=2x-{{k+2}}$. Hệ số tự do đúng là \dien{${{k-2}}$}.
+\thenhieu{$-{{k}}$}{${{2-k}}$}
+\loigiai{$-2-(-{{k}})=-2+{{k}}={{k-2}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $x^2-(x^2-{{k}}x+2)$. Chạm vào dòng sai.
+\dong{$=x^2-x^2+{{k}}x-2$}
+\dongsai{$=2x^2+{{k}}x-2$}{Hai hạng tử đầu đối nhau.}
+\loigiai{$x^2-x^2=0$ nên kết quả là ${{k}}x-2$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Với hai đa thức $A$, $B$ bất kì, $A-B$ và $B-A$ là hai đa thức đối nhau.
+\choice{\True Đúng}{Sai \sai{Thử với $A=x$ và $B=1$.}}
+\loigiai{$-(A-B)=-A+B=B-A$.}
+\end{ex}
+
+\mannho{Kết quả}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Hệ số tự do của hiệu $(5x+1)-(2x-{{k}})$ là
+\shortans{{{1+k}}}
+\saithuong{{{1-k}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$1-(-{{k}})=1+{{k}}={{1+k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(5, 6, 7)
+$({{k}}x+4)-(x+4)=$ \dien{${{k-1}}x$}
+\thenhieu{${{k-1}}x+8$}{${{k+1}}x$}
+\loigiai{${{k}}x-x={{k-1}}x$ và $4-4=0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(5, 7, 8)
+Hệ số của $x$ trong hiệu $(x^2+3x)-({{k}}x-1)$ là
+\shortans{{{3-k}}}
+\saithuong{{{3+k}}}{Hạng tử ${{k}}x$ bị trừ đi.}
+\loigiai{$3x-{{k}}x={{3-k}}x$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép trừ với kết quả.
+\pair{$(x+3)-(x+1)$}{$2$}
+\pair{$(2x+1)-(x+1)$}{$x$}
+\pair{$(x+1)-(2x+1)$}{$-x$}
+\loigiai{Trừ hai hạng tử chứa $x$, rồi trừ hai số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 5, 6)
+$(x^2+{{k}})-(x^2-2x)$ bằng
+\choice{\True $2x+{{k}}$}{$-2x+{{k}}$ \sai{Hạng tử $-2x$ phải đổi dấu.}}{$2x^2-2x+{{k}}$ \sai{Đây là kết quả của phép cộng.}}
+\loigiai{$x^2-x^2=0$ và $-(-2x)=2x$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Cho $P=x^2+2x$ và $Q=x^2-{{k}}x$. Hệ số của $x$ trong $P-Q$ là
+\shortans{{{2+k}}}
+\saithuong{{{2-k}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$2x-(-{{k}}x)={{2+k}}x$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 3, 5)
+Biết $P(x)=3x+{{k}}$ và $P(x)-Q(x)=x$. Vậy $Q(x)=$ \dien{$2x+{{k}}$}
+\thenhieu{$2x-{{k}}$}{$4x+{{k}}$}
+\loigiai{$Q(x)=P(x)-x=3x+{{k}}-x=2x+{{k}}$.}
+\end{exdien}
+
+\mannho{Trừ trọn}
+
+\begin{ex}
+\muc{3}
+%@ k = chon(2, 4, 5)
+$(x^2+2x)-(x^2-x+{{k}})$ bằng
+\choice{\True $3x-{{k}}$}{$x-{{k}}$ \sai{Hạng tử $-x$ phải đổi dấu.}}{$3x+{{k}}$ \sai{Số ${{k}}$ phải đổi dấu.}}
+\loigiai{$=x^2+2x-x^2+x-{{k}}=3x-{{k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(2, 3, 5)
+$(2x^2+x-1)-(x^2+x+{{k}})=x^2$ \dien{$-{{k+1}}$}
+\thenhieu{$+{{k-1}}$}{$+2x$}
+\loigiai{$2x^2-x^2=x^2$, $x-x=0$ và $-1-{{k}}=-{{k+1}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Điền các hệ số của hiệu $(3x^2-x+4)-(x^2+2x-{{k}})$.
+\oso{Hệ số của $x^2$}{2}
+\oso{Hệ số của $x$}{-3}
+\oso{Hệ số tự do}{{{4+k}}}
+\loigiai{$3-1=2$, $-1-2=-3$, $4-(-{{k}})={{4+k}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(3, 4, 5)
+Hiệu $(x^2+{{k}}x)-(x^2+2)$ có bậc bao nhiêu?
+\shortans{1}
+\saithuong{2}{Hai hạng tử bậc hai triệt tiêu.}
+\loigiai{Hiệu bằng ${{k}}x-2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ k = chon(3, 4, 7)
+Cho $A=x+{{k}}$ và $B=-x+{{k}}$. Khi đó $A-B$ bằng
+\choice{\True $2x$}{${{2*k}}$ \sai{Đây là $A+B$.}}{$2x+{{2*k}}$ \sai{Số ${{k}}$ trong $B$ phải đổi dấu.}}
+\loigiai{$x+{{k}}+x-{{k}}=2x$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Cộng, trừ theo cột dọc}
+\muctieu{Đặt các hạng tử cùng bậc thẳng cột rồi cộng, trừ từng cột.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b26:3}
+
+\mannho{Đặt cột}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(4, 5, 6)
+Cộng $x^2+3x-1$ với $2x^2-x+{{k}}$ theo cột dọc. Xếp mỗi hạng tử vào đúng cột.
+\nhom{Cột bậc $2$}{$x^2$}{$2x^2$}
+\nhom{Cột bậc $1$}{$3x$}{$-x$}
+\nhom{Cột số}{$-1$}{$+{{k}}$}
+\loigiai{Các hạng tử cùng bậc nằm cùng một cột.}
+\end{expl}
+
+\begin{exsx}
+\muc{1}
+Xếp các bước cộng hai đa thức theo cột dọc.
+\buoc{Sắp xếp hai đa thức theo lũy thừa giảm dần.}
+\buoc{Đặt hạng tử cùng bậc thẳng cột.}
+\buoc{Cộng theo từng cột.}
+\loigiai{Sắp xếp, đặt cột, rồi cộng.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 5, 7)
+Đặt $4x-{{k}}$ dưới $x^2+2x+1$. Hạng tử $4x$ nằm dưới
+\choice{\True $2x$}{$x^2$ \sai{Không đặt theo thứ tự viết, mà đặt theo bậc.}}{$1$ \sai{Số $1$ không chứa biến.}}
+\loigiai{$4x$ và $2x$ cùng bậc $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(4, 5, 7)
+Trước khi đặt cột, sắp xếp $3-x^2+{{k}}x$ thành $-x^2$ \dien{$+{{k}}x$} \dien{$+3$}.
+\thenhieu{$-{{k}}x$}{$-3$}
+\loigiai{Viết từ bậc cao đến bậc thấp, giữ dấu của mỗi hạng tử.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Cách đặt cột trong hình là đúng.
+\begin{tikzpicture}
+\node[anchor=east] at (1,1) {$x^2$};
+\node[anchor=east] at (2.2,1) {$+\,5x$};
+\node[anchor=east] at (3.3,1) {$-\,2$};
+\node[anchor=east] at (0.2,0.7) {$+$};
+\node[anchor=east] at (1,0.4) {$3x$};
+\node[anchor=east] at (2.2,0.4) {$+\,4$};
+\draw (0,0.1) -- (3.4,0.1);
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Kiểm tra bậc của hai hạng tử trong cùng một cột.}}
+\loigiai{$3x$ phải nằm dưới $5x$, số $4$ phải nằm dưới $-2$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(4, 5, 7)
+Cộng $x^3+4x-6$ với $2x^3-x+{{k}}$. Nối hai hạng tử cùng cột.
+\pair{$x^3$}{$2x^3$}
+\pair{$4x$}{$-x$}
+\pair{$-6$}{${{k}}$}
+\loigiai{Cùng cột khi cùng bậc.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Cột nào trong hình bị đặt sai?
+\begin{tikzpicture}
+\node[anchor=east] at (1,1) {$2x^2$};
+\node[anchor=east] at (2.2,1) {$+\,x$};
+\node[anchor=east] at (3.3,1) {$+\,6$};
+\node[anchor=east] at (0.2,0.7) {$+$};
+\node[anchor=east] at (1,0.4) {$x^2$};
+\node[anchor=east] at (2.2,0.4) {$-\,7$};
+\draw (0,0.1) -- (3.4,0.1);
+\end{tikzpicture}
+\choice{\True Cột có $x$ và $-7$}{Cột có $2x^2$ và $x^2$ \sai{Hai hạng tử này cùng bậc $2$.}}
+\loigiai{Số $-7$ phải nằm dưới số $6$.}
+\end{ex}
+
+\mannho{Ô trống khi khuyết bậc}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(4, 5, 7)
+Đa thức $x^3+x+{{k}}$ khuyết hạng tử bậc \dien{$2$}.
+\thenhieu{$1$}{$0$}
+\loigiai{Có bậc $3$, $1$ và $0$, không có bậc $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 6, 8)
+Đặt cột cho $x^2-{{k}}$, cần để trống cột của
+\choice{\True $x$}{$x^2$ \sai{Đa thức có hạng tử này.}}{số không chứa biến \sai{Đa thức có số $-{{k}}$.}}
+\loigiai{Đa thức không có hạng tử bậc $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(2, 5, 6)
+Đa thức $x^4+x^2-{{k}}x+1$ khuyết hạng tử bậc mấy?
+\shortans{3}
+\saithuong{2}{Đa thức có hạng tử $x^2$.}
+\loigiai{Các bậc có mặt là $4$, $2$, $1$, $0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(4, 5, 6)
+Viết đủ các bậc thì $2x^3-{{k}}x=2x^3$ \dien{$+0x^2$} $-{{k}}x$ \dien{$+0$}
+\thenhieu{$+x^2$}{$+1$}
+\loigiai{Hạng tử khuyết được viết với hệ số $0$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(2, 3, 5)
+Xếp mỗi đa thức vào đúng nhóm.
+\nhom{Khuyết hạng tử bậc $1$}{$x^2+{{k}}$}{$x^3-{{k}}x^2$}
+\nhom{Có hạng tử bậc $1$}{$x^2+{{k}}x$}{$x-{{k}}$}
+\loigiai{Tìm xem đa thức có hạng tử chứa $x$ với số mũ $1$ không.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 7)
+Trong đa thức $x^3-{{k}}x+2$, hệ số của $x^2$ là
+\shortans{0}
+\saithuong{1}{Đa thức không có hạng tử $x^2$.}
+\loigiai{Hạng tử khuyết có hệ số bằng $0$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(2, 3, 5)
+Nối mỗi đa thức với hạng tử còn khuyết.
+\pair{$x^2+{{k}}$}{Bậc $1$}
+\pair{$x^3+x-{{k}}$}{Bậc $2$}
+\pair{$x^2-{{k}}x$}{Bậc $0$}
+\loigiai{Đếm từ bậc cao nhất xuống bậc $0$.}
+\end{exmatch}
+
+\mannho{Đọc kết quả từng cột}
+
+\begin{exfbs}
+\muc{2}
+Điền các hệ số của tổng trong hình.
+\begin{tikzpicture}
+\node[anchor=east] at (1,1) {$2x^2$};
+\node[anchor=east] at (2.2,1) {$+\,3x$};
+\node[anchor=east] at (3.3,1) {$-\,1$};
+\node[anchor=east] at (0.1,0.7) {$+$};
+\node[anchor=east] at (1,0.4) {$5x^2$};
+\node[anchor=east] at (2.2,0.4) {$-\,4x$};
+\node[anchor=east] at (3.3,0.4) {$+\,6$};
+\draw (0,0.1) -- (3.4,0.1);
+\end{tikzpicture}
+\oso{Hệ số của $x^2$}{7}
+\oso{Hệ số của $x$}{-1}
+\oso{Hệ số tự do}{5}
+\loigiai{$2+5=7$, $3-4=-1$, $-1+6=5$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Trừ theo cột dọc, cột của $x$ có ${{k}}x$ ở trên và $-2x$ ở dưới. Hệ số ghi ở kết quả là
+\shortans{{{k+2}}}
+\saithuong{{{k-2}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{${{k}}-(-2)={{k+2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Trừ theo cột dọc, cột số có $-3$ ở trên và ${{k}}$ ở dưới. Kết quả là \dien{$-{{k+3}}$}.
+\thenhieu{${{k-3}}$}{${{3-k}}$}
+\loigiai{$-3-{{k}}=-{{k+3}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Tính $5x^2-x$ trừ $2x^2-{{k}}x$ theo cột dọc. Chạm vào dòng sai.
+\dong{Cột của $x^2$ có $5-2=3$}
+\dongsai{Cột của $x$ có $-1-{{k}}=-{{k+1}}$}{Hệ số ở dưới là số âm.}
+\loigiai{$-1-(-{{k}})={{k-1}}$, hiệu là $3x^2+{{k-1}}x$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Tìm số bị che ở dấu hỏi trong phép cộng.
+\begin{tikzpicture}
+\node[anchor=east] at (1,1.4) {$x^2$};
+\node[anchor=east] at (2.2,1.4) {$+\,4x$};
+\node[anchor=east] at (3.3,1.4) {$-\,1$};
+\node[anchor=east] at (0.1,1.1) {$+$};
+\node[anchor=east] at (1,0.8) {$2x^2$};
+\node[anchor=east] at (2.2,0.8) {$+\,?\,x$};
+\node[anchor=east] at (3.3,0.8) {$+\,8$};
+\draw (0,0.5) -- (3.4,0.5);
+\node[anchor=east] at (1,0.15) {$3x^2$};
+\node[anchor=east] at (2.2,0.15) {$+\,9x$};
+\node[anchor=east] at (3.3,0.15) {$+\,7$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{13}{Lấy hệ số ở kết quả trừ hệ số ở trên.}
+\loigiai{$4+5=9$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Tính $(4x^2+x-2)-(x^2-x+{{k}})$ theo cột dọc. Nối mỗi cột với kết quả.
+\pair{Cột bậc $2$}{$3x^2$}
+\pair{Cột bậc $1$}{$2x$}
+\pair{Cột số}{$-{{k+2}}$}
+\loigiai{$4-1=3$, $1-(-1)=2$, $-2-{{k}}=-{{k+2}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3, 5)
+Trừ theo cột dọc, $(x^3+{{k}}x)-(x^2+{{k}}x)$ bằng
+\choice{\True $x^3-x^2$}{$x$ \sai{$x^3$ và $x^2$ khác bậc nên nằm ở hai cột.}}{$x^3+x^2$ \sai{Hạng tử $x^2$ nằm ở đa thức trừ.}}
+\loigiai{Cột bậc $2$ có $0-1=-1$, cột bậc $1$ có ${{k}}-{{k}}=0$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b26:1}
+%@ k = chon(3, 4, 6)
+$(x^2+{{k}})+(x^2-1)=2x^2$ \dien{$+{{k-1}}$}
+\thenhieu{$+{{k+1}}$}{$-{{k-1}}$}
+\loigiai{$x^2+x^2=2x^2$ và ${{k}}-1={{k-1}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b26:2}
+%@ k = chon(2, 4, 5)
+Hệ số tự do của hiệu $(x^2+1)-(x-{{k}})$ là
+\shortans{{{k+1}}}
+\saithuong{{{1-k}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$1-(-{{k}})={{k+1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k7-b26:3}
+%@ k = chon(3, 4, 5)
+Tính $(x^2+{{k}}x)+(-x+2)$ theo cột dọc. Nối mỗi cột với kết quả.
+\pair{Cột bậc $2$}{$x^2$}
+\pair{Cột bậc $1$}{${{k-1}}x$}
+\pair{Cột số}{$2$}
+\loigiai{Đa thức thứ hai khuyết bậc $2$ nên $x^2$ giữ nguyên.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b26:1}
+Chu vi tam giác trong hình là
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(1.3,1.9){C}
+\tkzDrawPolygon(A,B,C)
+\node[below=3pt] at (1.8,0) {$2x+1$};
+\node[above left=1pt] at (0.65,0.95) {$x$};
+\node[above right=1pt] at (2.45,0.95) {$x+3$};
+\end{tikzpicture}
+\choice{\True $4x+4$}{$4x+3$ \sai{Còn thiếu số $1$ ở cạnh dưới.}}{$3x+4$ \sai{Đếm lại các hạng tử chứa $x$.}}
+\loigiai{$(2x+1)+x+(x+3)=4x+4$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b26:2}
+%@ k = chon(3, 4, 5)
+Tính $({{k}}x^2+2)-(x^2+5)$. Chạm vào dòng sai.
+\dong{$={{k}}x^2+2-x^2-5$}
+\dongsai{$={{k-1}}x^2+3$}{Tính lại hiệu của hai số.}
+\loigiai{$2-5=-3$ nên kết quả là ${{k-1}}x^2-3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b26:1}
+%@ k = chon(3, 4, 5)
+Tổng $(ax^2+x)+({{k}}x^2-1)$ có bậc $1$. Tìm $a$.
+\shortans{{{-k}}}
+\saithuong{{{k}}}{Tổng hai hệ số của $x^2$ phải bằng $0$.}
+\loigiai{$a+{{k}}=0$ nên $a=-{{k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+\kn{k7-b26:2}
+%@ k = chon(3, 4, 5)
+Mảnh vườn có diện tích $x^2+{{k}}x$, phần trồng hoa có diện tích $x^2-x$. Phần còn lại có diện tích \dien{${{k+1}}x$}.
+\thenhieu{${{k-1}}x$}{$2x^2+{{k-1}}x$}
+\loigiai{$(x^2+{{k}}x)-(x^2-x)={{k}}x+x={{k+1}}x$.}
+\end{exdien}
+
+\end{tram}

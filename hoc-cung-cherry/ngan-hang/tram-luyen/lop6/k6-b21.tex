@@ -1,0 +1,1029 @@
+% =====================================================================
+% Toán 6 · Chương V. Tính đối xứng của hình phẳng trong tự nhiên · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b21 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình có trục đối xứng}
+
+\begin{tram}{Chỉ ra trục đối xứng}
+\muctieu{Nhận ra trục đối xứng bằng cách gấp hình, đếm số trục đối xứng của một hình.}
+\yccd{6.H4 · Nhận biết được trục đối xứng của một hình phẳng; nhận biết được những hình phẳng trong tự nhiên có trục đối xứng.}
+\kinang{k6-b21:1}
+
+\mannho{Gấp đôi trùng nhau}
+
+\begin{exdien}
+\muc{1}
+Gấp hình theo đường thẳng $d$, hai nửa chồng khít lên nhau. Khi đó $d$ là \dien{trục đối xứng} của hình.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\node[right] at (0,1.05) {$d$};
+\end{tikzpicture}
+\thenhieu{đường chéo}{cạnh đáy}
+\loigiai{Đường gấp làm hai nửa chồng khít là trục đối xứng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Đường nét đứt có phải trục đối xứng của hình không?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) ellipse (.1 and .55);
+\draw (.09,.2) .. controls (.4,1.1) and (1.3,1) .. (1,.3) .. controls (.8,0) and (.4,0) .. (.09,.05);
+\draw (-.09,.2) .. controls (-.4,1.1) and (-1.3,1) .. (-1,.3) .. controls (-.8,0) and (-.4,0) .. (-.09,.05);
+\draw (.09,-.05) .. controls (.5,-.05) and (1,-.3) .. (.75,-.7) .. controls (.5,-1) and (.2,-.6) .. (.08,-.3);
+\draw (-.09,-.05) .. controls (-.5,-.05) and (-1,-.3) .. (-.75,-.7) .. controls (-.5,-1) and (-.2,-.6) .. (-.08,-.3);
+\draw (.04,.53) -- (.25,.95);
+\draw (-.04,.53) -- (-.25,.95);
+\end{scope}
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\end{tikzpicture}
+\choice{\True Có, hai nửa chồng khít khi gấp}{Không, hai nửa không chồng khít \sai{Tưởng tượng gấp nửa trái sang nửa phải.}}
+\loigiai{Hai cánh bướm ở hai bên đường nét đứt giống hệt nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Gấp mỗi hình theo đường nét đứt. Xếp vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(1.7,-0.6){b1}
+\tkzDefPoint(3.55,-0.6){b2}
+\tkzDefPoint(4.1,0.6){b3}
+\tkzDefPoint(2.25,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\draw[dashed] (2.9,-1.15) -- (2.9,1.15);
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(-1.1,-3.6){c1}
+\tkzDefPoint(1.1,-3.6){c2}
+\tkzDefPoint(1.1,-2.4){c3}
+\tkzDefPoint(-1.1,-2.4){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\draw[dashed] (-1.4,-3.7636) -- (1.4,-2.2364);
+\node at (0,-4.55) {Hình $3$};
+\tkzDefPoint(1.75,-3){d1}
+\tkzDefPoint(2.9,-3.7){d2}
+\tkzDefPoint(4.05,-3){d3}
+\tkzDefPoint(2.9,-2.3){d4}
+\tkzDrawPolygon(d1,d2,d3,d4)
+\draw[dashed] (2.9,-4.15) -- (2.9,-1.85);
+\node at (2.9,-4.55) {Hình $4$};
+\end{tikzpicture}
+\nhom{Hai nửa chồng khít}{Hình $1$ \sai{Đường nét đứt đi qua chính giữa hình chữ nhật.}}{Hình $4$ \sai{Đường nét đứt đi qua chính giữa hình thoi.}}
+\nhom{Hai nửa không chồng khít}{Hình $2$ \sai{Gấp hình bình hành theo đường này thì các góc lệch nhau.}}{Hình $3$ \sai{Gấp hình chữ nhật theo đường chéo thì hai góc vuông không trùng nhau.}}
+\loigiai{Chỉ đường gấp ở Hình $1$ và Hình $4$ là trục đối xứng.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình nào có đường nét đứt là trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(0,1){a1}
+\tkzDefPoint(-0.866,-0.5){a2}
+\tkzDefPoint(0.866,-0.5){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\draw[dashed] (0.4,-0.9) -- (0.4,1.1);
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(2.9,1){b1}
+\tkzDefPoint(2.034,-0.5){b2}
+\tkzDefPoint(3.766,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\draw[dashed] (2.9,-0.9) -- (2.9,1.2);
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(5.8,1){c1}
+\tkzDefPoint(4.934,-0.5){c2}
+\tkzDefPoint(6.666,-0.5){c3}
+\tkzDrawPolygon(c1,c2,c3)
+\draw[dashed] (4.45,0) -- (7.15,0);
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Hai phần hai bên đường nét đứt không bằng nhau.}}{Hình $3$ \sai{Hai phần ở trên và dưới không giống nhau.}}
+\loigiai{Gấp Hình $2$ theo đường nét đứt, hai nửa chồng khít.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với nhận xét đúng về đường nét đứt.
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw[dashed] (-1.1,-1.1) -- (1.1,1.1);
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(1.8,-0.6){b1}
+\tkzDefPoint(4,-0.6){b2}
+\tkzDefPoint(4,0.6){b3}
+\tkzDefPoint(1.8,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\draw[dashed] (1.5,-0.7636) -- (4.3,0.7636);
+\node at (2.9,-1.55) {Hình $2$};
+\end{tikzpicture}
+\pair{Hình $1$}{Là trục đối xứng}
+\pair{Hình $2$}{Không là trục đối xứng}
+\loigiai{Đường chéo của hình vuông là trục đối xứng, đường chéo của hình chữ nhật này thì không.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(7, 9)
+%@ b = ngaunhien(3, 5)
+Gấp hình chữ nhật có hai cạnh ${{a}}$ cm, ${{b}}$ cm theo một đường chéo. Hai nửa có chồng khít không?
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw[dashed] (-1.4,-0.7636) -- (1.4,0.7636);
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Khi gấp, đỉnh góc vuông của nửa này lệch khỏi nửa kia.}}
+\loigiai{Hai tam giác bằng nhau nhưng khi gấp theo đường chéo thì không chồng khít.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Bạn An viết về hình tròn tâm $O$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\draw (0,0) circle (.9);
+\draw[dashed] (-1.2,0) -- (1.2,0);
+\draw[dashed] (-0.85,0.85) -- (0.85,-0.85);
+\node[above] at (0,0) {$O$};
+\end{tikzpicture}
+\dong{Đường thẳng đi qua $O$ là một trục đối xứng.}
+\dongsai{Đường thẳng không đi qua $O$ là một trục đối xứng.}{Đường này chia hình tròn thành hai phần to, nhỏ khác nhau.}
+\dong{Hình tròn có nhiều trục đối xứng.}
+\loigiai{Mỗi trục đối xứng của hình tròn đều đi qua tâm $O$.}
+\end{exloi}
+
+\mannho{Hình nào có trục đối xứng}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(1.75,0){b1}
+\tkzDefPoint(2.9,-0.7){b2}
+\tkzDefPoint(4.05,0){b3}
+\tkzDefPoint(2.9,0.7){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(4.6,-0.6){c1}
+\tkzDefPoint(6.45,-0.6){c2}
+\tkzDefPoint(7,0.6){c3}
+\tkzDefPoint(5.15,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\end{tikzpicture}
+\nhom{Có trục đối xứng}{Hình thang cân \sai{Gấp đôi theo đường thẳng qua trung điểm hai đáy.}}{Hình thoi \sai{Mỗi đường chéo của hình thoi nằm trên một trục đối xứng.}}
+\nhom{Không có trục đối xứng}{Hình bình hành có hai cạnh kề khác nhau, không có góc vuông \sai{Không có cách gấp nào làm hai nửa của hình này chồng khít.}}
+\loigiai{Hình bình hành trong câu này không có trục đối xứng.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình nào không có trục đối xứng?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,-.95) .. controls (-1.6,.1) and (-.9,1.3) .. (0,.5) .. controls (.9,1.3) and (1.6,.1) .. (0,-.95);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\draw (-1,-.25) -- (.2,-.25) -- (.2,-.65) -- (1.05,0) -- (.2,.65) -- (.2,.25) -- (-1,.25) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(4.6,-0.6){c1}
+\tkzDefPoint(6.45,-0.6){c2}
+\tkzDefPoint(7,0.6){c3}
+\tkzDefPoint(5.15,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $3$}{Hình $1$ \sai{Gấp theo đường thẳng đứng ở giữa, hai nửa chồng khít.}}{Hình $2$ \sai{Gấp theo đường nằm ngang ở giữa, hai nửa chồng khít.}}
+\loigiai{Không có cách gấp nào làm hai nửa của Hình $3$ chồng khít.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình có trục đối xứng là hình \dien{thoi}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,0){a1}
+\tkzDefPoint(0,-0.7){a2}
+\tkzDefPoint(1.15,0){a3}
+\tkzDefPoint(0,0.7){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(1.7,-0.6){b1}
+\tkzDefPoint(3.55,-0.6){b2}
+\tkzDefPoint(4.1,0.6){b3}
+\tkzDefPoint(2.25,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(4.8,-0.6){c1}
+\tkzDefPoint(6.9,-0.6){c2}
+\tkzDefPoint(6.1,0.6){c3}
+\tkzDefPoint(4.8,0.6){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\end{tikzpicture}
+\thenhieu{bình hành}{thang vuông}
+\loigiai{Gấp hình thoi theo đường chéo thì hai nửa chồng khít.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác nào có trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-0.5,-0.9){a1}
+\tkzDefPoint(0.5,-0.9){a2}
+\tkzDefPoint(0,1){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(1.8,-0.7){b1}
+\tkzDefPoint(3.9,-0.7){b2}
+\tkzDefPoint(3.4,0.7){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(5,-0.8){c1}
+\tkzDefPoint(6.8,-0.8){c2}
+\tkzDefPoint(5,0.8){c3}
+\tkzDrawPolygon(c1,c2,c3)
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $1$}{Hình $2$ \sai{Ba cạnh của tam giác này dài khác nhau.}}{Hình $3$ \sai{Hai cạnh góc vuông của tam giác này dài khác nhau.}}
+\loigiai{Hình $1$ có hai cạnh bên bằng nhau nên gấp đôi được.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Bạn Bình viết về trục đối xứng. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-0.6){a1}
+\tkzDefPoint(0.65,-0.6){a2}
+\tkzDefPoint(1.2,0.6){a3}
+\tkzDefPoint(-0.65,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\dong{Hình vuông có trục đối xứng.}
+\dong{Lục giác đều có trục đối xứng.}
+\dongsai{Mọi hình bình hành đều có trục đối xứng.}{Hình bình hành trong hình không gấp đôi chồng khít được.}
+\loigiai{Hình bình hành trong hình không có trục đối xứng.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với một trục đối xứng của nó.
+\pair{Hình thang cân}{Đường thẳng qua trung điểm hai đáy}
+\pair{Hình thoi}{Đường thẳng chứa một đường chéo}
+\pair{Hình tròn}{Đường thẳng đi qua tâm}
+\loigiai{Gấp theo mỗi đường này, hai nửa chồng khít.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình ngôi sao năm cánh có trục đối xứng không?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) -- (-0.2351,0.3236) -- (-0.9511,0.309) -- (-0.3804,-0.1236) -- (-0.5878,-0.809) -- (0,-0.4) -- (0.5878,-0.809) -- (0.3804,-0.1236) -- (0.9511,0.309) -- (0.2351,0.3236) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Thử gấp theo đường thẳng đi qua một đỉnh cánh và điểm ở giữa.}}
+\loigiai{Đường thẳng qua một đỉnh cánh và điểm chính giữa là trục đối xứng.}
+\end{ex}
+
+\mannho{Đếm trục đối xứng}
+
+\begin{exfb}
+\muc{2}
+Hình chữ nhật trong hình có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Đường chéo của hình chữ nhật này không phải trục đối xứng.}
+\saithuong{1}{Còn một đường nữa theo chiều kia.}
+\loigiai{Có một trục dọc và một trục ngang.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Hình vuông có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Hai đường chéo cũng nằm trên hai trục đối xứng.}
+\loigiai{Có hai trục đi qua trung điểm các cạnh đối và hai trục chứa đường chéo.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hình với số trục đối xứng.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(2.9,1){b1}
+\tkzDefPoint(2.034,-0.5){b2}
+\tkzDefPoint(3.766,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\tkzDefPoint(6.75,0){c1}
+\tkzDefPoint(6.275,0.8227){c2}
+\tkzDefPoint(5.325,0.8227){c3}
+\tkzDefPoint(4.85,0){c4}
+\tkzDefPoint(5.325,-0.8227){c5}
+\tkzDefPoint(6.275,-0.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\end{tikzpicture}
+\pair{Hình thang cân}{$1$ trục}
+\pair{Tam giác đều}{$3$ trục}
+\pair{Lục giác đều}{$6$ trục}
+\loigiai{Tam giác đều có $3$ trục, lục giác đều có $6$ trục.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hình tròn có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\draw (0,0) circle (.9);
+\end{tikzpicture}
+\choice{\True Vô số}{$1$ \sai{Mọi đường thẳng đi qua tâm đều là trục đối xứng.}}{$4$ \sai{Mọi đường thẳng đi qua tâm đều là trục đối xứng.}}
+\loigiai{Qua tâm vẽ được vô số đường thẳng, đường nào cũng là trục đối xứng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hình ngôi sao năm cánh có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) -- (-0.2351,0.3236) -- (-0.9511,0.309) -- (-0.3804,-0.1236) -- (-0.5878,-0.809) -- (0,-0.4) -- (0.5878,-0.809) -- (0.3804,-0.1236) -- (0.9511,0.309) -- (0.2351,0.3236) -- cycle;
+\end{scope}
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\end{tikzpicture}
+\shortans{5}
+\saithuong{1}{Mỗi cánh sao cho một trục đối xứng.}
+\saithuong{10}{Mỗi đường chỉ đếm một lần.}
+\loigiai{Mỗi trục đi qua một đỉnh cánh, có $5$ trục.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Xếp các hình theo số trục đối xứng tăng dần.
+\buoc{Hình thang cân}
+\buoc{Tam giác đều}
+\buoc{Hình vuông}
+\loigiai{Số trục đối xứng lần lượt là $1$, $3$, $4$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+Đếm trục đối xứng của các hình. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,0){a1}
+\tkzDefPoint(0,-0.7){a2}
+\tkzDefPoint(1.15,0){a3}
+\tkzDefPoint(0,0.7){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(1.8,-0.6){b1}
+\tkzDefPoint(4,-0.6){b2}
+\tkzDefPoint(4,0.6){b3}
+\tkzDefPoint(1.8,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(5,-0.8){c1}
+\tkzDefPoint(6.6,-0.8){c2}
+\tkzDefPoint(6.6,0.8){c3}
+\tkzDefPoint(5,0.8){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\end{tikzpicture}
+\dong{Hình thoi trong hình có $2$ trục.}
+\dongsai{Hình chữ nhật trong hình có $4$ trục.}{Đường chéo của hình chữ nhật này không phải trục đối xứng.}
+\dong{Hình vuông có $4$ trục.}
+\loigiai{Hình chữ nhật trong hình có $2$ trục đối xứng.}
+\end{exloi}
+
+\mannho{Dùng trục đối xứng}
+
+\begin{exfb}
+\muc{2}
+Đã tô xong nửa bên trái. Tô tiếp nửa bên phải để $d$ là trục đối xứng thì có tất cả bao nhiêu ô được tô?
+\begin{tikzpicture}
+\fill[gray!45] (0,0.5) rectangle (0.5,1);
+\fill[gray!45] (0.5,0) rectangle (1,0.5);
+\fill[gray!45] (0.5,0.5) rectangle (1,1);
+\fill[gray!45] (0.5,1) rectangle (1,1.5);
+\fill[gray!45] (1,1) rectangle (1.5,1.5);
+\draw[gray] (0,0) grid[step=0.5] (3,2);
+\draw[dashed,line width=1pt] (1.5,-.3) -- (1.5,2.3);
+\node[above] at (1.5,2.25) {$d$};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{5}{Đó mới là số ô ở nửa bên trái.}
+\loigiai{Hai nửa có số ô bằng nhau nên có $5\cdot 2=10$ ô.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(6, 15)
+Hình có trục đối xứng $d$. Nửa bên phải của $d$ có diện tích ${{a}}$ cm$^2$. Cả hình có diện tích bao nhiêu xentimét vuông?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
+\draw (0,-.7) -- (0,-1.05);
+\end{scope}
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\node[right] at (0,1.15) {$d$};
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó mới là một nửa.}
+\loigiai{Hai nửa có diện tích bằng nhau nên cả hình rộng $2\cdot {{a}}={{2*a}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Gấp giấy theo đường thẳng $d$ thì điểm $A$ trùng với điểm $B$. Điểm $A$ cách $d$ là ${{a}}$ cm thì điểm $B$ cách $d$ là \dien{${{a}}$} cm.
+\begin{tikzpicture}
+\draw[dashed] (0,-.9) -- (0,.9) node[right] {$d$};
+\fill (-1.4,0) circle (1.6pt) node[above] {$A$} (1.4,0) circle (1.6pt) node[above] {$B$};
+\draw (-1.4,0) -- (1.4,0);
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{a+1}}$}
+\loigiai{Khi gấp, $A$ trùng $B$ nên hai điểm cách $d$ bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Con bướm có trục đối xứng $d$. Đầu cánh trái cách $d$ là ${{a}}$ cm. Hai đầu cánh cách nhau bao nhiêu xentimét?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) ellipse (.1 and .55);
+\draw (.09,.2) .. controls (.4,1.1) and (1.3,1) .. (1,.3) .. controls (.8,0) and (.4,0) .. (.09,.05);
+\draw (-.09,.2) .. controls (-.4,1.1) and (-1.3,1) .. (-1,.3) .. controls (-.8,0) and (-.4,0) .. (-.09,.05);
+\draw (.09,-.05) .. controls (.5,-.05) and (1,-.3) .. (.75,-.7) .. controls (.5,-1) and (.2,-.6) .. (.08,-.3);
+\draw (-.09,-.05) .. controls (-.5,-.05) and (-1,-.3) .. (-.75,-.7) .. controls (-.5,-1) and (-.2,-.6) .. (-.08,-.3);
+\draw (.04,.53) -- (.25,.95);
+\draw (-.04,.53) -- (-.25,.95);
+\end{scope}
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\node[right] at (0,1.15) {$d$};
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là khoảng cách từ một đầu cánh đến $d$.}
+\loigiai{Đầu cánh phải cũng cách $d$ là ${{a}}$ cm nên hai đầu cánh cách nhau ${{2*a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Đã tô nửa bên trái. Tô thêm ô nào để $d$ là trục đối xứng?
+\begin{tikzpicture}
+\fill[gray!45] (0,1.4) rectangle (0.7,2.1);
+\draw[gray] (0,0) grid[step=0.7] (2.8,2.1);
+\draw[dashed,line width=1pt] (1.4,-.3) -- (1.4,2.4);
+\node[above] at (1.4,2.35) {$d$};
+\node at (1.75,1.75) {$1$};
+\node at (2.45,1.75) {$2$};
+\node at (2.45,.35) {$3$};
+\end{tikzpicture}
+\choice{\True Ô $2$}{Ô $1$ \sai{Ô này nằm sát $d$, còn ô đã tô thì cách $d$ một ô.}}{Ô $3$ \sai{Ô này không cùng hàng với ô đã tô.}}
+\loigiai{Ô cần tô cùng hàng và cách $d$ bằng ô đã tô.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 12)
+Tam giác $ABC$ có trục đối xứng đi qua $A$. Biết $AB={{a}}$ cm. Cạnh $AC$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0,2.1){A}
+\tkzDefPoint(-1,0){B}
+\tkzDefPoint(1,0){C}
+\tkzDefPoint(0,2.6){x}
+\tkzDefPoint(0,-0.4){y}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments[dashed](x,y)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Khi gấp, $AC$ trùng với $AB$.}
+\loigiai{Khi gấp theo trục đối xứng, $AB$ trùng $AC$ nên $AC={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Đường thẳng $d$ là trục đối xứng của hình thang cân $ABCD$. Nối các phần trùng nhau khi gấp theo $d$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDefPoint(0,1.2){x}
+\tkzDefPoint(0,-1.2){y}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments[dashed](x,y)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\node at (0.2,1.25) {$d$};
+\end{tikzpicture}
+\pair{Đỉnh $A$}{Đỉnh $B$}
+\pair{Đỉnh $D$}{Đỉnh $C$}
+\pair{Cạnh $AD$}{Cạnh $BC$}
+\loigiai{Khi gấp theo $d$, nửa trái trùng với nửa phải.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Tìm trục đối xứng trong tự nhiên, kiến trúc}
+\muctieu{Nhận ra trục đối xứng ở chữ cái, đồ vật, lá cây, công trình.}
+\yccd{6.H4 · Nhận biết được vẻ đẹp của thế giới tự nhiên, tính đối xứng trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo.}
+\kinang{k6-b21:2}
+
+\mannho{Chữ cái và chữ số}
+
+\begin{ex}
+\muc{1}
+Chữ cái nào có trục đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {F};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {A};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {L};
+\end{tikzpicture}
+\choice{\True Chữ A}{Chữ F \sai{Không có cách gấp nào làm hai nửa của chữ này chồng khít.}}{Chữ L \sai{Chữ này có nét đứng dài hơn nét ngang.}}
+\loigiai{Gấp chữ A theo đường thẳng đứng ở giữa, hai nửa chồng khít.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi chữ cái vào đúng nhóm.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {T};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {E};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {G};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {P};
+\end{tikzpicture}
+\nhom{Có trục đối xứng}{T \sai{Trục đối xứng nằm dọc ở giữa.}}{E \sai{Trục đối xứng nằm ngang ở giữa.}}
+\nhom{Không có trục đối xứng}{G \sai{Không có cách gấp nào làm hai nửa chồng khít.}}{P \sai{Phần cong chỉ nằm ở phía trên bên phải.}}
+\loigiai{T có trục dọc, E có trục ngang.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Đường nét đứt ở chữ cái nào là trục đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {M};
+\draw[dashed] (0,-1) -- (0,1);
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (2.2,0) {N};
+\draw[dashed] (2.2,-1) -- (2.2,1);
+\end{tikzpicture}
+\choice{\True Chữ M}{Chữ N \sai{Gấp theo đường nét đứt, nét xiên của N không chồng khít.}}
+\loigiai{Gấp chữ M theo đường nét đứt, hai nửa chồng khít.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Trong các chữ cái ở hình, có bao nhiêu chữ có trục đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {A};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {V};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {R};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {H};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Kiểm tra lại chữ R, thử gấp theo chiều dọc và chiều ngang.}
+\loigiai{Các chữ A, V, H có trục đối xứng. Chữ R không có.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi chữ cái với số trục đối xứng.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {H};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {Y};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {J};
+\end{tikzpicture}
+\pair{H}{$2$ trục}
+\pair{Y}{$1$ trục}
+\pair{J}{Không có trục}
+\loigiai{H có một trục dọc và một trục ngang.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Chữ số \dien{$3$} có trục đối xứng nằm ngang.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {2};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {3};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {5};
+\end{tikzpicture}
+\thenhieu{$2$}{$5$}
+\loigiai{Gấp số $3$ theo đường ngang ở giữa, hai nửa chồng khít.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Bạn Lan viết về các chữ cái. Chạm vào dòng sai.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {U};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.9,0) {S};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.8,0) {W};
+\end{tikzpicture}
+\dong{Chữ U có trục đối xứng.}
+\dongsai{Chữ S có trục đối xứng.}{Gấp chữ S theo chiều nào hai nửa cũng không chồng khít.}
+\dong{Chữ W có trục đối xứng.}
+\loigiai{Chữ S không có trục đối xứng.}
+\end{exloi}
+
+\mannho{Trục ngang hay trục dọc}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi chữ cái theo trục đối xứng của nó.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {A};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {U};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {C};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {D};
+\end{tikzpicture}
+\nhom{Chỉ có trục dọc}{A \sai{Gấp nửa trái sang nửa phải.}}{U \sai{Gấp nửa trái sang nửa phải.}}
+\nhom{Chỉ có trục ngang}{C \sai{Gấp nửa trên xuống nửa dưới.}}{D \sai{Gấp nửa trên xuống nửa dưới.}}
+\loigiai{A, U có trục dọc. C, D có trục ngang.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Con cá trong hình có trục đối xứng nằm theo chiều nào?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (-1,0) .. controls (-.5,.7) and (.3,.6) .. (.7,0) .. controls (.3,-.6) and (-.5,-.7) .. (-1,0);
+\draw (.7,0) -- (1.15,.45) -- (1.15,-.45) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\choice{\True Nằm ngang}{Thẳng đứng \sai{Đầu cá và đuôi cá không giống nhau.}}
+\loigiai{Nửa trên và nửa dưới của con cá giống nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với trục đối xứng của nó.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,-.95) .. controls (-1.6,.1) and (-.9,1.3) .. (0,.5) .. controls (.9,1.3) and (1.6,.1) .. (0,-.95);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\draw (-1,-.25) -- (.2,-.25) -- (.2,-.65) -- (1.05,0) -- (.2,.65) -- (.2,.25) -- (-1,.25) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\begin{scope}[shift={(5.8,0)}]
+\draw (0,0) circle (.95);
+\draw[fill=gray!40] (-.6,-.17) rectangle (.6,.17);
+\end{scope}
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{Trục dọc}
+\pair{Hình $2$}{Trục ngang}
+\pair{Hình $3$}{Cả trục dọc và trục ngang}
+\loigiai{Trái tim có trục dọc, mũi tên có trục ngang, biển báo tròn có cả hai.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Chiếc lá trong hình có trục đối xứng nằm theo chiều \dien{dọc}.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
+\draw (0,-.7) -- (0,-1.05);
+\end{scope}
+\end{tikzpicture}
+\thenhieu{ngang}
+\loigiai{Nửa trái và nửa phải của lá giống nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chữ cái nào có cả trục dọc và trục ngang?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {I};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {T};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {B};
+\end{tikzpicture}
+\choice{\True Chữ I}{Chữ T \sai{Nửa trên và nửa dưới của T khác nhau.}}{Chữ B \sai{Nửa trái và nửa phải của B khác nhau.}}
+\loigiai{Gấp I theo chiều dọc hay chiều ngang đều chồng khít.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Xem các chữ cái trong hình. Chạm vào dòng sai.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {V};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.9,0) {E};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.8,0) {M};
+\end{tikzpicture}
+\dong{Chữ V có trục dọc.}
+\dong{Chữ E có trục ngang.}
+\dongsai{Chữ M có trục ngang.}{Nửa trên và nửa dưới của M khác nhau.}
+\loigiai{Chữ M chỉ có trục dọc.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Trong các chữ cái ở hình, có bao nhiêu chữ có trục đối xứng thẳng đứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {T};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {K};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {O};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {C};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Có những chữ chỉ có trục nằm ngang.}
+\saithuong{3}{Kiểm tra lại từng chữ, so nửa trái với nửa phải.}
+\loigiai{Chữ T và chữ O có trục thẳng đứng. K và C chỉ có trục nằm ngang.}
+\end{exfb}
+
+\mannho{Đồ vật, công trình}
+
+\begin{ex}
+\muc{2}
+Mặt trước ngôi nhà nào có trục đối xứng?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (-1,-.9) rectangle (1,.2);
+\draw (-1.2,.2) -- (0,1) -- (1.2,.2) -- cycle;
+\draw (-0.2,-.9) rectangle (0.2,-.2);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(3.3,0)}]
+\draw (-1,-.9) rectangle (1,.2);
+\draw (-1.2,.2) -- (0,1) -- (1.2,.2) -- cycle;
+\draw (0.35,-.9) rectangle (0.75,-.2);
+\end{scope}
+\node at (3.3,-1.55) {Hình $2$};
+\end{tikzpicture}
+\choice{\True Hình $1$}{Hình $2$ \sai{Cửa lệch sang một bên nên hai nửa không giống nhau.}}
+\loigiai{Ngôi nhà ở Hình $1$ có cửa chính giữa, hai nửa giống nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Biển báo cấm đi ngược chiều trong hình có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) circle (.95);
+\draw[fill=gray!40] (-.6,-.17) rectangle (.6,.17);
+\end{scope}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{Thử gấp cả theo chiều dọc và chiều ngang.}
+\saithuong{4}{Vạch ở giữa là hình chữ nhật, gấp theo đường chéo không chồng khít.}
+\loigiai{Biển có một trục dọc và một trục ngang.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) ellipse (.1 and .55);
+\draw (.09,.2) .. controls (.4,1.1) and (1.3,1) .. (1,.3) .. controls (.8,0) and (.4,0) .. (.09,.05);
+\draw (-.09,.2) .. controls (-.4,1.1) and (-1.3,1) .. (-1,.3) .. controls (-.8,0) and (-.4,0) .. (-.09,.05);
+\draw (.09,-.05) .. controls (.5,-.05) and (1,-.3) .. (.75,-.7) .. controls (.5,-1) and (.2,-.6) .. (.08,-.3);
+\draw (-.09,-.05) .. controls (-.5,-.05) and (-1,-.3) .. (-.75,-.7) .. controls (-.5,-1) and (-.2,-.6) .. (-.08,-.3);
+\draw (.04,.53) -- (.25,.95);
+\draw (-.04,.53) -- (-.25,.95);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\foreach \g in {90,180,270,360} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\begin{scope}[shift={(5.8,0)}]
+\draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
+\draw (0,-.7) -- (0,-1.05);
+\end{scope}
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\nhom{Có trục đối xứng}{Hình $1$ \sai{Hai cánh bướm giống nhau.}}{Hình $3$ \sai{Hai nửa chiếc lá giống nhau.}}
+\nhom{Không có trục đối xứng}{Hình $2$ \sai{Các cánh chong chóng cùng nghiêng về một phía.}}
+\loigiai{Con bướm và chiếc lá gấp đôi được, chong chóng thì không.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Bông tuyết trong hình có $6$ nhánh giống nhau. Nó có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\foreach \g in {30,90,150,210,270,330} {\draw[rotate=\g] (0,0) -- (1,0); \draw[rotate=\g] (.6,0) -- (.85,.22); \draw[rotate=\g] (.6,0) -- (.85,-.22);}
+\end{scope}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Còn các trục nằm giữa hai nhánh liền nhau.}
+\saithuong{12}{Mỗi đường thẳng đi qua hai phía, chỉ đếm một lần.}
+\loigiai{Có $3$ trục đi dọc các nhánh và $3$ trục nằm giữa các nhánh.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(6, 15)
+Mặt trước một tòa tháp có trục đối xứng thẳng đứng. Nửa bên trái có ${{a}}$ cửa sổ, không có cửa sổ nào trên trục. Cả mặt trước có bao nhiêu cửa sổ?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó mới là số cửa sổ của một nửa.}
+\loigiai{Nửa bên phải cũng có ${{a}}$ cửa sổ nên có tất cả ${{2*a}}$ cửa sổ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Một cổng chào có trục đối xứng thẳng đứng. Cột trái cao ${{a}}$ m thì cột phải cao \dien{${{a}}$} m.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (-1,-.9) rectangle (-.7,.6);
+\draw (.7,-.9) rectangle (1,.6);
+\draw (-1.2,.6) rectangle (1.2,.9);
+\end{scope}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{a+1}}$}
+\loigiai{Khi gấp theo trục đối xứng, hai cột trùng nhau nên cao bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Gấp đôi tờ giấy, cắt nửa hình trái tim ở mép gấp rồi mở ra. Đường gấp là gì của hình trái tim?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,-.95) .. controls (-1.6,.1) and (-.9,1.3) .. (0,.5) .. controls (.9,1.3) and (1.6,.1) .. (0,-.95);
+\end{scope}
+\draw[dashed] (0,-1.15) -- (0,1.15);
+\end{tikzpicture}
+\choice{\True Trục đối xứng}{Một cạnh \sai{Trái tim không có cạnh thẳng, đường gấp nằm bên trong hình.}}
+\loigiai{Hai nửa chồng khít khi gấp nên đường gấp là trục đối xứng.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{expl}
+\muc{1}
+\kn{k6-b21:1}
+Xếp mỗi hình theo số trục đối xứng.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(2.9,1){b1}
+\tkzDefPoint(2.034,-0.5){b2}
+\tkzDefPoint(3.766,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(5,-0.8){c1}
+\tkzDefPoint(6.6,-0.8){c2}
+\tkzDefPoint(6.6,0.8){c3}
+\tkzDefPoint(5,0.8){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\nhom{Có đúng $1$ trục}{Hình $1$ \sai{Chỉ có trục dọc.}}
+\nhom{Có nhiều hơn $1$ trục}{Hình $2$ \sai{Tam giác đều có $3$ trục.}}{Hình $3$ \sai{Hình vuông có $4$ trục.}}
+\loigiai{Hình thang cân có $1$ trục, tam giác đều $3$ trục, hình vuông $4$ trục.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b21:2}
+Chữ cái nào không có trục đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {X};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {Z};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {D};
+\end{tikzpicture}
+\choice{\True Chữ Z}{Chữ X \sai{Gấp X theo chiều dọc, hai nửa chồng khít.}}{Chữ D \sai{Gấp D theo chiều ngang, hai nửa chồng khít.}}
+\loigiai{Gấp chữ Z theo chiều nào hai nửa cũng không chồng khít.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b21:1}
+%@ a = ngaunhien(7, 15)
+Một hình tô trên giấy kẻ ô có trục đối xứng $d$. Nửa trái có ${{a}}$ ô vuông, mỗi ô rộng $1$ cm$^2$. Diện tích cả hình là bao nhiêu xentimét vuông?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó mới là diện tích một nửa.}
+\loigiai{Cả hình có $2\cdot {{a}}={{2*a}}$ ô, rộng ${{2*a}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k6-b21:2}
+Nối mỗi hình với trục đối xứng của nó.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (-1,0) .. controls (-.5,.7) and (.3,.6) .. (.7,0) .. controls (.3,-.6) and (-.5,-.7) .. (-1,0);
+\draw (.7,0) -- (1.15,.45) -- (1.15,-.45) -- cycle;
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
+\draw (0,-.7) -- (0,-1.05);
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\begin{scope}[shift={(5.8,0)}]
+\foreach \g in {90,180,270,360} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{Trục ngang}
+\pair{Hình $2$}{Trục dọc}
+\pair{Hình $3$}{Không có trục}
+\loigiai{Con cá có trục ngang, chiếc lá có trục dọc, chong chóng không có trục.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b21:1}
+%@ a = ngaunhien(3, 9)
+Hình thang cân $ABCD$ có trục đối xứng $d$ cắt đáy $CD$ tại $H$. Biết $HD={{a}}$ cm. Đáy $CD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDefPoint(0,1.2){x}
+\tkzDefPoint(0,-1.3){y}
+\tkzDefPoint(0,-0.84){H}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments[dashed](x,y)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](H){$H$}
+\node at (0.2,1.25) {$d$};
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó mới là một nửa của đáy $CD$.}
+\loigiai{Khi gấp theo $d$, $HD$ trùng $HC$ nên $CD=2\cdot {{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+\kn{k6-b21:1}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hình vuông có $4$ trục đối xứng.}
+\cokhi{Tam giác có trục đối xứng. \sai{Tam giác có ba cạnh dài khác nhau thì không có.}}
+\khong{Hình tròn chỉ có $1$ trục đối xứng. \sai{Mọi đường thẳng qua tâm đều là trục đối xứng.}}
+\loigiai{Tam giác đều có trục đối xứng, tam giác ba cạnh khác nhau thì không.}
+\end{exld}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b21:1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Tam giác $ABC$ có trục đối xứng đi qua $A$. Biết $AB={{a}}$ cm, $BC={{b}}$ cm. Tính chu vi tam giác theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,2.1){A}
+\tkzDefPoint(-1,0){B}
+\tkzDefPoint(1,0){C}
+\tkzDefPoint(0,2.6){x}
+\tkzDefPoint(0,-0.4){y}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments[dashed](x,y)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{2*a+b}}}
+\saithuong{{{a+b}}}{Còn thiếu cạnh $AC$.}
+\saithuong{{{a+2*b}}}{Hai cạnh trùng nhau khi gấp là $AB$ và $AC$.}
+\loigiai{$AC=AB={{a}}$ cm. Chu vi là ${{a}}+{{a}}+{{b}}={{2*a+b}}$ cm.}
+\end{exfb}
+
+\end{tram}

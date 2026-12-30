@@ -1,0 +1,1273 @@
+% =====================================================================
+% Toán 7 · Chương IX. Quan hệ giữa các yếu tố trong một tam giác
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b34 · phan: hinh-hoc
+% =====================================================================
+\chude{Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác}
+
+\begin{tram}{Dùng tính chất trọng tâm}
+\muctieu{Nhận ra đường trung tuyến, trọng tâm và tính độ dài nhờ tính chất trọng tâm.}
+\yccd{7.T8 · Nhận biết được các đường đặc biệt trong tam giác và sự đồng quy của các đường đặc biệt đó.}
+\kinang{k7-b34:1}
+
+\mannho{Nhận ra đường trung tuyến}
+
+\begin{ex}
+\muc{1}
+Đoạn thẳng nào là đường trung tuyến của tam giác $ABC$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(2.4,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M A,D)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True $AM$}{$AD$ \sai{$D$ không là trung điểm của $BC$.}}
+\loigiai{$M$ là trung điểm của $BC$ nên $AM$ là đường trung tuyến.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Đường trung tuyến của tam giác là đoạn thẳng nối một đỉnh với \dien{trung điểm} của cạnh đối diện.
+\thenhieu{một điểm bất kì}
+\loigiai{Đường trung tuyến đi từ đỉnh đến trung điểm cạnh đối diện.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Tam giác $ABC$ có đường trung tuyến $AM$ và $BC={{2*a}}$ cm. Tính $BM$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$M$ là trung điểm của $BC$.}
+\loigiai{$BM=BC:2={{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đỉnh với đường trung tuyến đi qua đỉnh đó.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M B,N C,P)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,P P,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\end{tikzpicture}
+\pair{$A$}{$AM$}
+\pair{$B$}{$BN$}
+\pair{$C$}{$CP$}
+\loigiai{$M$, $N$, $P$ lần lượt là trung điểm của $BC$, $CA$, $AB$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $DEF$, $K$ là trung điểm của $DF$. Đường trung tuyến ứng với cạnh $DF$ là đoạn nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(2.05,1.05){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(E,K)
+\tkzMarkSegments[mark=||,size=2.5pt](F,K K,D)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[right](K){$K$}
+\end{tikzpicture}
+\choice{\True $EK$}{$DK$ \sai{Đường trung tuyến phải đi qua đỉnh đối diện với cạnh $DF$.}}
+\loigiai{Nối đỉnh $E$ với trung điểm $K$ của cạnh $DF$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Mỗi tam giác có \dien{$3$} đường trung tuyến, chúng cùng đi qua \dien{một điểm}.
+\thenhieu{$1$}{hai điểm}
+\loigiai{Ba đường trung tuyến đồng quy tại một điểm, gọi là trọng tâm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Tam giác $MNP$ có đường trung tuyến $MI$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(1.55,0){I}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,I)
+\tkzMarkSegments[mark=|,size=2.5pt](N,I I,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below](I){$I$}
+\end{tikzpicture}
+\dong{$I$ nằm trên cạnh $NP$.}
+\dong{$IN=IP$.}
+\dongsai{$MI\perp NP$.}{Đường trung tuyến không nhất thiết vuông góc với cạnh.}
+\loigiai{$I$ là trung điểm của $NP$, chưa có quan hệ vuông góc.}
+\end{exloi}
+
+\mannho{Trọng tâm chia đường trung tuyến}
+
+\begin{exdien}
+\muc{1}
+$G$ là trọng tâm của tam giác $ABC$, $AM$ là đường trung tuyến. Khi đó $AG=$ \dien{$\dfrac{2}{3}$} $AM$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\thenhieu{$\dfrac{1}{3}$}{$\dfrac{1}{2}$}
+\loigiai{Trọng tâm cách mỗi đỉnh một khoảng bằng $\dfrac{2}{3}$ độ dài đường trung tuyến đi qua đỉnh ấy.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+$G$ là trọng tâm của tam giác $ABC$, $AM$ là đường trung tuyến. Tỉ số $\dfrac{GM}{AM}$ bằng bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\choice{\True $\dfrac{1}{3}$}{$\dfrac{2}{3}$ \sai{Đó là tỉ số $\dfrac{AG}{AM}$.}}{$\dfrac{1}{2}$ \sai{Đó là tỉ số $\dfrac{GM}{AG}$.}}
+\loigiai{$AG=\dfrac{2}{3}AM$ nên $GM=\dfrac{1}{3}AM$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+$G$ là trọng tâm của tam giác $ABC$, $BN$ là đường trung tuyến. Nối để được đẳng thức đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,N)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\pair{$BG$}{$\dfrac{2}{3}BN$}
+\pair{$GN$}{$\dfrac{1}{3}BN$}
+\pair{$BN$}{$3\,GN$}
+\loigiai{$BG$ chiếm hai phần, $GN$ chiếm một phần trong ba phần bằng nhau của $BN$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+$G$ là trọng tâm của tam giác $DEF$, $DI$ là đường trung tuyến. Khi đó $DG=$ \dien{$2$} $GI$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(1.55,0){I}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(D,I)
+\tkzMarkSegments[mark=|,size=2.5pt](E,I I,F)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\thenhieu{$3$}{$\dfrac{2}{3}$}
+\loigiai{$DG$ gồm hai phần, $GI$ gồm một phần nên $DG=2GI$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ có hai đường trung tuyến $BN$, $CP$ cắt nhau tại $G$. Điểm $G$ gọi là gì?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,N C,P)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,P P,B)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above](G){$G$}
+\end{tikzpicture}
+\choice{\True Trọng tâm}{Trung điểm của $BN$ \sai{$G$ chia $BN$ thành hai đoạn không bằng nhau.}}
+\loigiai{Giao điểm của các đường trung tuyến là trọng tâm.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+$G$ là trọng tâm của tam giác $MNP$, $MI$ là đường trung tuyến. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(1.55,0){I}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,I)
+\tkzMarkSegments[mark=|,size=2.5pt](N,I I,P)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\dong{$MG=\dfrac{2}{3}MI$.}
+\dongsai{$MG=\dfrac{1}{2}GI$.}{$MG$ dài hơn $GI$.}
+\dong{$GI=\dfrac{1}{3}MI$.}
+\loigiai{$MG=2GI$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+$G$ là trọng tâm, $AM$ và $CP$ là các đường trung tuyến của tam giác $ABC$. Kéo mỗi đẳng thức vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M C,P)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,P P,B)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above](G){$G$}
+\end{tikzpicture}
+\nhom{Đúng}{$CG=\dfrac{2}{3}CP$}{$AG=2GM$}
+\nhom{Sai}{$GP=\dfrac{2}{3}CP$ \sai{$GP$ là đoạn ngắn, chỉ chiếm một phần ba.}}
+\loigiai{Đoạn từ đỉnh đến trọng tâm chiếm hai phần ba đường trung tuyến.}
+\end{expl}
+
+\mannho{Tính độ dài}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+$G$ là trọng tâm của tam giác $ABC$, đường trung tuyến $AM={{3*a}}$ cm. Tính $AG$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là độ dài $GM$.}
+\loigiai{$AG=\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 7)
+$G$ là trọng tâm của tam giác $ABC$, đường trung tuyến $BN={{3*a}}$ cm. Tính $GN$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,N)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $BG$.}
+\loigiai{$GN=\dfrac{1}{3}\cdot {{3*a}}={{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+$G$ là trọng tâm của tam giác $DEF$, $DI$ là đường trung tuyến, $GI={{a}}$ cm. Khi đó $DG=$ \dien{${{2*a}}$} cm, $DI=$ \dien{${{3*a}}$} cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(1.55,0){I}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(D,I)
+\tkzMarkSegments[mark=|,size=2.5pt](E,I I,F)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}
+\loigiai{$DG=2GI={{2*a}}$ cm, $DI=3GI={{3*a}}$ cm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+$G$ là trọng tâm của tam giác $ABC$, $AG={{2*a}}$ cm. Tính độ dài đường trung tuyến $AM$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{4*a}}}{$AG$ chiếm hai phần ba của $AM$.}
+\saithuong{{{a}}}{Đó là độ dài $GM$.}
+\loigiai{$GM=AG:2={{a}}$ cm nên $AM={{2*a}}+{{a}}={{3*a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+$G$ là trọng tâm của tam giác $MNP$, đường trung tuyến $PK={{3*a}}$ cm. Tính $PG$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(0.5,1.05){K}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(P,K)
+\tkzMarkSegments[mark=|||,size=2.5pt](M,K K,N)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[left](K){$K$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\choice{\True ${{2*a}}$ cm}{${{a}}$ cm \sai{Đó là độ dài $GK$.}}{${{a+1}}$ cm \sai{Em hãy lấy hai phần ba của $PK$.}}
+\loigiai{$PG=\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 8)
+$G$ là trọng tâm của tam giác $ABC$, đường trung tuyến $CP={{3*a}}$ cm. Điền độ dài theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,P)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,P P,B)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\oso{$CG=$}{{{2*a}}}
+\oso{$GP=$}{{{a}}}
+\loigiai{$CG=\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm, $GP={{3*a}}-{{2*a}}={{a}}$ cm.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 3)
+%@ b = ngaunhien(4, 6)
+Tam giác $ABC$ có các đường trung tuyến $AM={{3*a}}$ cm, $BN={{3*b}}$ cm cắt nhau tại $G$. Tính $AG+BG$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M B,N)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[above](G){$G$}
+\end{tikzpicture}
+\shortans{{{2*a+2*b}}}
+\saithuong{{{a+b}}}{Đó là tổng $GM+GN$.}
+\loigiai{$AG={{2*a}}$ cm, $BG={{2*b}}$ cm nên tổng là ${{2*a+2*b}}$ cm.}
+\end{exfb}
+
+\mannho{Lỗi hay gặp}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+$G$ là trọng tâm của tam giác $ABC$, đường trung tuyến $AM={{3*a}}$ cm. Tính $GM$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\dong{$AG={{2*a}}$ cm.}
+\dongsai{$GM=\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm.}{$\dfrac{2}{3}$ dùng cho đoạn từ đỉnh đến trọng tâm.}
+\loigiai{$GM=\dfrac{1}{3}\cdot {{3*a}}={{a}}$ cm.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 7)
+Tam giác $ABC$ có đường trung tuyến $AM={{3*a}}$ cm. Điểm $K$ trên $AM$ có $AK={{a}}$ cm. $K$ có là trọng tâm không?
+\choice{\True Không}{Có \sai{Trọng tâm cách đỉnh $A$ hai phần ba độ dài $AM$.}}
+\loigiai{Trọng tâm cách $A$ là $\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm, khác ${{a}}$ cm.}
+\end{ex}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(2, 7)
+$G$ là trọng tâm của tam giác $ABC$, đường trung tuyến $BN={{3*a}}$ cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,N)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\choiceTF{\True $BG={{2*a}}$ cm.}{$GN={{2*a}}$ cm. \sai{Đoạn từ trọng tâm đến trung điểm ngắn hơn đoạn từ đỉnh đến trọng tâm.}}
+\loigiai{$BG={{2*a}}$ cm, $GN={{a}}$ cm.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ có hai đường trung tuyến $BN$, $CP$ cắt nhau tại $G$, tia $AG$ cắt $BC$ tại $M$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M B,N C,P)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above](G){$G$}
+\end{tikzpicture}
+\dong{$G$ là trọng tâm.}
+\dong{$MB=MC$.}
+\dongsai{$GM=\dfrac{2}{3}AM$.}{$GM$ là đoạn từ trọng tâm đến trung điểm.}
+\loigiai{$AM$ cũng là đường trung tuyến và $GM=\dfrac{1}{3}AM$.}
+\end{exloi}
+
+\begin{exld}
+\muc{2}
+Xét trọng tâm của một tam giác.
+\luon{Trọng tâm nằm bên trong tam giác.}
+\cokhi{Trọng tâm cách đều ba đỉnh.}
+\khong{Trọng tâm là trung điểm của một đường trung tuyến.}
+\loigiai{Trọng tâm cách đều ba đỉnh khi tam giác đều. Trọng tâm chia đường trung tuyến theo tỉ số $2:1$ nên không là trung điểm.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+$G$ là trọng tâm của tam giác $ABC$, $AG={{2*a}}$ cm. Tính $GM$ theo xentimét, biết $AM$ là đường trung tuyến.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{$GM$ ngắn hơn $AG$.}
+\saithuong{{{3*a}}}{Đó là độ dài $AM$.}
+\loigiai{$GM=AG:2={{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Muốn đặt tấm bìa hình tam giác nằm thăng bằng trên đầu bút, đầu bút đặt ở điểm nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.55,0){M}
+\tkzDefPoint(2.05,1.05){N}
+\tkzDefPoint(0.5,1.05){P}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M B,N C,P)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\tkzLabelPoint[above](G){$G$}
+\end{tikzpicture}
+\choice{\True Trọng tâm}{Trung điểm của một cạnh \sai{Khi đó tấm bìa nghiêng về phía đỉnh đối diện.}}{Một đỉnh \sai{Khi đó cả tấm bìa lệch về một phía.}}
+\loigiai{Tấm bìa phẳng, dày đều nằm thăng bằng khi đặt tại trọng tâm.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Dùng giao điểm ba đường phân giác}
+\muctieu{Nhận ra đường phân giác, dùng tính chất cách đều ba cạnh và tính góc.}
+\yccd{7.T8 · Nhận biết được các đường đặc biệt trong tam giác và sự đồng quy của các đường đặc biệt đó.}
+\kinang{k7-b34:2}
+
+\mannho{Nhận ra đường phân giác}
+
+\begin{ex}
+\muc{1}
+Biết $\widehat{BAD}=\widehat{DAC}$. Đoạn thẳng nào là đường phân giác của tam giác $ABC$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.6,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.243,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(2,0){M}
+\tkzDrawSegments(A,D A,M)
+\tkzLabelPoint[below](M){$M$}
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](B,A,D)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](D,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True $AD$}{$AM$ \sai{$AM$ không chia góc $A$ thành hai góc bằng nhau.}}
+\loigiai{$AD$ chia góc $A$ thành hai góc bằng nhau nên là đường phân giác.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(30, 35, 40)
+Tam giác $ABC$ có đường phân giác $AD$, $\widehat{BAC}={{2*a}}^\circ$. Tính số đo góc $BAD$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.362,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](B,A,D)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](D,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Đường phân giác chia góc $A$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{BAD}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đỉnh với đường phân giác xuất phát từ đỉnh đó.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.362,0){D}
+\tkzDefPoint(1.9,1.2){E}
+\tkzDefPoint(0.511,1.073){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](B,A,D)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](D,A,C)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,E)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](E,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,F)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](F,C,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\pair{$A$}{$AD$}
+\pair{$B$}{$BE$}
+\pair{$C$}{$CF$}
+\loigiai{Các góc được đánh dấu bằng nhau ở đỉnh nào thì đường phân giác xuất phát từ đỉnh đó.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Đường phân giác $MK$ của tam giác $MNP$ chia góc \dien{$M$} thành hai góc bằng nhau.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(1.362,0){K}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,K)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below](K){$K$}
+\end{tikzpicture}
+\thenhieu{$N$}{$P$}
+\loigiai{$MK$ xuất phát từ đỉnh $M$ nên chia góc $M$ thành hai góc bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(25, 30, 35)
+Tam giác $DEF$ có đường phân giác $EK$, $\widehat{DEK}={{a}}^\circ$. Tính số đo góc $DEF$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(1.9,1.2){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(E,K)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](F,E,K)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](K,E,D)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[right](K){$K$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$EK$ chia góc $DEF$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{DEF}=2\cdot {{a}}^\circ={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+$BE$ là đường phân giác của tam giác $ABC$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.9,1.2){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,E)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](E,B,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\end{tikzpicture}
+\dong{$\widehat{ABE}=\widehat{EBC}$.}
+\dong{$E$ nằm trên cạnh $AC$.}
+\dongsai{$EA=EC$.}{Đó là tính chất của đường trung tuyến.}
+\loigiai{Đường phân giác chia đôi góc, chưa chắc chia đôi cạnh.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Mỗi tam giác có \dien{$3$} đường phân giác. Chúng đồng quy tại điểm cách đều ba \dien{cạnh}.
+\thenhieu{đỉnh}{$1$}
+\loigiai{Ba đường phân giác cắt nhau tại một điểm cách đều ba cạnh của tam giác.}
+\end{exdien}
+
+\mannho{Cách đều ba cạnh}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+$I$ là giao điểm ba đường phân giác của tam giác $ABC$, $IH$, $IK$ lần lượt vuông góc với $BC$, $CA$. Biết $IH={{a}}$ cm. Tính $IK$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDefPoint(1.228,0){H}
+\tkzDefPoint(1.776,1.324){K}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,I B,I C,I I,H I,K)
+\tkzMarkRightAngle[size=.2](I,H,C)
+\tkzMarkRightAngle[size=.2](I,K,A)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](I){$I$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[above right](K){$K$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$I$ cách đều ba cạnh của tam giác.}
+\loigiai{$I$ cách đều ba cạnh nên $IK=IH={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+$I$ là giao điểm ba đường phân giác của tam giác $ABC$. $I$ cách đều những gì?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,I B,I C,I)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](B,A,I)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](I,A,C)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\choice{\True Ba cạnh}{Ba đỉnh \sai{Đường phân giác cho biết khoảng cách đến hai cạnh của góc.}}
+\loigiai{Điểm nằm trên tia phân giác của một góc cách đều hai cạnh của góc đó.}
+\end{ex}
+
+\begin{extf}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Hai đường phân giác của góc $B$ và góc $C$ cắt nhau tại $I$. Khoảng cách từ $I$ đến $BC$ là ${{a}}$ cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\choiceTF{\True Khoảng cách từ $I$ đến $AB$ là ${{a}}$ cm.}{$AI$ không là tia phân giác của góc $A$. \sai{Ba đường phân giác cùng đi qua một điểm.}}
+\loigiai{$I$ là giao điểm ba đường phân giác nên cách đều ba cạnh.}
+\end{extf}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+$I$ là giao điểm ba đường phân giác của tam giác $MNP$, khoảng cách từ $I$ đến $MN$ là ${{a}}$ cm. Tổng khoảng cách từ $I$ đến ba cạnh là \dien{${{3*a}}$} cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,I N,I P,I)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](N,M,I)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](I,M,P)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](P,N,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,N,M)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](M,P,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,P,N)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{a}}$}
+\loigiai{Ba khoảng cách bằng nhau và bằng ${{a}}$ cm nên tổng là ${{3*a}}$ cm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+$I$ là giao điểm ba đường phân giác, $IH$, $IK$, $IL$ là khoảng cách từ $I$ đến ba cạnh. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDefPoint(1.228,0){H}
+\tkzDefPoint(1.776,1.324){K}
+\tkzDefPoint(0.528,1.109){L}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,I B,I C,I I,H I,K I,L)
+\tkzMarkRightAngle[size=.2](I,H,C)
+\tkzMarkRightAngle[size=.2](I,K,A)
+\tkzMarkRightAngle[size=.2](I,L,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](I){$I$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelPoint[above right](K){$K$}
+\tkzLabelPoint[above left](L){$L$}
+\end{tikzpicture}
+\dong{$IH=IK$.}
+\dong{$IK=IL$.}
+\dongsai{$IA=IB=IC$.}{$I$ cách đều ba cạnh, chưa chắc cách đều ba đỉnh.}
+\loigiai{$IH=IK=IL$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Bác An muốn đặt đèn trong mảnh vườn hình tam giác sao cho đèn cách đều ba bờ rào. Đặt đèn ở đâu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.2,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Giao điểm ba đường phân giác}{Trọng tâm \sai{Trọng tâm chưa chắc cách đều ba cạnh.}}
+\loigiai{Giao điểm ba đường phân giác cách đều ba cạnh.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm $M$ nằm trong góc $xOy$ và cách đều hai cạnh $Ox$, $Oy$. Khi đó $M$ nằm trên tia \dien{phân giác} của góc $xOy$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.8,0){x}
+\tkzDefPoint(1.7,2.2){y}
+\tkzDefPoint(1.9,0.923){M}
+\tkzDrawSegments(O,x O,y O,M)
+\tkzDrawPoints[size=3](M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[right](M){$M$}
+\end{tikzpicture}
+\thenhieu{đối của tia $Ox$}
+\loigiai{Điểm nằm trong góc và cách đều hai cạnh của góc thì nằm trên tia phân giác của góc đó.}
+\end{exdien}
+
+\mannho{Tính góc}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(25, 30, 35)
+Tam giác $ABC$ có $\widehat{B}={{2*a}}^\circ$, $I$ là giao điểm ba đường phân giác. Tính số đo góc $IBC$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$BI$ chia góc $B$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{IBC}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 25)
+$I$ là giao điểm ba đường phân giác của tam giác $ABC$, $\widehat{B}=60^\circ$, $\widehat{C}={{2*a}}^\circ$. Tam giác $IBC$ có $\widehat{IBC}=$ \dien{$30^\circ$}, $\widehat{ICB}=$ \dien{${{a}}^\circ$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\thenhieu{$60^\circ$}{${{2*a}}^\circ$}
+\loigiai{$\widehat{IBC}=60^\circ:2=30^\circ$, $\widehat{ICB}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 25, 30)
+Tam giác $IBC$ có $\widehat{IBC}=30^\circ$, $\widehat{ICB}={{a}}^\circ$. Tính số đo góc $BIC$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\shortans{{{150-a}}}
+\saithuong{{{30+a}}}{Em hãy lấy $180^\circ$ trừ đi tổng này.}
+\loigiai{$\widehat{BIC}=180^\circ-30^\circ-{{a}}^\circ={{150-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(60, 70, 80)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$. Tổng $\widehat{B}+\widehat{C}$ bằng bao nhiêu?
+\choice{\True ${{180-a}}^\circ$}{${{(180-a)/2}}^\circ$ \sai{Đó là nửa tổng của góc $B$ và góc $C$.}}
+\loigiai{$\widehat{B}+\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(50, 55, 65)
+$I$ là giao điểm ba đường phân giác của tam giác $ABC$ và $\widehat{B}+\widehat{C}={{2*a}}^\circ$. Tính tổng $\widehat{IBC}+\widehat{ICB}$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-2*a}}}{Đó là số đo góc $A$.}
+\saithuong{{{2*a}}}{Mỗi góc $IBC$, $ICB$ bằng nửa góc tương ứng của tam giác $ABC$.}
+\loigiai{Tổng cần tìm bằng nửa của ${{2*a}}^\circ$, tức là ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(65, 70, 75)
+Tam giác $ABC$ cân tại $A$, $AD$ là đường phân giác, $\widehat{B}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.2,0){C}
+\tkzDefPoint(1.1,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\dong{$\widehat{C}={{a}}^\circ$.}
+\dong{$\widehat{BAC}={{180-2*a}}^\circ$.}
+\dongsai{$\widehat{BAD}={{180-2*a}}^\circ$.}{$AD$ chia góc $BAC$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{BAD}={{180-2*a}}^\circ:2={{90-a}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Tam giác đều $ABC$ có $I$ là giao điểm ba đường phân giác. Khi đó $\widehat{IBC}=$ \dien{$30^\circ$}, $\widehat{BIC}=$ \dien{$120^\circ$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.3,2.252){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.6,0){C}
+\tkzDefPoint(1.3,0.751){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\thenhieu{$60^\circ$}{$90^\circ$}
+\loigiai{$\widehat{IBC}=\widehat{ICB}=60^\circ:2=30^\circ$ nên $\widehat{BIC}=180^\circ-30^\circ-30^\circ=120^\circ$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b34:1}
+%@ a = ngaunhien(3, 8)
+$G$ là trọng tâm của tam giác $DEF$, đường trung tuyến $EK={{3*a}}$ cm. Tính $EG$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(2.05,1.05){K}
+\tkzDefPoint(1.367,0.7){G}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(E,K)
+\tkzMarkSegments[mark=||,size=2.5pt](F,K K,D)
+\tkzDrawPoints[size=3](G)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[right](K){$K$}
+\tkzLabelPoint[above right](G){$G$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là độ dài $GK$.}
+\loigiai{$EG=\dfrac{2}{3}\cdot {{3*a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+\kn{k7-b34:2}
+Nối mỗi điểm với tên đường tạo ra nó.
+\pair{Trọng tâm}{Ba đường trung tuyến}
+\pair{Điểm cách đều ba cạnh}{Ba đường phân giác}
+\loigiai{Trọng tâm là giao điểm ba đường trung tuyến. Giao điểm ba đường phân giác cách đều ba cạnh.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b34:1}
+%@ a = ngaunhien(2, 7)
+$G$ là trọng tâm của tam giác $ABC$, $GM={{a}}$ cm với $M$ là trung điểm của $BC$. Khi đó $AM=$ \dien{${{3*a}}$} cm.
+\thenhieu{${{2*a}}$}{${{a}}$}
+\loigiai{$AM=3GM={{3*a}}$ cm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b34:2}
+%@ a = chon(20, 30, 40)
+$I$ là giao điểm ba đường phân giác của tam giác $MNP$, $\widehat{MNP}={{2*a}}^\circ$. Góc $INP$ bằng bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,I N,I P,I)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](N,M,I)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](I,M,P)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](P,N,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,N,M)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](M,P,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,P,N)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{2*a}}^\circ$ \sai{$NI$ là tia phân giác của góc $N$.}}
+\loigiai{$\widehat{INP}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+\kn{k7-b34:1}
+Kéo mỗi tính chất vào nhóm.
+\nhom{Của trọng tâm}{Chia đường trung tuyến theo tỉ số $2:1$ kể từ đỉnh}{Nằm trên đoạn nối đỉnh với trung điểm cạnh đối diện}
+\nhom{Của giao điểm ba đường phân giác}{Cách đều ba cạnh}
+\loigiai{Trọng tâm gắn với đường trung tuyến, điểm cách đều ba cạnh gắn với đường phân giác.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b34:1}
+Tam giác $ABC$ cân tại $A$ có đường trung tuyến $AM$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.04,2.383){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.08,0){C}
+\tkzDefPoint(1.04,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\dong{$AM$ cũng là đường phân giác.}
+\dong{$MB=MC$.}
+\dongsai{Trọng tâm $G$ có $AG=GM$.}{Trọng tâm chia $AM$ thành hai phần không bằng nhau.}
+\loigiai{$AG=2GM$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b34:2}
+%@ a = chon(25, 35, 40)
+Tam giác $ABC$ có $\widehat{A}={{2*a}}^\circ$, hai đường phân giác của góc $B$ và góc $C$ cắt nhau tại $I$. Tính số đo góc $BIC$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.228,0.775){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,I C,I)
+\tkzMarkAngles[size=0.42,mark=||,mksize=2pt](C,B,I)
+\tkzMarkAngles[size=0.5,mark=||,mksize=2pt](I,B,A)
+\tkzMarkAngles[size=0.42,mark=|||,mksize=2pt](A,C,I)
+\tkzMarkAngles[size=0.5,mark=|||,mksize=2pt](I,C,B)
+\tkzDrawPoints[size=3](I)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](I){$I$}
+\end{tikzpicture}
+\shortans{{{90+a}}}
+\saithuong{{{180-2*a}}}{Đó là tổng số đo góc $B$ và góc $C$.}
+\saithuong{{{90-a}}}{Đó là tổng số đo góc $IBC$ và góc $ICB$.}
+\loigiai{$\widehat{IBC}+\widehat{ICB}=(180^\circ-{{2*a}}^\circ):2={{90-a}}^\circ$ nên $\widehat{BIC}=180^\circ-{{90-a}}^\circ={{90+a}}^\circ$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,839 @@
+% =====================================================================
+% Toán 7 · Chương IX. Quan hệ giữa các yếu tố trong một tam giác
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b33 · phan: hinh-hoc
+% =====================================================================
+\chude{Quan hệ giữa ba cạnh của một tam giác}
+
+\begin{tram}{Dùng bất đẳng thức tam giác}
+\muctieu{Kiểm tra ba độ dài có là độ dài ba cạnh của một tam giác hay không.}
+\yccd{7.T6 · Nhận biết được liên hệ về độ dài của ba cạnh trong một tam giác.}
+\kinang{k7-b33:1}
+
+\mannho{Bất đẳng thức tam giác}
+
+\begin{exdien}
+\muc{1}
+Với tam giác $ABC$ bất kì, điền dấu, $AB+AC$ \dien{$>$} $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.124,1.74){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Trong một tam giác, độ dài một cạnh luôn nhỏ hơn tổng độ dài hai cạnh còn lại.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Với tam giác $MNP$, bất đẳng thức nào luôn đúng?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.071,2.03){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.486,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\choice{\True $MN<MP+NP$}{$MN>MP+NP$ \sai{Một cạnh luôn nhỏ hơn tổng hai cạnh còn lại.}}
+\loigiai{Độ dài cạnh $MN$ nhỏ hơn tổng độ dài hai cạnh còn lại.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(5, 8)
+Tam giác $ABC$ có $AB={{a}}$, $AC={{b}}$. Độ dài $BC$ phải nhỏ hơn số nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.644,1.823){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{b}}}{Em hãy tính tổng hai cạnh đã biết.}
+\saithuong{{{b-a}}}{Độ dài $BC$ phải lớn hơn hiệu này.}
+\loigiai{$BC<AB+AC={{a}}+{{b}}={{a+b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(6, 9)
+Tam giác $DEF$ có $DE={{a}}$, $DF={{b}}$. Hoàn thành $EF$ \dien{$>$} ${{b-a}}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(-0.138,1.235){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.486,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Trong một tam giác, độ dài một cạnh luôn lớn hơn hiệu độ dài hai cạnh còn lại.}
+\end{exdien}
+
+\begin{extf}
+\muc{1}
+Xét tam giác $PQR$ bất kì.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.071,2.03){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.486,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\choiceTF{\True $PQ+QR>PR$.}{$PQ-PR>QR$. \sai{Hiệu hai cạnh luôn nhỏ hơn cạnh còn lại.}}
+\loigiai{Mỗi cạnh nhỏ hơn tổng và lớn hơn hiệu độ dài hai cạnh còn lại.}
+\end{extf}
+
+\begin{exloi}
+\muc{1}
+Cho tam giác $GHK$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.124,1.74){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\dong{$GH<GK+HK$.}
+\dong{$HK<GH+GK$.}
+\dongsai{$GH+GK=HK$.}{Ba điểm $G$, $H$, $K$ không thẳng hàng.}
+\loigiai{Tổng $GH+GK$ phải lớn hơn $HK$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(30, 40)
+%@ b = chon(50, 60)
+Từ $A$ đến $B$, đi thẳng hay đi qua $C$ thì ngắn hơn? Biết $AC={{a}}$ m, $CB={{b}}$ m, $AB={{a+b-10}}$ m.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){B}
+\tkzDefPoint(1.2,1.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\choice{\True Đi thẳng}{Đi qua $C$ \sai{Em hãy tính $AC+CB$ rồi so sánh với $AB$.}}
+\loigiai{Đi qua $C$ dài ${{a}}+{{b}}={{a+b}}$ m, dài hơn $AB={{a+b-10}}$ m.}
+\end{ex}
+
+\mannho{Kiểm tra cạnh dài nhất}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Với bộ ba ${{a}}$, ${{a+2}}$, ${{a+1}}$, chỉ cần so sánh cạnh dài nhất \dien{${{a+2}}$} với tổng \dien{${{2*a+1}}$}.
+\thenhieu{${{a}}$}{${{2*a+3}}$}
+\loigiai{Cạnh dài nhất là ${{a+2}}$, tổng hai cạnh còn lại là ${{a}}+{{a+1}}={{2*a+1}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(5, 7)
+Ba độ dài ${{a}}$, ${{b}}$, ${{a+b+1}}$ có là ba cạnh của một tam giác không?
+\choice{\True Không}{Có \sai{Em hãy so sánh ${{a+b+1}}$ với tổng ${{a}}+{{b}}$.}}
+\loigiai{${{a}}+{{b}}={{a+b}}<{{a+b+1}}$ nên không lập được tam giác.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Ba độ dài ${{a}}$, ${{a+1}}$, ${{a+3}}$ có là ba cạnh của một tam giác không?
+\choice{\True Có}{Không \sai{Em hãy so sánh cạnh dài nhất ${{a+3}}$ với tổng hai cạnh kia.}}
+\loigiai{${{a}}+{{a+1}}={{2*a+1}}>{{a+3}}$ nên lập được tam giác.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Điền dấu để kiểm tra bộ ba $3$, ${{a}}$, ${{a+3}}$. Ta có $3+{{a}}$ \dien{$=$} ${{a+3}}$, nên ba độ dài này \dien{không là} ba cạnh của một tam giác.
+\thenhieu{$>$}{là}
+\loigiai{Cạnh dài nhất phải nhỏ hơn hẳn tổng hai cạnh còn lại.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Để biết $4$, $9$, $7$ có là ba cạnh của một tam giác không, chỉ cần kiểm tra điều gì?
+\choice{\True $9<4+7$}{$4<9+7$ \sai{Em hãy kiểm tra với cạnh dài nhất.}}{$7<4+9$ \sai{Em hãy kiểm tra với cạnh dài nhất.}}
+\loigiai{Chỉ cần so sánh cạnh dài nhất với tổng hai cạnh còn lại.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Hai thanh tre dài $3$ dm và ${{a}}$ dm. Thanh thứ ba phải ngắn hơn bao nhiêu đề-xi-mét để ghép được tam giác?
+\shortans{{{a+3}}}
+\saithuong{{{a}}}{Em hãy cộng độ dài hai thanh đã có.}
+\loigiai{Thanh thứ ba phải ngắn hơn $3+{{a}}={{a+3}}$ dm.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Xét khả năng là ba cạnh của một tam giác.
+\choiceTF{\True Bộ ba ${{a}}$, ${{a}}$, ${{a}}$ lập được tam giác.}{Bộ ba ${{a}}$, ${{a}}$, ${{2*a}}$ lập được tam giác. \sai{Hai cạnh ngắn cộng lại chỉ vừa bằng cạnh dài nhất.}}
+\loigiai{${{a}}+{{a}}>{{a}}$ nên bộ thứ nhất lập được. ${{a}}+{{a}}={{2*a}}$ nên bộ thứ hai không lập được.}
+\end{extf}
+
+\mannho{Lập được tam giác không}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi bộ ba vào đúng nhóm.
+\nhom{Lập được tam giác}{$3, 4, 6$}{$5, 5, 2$}
+\nhom{Không lập được}{$1, 2, 4$}{$2, 6, 8$ \sai{$2+6=8$, chưa lớn hơn cạnh dài nhất.}}
+\loigiai{$3+4>6$, $5+2>5$, nhưng $1+2<4$ và $2+6=8$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Kiểm tra bộ ba ${{a}}$, ${{a+2}}$, ${{2*a+2}}$. Chạm vào dòng sai.
+\dong{Cạnh dài nhất là ${{2*a+2}}$.}
+\dong{${{a}}+{{a+2}}={{2*a+2}}$.}
+\dongsai{Vậy lập được tam giác.}{Tổng hai cạnh phải lớn hơn cạnh dài nhất.}
+\loigiai{Tổng hai cạnh chỉ bằng cạnh dài nhất nên không lập được tam giác.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 7)
+Bộ ba nào là ba cạnh của một tam giác?
+\choice{\True ${{a}}$, ${{a+2}}$, ${{a+3}}$}{${{a}}$, ${{a+2}}$, ${{2*a+3}}$ \sai{Cạnh dài nhất lớn hơn tổng hai cạnh kia.}}
+\loigiai{${{a}}+{{a+2}}={{2*a+2}}>{{a+3}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Ghép ba thanh tre thành khung tam giác. Kéo mỗi bộ (đơn vị dm) vào đúng nhóm.
+\nhom{Ghép được}{$4, 5, 8$}{$6, 6, 10$}
+\nhom{Không ghép được}{$3, 5, 8$ \sai{$3+5=8$, ba thanh sẽ nằm thẳng hàng.}}{$2, 3, 7$}
+\loigiai{$4+5>8$, $6+6>10$, nhưng $3+5=8$ và $2+3<7$.}
+\end{expl}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Kiểm tra các bộ ba độ dài.
+\choiceTF{\True ${{a}}, {{a+1}}, {{a+2}}$ lập được tam giác.}{$1, 2, 3$ lập được tam giác. \sai{Hai cạnh ngắn cộng lại chỉ vừa bằng cạnh dài nhất.}}
+\loigiai{${{a}}+{{a+1}}={{2*a+1}}>{{a+2}}$, còn $1+2=3$.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Bạn Minh kiểm tra bộ ba ${{a+6}}$, $2$, ${{a}}$. Chạm vào dòng sai.
+\dong{Ta có ${{a+6}}+2>{{a}}$.}
+\dongsai{Vậy lập được tam giác.}{Em hãy so sánh cạnh dài nhất với tổng hai cạnh kia.}
+\loigiai{Cạnh dài nhất là ${{a+6}}$, mà $2+{{a}}={{a+2}}<{{a+6}}$ nên không lập được tam giác.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Có ba que dài $3$ cm, ${{a}}$ cm, ${{a+4}}$ cm. Cắt ngắn que dài nhất còn bao nhiêu thì ghép được tam giác?
+\choice{\True ${{a+1}}$ cm}{${{a+3}}$ cm \sai{Que này dài đúng bằng tổng hai que kia.}}
+\loigiai{Que dài nhất phải ngắn hơn $3+{{a}}={{a+3}}$ cm.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tìm khoảng của cạnh thứ ba}
+\muctieu{Tìm khoảng giá trị và độ dài nguyên của cạnh thứ ba khi biết hai cạnh.}
+\yccd{7.T6 · Nhận biết được liên hệ về độ dài của ba cạnh trong một tam giác.}
+\kinang{k7-b33:2}
+
+\mannho{Lớn hơn hiệu, nhỏ hơn tổng}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(6, 9)
+Hai cạnh của một tam giác dài ${{a}}$ và ${{b}}$. Tính hiệu và tổng của chúng.
+\oso{Hiệu}{{{b-a}}}
+\oso{Tổng}{{{a+b}}}
+\loigiai{Hiệu là ${{b}}-{{a}}={{b-a}}$, tổng là ${{a}}+{{b}}={{a+b}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(7, 10)
+Tam giác có hai cạnh dài ${{a}}$ và ${{b}}$, cạnh thứ ba dài $x$. Điền hai số để có $\ldots<x<\ldots$
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.858,1.418){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](B,C){$x$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\oso{Số bên trái}{{{b-a}}}
+\oso{Số bên phải}{{{a+b}}}
+\loigiai{${{b}}-{{a}}<x<{{b}}+{{a}}$, tức là ${{b-a}}<x<{{a+b}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tam giác $ABC$ có $AB={{a}}$, $AC={{a+5}}$. Khi đó \dien{$5$} $<BC<$ \dien{${{2*a+5}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.048,1.159){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.707,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{${{a+5}}$}{${{a}}$}
+\loigiai{$BC>{{a+5}}-{{a}}=5$ và $BC<{{a+5}}+{{a}}={{2*a+5}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Hai cạnh của tam giác dài ${{a}}$ và ${{a+3}}$. Cạnh thứ ba $x$ thỏa mãn điều nào?
+\choice{\True $3<x<{{2*a+3}}$}{${{a}}<x<{{a+3}}$ \sai{Cạnh thứ ba nằm giữa hiệu và tổng của hai cạnh kia.}}
+\loigiai{Hiệu là $3$, tổng là ${{2*a+3}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(8, 10)
+Tam giác $MNP$ có $MN={{a}}$, $MP={{b}}$. Chạm vào dòng sai.
+\dong{$NP<{{a+b}}$.}
+\dongsai{$NP<{{b-a}}$.}{Cạnh thứ ba phải lớn hơn hiệu hai cạnh kia.}
+\loigiai{Độ dài $NP$ thỏa mãn ${{b-a}}<NP<{{a+b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(9, 12)
+Hai cạnh của tam giác dài ${{a}}$ và ${{b}}$. Cạnh thứ ba phải lớn hơn số nào?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Đó là số mà cạnh thứ ba phải nhỏ hơn.}
+\loigiai{Cạnh thứ ba lớn hơn hiệu ${{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối hai cạnh đã biết với khoảng giá trị của cạnh thứ ba $x$.
+\pair{$2$ và $5$}{$3<x<7$}
+\pair{$4$ và $5$}{$1<x<9$}
+\pair{$3$ và $9$}{$6<x<12$}
+\loigiai{Lấy hiệu và tổng của hai cạnh đã biết.}
+\end{exmatch}
+
+\mannho{Cạnh thứ ba là số tự nhiên}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Hai cạnh của tam giác dài ${{a}}$ và ${{a+4}}$. Độ dài nào có thể là cạnh thứ ba?
+\choice{\True ${{a+2}}$}{$4$ \sai{Cạnh thứ ba phải lớn hơn hẳn hiệu hai cạnh kia.}}{${{2*a+4}}$ \sai{Cạnh thứ ba phải nhỏ hơn hẳn tổng hai cạnh kia.}}
+\loigiai{Cạnh thứ ba $x$ thỏa mãn $4<x<{{2*a+4}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(6, 9)
+Hai cạnh của tam giác dài ${{a}}$ và ${{b}}$. Cạnh thứ ba là số tự nhiên lớn nhất bằng bao nhiêu?
+\shortans{{{a+b-1}}}
+\saithuong{{{a+b}}}{Cạnh thứ ba phải nhỏ hơn hẳn tổng hai cạnh.}
+\loigiai{$x<{{a+b}}$ nên số tự nhiên lớn nhất là ${{a+b-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(7, 10)
+Hai cạnh của tam giác dài ${{a}}$ và ${{b}}$. Cạnh thứ ba là số tự nhiên nhỏ nhất bằng bao nhiêu?
+\shortans{{{b-a+1}}}
+\saithuong{{{b-a}}}{Cạnh thứ ba phải lớn hơn hẳn hiệu hai cạnh.}
+\loigiai{$x>{{b-a}}$ nên số tự nhiên nhỏ nhất là ${{b-a+1}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Hai cạnh của tam giác dài $3$ và $7$. Kéo mỗi độ dài vào nhóm.
+\nhom{Có thể là cạnh thứ ba}{$5$}{$9$}
+\nhom{Không thể}{$4$ \sai{Bằng hiệu của hai cạnh kia nên ba đỉnh thẳng hàng.}}{$10$}{$2$}
+\loigiai{Cạnh thứ ba $x$ thỏa mãn $4<x<10$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Tam giác có hai cạnh dài $1$ và ${{a}}$, cạnh thứ ba là số tự nhiên. Tính độ dài cạnh thứ ba.
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{Cạnh thứ ba phải nhỏ hơn hẳn tổng hai cạnh.}
+\saithuong{{{a-1}}}{Cạnh thứ ba phải lớn hơn hẳn hiệu hai cạnh.}
+\loigiai{${{a-1}}<x<{{a+1}}$ và $x$ là số tự nhiên nên $x={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Hai cạnh của tam giác dài $2$ và $4$. Các số tự nhiên có thể là cạnh thứ ba, viết theo thứ tự tăng dần, là $3$, \dien{$4$} và \dien{$5$}.
+\thenhieu{$2$}{$6$}
+\loigiai{$4-2<x<4+2$, tức là $2<x<6$, nên $x$ là $3$, $4$ hoặc $5$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+Hai cạnh của tam giác dài $2$ và ${{a}}$. Có bao nhiêu số tự nhiên có thể là cạnh thứ ba?
+\choice{\True $3$}{$4$ \sai{Em hãy bỏ hai giá trị ở hai đầu.}}{$2$ \sai{Em hãy liệt kê lại các số nằm giữa hiệu và tổng.}}
+\loigiai{${{a-2}}<x<{{a+2}}$ nên $x$ là ${{a-1}}$, ${{a}}$ hoặc ${{a+1}}$.}
+\end{ex}
+
+\mannho{Tam giác cân}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 5)
+Tam giác cân có hai cạnh dài ${{a}}$ và ${{2*a+1}}$. Tính độ dài cạnh còn lại.
+\shortans{{{2*a+1}}}
+\saithuong{{{a}}}{Khi đó hai cạnh ngắn cộng lại vẫn nhỏ hơn cạnh dài nhất.}
+\loigiai{Nếu cạnh còn lại là ${{a}}$ thì ${{a}}+{{a}}<{{2*a+1}}$, không được. Vậy cạnh còn lại là ${{2*a+1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(7, 10)
+Tam giác cân có hai cạnh dài $3$ và ${{a}}$. Tính chu vi.
+\shortans{{{2*a+3}}}
+\saithuong{{{a+6}}}{Hai cạnh dài $3$ cộng lại phải lớn hơn cạnh dài nhất.}
+\loigiai{Cạnh còn lại không thể là $3$ vì $3+3<{{a}}$. Chu vi là ${{a}}+{{a}}+3={{2*a+3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(3, 8)
+Tam giác cân có cạnh đáy ${{2*a}}$. Độ dài cạnh bên phải \dien{lớn hơn} ${{a}}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.45,2.511){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{nhỏ hơn}{bằng}
+\loigiai{Hai cạnh bên bằng nhau và có tổng lớn hơn ${{2*a}}$ nên mỗi cạnh bên lớn hơn ${{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = ngaunhien(4, 8)
+Tam giác cân có cạnh bên dài ${{a}}$. Độ dài nào không thể là cạnh đáy?
+\choice{\True ${{2*a}}$}{${{a}}$ \sai{Khi đó tam giác là tam giác đều.}}{${{2*a-1}}$ \sai{Độ dài này nhỏ hơn tổng hai cạnh bên.}}
+\loigiai{Cạnh đáy phải nhỏ hơn ${{a}}+{{a}}={{2*a}}$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán khoảng cách}
+\muctieu{Vận dụng quan hệ giữa ba cạnh của tam giác vào bài toán khoảng cách thực tế.}
+\yccd{7.T6 · Nhận biết được liên hệ về độ dài của ba cạnh trong một tam giác.}
+\kinang{k7-b33:3}
+
+\mannho{Ba địa điểm}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(5, 8)
+Nhà $A$ cách trường $B$ ${{a}}$ km, trường $B$ cách chợ $C$ ${{b}}$ km. Ba nơi không thẳng hàng. Khoảng cách $AC$ có thể là bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.1,0){A}
+\tkzDefPoint(1.5,1.4){B}
+\tkzDefPoint(3.2,0.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](A,C){$?$}
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True ${{b}}$ km}{${{a+b}}$ km \sai{Ba nơi không thẳng hàng nên $AC$ nhỏ hơn tổng.}}{${{b-a}}$ km \sai{$AC$ phải lớn hơn hiệu.}}
+\loigiai{${{b-a}}<AC<{{a+b}}$ nên chỉ có ${{b}}$ km phù hợp.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(10, 14)
+Ba bản làng $A$, $B$, $C$ không thẳng hàng, $AB={{a}}$ km, $BC={{b}}$ km. Khoảng cách $AC$ phải \dien{nhỏ hơn} ${{a+b}}$ km.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.1,0){A}
+\tkzDefPoint(1.5,1.4){B}
+\tkzDefPoint(3.2,0.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](A,C){$?$}
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{lớn hơn}{bằng}
+\loigiai{$AC<AB+BC={{a+b}}$ km.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 6)
+%@ b = ngaunhien(7, 9)
+Từ $A$ đến $C$ có thể đi qua $B$ với $AB={{a}}$ km, $BC={{b}}$ km. Quãng đường đi qua $B$ dài bao nhiêu ki-lô-mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.1,0){A}
+\tkzDefPoint(1.5,1.4){B}
+\tkzDefPoint(3.2,0.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{b-a}}}{Em hãy cộng hai chặng đường.}
+\loigiai{Quãng đường là ${{a}}+{{b}}={{a+b}}$ km, dài hơn đường thẳng $AC$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(100, 150, 200)
+Đi từ $A$ đến $C$ qua $B$ hết $AB+BC={{a}}$ m. Bạn Hoa nói đường thẳng $AC$ dài ${{a+20}}$ m. Bạn Hoa nói đúng không?
+\choice{\True Không đúng}{Đúng \sai{Đường thẳng nối hai điểm không thể dài hơn đường đi qua điểm khác.}}
+\loigiai{$AC<AB+BC={{a}}$ m nên $AC$ không thể dài ${{a+20}}$ m.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+Ba trạm $A$, $B$, $C$ không thẳng hàng, $AB={{a}}$ km, $AC={{a+7}}$ km. Chạm vào dòng sai.
+\dong{$BC>7$ km.}
+\dongsai{$BC$ có thể bằng $7$ km.}{Khi đó ba trạm thẳng hàng.}
+\dong{$BC<{{2*a+7}}$ km.}
+\loigiai{Khoảng cách $BC$ phải lớn hơn hẳn hiệu ${{a+7}}-{{a}}=7$ km.}
+\end{exloi}
+
+\begin{exsx}
+\muc{1}
+Tam giác $ABC$ có $M$ nằm giữa $B$ và $C$. Xếp ba đường đi từ $A$ đến $C$ từ ngắn đến dài.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.6,1.7){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDefPoint(1.3,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\buoc{Đi thẳng $AC$}
+\buoc{Đi qua $M$}
+\buoc{Đi qua $B$ rồi đến $C$}
+\loigiai{$AC<AM+MC$. Lại có $AM<AB+BM$ nên $AM+MC<AB+BC$.}
+\end{exsx}
+
+\begin{extf}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+Khoảng cách từ $A$ đến $B$ là ${{a}}$ km, từ $B$ đến $C$ là ${{a}}$ km. Ba điểm không thẳng hàng.
+\choiceTF{\True $AC$ có thể bằng $1$ km.}{$AC$ có thể bằng ${{2*a}}$ km. \sai{Khi đó ba điểm thẳng hàng.}}
+\loigiai{$0<AC<{{2*a}}$ km.}
+\end{extf}
+
+\mannho{Vùng phủ sóng}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(30, 40, 50)
+Trạm phát sóng $A$ có bán kính phủ sóng ${{a}}$ km. Điểm $B$ cách $A$ là ${{a+2}}$ km. $B$ có nhận được sóng không?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.9,0){B}
+\tkzDrawSegments(A,B)
+\tkzDrawPoints[size=3](A,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\draw (0,0) circle (1.4);
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Em hãy so sánh khoảng cách $AB$ với bán kính phủ sóng.}}
+\loigiai{$AB={{a+2}}$ km lớn hơn ${{a}}$ km nên $B$ nằm ngoài vùng phủ sóng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 30)
+%@ b = chon(50, 60, 70)
+$AB={{a}}$ km, $AC={{b}}$ km, ba điểm không thẳng hàng. Khoảng cách $BC$ chắc chắn nhỏ hơn bao nhiêu ki-lô-mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.1,0){B}
+\tkzDefPoint(1.5,1.4){A}
+\tkzDefPoint(3.2,0.2){C}
+\tkzDrawPolygon(B,A,C)
+\tkzLabelSegment[below](B,C){$?$}
+\tkzDrawPoints[size=3](B,A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{b-a}}}{$BC$ lớn hơn số này.}
+\loigiai{$BC<AB+AC={{a+b}}$ km.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 30)
+%@ b = chon(70, 80, 90)
+Đặt máy phát sóng ở $C$, với $AC={{a}}$ km, $AB={{b}}$ km và ba điểm không thẳng hàng. Máy có bán kính phủ sóng ${{b-a}}$ km. Điểm $B$ có nhận được sóng không?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.4,1.1){C}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){B}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Em hãy so sánh $BC$ với hiệu $AB-AC$.}}
+\loigiai{$BC>AB-AC={{b-a}}$ km nên $B$ nằm ngoài vùng phủ sóng.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 30)
+%@ b = chon(40, 50, 60)
+Ba điểm $A$, $B$, $C$ không thẳng hàng, $AC={{a}}$ km, $AB={{b}}$ km. Máy phát ở $C$ có bán kính phủ sóng ${{a+b}}$ km. Điểm $B$ có nhận được sóng không?
+\choice{\True Có}{Không \sai{Em hãy so sánh $BC$ với tổng $AB+AC$.}}
+\loigiai{$BC<AB+AC={{a+b}}$ km nên $B$ nằm trong vùng phủ sóng.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(20, 30, 40)
+Ba đảo $A$, $B$, $C$ không thẳng hàng, $AB={{a}}$ km, $AC={{a+10}}$ km. Chạm vào dòng sai.
+\dong{$BC<{{2*a+10}}$ km.}
+\dong{$BC>10$ km.}
+\dongsai{$BC$ chắc chắn lớn hơn ${{a}}$ km.}{$BC$ chỉ cần lớn hơn hiệu hai khoảng cách kia.}
+\loigiai{$BC$ nằm giữa $10$ km và ${{2*a+10}}$ km, nên có thể nhỏ hơn ${{a}}$ km.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 25, 30)
+%@ b = chon(40, 45, 50)
+Máy phát ở $C$, $CA={{a}}$ km, $CB={{b}}$ km. Để cả $A$ và $B$ nhận được sóng, bán kính phủ sóng ít nhất là \dien{${{b}}$} km.
+\thenhieu{${{a}}$}{${{a+b}}$}
+\loigiai{Điểm $B$ ở xa máy phát hơn nên bán kính ít nhất là ${{b}}$ km.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(200, 300, 400)
+$AB={{a}}$ m, $AC={{a}}$ m, ba điểm không thẳng hàng. Bộ đàm ở $B$ liên lạc được trong ${{2*a}}$ m.
+\choiceTF{\True Bộ đàm ở $B$ liên lạc được tới $A$.}{Bộ đàm ở $B$ không liên lạc được tới $C$. \sai{Em hãy so sánh $BC$ với $AB+AC$.}}
+\loigiai{$AB={{a}}$ m và $BC<AB+AC={{2*a}}$ m, đều nằm trong tầm liên lạc.}
+\end{extf}
+
+\mannho{Khoảng giá trị của khoảng cách}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+%@ b = ngaunhien(8, 12)
+$AB={{a}}$ km, $BC={{b}}$ km, ba điểm không thẳng hàng. Khoảng cách $AC$ (km) nằm giữa hai số nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.1,0){A}
+\tkzDefPoint(1.5,1.4){B}
+\tkzDefPoint(3.2,0.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](A,C){$?$}
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\oso{Số nhỏ}{{{b-a}}}
+\oso{Số lớn}{{{a+b}}}
+\loigiai{${{b-a}}<AC<{{a+b}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(7, 12)
+Hai bạn đứng cách cột cờ $5$ m và ${{a}}$ m, hai bạn và cột cờ không thẳng hàng. Khoảng cách giữa hai bạn là số tự nhiên (m) lớn nhất bằng bao nhiêu?
+\shortans{{{a+4}}}
+\saithuong{{{a+5}}}{Khoảng cách phải nhỏ hơn hẳn tổng.}
+\loigiai{Khoảng cách nhỏ hơn $5+{{a}}={{a+5}}$ m nên lớn nhất là ${{a+4}}$ m.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Trên bản đồ, $AB={{a}}$ cm, $AC={{a+6}}$ cm, ba điểm không thẳng hàng. $BC$ không thể bằng độ dài nào?
+\choice{\True $6$ cm}{${{a+3}}$ cm \sai{Độ dài này nằm giữa hiệu và tổng.}}{${{a+6}}$ cm \sai{Độ dài này nằm giữa hiệu và tổng.}}
+\loigiai{$BC$ phải lớn hơn hiệu ${{a+6}}-{{a}}=6$ cm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 5)
+%@ b = chon(11, 12)
+Hai thanh dài ${{a}}$ cm và ${{b}}$ cm nối nhau ở một đầu, mở ra tạo thành một góc. Khoảng cách giữa hai đầu còn lại lớn hơn \dien{${{b-a}}$} cm và nhỏ hơn \dien{${{a+b}}$} cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,1.2){P}
+\tkzDefPoint(2.8,0){Q}
+\tkzDrawSegments[line width=1.4pt](O,P O,Q)
+\tkzDrawSegments[dashed](P,Q)
+\end{tikzpicture}
+\thenhieu{${{a}}$}{${{b}}$}
+\loigiai{Hai thanh và khoảng cách giữa hai đầu là ba cạnh của một tam giác.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(7, 9)
+Tam giác $ABC$ có $AB={{a}}$, $AC={{b}}$. Xếp từ nhỏ đến lớn.
+\buoc{$AC-AB$}
+\buoc{$BC$}
+\buoc{$AB+AC$}
+\loigiai{Độ dài $BC$ lớn hơn hiệu và nhỏ hơn tổng của hai cạnh còn lại.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 20)
+%@ b = chon(30, 40)
+$AB={{a}}$ m, $BC={{b}}$ m, ba điểm không thẳng hàng. Chu vi tam giác $ABC$ chắc chắn nhỏ hơn bao nhiêu mét?
+\shortans{{{2*a+2*b}}}
+\saithuong{{{a+b}}}{Em hãy cộng thêm giới hạn của $AC$.}
+\loigiai{$AC<{{a+b}}$ nên chu vi nhỏ hơn ${{a+b}}+{{a+b}}={{2*a+2*b}}$ m.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Hai làng $B$, $C$ cách bưu điện $A$ lần lượt ${{a}}$ km và ${{a+3}}$ km, ba nơi không thẳng hàng. Chạm vào dòng sai.
+\dong{Tổng hai khoảng cách là ${{2*a+3}}$ km.}
+\dongsai{$BC$ có thể là $2$ km.}{Hiệu hai khoảng cách đã là $3$ km.}
+\dong{$BC$ có thể là $4$ km.}
+\loigiai{$3<BC<{{2*a+3}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k7-b33:1}
+%@ a = ngaunhien(4, 9)
+Ba độ dài ${{a}}$, ${{a}}$, ${{2*a+1}}$ có là ba cạnh của một tam giác không?
+\choice{\True Không}{Có \sai{Em hãy so sánh cạnh dài nhất với tổng hai cạnh kia.}}
+\loigiai{${{a}}+{{a}}={{2*a}}<{{2*a+1}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b33:2}
+%@ a = ngaunhien(4, 6)
+%@ b = ngaunhien(11, 15)
+Hai thanh gỗ dài ${{a}}$ dm và ${{b}}$ dm. Để ghép được tam giác, thanh thứ ba phải dài hơn bao nhiêu đề-xi-mét?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Thanh thứ ba phải ngắn hơn tổng này.}
+\loigiai{Thanh thứ ba phải dài hơn hiệu ${{b}}-{{a}}={{b-a}}$ dm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+\kn{k7-b33:1}
+Kéo mỗi bộ ba vào đúng nhóm.
+\nhom{Lập được tam giác}{$6, 7, 12$}{$4, 4, 7$}
+\nhom{Không lập được}{$5, 6, 11$ \sai{$5+6=11$, chưa lớn hơn cạnh dài nhất.}}
+\loigiai{$6+7>12$, $4+4>7$, nhưng $5+6=11$.}
+\end{expl}
+
+\begin{exfbs}
+\muc{2}
+\kn{k7-b33:3}
+%@ a = chon(10, 15)
+%@ b = chon(25, 40)
+Hai cây $A$, $B$ cách cây $C$ lần lượt ${{a}}$ m và ${{b}}$ m, ba cây không thẳng hàng. Khoảng cách $AB$ (m) nằm giữa hai số nào?
+\oso{Số nhỏ}{{{b-a}}}
+\oso{Số lớn}{{{a+b}}}
+\loigiai{${{b-a}}<AB<{{a+b}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b33:3}
+Người ta kéo dây điện thẳng từ cột $A$ đến nhà $B$, hoặc nối qua cột $C$. Cách nào tốn ít dây hơn?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0.2){B}
+\tkzDefPoint(1.7,1.3){C}
+\tkzDrawSegments(A,B)
+\tkzDrawSegments[dashed](A,C C,B)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\choice{\True Kéo thẳng từ $A$ đến $B$}{Nối qua cột $C$ \sai{Khi đó dây dài $AC+CB$, lớn hơn $AB$.}}
+\loigiai{$AB<AC+CB$ nên kéo thẳng tốn ít dây hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+\kn{k7-b33:2}
+%@ a = ngaunhien(9, 12)
+Tam giác cân có hai cạnh dài $4$ và ${{a}}$. Cạnh còn lại dài \dien{${{a}}$}, chu vi là \dien{${{2*a+4}}$}.
+\thenhieu{$4$}{${{a+8}}$}
+\loigiai{$4+4<{{a}}$ nên cạnh còn lại không thể là $4$. Chu vi là ${{a}}+{{a}}+4={{2*a+4}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b33:2}
+Tam giác có hai cạnh dài $3$ và $8$, cạnh thứ ba là số nguyên tố. Cạnh thứ ba dài bao nhiêu?
+\choice{\True $7$}{$5$ \sai{Số này bằng hiệu của hai cạnh kia.}}{$11$ \sai{Số này bằng tổng của hai cạnh kia.}}
+\loigiai{$5<x<11$ và $x$ là số nguyên tố nên $x=7$.}
+\end{ex}
+
+\end{tram}

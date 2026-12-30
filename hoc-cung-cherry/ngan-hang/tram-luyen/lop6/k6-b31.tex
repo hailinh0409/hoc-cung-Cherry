@@ -1,0 +1,839 @@
+% =====================================================================
+% Toán 6 · Chương VII. Số thập phân · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b31 · phan: dai-so
+% =====================================================================
+\chude{Một số bài toán về tỉ số và tỉ số phần trăm}
+
+\begin{tram}{Tính tỉ số, tỉ số phần trăm}
+\muctieu{Đưa hai đại lượng về cùng đơn vị rồi lập tỉ số, viết tỉ số dưới dạng phần trăm.}
+\yccd{6.D3 · Tính được tỉ số và tỉ số phần trăm của hai đại lượng.}
+\kinang{k6-b31:1}
+
+\mannho{Tỉ số của hai số}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4,5)
+Viết tỉ số của ${{a}}$ và $7$.
+\choice{\True $\dfrac{{{a}}}{7}$}{$\dfrac{7}{{{a}}}$ \sai{Số viết trước là tử số.}}
+\loigiai{Tỉ số của $a$ và $b$ là $a:b$, hay $\dfrac{a}{b}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+Tính tỉ số của số ô đã tô màu và số ô chưa tô màu.
+\begin{tikzpicture}
+\fill[teal!35] (0,0) rectangle (2.07,.6);
+\foreach \i in {0,...,6} \draw[thick] (\i*0.69,0) rectangle (\i*0.69+0.69,.6);
+\end{tikzpicture}
+\oso{Tử số}{3}
+\oso{Mẫu số}{4}
+\loigiai{Có $3$ ô đã tô, $4$ ô chưa tô nên tỉ số là $\dfrac{3}{4}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,5)
+Tính tỉ số của ${{6*a}}$ cm và $6$ cm.
+\shortans{{{a}}}
+\saithuong{{{6*a-6}}}{Tỉ số là thương, không phải hiệu.}
+\loigiai{Ta có ${{6*a}}:6={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,7)
+Tỉ số của ${{10*a}}$ cm và $1$ m bằng tỉ số của ${{10*a}}$ cm và \dien{$100$ cm}.
+\thenhieu{$10$ cm}{$1\,000$ cm}
+\loigiai{Đổi $1$ m $=100$ cm để hai đại lượng cùng đơn vị.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(5,10)
+Tính tỉ số của ${{a}}$ phút và $1$ giờ. Chạm vào dòng sai.
+\dong{$1$ giờ bằng $60$ phút}
+\dongsai{Tỉ số là $\dfrac{{{a}}}{1}$}{Hai đại lượng phải cùng đơn vị trước khi lập tỉ số.}
+\loigiai{Tỉ số đúng là $\dfrac{{{a}}}{60}={{ps(a,60)}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp đại lượng với tỉ số.
+\pair{$20$ cm và $1$ m}{$\dfrac{1}{5}$}
+\pair{$500$ g và $1$ kg}{$\dfrac{1}{2}$}
+\pair{$20$ phút và $1$ giờ}{$\dfrac{1}{3}$}
+\loigiai{Đổi về cùng đơn vị, được $\dfrac{20}{100}$, $\dfrac{500}{1\,000}$, $\dfrac{20}{60}$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(3,4,6)
+Lớp có ${{4*a}}$ bạn nam và ${{5*a}}$ bạn nữ. Rút gọn tỉ số của số bạn nam và số bạn nữ.
+\oso{Tử số}{4}
+\oso{Mẫu số}{5}
+\loigiai{Ta có $\dfrac{{{4*a}}}{{{5*a}}}=\dfrac{4}{5}$.}
+\end{exfbs}
+
+\mannho{Viết dưới dạng phần trăm}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(7,23,41)
+Viết $\dfrac{{{a}}}{100}$ dưới dạng tỉ số phần trăm. Số đứng trước kí hiệu $\%$ là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{{{a/100}}}{Kí hiệu $\%$ đã thay cho mẫu số $100$.}
+\loigiai{Ta có $\dfrac{{{a}}}{100}={{a}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phân số với tỉ số phần trăm.
+\pair{$\dfrac{1}{2}$}{$50\%$}
+\pair{$\dfrac{1}{4}$}{$25\%$}
+\pair{$\dfrac{1}{5}$}{$20\%$}
+\loigiai{Viết mỗi phân số với mẫu số $100$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,7)
+Viết $0{,}{{a}}$ dưới dạng tỉ số phần trăm.
+\choice{\True ${{10*a}}\%$}{${{a}}\%$ \sai{Phải nhân số thập phân với $100$.}}
+\loigiai{Ta có $0{,}{{a}}=\dfrac{{{10*a}}}{100}={{10*a}}\%$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(8,45,60)
+Viết ${{a}}\%$ dưới dạng số thập phân.
+\shortans{{{a/100}}}
+\saithuong{{{a/10}}}{Phải chia cho $100$.}
+\loigiai{Ta có ${{a}}\%=\dfrac{{{a}}}{100}={{a/100}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,4)
+$\dfrac{{{a}}}{5}=$ \dien{${{20*a}}\%$}
+\thenhieu{${{a}}\%$}{${{5*a}}\%$}
+\loigiai{Ta có $\dfrac{{{a}}}{5}=\dfrac{{{20*a}}}{100}={{20*a}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Viết $\dfrac{3}{4}$ dưới dạng tỉ số phần trăm. Số đứng trước kí hiệu $\%$ là bao nhiêu?
+\shortans{75}
+\saithuong{34}{Nhân cả tử số và mẫu số với $25$ để có mẫu số $100$.}
+\loigiai{Ta có $\dfrac{3}{4}=\dfrac{75}{100}=75\%$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,6)
+Chạm vào dòng sai.
+\dong{$1=100\%$}
+\dong{$0{,}0{{a}}={{a}}\%$}
+\dongsai{$0{,}{{a}}={{a}}\%$}{Nhân số thập phân với $100$ được số lớn hơn.}
+\loigiai{Viết đúng là $0{,}{{a}}={{10*a}}\%$.}
+\end{exloi}
+
+\mannho{Tỉ số phần trăm của hai số}
+
+\begin{exfb}
+\muc{2}
+Hình có $20$ ô, đã tô màu $6$ ô. Số ô tô màu chiếm bao nhiêu phần trăm? Chỉ điền số.
+\begin{tikzpicture}
+\fill[teal!35] (0.0,0.5) rectangle +(.5,.5);
+\fill[teal!35] (0.5,0.5) rectangle +(.5,.5);
+\fill[teal!35] (1.0,0.5) rectangle +(.5,.5);
+\fill[teal!35] (1.5,0.5) rectangle +(.5,.5);
+\fill[teal!35] (2.0,0.5) rectangle +(.5,.5);
+\fill[teal!35] (2.5,0.5) rectangle +(.5,.5);
+\draw[thick,step=.5] (0,0) grid (5.0,1.0);
+\end{tikzpicture}
+\shortans{30}
+\saithuong{6}{Đây là số ô, hãy viết tỉ số với mẫu số $100$.}
+\loigiai{Ta có $\dfrac{6}{20}=\dfrac{30}{100}=30\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,7,9)
+Có $10$ câu, An làm đúng ${{a}}$ câu. Số câu đúng chiếm bao nhiêu phần trăm? Chỉ điền số.
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Đây là số câu đúng, hãy viết tỉ số với mẫu số $100$.}
+\loigiai{Ta có $\dfrac{{{a}}}{10}=\dfrac{{{10*a}}}{100}={{10*a}}\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(2,3)
+Tỉ số phần trăm của ${{a}}$ và $4$ được tính thế nào?
+\choice{\True $\dfrac{{{a}}\cdot 100}{4}\%$}{$\dfrac{4\cdot 100}{{{a}}}\%$ \sai{Lấy số thứ nhất chia cho số thứ hai.}}
+\loigiai{Tỉ số phần trăm của $a$ và $b$ là $\dfrac{a\cdot 100}{b}\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(3,4)
+Tỉ số phần trăm của ${{a}}$ và $25$ là \dien{${{4*a}}\%$}.
+\thenhieu{${{a}}\%$}{${{25*a}}\%$}
+\loigiai{Ta có $\dfrac{{{a}}}{25}=\dfrac{{{4*a}}}{100}={{4*a}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3,5)
+Tỉ số phần trăm của ${{a}}$ và ${{a}}$ là bao nhiêu? Chỉ điền số.
+\shortans{100}
+\saithuong{1}{Phải viết tỉ số dưới dạng phần trăm.}
+\loigiai{Ta có ${{a}}:{{a}}=1=100\%$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tính tỉ số phần trăm của $12$ và $50$. Chạm vào dòng sai.
+\dong{Tỉ số là $\dfrac{12}{50}$}
+\dong{$\dfrac{12}{50}=\dfrac{24}{100}$}
+\dongsai{Tỉ số phần trăm là $0{,}24\%$}{Phân số có mẫu số $100$ thì lấy tử số viết kèm kí hiệu $\%$.}
+\loigiai{Tỉ số phần trăm là $\dfrac{24}{100}=24\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(11,12,13)
+Pha ${{a}}$ g muối vào nước được $200$ g nước muối. Muối chiếm bao nhiêu phần trăm? Chỉ điền số.
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Khối lượng nước muối là $200$ g, không phải $100$ g.}
+\loigiai{Ta có $\dfrac{{{a}}}{200}={{a/200}}={{a/2}}\%$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị phần trăm của một số}
+\muctieu{Tính giá trị phần trăm của một số bằng cách nhân số đó với tỉ số phần trăm.}
+\yccd{6.D3 · Tính được giá trị phần trăm của một số cho trước.}
+\kinang{k6-b31:2}
+
+\mannho{Một phần mười, một nửa}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị cần tìm với kết quả.
+\pair{$10\%$ của $80$}{$8$}
+\pair{$50\%$ của $80$}{$40$}
+\pair{$25\%$ của $80$}{$20$}
+\loigiai{Lấy $80$ chia lần lượt cho $10$, $2$ và $4$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(7,12,35)
+Tính $10\%$ của ${{10*a}}$.
+\shortans{{{a}}}
+\saithuong{{{10*a-10}}}{Tính $10\%$ là chia cho $10$, không phải trừ $10$.}
+\loigiai{Ta có ${{10*a}}\cdot\dfrac{10}{100}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(14,26)
+Để tính $50\%$ của ${{a}}$, lấy ${{a}}$ chia cho \dien{$2$}.
+\thenhieu{$50$}{$5$}
+\loigiai{Vì $50\%=\dfrac{1}{2}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,8,9)
+Tính $50\%$ của ${{2*a}}$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Tính $50\%$ là lấy một nửa, không phải gấp đôi.}
+\loigiai{Ta có ${{2*a}}\cdot\dfrac{1}{2}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,11)
+Tính $25\%$ của ${{4*a}}$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đây là một nửa, tức là $50\%$.}
+\loigiai{Ta có $25\%=\dfrac{1}{4}$ và ${{4*a}}:4={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(15,30)
+$100\%$ của ${{a}}$ là bao nhiêu?
+\choice{\True ${{a}}$}{${{100*a}}$ \sai{Viết $100\%$ thành phân số trước.}}
+\loigiai{Vì $100\%=\dfrac{100}{100}=1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(200,400)
+Chạm vào dòng sai.
+\dong{$1\%$ của ${{a}}$ là ${{a/100}}$}
+\dongsai{$5\%$ của ${{a}}$ là ${{a/5}}$}{Lấy năm lần $1\%$, không chia cho $5$.}
+\dong{$10\%$ của ${{a}}$ là ${{a/10}}$}
+\loigiai{Tính đúng là ${{a}}\cdot\dfrac{5}{100}={{a/20}}$.}
+\end{exloi}
+
+\mannho{Tính phần trăm của một số}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,7)
+Tính ${{10*a}}\%$ của $50$.
+\shortans{{{5*a}}}
+\saithuong{{{10*a}}}{Đây là ${{10*a}}\%$ của $100$.}
+\loigiai{Ta có $50\cdot\dfrac{{{10*a}}}{100}={{5*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(15,35)
+${{a}}\%$ của $200$ bằng $200\cdot$ \dien{$\dfrac{{{a}}}{100}$}
+\thenhieu{$\dfrac{100}{{{a}}}$}{${{a}}$}
+\loigiai{Muốn tính $a\%$ của $b$, ta lấy $b$ nhân với $\dfrac{a}{100}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,6)
+Tính $20\%$ của ${{5*a}}$.
+\shortans{{{a}}}
+\saithuong{{{100*a}}}{Phải chia cho $100$.}
+\loigiai{Ta có $20\%=\dfrac{1}{5}$ và ${{5*a}}:5={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị cần tìm với kết quả.
+\pair{$30\%$ của $30$}{$9$}
+\pair{$40\%$ của $20$}{$8$}
+\pair{$70\%$ của $10$}{$7$}
+\loigiai{Tính $10\%$ trước rồi nhân lần lượt với $3$, $4$, $7$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,8,11)
+Lớp học có $40$ bạn, trong đó ${{5*a}}\%$ biết bơi. Có bao nhiêu bạn biết bơi?
+\shortans{{{2*a}}}
+\saithuong{{{5*a}}}{Đây là số phần trăm.}
+\loigiai{Ta có $40\cdot\dfrac{{{5*a}}}{100}={{2*a}}$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(20,60)
+Nước chiếm $90\%$ khối lượng quả dưa chuột. Quả dưa nặng ${{10*a}}$ g thì có bao nhiêu gam nước?
+\choice{\True ${{9*a}}$ g}{${{a}}$ g \sai{Đây là $10\%$ khối lượng quả dưa.}}
+\loigiai{Ta có ${{10*a}}\cdot\dfrac{90}{100}={{9*a}}$ g.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,17,25)
+Tính ${{a}}\%$ của $300$.
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đây là ${{a}}\%$ của $100$.}
+\loigiai{Ta có $300\cdot\dfrac{{{a}}}{100}={{3*a}}$.}
+\end{exfb}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(15,25)
+Tính ${{a}}\%$ của $400$. Chạm vào dòng sai.
+\dong{${{a}}\%=\dfrac{{{a}}}{100}$}
+\dongsai{$400\cdot\dfrac{{{a}}}{100}={{400*a}}$}{Quên chia cho $100$.}
+\loigiai{Kết quả đúng là $400\cdot\dfrac{{{a}}}{100}={{4*a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(40,60)
+Bạn Nam tính $30\%$ của ${{a}}$ được ${{30*a}}$. Nam quên bước nào?
+\choice{\True Chia cho $100$}{Nhân với $30$ \sai{Bước này Nam đã làm rồi.}}
+\loigiai{Ta có ${{a}}\cdot\dfrac{30}{100}={{0.3*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,7)
+Bạn Mai tính $15\%$ của ${{20*a}}$ được ${{300*a}}$ vì quên chia cho $100$. Kết quả đúng là bao nhiêu?
+\shortans{{{3*a}}}
+\saithuong{{{30*a}}}{Phải chia cho $100$, không phải cho $10$.}
+\loigiai{Ta có ${{20*a}}\cdot\dfrac{15}{100}={{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(30,50)
+Vì $80\%$ nhỏ hơn $100\%$ nên $80\%$ của ${{a}}$ \dien{nhỏ hơn} ${{a}}$.
+\thenhieu{lớn hơn}{bằng}
+\loigiai{Ta có ${{a}}\cdot\dfrac{80}{100}={{0.8*a}}$ và ${{0.8*a}}<{{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(10,20,30)
+Tính $120\%$ của ${{a}}$.
+\shortans{{{1.2*a}}}
+\saithuong{{{0.2*a}}}{Đây mới là $20\%$ của số đã cho.}
+\loigiai{Ta có ${{a}}\cdot\dfrac{120}{100}={{1.2*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tính $5\%$ của $60$. Chạm vào dòng sai.
+\dong{$10\%$ của $60$ là $6$}
+\dongsai{$5\%$ của $60$ là $12$}{$5\%$ là một nửa của $10\%$.}
+\loigiai{Kết quả đúng là $60\cdot\dfrac{5}{100}=3$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép tính với kết quả.
+\pair{$15\%$ của $100$}{$15$}
+\pair{$100\%$ của $16$}{$16$}
+\pair{$50\%$ của $34$}{$17$}
+\loigiai{Phép tính lần lượt là $100\cdot\dfrac{15}{100}$, $16\cdot 1$, $34:2$.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Tìm một số biết giá trị phần trăm}
+\muctieu{Tìm một số khi biết giá trị phần trăm của nó bằng cách chia cho tỉ số phần trăm.}
+\yccd{6.D3 · Tính được một số khi biết giá trị phần trăm của số đó.}
+\kinang{k6-b31:3}
+
+\mannho{Từ một phần ra cả số}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,7,12)
+Biết $10\%$ của một số là ${{a}}$. Tìm số đó.
+\shortans{{{10*a}}}
+\saithuong{{{a/10}}}{Số cần tìm lớn hơn $10\%$ của nó.}
+\loigiai{Cả số là $100\%$, gấp $10$ lần $10\%$, nên bằng $10\cdot{{a}}={{10*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điều đã biết với số cần tìm.
+\pair{$50\%$ của số đó là $8$}{$16$}
+\pair{$25\%$ của số đó là $8$}{$32$}
+\pair{$10\%$ của số đó là $8$}{$80$}
+\loigiai{Lấy $8$ nhân lần lượt với $2$, $4$ và $10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(9,13,24)
+Biết $50\%$ của một số là ${{a}}$. Tìm số đó.
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Đã cho một nửa, cần tìm cả số.}
+\loigiai{Số đó là $2\cdot{{a}}={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,6)
+$1\%$ của một số là ${{a}}$. Số đó là \dien{${{100*a}}$}.
+\thenhieu{${{10*a}}$}{${{a/100}}$}
+\loigiai{Cả số là $100\%$, gấp $100$ lần $1\%$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(2,5,6)
+Biết $30\%$ của một số là ${{3*a}}$. Tìm số đó.
+\oso{$10\%$ của số đó}{{{a}}}
+\oso{Số đó}{{{10*a}}}
+\loigiai{Ta có ${{3*a}}:3={{a}}$ và ${{a}}\cdot 10={{10*a}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,8)
+Đã làm xong $20\%$ số bài tập, tức là ${{a}}$ bài. Tất cả có bao nhiêu bài?
+\shortans{{{5*a}}}
+\saithuong{{{20*a}}}{Một số gồm năm lần $20\%$ của nó.}
+\loigiai{Vì $20\%=\dfrac{1}{5}$ nên có $5\cdot{{a}}={{5*a}}$ bài.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(7,9)
+$25\%$ của một số là ${{a}}$. Số đó bằng ${{a}}$ nhân với \dien{$4$}.
+\thenhieu{$25$}{$2$}
+\loigiai{Vì $25\%=\dfrac{1}{4}$ nên số đó gấp $4$ lần ${{a}}$.}
+\end{exdien}
+
+\mannho{Chia để tìm số đó}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(18,27)
+$45\%$ của một số là ${{a}}$. Số đó bằng ${{a}}$ \dien{$:$} $\dfrac{45}{100}$.
+\thenhieu{$\cdot$}{$-$}
+\loigiai{Muốn tìm một số biết $a\%$ của nó là $b$, ta tính $b:\dfrac{a}{100}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,4,5)
+Biết $40\%$ của một số là ${{2*a}}$. Tìm số đó.
+\shortans{{{5*a}}}
+\saithuong{{{0.8*a}}}{Phải chia cho $40\%$, không phải nhân.}
+\loigiai{Số đó là ${{2*a}}:\dfrac{40}{100}={{2*a}}\cdot\dfrac{5}{2}={{5*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,6,7)
+Biết $5\%$ của một số là ${{a}}$. Tìm số đó.
+\shortans{{{20*a}}}
+\saithuong{{{5*a}}}{Cả số là $100\%$, gấp hai mươi lần $5\%$.}
+\loigiai{Số đó là ${{a}}:\dfrac{5}{100}={{a}}\cdot 20={{20*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điều đã biết với số cần tìm.
+\pair{$60\%$ của số đó là $12$}{$20$}
+\pair{$30\%$ của số đó là $12$}{$40$}
+\pair{$20\%$ của số đó là $12$}{$60$}
+\loigiai{Lấy $12$ chia lần lượt cho $\dfrac{60}{100}$, $\dfrac{30}{100}$, $\dfrac{20}{100}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,3)
+Biết $80\%$ của một số là ${{8*a}}$. Chạm vào dòng sai.
+\dong{$10\%$ của số đó là ${{a}}$}
+\dongsai{Số đó là ${{8*a}}\cdot\dfrac{80}{100}$}{Phép tính này cho số nhỏ hơn ${{8*a}}$.}
+\loigiai{Số đó là ${{8*a}}:\dfrac{80}{100}={{10*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,9)
+Câu lạc bộ đọc sách có ${{3*a}}$ bạn nữ, chiếm $75\%$ số bạn. Câu lạc bộ có bao nhiêu bạn?
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Đây là $25\%$ số bạn của câu lạc bộ.}
+\loigiai{Ta có ${{3*a}}:\dfrac{75}{100}={{3*a}}\cdot\dfrac{4}{3}={{4*a}}$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(24,36)
+$60\%$ của một số là ${{a}}$. Số đó so với ${{a}}$ thế nào?
+\choice{\True Lớn hơn ${{a}}$}{Nhỏ hơn ${{a}}$ \sai{$60\%$ của số đó mới bằng ${{a}}$, còn thiếu $40\%$.}}
+\loigiai{Số đó là ${{a}}:\dfrac{60}{100}={{a*5/3}}$.}
+\end{ex}
+
+\mannho{Nhân hay chia}
+
+\begin{expl}
+\muc{2}
+%@ a=chon(20,40)
+Xếp mỗi câu hỏi vào phép tính cần dùng.
+\nhom{Nhân với phần trăm}{Tính $15\%$ của ${{a}}$}{Có ${{a}}$ cây, $30\%$ là cam. Có mấy cây cam? \sai{Đã biết tổng số cây.}}
+\nhom{Chia cho phần trăm}{Tìm số biết $25\%$ của nó là ${{a}}$}{Có ${{a}}$ cây cam, bằng $50\%$ số cây. Có mấy cây? \sai{Chưa biết tổng số cây.}}
+\loigiai{Đã biết cả số thì nhân, tìm cả số thì chia.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(12,18)
+Trường có ${{a}}$ giáo viên nữ, chiếm $60\%$ số giáo viên. Phép tính nào cho số giáo viên của trường?
+\choice{\True ${{a}}:\dfrac{60}{100}$}{${{a}}\cdot\dfrac{60}{100}$ \sai{Cần tìm cả số giáo viên, không phải một phần.}}
+\loigiai{Biết $60\%$ của một số là ${{a}}$, tìm số đó thì chia.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,4,6)
+Vườn có ${{10*a}}$ cây, trong đó $20\%$ là cây cam. Có bao nhiêu cây cam?
+\shortans{{{2*a}}}
+\saithuong{{{50*a}}}{Số cây cam phải ít hơn số cây của cả vườn.}
+\loigiai{Ta có ${{10*a}}\cdot\dfrac{20}{100}={{2*a}}$ cây.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,7,8)
+Vườn có ${{2*a}}$ cây cam, chiếm $20\%$ số cây. Vườn có bao nhiêu cây?
+\shortans{{{10*a}}}
+\saithuong{{{0.4*a}}}{Số cây của cả vườn phải nhiều hơn số cây cam.}
+\loigiai{Ta có ${{2*a}}:\dfrac{20}{100}={{2*a}}\cdot 5={{10*a}}$ cây.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi câu hỏi với đáp số.
+\pair{$50\%$ của $18$}{$9$}
+\pair{Số có $50\%$ bằng $18$}{$36$}
+\pair{Số có $10\%$ bằng $18$}{$180$}
+\loigiai{Phép tính lần lượt là $18:2$, $18\cdot 2$, $18\cdot 10$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(6,9)
+Bán được ${{a}}$ kg gạo, bằng $30\%$ số gạo. Lúc đầu có \dien{${{a*10/3}}$ kg}.
+\thenhieu{${{0.3*a}}$ kg}{${{30*a}}$ kg}
+\loigiai{Ta có ${{a}}:\dfrac{30}{100}={{a}}\cdot\dfrac{10}{3}={{a*10/3}}$ kg.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(3,4)
+Đọc ${{20*a}}$ trang, bằng $40\%$ quyển sách. Chạm vào dòng sai.
+\dong{$20\%$ quyển sách là ${{10*a}}$ trang}
+\dong{Cả quyển sách là $100\%$}
+\dongsai{Cả quyển sách có ${{40*a}}$ trang}{Cả quyển sách gồm năm lần $20\%$.}
+\loigiai{Cả quyển sách có $5\cdot{{10*a}}={{50*a}}$ trang.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán giảm giá, lãi suất}
+\muctieu{Tính số tiền giảm, giá sau khi giảm và tiền lãi theo tỉ số phần trăm.}
+\yccd{6.D3 · Giải quyết được một số vấn đề thực tiễn gắn với tỉ số và tỉ số phần trăm.}
+\kinang{k6-b31:4}
+
+\mannho{Số tiền giảm}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,8,9)
+Áo giá ${{10*a}}$ nghìn đồng, giảm giá $10\%$. Số tiền được giảm là bao nhiêu nghìn đồng?
+\shortans{{{a}}}
+\saithuong{{{9*a}}}{Đây là giá sau khi giảm.}
+\loigiai{Ta có ${{10*a}}\cdot\dfrac{10}{100}={{a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(200,300)
+Giày giá ${{a}}$ nghìn đồng, giảm giá $20\%$. Số tiền được giảm là bao nhiêu nghìn đồng?
+\choice{\True ${{a/5}}$}{$20$ \sai{$20\%$ tính theo giá đôi giày, không phải là $20$ nghìn đồng.}}
+\loigiai{Ta có ${{a}}\cdot\dfrac{20}{100}={{a/5}}$ nghìn đồng.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,7)
+Sách giá ${{20*a}}$ nghìn đồng, giảm giá $5\%$. Số tiền được giảm là bao nhiêu nghìn đồng?
+\shortans{{{a}}}
+\saithuong{5}{Phải tính $5\%$ của giá quyển sách.}
+\loigiai{Ta có ${{20*a}}\cdot\dfrac{5}{100}={{a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Một món hàng giá $400$ nghìn đồng. Nối mức giảm giá với số tiền được giảm.
+\pair{Giảm $10\%$}{$40$ nghìn đồng}
+\pair{Giảm $25\%$}{$100$ nghìn đồng}
+\pair{Giảm $50\%$}{$200$ nghìn đồng}
+\loigiai{Lấy $400$ nhân lần lượt với $\dfrac{10}{100}$, $\dfrac{25}{100}$, $\dfrac{50}{100}$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(80,120)
+Giá cũ ${{a}}$ nghìn đồng, giá mới ${{a-20}}$ nghìn đồng. Số tiền được giảm là \dien{$20$ nghìn đồng}.
+\thenhieu{${{a-20}}$ nghìn đồng}{${{2*a-20}}$ nghìn đồng}
+\loigiai{Ta có ${{a}}-{{a-20}}=20$ nghìn đồng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(15,25,35)
+Món hàng giá $200$ nghìn đồng được giảm ${{2*a}}$ nghìn đồng. Đã giảm giá bao nhiêu phần trăm? Chỉ điền số.
+\shortans{{{a}}}
+\saithuong{{{100-a}}}{Đây là phần trăm giá còn lại.}
+\loigiai{Ta có $\dfrac{{{2*a}}}{200}=\dfrac{{{a}}}{100}={{a}}\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(10,12)
+Đồ chơi giá $50$ nghìn đồng được giảm ${{a}}$ nghìn đồng. Đã giảm giá bao nhiêu phần trăm? Chỉ điền số.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đây là số tiền được giảm, hãy so với giá cũ.}
+\loigiai{Ta có $\dfrac{{{a}}}{50}=\dfrac{{{2*a}}}{100}={{2*a}}\%$.}
+\end{exfb}
+
+\mannho{Còn bao nhiêu phần trăm}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(20,30,45)
+Giảm giá ${{a}}\%$ thì giá mới bằng bao nhiêu phần trăm giá cũ? Chỉ điền số.
+\shortans{{{100-a}}}
+\saithuong{{{a}}}{Đây là phần trăm được giảm.}
+\loigiai{Ta có $100\%-{{a}}\%={{100-a}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi thay đổi với giá mới so với giá cũ.
+\pair{Giảm $10\%$}{$90\%$ giá cũ}
+\pair{Tăng $10\%$}{$110\%$ giá cũ}
+\pair{Giảm $40\%$}{$60\%$ giá cũ}
+\loigiai{Lấy $100\%$ trừ phần giảm hoặc cộng phần tăng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(200,300)
+Giảm giá $25\%$ một món hàng giá ${{a}}$ nghìn đồng. Giá mới bằng ${{a}}\cdot$ \dien{$\dfrac{75}{100}$} nghìn đồng.
+\thenhieu{$\dfrac{25}{100}$}{$\dfrac{125}{100}$}
+\loigiai{Giá mới bằng $100\%-25\%=75\%$ giá cũ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(5,8)
+Giá xăng tăng ${{a}}\%$. Giá mới bằng bao nhiêu phần trăm giá cũ?
+\choice{\True ${{100+a}}\%$}{${{100-a}}\%$ \sai{Giá tăng thì giá mới lớn hơn giá cũ.}}
+\loigiai{Ta có $100\%+{{a}}\%={{100+a}}\%$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(65,85,95)
+Giá mới bằng ${{a}}\%$ giá cũ. Đã giảm giá bao nhiêu phần trăm? Chỉ điền số.
+\shortans{{{100-a}}}
+\saithuong{{{a}}}{Đây là phần trăm giá còn lại.}
+\loigiai{Ta có $100\%-{{a}}\%={{100-a}}\%$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(100,300)
+Áo giá ${{a}}$ nghìn đồng, giảm giá $20\%$. Chạm vào dòng sai.
+\dong{Số tiền được giảm là ${{a/5}}$ nghìn đồng}
+\dongsai{Giá mới là ${{a-20}}$ nghìn đồng}{Phải trừ số tiền được giảm, không trừ số phần trăm.}
+\loigiai{Giá mới là ${{a}}-{{a/5}}={{a*4/5}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,7)
+Bút giá ${{2*a}}$ nghìn đồng, giảm giá $50\%$. Giá mới là bao nhiêu nghìn đồng?
+\shortans{{{a}}}
+\saithuong{{{2*a-1}}}{Giảm $50\%$ thì còn một nửa giá cũ.}
+\loigiai{Ta có ${{2*a}}\cdot\dfrac{50}{100}={{a}}$ nghìn đồng.}
+\end{exfb}
+
+\mannho{Tiền lãi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,5,6)
+Gửi tiết kiệm $100$ triệu đồng với lãi suất ${{a}}\%$ một năm. Sau một năm, tiền lãi là bao nhiêu triệu đồng?
+\shortans{{{a}}}
+\saithuong{{{100+a}}}{Đây là cả tiền gửi và tiền lãi.}
+\loigiai{Ta có $100\cdot\dfrac{{{a}}}{100}={{a}}$ triệu đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5,7)
+Gửi tiết kiệm $200$ triệu đồng với lãi suất ${{a}}\%$ một năm. Sau một năm, tiền lãi là bao nhiêu triệu đồng?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Tiền gửi là $200$ triệu đồng, không phải $100$ triệu đồng.}
+\loigiai{Ta có $200\cdot\dfrac{{{a}}}{100}={{2*a}}$ triệu đồng.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(50,60)
+Gửi ${{a}}$ triệu đồng, sau một năm lãi $3$ triệu đồng. Nhận được cả gửi và lãi là \dien{${{a+3}}$ triệu đồng}.
+\thenhieu{${{a-3}}$ triệu đồng}{${{3*a}}$ triệu đồng}
+\loigiai{Ta có ${{a}}+3={{a+3}}$ triệu đồng.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(4,6)
+Gửi $50$ triệu đồng, lãi suất ${{a}}\%$ một năm. Phép tính nào cho tiền lãi sau một năm?
+\choice{\True $50\cdot\dfrac{{{a}}}{100}$}{$50:\dfrac{{{a}}}{100}$ \sai{Tiền gửi đã biết, cần tính một phần trăm của nó.}}
+\loigiai{Tiền lãi là ${{a}}\%$ của $50$ triệu đồng.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(5,7)
+Gửi $20$ triệu đồng, lãi suất ${{a}}\%$ một năm. Chạm vào dòng sai.
+\dong{Tiền lãi sau một năm là ${{a/5}}$ triệu đồng}
+\dongsai{Nhận về ${{a+20}}$ triệu đồng}{Phải cộng tiền lãi, không cộng số phần trăm.}
+\loigiai{Nhận về $20+{{a/5}}={{20+a/5}}$ triệu đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(8,9,11)
+Gửi $100$ triệu đồng, sau một năm nhận cả gửi và lãi là ${{100+a}}$ triệu đồng. Lãi suất là bao nhiêu phần trăm một năm? Chỉ điền số.
+\shortans{{{a}}}
+\saithuong{{{100+a}}}{Tính riêng tiền lãi trước.}
+\loigiai{Tiền lãi là ${{100+a}}-100={{a}}$ triệu đồng, bằng ${{a}}\%$ của $100$ triệu đồng.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Lãi suất $6\%$ một năm. Nối số tiền gửi với tiền lãi sau một năm.
+\pair{$50$ triệu đồng}{$3$ triệu đồng}
+\pair{$100$ triệu đồng}{$6$ triệu đồng}
+\pair{$300$ triệu đồng}{$18$ triệu đồng}
+\loigiai{Lấy mỗi số tiền gửi nhân với $\dfrac{6}{100}$.}
+\end{exmatch}
+
+\mannho{Giá sau khi giảm}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(3,4,6)
+Ba lô giá ${{100*a}}$ nghìn đồng, giảm giá $10\%$. Phải trả bao nhiêu nghìn đồng?
+\shortans{{{90*a}}}
+\saithuong{{{10*a}}}{Đây là số tiền được giảm.}
+\loigiai{Giá mới bằng $90\%$ giá cũ, tức là ${{100*a}}\cdot\dfrac{90}{100}={{90*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,4)
+Sau khi giảm giá $20\%$, mũ có giá ${{40*a}}$ nghìn đồng. Giá cũ là bao nhiêu nghìn đồng?
+\shortans{{{50*a}}}
+\saithuong{{{48*a}}}{$20\%$ tính theo giá cũ, không theo giá mới.}
+\loigiai{Giá mới bằng $80\%$ giá cũ nên giá cũ là ${{40*a}}:\dfrac{80}{100}={{50*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(100,200)
+Hàng giá ${{a}}$ nghìn đồng tăng $10\%$ rồi lại giảm $10\%$. Giá cuối cùng là \dien{${{a*99/100}}$ nghìn đồng}.
+\thenhieu{${{a}}$ nghìn đồng}{${{a*11/10}}$ nghìn đồng}
+\loigiai{Tăng $10\%$ được ${{a*11/10}}$, giảm $10\%$ của ${{a*11/10}}$ là ${{a*11/100}}$, còn ${{a*99/100}}$ nghìn đồng.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+Cùng món hàng giá $100$ nghìn đồng. Xếp các cách bán theo giá phải trả tăng dần.
+\buoc{Giảm giá $30\%$}
+\buoc{Giảm $20$ nghìn đồng}
+\buoc{Giảm giá $5\%$}
+\loigiai{Giá phải trả lần lượt là $70$, $80$, $95$ nghìn đồng.}
+\end{exsx}
+
+\end{tram}

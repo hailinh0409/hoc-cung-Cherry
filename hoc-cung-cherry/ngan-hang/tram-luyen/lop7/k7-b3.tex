@@ -1,0 +1,982 @@
+% =====================================================================
+% Toán 7 · Chương I. Số hữu tỉ · trạm luyện chia màn nhỏ (Claude soạn, 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b3 · phan: dai-so
+% =====================================================================
+\chude{Lũy thừa với số mũ tự nhiên của một số hữu tỉ}
+
+\begin{tram}{Tính lũy thừa của số hữu tỉ}
+\muctieu{Tính lũy thừa của phân số, số thập phân và xác định đúng dấu.}
+\yccd{7.Q3 · Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ.}
+\kinang{k7-b3:1}
+
+\mannho{Dấu theo số mũ}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,5)
+%@ b = chon(2,4,6)
+Không tính, kéo mỗi lũy thừa vào nhóm phù hợp.
+\nhom{Kết quả dương}{$(-2)^{{{b}}}$ \sai{Số mũ chẵn thì các thừa số âm ghép hết thành cặp.}}
+\nhom{Kết quả âm}{$(-2)^{{{a}}}$ \sai{Số mũ lẻ thì còn thừa một thừa số âm.}}{$\left(-\dfrac{1}{3}\right)^{{{a}}}$ \sai{Số mũ lẻ thì còn thừa một thừa số âm.}}
+\loigiai{Lũy thừa của số âm mang dấu dương khi số mũ chẵn, dấu âm khi số mũ lẻ.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(4,6,8)
+Điền dấu thích hợp. $\left(-\dfrac{3}{7}\right)^{{{n}}}$ \dien{$>$} $0$
+\thenhieu{$<$}{$=$}
+\loigiai{Số mũ ${{n}}$ là số chẵn nên lũy thừa là số dương.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(3,5,7)
+$(-0{,}7)^{{{n}}}$ là số gì?
+\choice{\True Số âm}{Số dương \sai{Đếm xem có số chẵn hay số lẻ thừa số âm.}}
+\loigiai{Số mũ ${{n}}$ là số lẻ nên lũy thừa của số âm là số âm.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+Cho $x$ là số hữu tỉ âm. Kéo mỗi câu vào nhóm phù hợp.
+\luon{$x^2$ là số dương. \sai{Số mũ $2$ là số chẵn.}}
+\cokhi{$x^n$ là số dương. \sai{Còn tuỳ số mũ $n$ chẵn hay lẻ.}}
+\khong{$x^3$ là số dương. \sai{Số mũ $3$ là số lẻ.}}
+\loigiai{Với $x<0$, số mũ chẵn cho kết quả dương, số mũ lẻ cho kết quả âm.}
+\end{exld}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(4,6)
+Nối mỗi lũy thừa với kết quả.
+\pair{$(-1)^{{{n}}}$}{$1$}
+\pair{$(-1)^{{{n+1}}}$}{$-1$}
+\pair{$0^{{{n}}}$}{$0$}
+\loigiai{Số mũ ${{n}}$ chẵn, số mũ ${{n+1}}$ lẻ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(1,2,3)
+Tính $\left(\dfrac{5}{9}\right)^0+{{n}}$.
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{Lũy thừa với số mũ $0$ của số khác $0$ không bằng $0$.}
+\loigiai{$\left(\dfrac{5}{9}\right)^0=1$ nên tổng bằng ${{n+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(3,5,7)
+Số nào lớn hơn?
+\choice{\True $(-2)^{{{n+1}}}$}{$(-2)^{{{n}}}$ \sai{Số mũ lẻ thì kết quả âm.}}
+\loigiai{$(-2)^{{{n+1}}}>0>(-2)^{{{n}}}$.}
+\end{ex}
+
+\mannho{Lũy thừa của phân số}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,5)
+Kéo kết quả thích hợp. $\left(\dfrac{{{a}}}{7}\right)^2=$ \dien{$\dfrac{{{a*a}}}{49}$}
+\thenhieu{$\dfrac{{{a*a}}}{7}$}{$\dfrac{{{2*a}}}{14}$}
+\loigiai{$\dfrac{{{a}}}{7}\cdot\dfrac{{{a}}}{7}=\dfrac{{{a*a}}}{49}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,5)
+Tính $\left(\dfrac{{{a}}}{3}\right)^2$.
+\shortans{{{ps(a*a,9)}}}
+\saithuong{{{ps(2*a,3)}}}{Số mũ $2$ nghĩa là nhân số đó với chính nó.}
+\saithuong{{{ps(a*a,3)}}}{Mẫu số cũng phải nâng lên lũy thừa.}
+\loigiai{$\left(\dfrac{{{a}}}{3}\right)^2=\dfrac{{{a}}^2}{3^2}=\dfrac{{{a*a}}}{9}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,5,7)
+Tính $\left(-\dfrac{{{a}}}{2}\right)^2$.
+\choice{\True $\dfrac{{{a*a}}}{4}$}{$-\dfrac{{{a*a}}}{4}$ \sai{Số mũ chẵn thì kết quả dương.}}{$-{{a}}$ \sai{Đừng nhân cơ số với số mũ.}}
+\loigiai{$\left(-\dfrac{{{a}}}{2}\right)\cdot\left(-\dfrac{{{a}}}{2}\right)=\dfrac{{{a*a}}}{4}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2,3,5)
+Tính $\left(-\dfrac{1}{{{b}}}\right)^3$.
+\shortans{{{ps(-1,b^3)}}}
+\saithuong{{{ps(1,b^3)}}}{Số mũ lẻ thì kết quả âm.}
+\saithuong{{{ps(-3,b)}}}{Đừng nhân cơ số với số mũ.}
+\loigiai{$\left(-\dfrac{1}{{{b}}}\right)^3=-\dfrac{1}{{{b}}^3}=-\dfrac{1}{{{b^3}}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi lũy thừa với kết quả.
+\pair{$\left(\dfrac{1}{2}\right)^3$}{$\dfrac{1}{8}$}
+\pair{$\left(\dfrac{1}{2}\right)^2$}{$\dfrac{1}{4}$}
+\pair{$\left(-\dfrac{1}{2}\right)^3$}{$-\dfrac{1}{8}$}
+\loigiai{Nâng cả tử và mẫu lên lũy thừa rồi xét dấu.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,5,7)
+Tính $\left(\dfrac{{{a}}}{4}\right)^2$. Chạm vào dòng sai.
+\dong{$\left(\dfrac{{{a}}}{4}\right)^2=\dfrac{{{a}}}{4}\cdot\dfrac{{{a}}}{4}$}
+\dongsai{$\dfrac{{{a}}}{4}\cdot\dfrac{{{a}}}{4}=\dfrac{{{2*a}}}{8}$}{Nhân tử với tử, mẫu với mẫu.}
+\loigiai{Kết quả là $\dfrac{{{a*a}}}{16}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,6)
+Viết $\dfrac{{{a*a}}}{25}$ thành bình phương của phân số dương có mẫu $5$. Tử số là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{{{ps(a*a,2)}}}{Tìm số mà bình phương lên bằng ${{a*a}}$.}
+\loigiai{${{a}}^2={{a*a}}$ và $5^2=25$ nên $\dfrac{{{a*a}}}{25}=\left(\dfrac{{{a}}}{5}\right)^2$.}
+\end{exfb}
+
+\mannho{Dấu trừ ở trong hay ngoài ngoặc}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3,4,5)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $(-{{a}})^2={{a*a}}$}{$-{{a}}^2={{a*a}}$ \sai{Số mũ $2$ chỉ thuộc về ${{a}}$, dấu trừ ở ngoài.}}
+\loigiai{$(-{{a}})^2={{a*a}}$, còn $-{{a}}^2=-({{a}}\cdot{{a}})=-{{a*a}}$.}
+\end{extf}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức với kết quả.
+\pair{$(-2)^2$}{$4$}
+\pair{$-2^2$}{$-4$}
+\pair{$-(-2)^3$}{$8$}
+\loigiai{$-(-2)^3=-(-8)=8$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5,6)
+Tính $-{{a}}^2$.
+\shortans{{{-a*a}}}
+\saithuong{{{a*a}}}{Dấu trừ nằm ngoài lũy thừa.}
+\saithuong{{{-2*a}}}{Bình phương là nhân số đó với chính nó.}
+\loigiai{$-{{a}}^2=-({{a}}\cdot{{a}})=-{{a*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ b = chon(3,4,5)
+Tính $-\left(\dfrac{1}{{{b}}}\right)^2$. Chạm vào dòng sai.
+\dong{$\left(\dfrac{1}{{{b}}}\right)^2=\dfrac{1}{{{b*b}}}$}
+\dongsai{$-\left(\dfrac{1}{{{b}}}\right)^2=\dfrac{1}{{{b*b}}}$}{Dấu trừ nằm ngoài ngoặc nên vẫn còn.}
+\loigiai{$-\left(\dfrac{1}{{{b}}}\right)^2=-\dfrac{1}{{{b*b}}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,5,7)
+Điền dấu thích hợp. $-{{a}}^2$ \dien{$<$} $(-{{a}})^2$
+\thenhieu{$>$}{$=$}
+\loigiai{$-{{a}}^2=-{{a*a}}$ còn $(-{{a}})^2={{a*a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Biểu thức nào bằng $-{{a^3}}$?
+\choice{\True $(-{{a}})^3$}{$-(-{{a}})^3$ \sai{Có thêm một dấu trừ ở ngoài.}}
+\loigiai{$(-{{a}})^3=-{{a^3}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Tính $(-{{a}})^2-{{a}}^2-1$.
+\shortans{-1}
+\saithuong{{{2*a*a-1}}}{Trừ đi ${{a}}^2$, không phải cộng.}
+\saithuong{{{-2*a*a-1}}}{$(-{{a}})^2$ là số dương.}
+\loigiai{${{a*a}}-{{a*a}}-1=-1$.}
+\end{exfb}
+
+\mannho{Lũy thừa của số thập phân}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5,6,8)
+Tính $0{,}{{a}}^2$.
+\shortans{{{a*a/100}}}
+\saithuong{{{a*a/10}}}{Đếm lại số chữ số sau dấu phẩy.}
+\saithuong{{{2*a/10}}}{Nhân số đó với chính nó.}
+\loigiai{$0{,}{{a}}\cdot 0{,}{{a}}={{a*a/100}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Tính $(-0{,}{{a}})^3$.
+\choice{\True ${{-(a^3)/1000}}$}{${{(a^3)/1000}}$ \sai{Số mũ lẻ thì kết quả âm.}}{${{-(a^3)/100}}$ \sai{Đếm lại số chữ số sau dấu phẩy.}}
+\loigiai{${{a}}^3={{a^3}}$ và kết quả có ba chữ số sau dấu phẩy, mang dấu âm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi lũy thừa với kết quả.
+\pair{$0{,}1^2$}{$0{,}01$}
+\pair{$0{,}1^3$}{$0{,}001$}
+\pair{$(-0{,}1)^3$}{$-0{,}001$}
+\loigiai{Mỗi thừa số $0{,}1$ thêm một chữ số sau dấu phẩy.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,4,7,9)
+Tính $(-0{,}{{a}})^2$.
+\shortans{{{a*a/100}}}
+\saithuong{{{-a*a/100}}}{Số mũ chẵn thì kết quả dương.}
+\saithuong{{{a*a/10}}}{Đếm lại số chữ số sau dấu phẩy.}
+\loigiai{$(-0{,}{{a}})\cdot(-0{,}{{a}})={{a*a/100}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4,6)
+Điền dấu thích hợp. $0{,}{{a}}^2$ \dien{$<$} $0{,}{{a}}$
+\thenhieu{$>$}{$=$}
+\loigiai{$0{,}{{a}}^2={{a*a/100}}<0{,}{{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5,6)
+Tính $-0{,}{{a}}^2$. Chạm vào dòng sai.
+\dong{$0{,}{{a}}^2={{a*a/100}}$}
+\dongsai{$-0{,}{{a}}^2={{a*a/100}}$}{Dấu trừ nằm ngoài lũy thừa.}
+\loigiai{$-0{,}{{a}}^2=-{{a*a/100}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Tính $1{,}1^2$.
+\shortans{1,21}
+\saithuong{2,2}{Bình phương là nhân số đó với chính nó.}
+\saithuong{1,1}{$1{,}1$ nhân $1{,}1$ lớn hơn $1{,}1$.}
+\loigiai{$1{,}1\cdot 1{,}1=1{,}21$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhân, chia hai lũy thừa cùng cơ số}
+\muctieu{Cộng số mũ khi nhân, trừ số mũ khi chia hai lũy thừa cùng cơ số.}
+\yccd{7.Q3 · Mô tả được tính chất tích và thương của hai lũy thừa cùng cơ số.}
+\kinang{k7-b3:2}
+
+\mannho{Nhân thì cộng số mũ}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(3,4)
+%@ n = chon(5,6)
+Tìm số mũ thích hợp. $\left(\dfrac{2}{3}\right)^{{{m}}}\cdot\left(\dfrac{2}{3}\right)^{{{n}}}=\left(\dfrac{2}{3}\right)^?$
+\shortans{{{m+n}}}
+\saithuong{{{m*n}}}{Khi nhân hai lũy thừa cùng cơ số thì cộng hai số mũ.}
+\loigiai{${{m}}+{{n}}={{m+n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ m = chon(3,4,5)
+Kéo kết quả thích hợp. $\left(-\dfrac{1}{2}\right)^{{{m}}}\cdot\left(-\dfrac{1}{2}\right)^4=$ \dien{$\left(-\dfrac{1}{2}\right)^{{{m+4}}}$}
+\thenhieu{$\left(-\dfrac{1}{2}\right)^{{{4*m}}}$}{$\left(\dfrac{1}{4}\right)^{{{m+4}}}$}
+\loigiai{Giữ nguyên cơ số, cộng hai số mũ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(5,6,7)
+$0{,}3^{{{n}}}\cdot 0{,}3$ bằng
+\choice{\True $0{,}3^{{{n+1}}}$}{$0{,}3^{{{n}}}$ \sai{$0{,}3$ là $0{,}3^1$.}}{$0{,}09^{{{n}}}$ \sai{Cơ số phải giữ nguyên.}}
+\loigiai{$0{,}3=0{,}3^1$ nên số mũ là ${{n}}+1={{n+1}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3,4,6)
+Tìm số mũ thích hợp. $x^{{{n}}}\cdot x^?=x^{{{n+5}}}$
+\shortans{5}
+\saithuong{{{2*n+5}}}{Lấy số mũ của tích trừ đi số mũ đã biết.}
+\loigiai{${{n}}+5={{n+5}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tích với kết quả.
+\pair{$x^2\cdot x^4$}{$x^6$}
+\pair{$x^4\cdot x^4$}{$x^8$}
+\pair{$x\cdot x^4$}{$x^5$}
+\loigiai{$x^m\cdot x^n=x^{m+n}$, chú ý $x=x^1$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ m = chon(3,4,5)
+Viết $5^{{{m}}}\cdot 5^3$ thành một lũy thừa. Chạm vào dòng sai.
+\dong{Hai lũy thừa có cùng cơ số $5$.}
+\dongsai{$5^{{{m}}}\cdot 5^3=5^{{{3*m}}}$}{Phải cộng hai số mũ.}
+\loigiai{$5^{{{m}}}\cdot 5^3=5^{{{m+3}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(3,5,6)
+Tìm số mũ thích hợp. $7^{{{m}}}\cdot 7\cdot 7^4=7^?$
+\shortans{{{m+5}}}
+\saithuong{{{m+4}}}{Đừng quên $7=7^1$.}
+\saithuong{{{4*m}}}{Cộng các số mũ.}
+\loigiai{${{m}}+1+4={{m+5}}$.}
+\end{exfb}
+
+\mannho{Chia thì trừ số mũ}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(7,9,10)
+Tìm số mũ thích hợp. $0{,}3^{{{m}}}:0{,}3^4=0{,}3^?$
+\shortans{{{m-4}}}
+\saithuong{{{m+4}}}{Khi chia thì trừ hai số mũ.}
+\loigiai{${{m}}-4={{m-4}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ m = chon(6,8,9)
+Kéo kết quả thích hợp. $\left(-\dfrac{2}{5}\right)^{{{m}}}:\left(-\dfrac{2}{5}\right)^2=$ \dien{$\left(-\dfrac{2}{5}\right)^{{{m-2}}}$}
+\thenhieu{$\left(-\dfrac{2}{5}\right)^{{{m+2}}}$}{$1^{{{m-2}}}$}
+\loigiai{Giữ nguyên cơ số, lấy ${{m}}-2={{m-2}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5,6)
+$3^{{{n}}}:3$ bằng
+\choice{\True $3^{{{n-1}}}$}{$1^{{{n}}}$ \sai{Cơ số phải giữ nguyên.}}{$3^{{{n}}}$ \sai{Số $3$ là $3^1$.}}
+\loigiai{$3^{{{n}}}:3^1=3^{{{n-1}}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(5,6)
+Nối mỗi thương với kết quả, biết $x\ne 0$.
+\pair{$x^{{{n}}}:x^2$}{$x^{{{n-2}}}$}
+\pair{$x^{{{n}}}:x^{{{n}}}$}{$1$}
+\pair{$x^{{{n}}}:x^{{{n-1}}}$}{$x$}
+\loigiai{$x^m:x^n=x^{m-n}$ và $x^0=1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3,4)
+Tính $2^{{{n+3}}}:2^{{{n}}}$.
+\shortans{8}
+\saithuong{3}{Đây là số mũ, còn phải tính giá trị lũy thừa.}
+\loigiai{$2^{{{n+3}}}:2^{{{n}}}=2^3=8$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ m = chon(8,9)
+Viết $\left(\dfrac{1}{3}\right)^{{{m}}}:\left(\dfrac{1}{3}\right)^3$ thành một lũy thừa. Chạm vào dòng sai.
+\dong{Hai lũy thừa có cùng cơ số $\dfrac{1}{3}$.}
+\dongsai{Kết quả là $1^{{{m-3}}}$.}{Giữ nguyên cơ số $\dfrac{1}{3}$.}
+\loigiai{Kết quả là $\left(\dfrac{1}{3}\right)^{{{m-3}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4,5,6)
+Tìm số mũ thích hợp. $5^?:5^{{{n}}}=5^{{{n+1}}}$
+\shortans{{{2*n+1}}}
+\saithuong{1}{Số mũ của số bị chia bằng tổng hai số mũ kia.}
+\loigiai{${{n+1}}+{{n}}={{2*n+1}}$.}
+\end{exfb}
+
+\mannho{Cộng hay trừ số mũ}
+
+\begin{expl}
+\muc{2}
+%@ n = chon(4,5,6)
+Kéo mỗi biểu thức vào nhóm phù hợp.
+\nhom{Bằng $2^{{{n+2}}}$}{$2^{{{n}}}\cdot 2^2$ \sai{Nhân thì cộng số mũ.}}{$2^{{{n+3}}}:2$ \sai{Chia thì trừ số mũ, $2=2^1$.}}
+\nhom{Bằng $2^{{{n-2}}}$}{$2^{{{n}}}:2^2$ \sai{Chia thì trừ số mũ.}}
+\loigiai{Nhân thì cộng số mũ, chia thì trừ số mũ.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(4,5,7)
+Tìm số mũ thích hợp. $3^{{{n}}}\cdot 3^3:3=3^?$
+\shortans{{{n+2}}}
+\saithuong{{{n+3}}}{Còn chia cho $3=3^1$.}
+\saithuong{{{3*n-1}}}{Nhân thì cộng số mũ.}
+\loigiai{${{n}}+3-1={{n+2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3,4,5)
+Chạm vào dòng tính sai.
+\dong{$x^{{{n}}}\cdot x^2=x^{{{n+2}}}$}
+\dongsai{$x^{{{n}}}+x^{{{n}}}=x^{{{2*n}}}$}{Đây là phép cộng, không phải phép nhân.}
+\dong{$x^{{{n}}}\cdot x^{{{n}}}=x^{{{2*n}}}$}
+\loigiai{$x^{{{n}}}+x^{{{n}}}=2x^{{{n}}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3,4)
+Phép tính nào đúng?
+\choice{\True $5^{{{n}}}\cdot 5^3=5^{{{n+3}}}$}{$5^{{{n}}}\cdot 5^3=25^{{{n+3}}}$ \sai{Cơ số phải giữ nguyên.}}{$5^{{{n}}}+5^3=5^{{{n+3}}}$ \sai{Quy tắc cộng số mũ chỉ dùng cho phép nhân.}}
+\loigiai{Nhân hai lũy thừa cùng cơ số thì giữ nguyên cơ số và cộng số mũ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4,5)
+Tìm $x$ biết $x:{{a}}={{a}}^2$.
+\shortans{{{a^3}}}
+\saithuong{{{a}}}{Muốn tìm số bị chia thì lấy thương nhân với số chia.}
+\saithuong{{{2*a*a}}}{Tính lại ${{a}}^2\cdot{{a}}$.}
+\loigiai{$x={{a}}^2\cdot{{a}}={{a}}^3={{a^3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(5,6,7)
+Điền phép tính thích hợp. $0{,}2^{{{n}}}$ \dien{$:$} $0{,}2^2=0{,}2^{{{n-2}}}$
+\thenhieu{$\cdot$}{$+$}
+\loigiai{Số mũ giảm $2$ nên đây là phép chia.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tìm $x$ biết $x\cdot\left(\dfrac{1}{2}\right)^3=\left(\dfrac{1}{2}\right)^5$.
+\shortans{1/4}
+\saithuong{1/256}{Muốn tìm thừa số thì lấy tích chia cho thừa số kia.}
+\loigiai{$x=\left(\dfrac{1}{2}\right)^5:\left(\dfrac{1}{2}\right)^3=\left(\dfrac{1}{2}\right)^2=\dfrac{1}{4}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính lũy thừa của lũy thừa}
+\muctieu{Nhân hai số mũ và phân biệt với phép nhân hai lũy thừa cùng cơ số.}
+\yccd{7.Q3 · Mô tả được tính chất lũy thừa của lũy thừa.}
+\kinang{k7-b3:3}
+
+\mannho{Nhân hai số mũ}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(3,4,5)
+Tìm số mũ thích hợp. $\left(x^{{{m}}}\right)^4=x^?$
+\shortans{{{4*m}}}
+\saithuong{{{m+4}}}{Lũy thừa của lũy thừa thì nhân hai số mũ.}
+\loigiai{${{m}}\cdot 4={{4*m}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ m = chon(3,4,5)
+Kéo kết quả thích hợp. $\left(0{,}5^{{{m}}}\right)^2=$ \dien{$0{,}5^{{{2*m}}}$}
+\thenhieu{$0{,}5^{{{m+2}}}$}{$0{,}25^{{{2*m}}}$}
+\loigiai{Giữ nguyên cơ số, nhân hai số mũ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5,6)
+$\left(2^3\right)^{{{n}}}$ bằng
+\choice{\True $2^{{{3*n}}}$}{$2^{{{n+3}}}$ \sai{Cộng số mũ là khi nhân hai lũy thừa.}}
+\loigiai{$\left(2^3\right)^{{{n}}}=2^{3\cdot{{n}}}=2^{{{3*n}}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với kết quả.
+\pair{$\left(x^2\right)^5$}{$x^{10}$}
+\pair{$\left(x^3\right)^3$}{$x^9$}
+\pair{$\left(x^4\right)^3$}{$x^{12}$}
+\loigiai{$\left(x^m\right)^n=x^{m\cdot n}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(5,6,7)
+Tìm số mũ thích hợp. $\left[\left(-\dfrac{1}{3}\right)^2\right]^{{{n}}}=\left(-\dfrac{1}{3}\right)^?$
+\shortans{{{2*n}}}
+\saithuong{{{n+2}}}{Nhân hai số mũ.}
+\loigiai{$2\cdot{{n}}={{2*n}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(3,4,5)
+Tính $\left(5^2\right)^{{{n}}}$. Chạm vào dòng sai.
+\dong{$\left(5^2\right)^{{{n}}}=5^{2\cdot{{n}}}$}
+\dongsai{$5^{2\cdot{{n}}}=25^{{{2*n}}}$}{Cơ số vẫn là $5$.}
+\loigiai{Kết quả là $5^{{{2*n}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tính $\left[(-1)^3\right]^5$.
+\shortans{-1}
+\saithuong{1}{Số mũ $15$ là số lẻ.}
+\saithuong{-15}{Đây là lũy thừa, không phải phép nhân.}
+\loigiai{$\left[(-1)^3\right]^5=(-1)^{15}=-1$.}
+\end{exfb}
+
+\mannho{Cộng số mũ hay nhân số mũ}
+
+\begin{expl}
+\muc{1}
+%@ m = chon(3,4,5)
+Kéo mỗi biểu thức vào nhóm phù hợp.
+\nhom{Cộng hai số mũ}{$2^{{{m}}}\cdot 2^2$ \sai{Đây là tích hai lũy thừa cùng cơ số.}}
+\nhom{Nhân hai số mũ}{$\left(2^{{{m}}}\right)^2$ \sai{Đây là lũy thừa của lũy thừa.}}{$\left(3^2\right)^{{{m}}}$ \sai{Đây là lũy thừa của lũy thừa.}}
+\loigiai{Tích hai lũy thừa thì cộng số mũ, lũy thừa của lũy thừa thì nhân số mũ.}
+\end{expl}
+
+\begin{exfbs}
+\muc{1}
+%@ m = chon(3,4,5)
+Điền số mũ của mỗi kết quả.
+\oso{$x^{{{m}}}\cdot x^3=x^?$}{{{m+3}}}
+\oso{$\left(x^{{{m}}}\right)^3=x^?$}{{{3*m}}}
+\loigiai{${{m}}+3={{m+3}}$ và ${{m}}\cdot 3={{3*m}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+%@ m = chon(3,4,5)
+Biểu thức nào bằng $3^{{{2*m}}}$?
+\choice{\True $\left(3^{{{m}}}\right)^2$}{$3^{{{m}}}\cdot 3^2$ \sai{Biểu thức này có số mũ là tổng hai số mũ.}}{$3^{{{m}}}+3^{{{m}}}$ \sai{Đây là phép cộng.}}
+\loigiai{$\left(3^{{{m}}}\right)^2=3^{{{m}}\cdot 2}=3^{{{2*m}}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ m = chon(4,5)
+Nối mỗi biểu thức với kết quả.
+\pair{$\left(5^{{{m}}}\right)^2$}{$5^{{{2*m}}}$}
+\pair{$5^{{{m}}}\cdot 5^2$}{$5^{{{m+2}}}$}
+\pair{$5^{{{m}}}:5^2$}{$5^{{{m-2}}}$}
+\loigiai{Nhân số mũ, cộng số mũ, trừ số mũ.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(4,5,6)
+Điền dấu thích hợp. $\left(2^3\right)^{{{n}}}$ \dien{$>$} $2^3\cdot 2^{{{n}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{Số mũ ${{3*n}}$ lớn hơn số mũ ${{n+3}}$ và cơ số $2>1$.}
+\end{exdien}
+
+\begin{extf}
+\muc{1}
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $\left(2^2\right)^2=2^2\cdot 2^2$}{$\left(2^3\right)^2=2^3\cdot 2^2$ \sai{Số mũ hai vế là $6$ và $5$.}}
+\loigiai{$\left(2^2\right)^2=2^4=2^2\cdot 2^2$, còn $\left(2^3\right)^2=2^3\cdot 2^3$.}
+\end{extf}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(3,4,5)
+Tìm số mũ thích hợp. $\left(x^2\right)^{{{n}}}\cdot x=x^?$
+\shortans{{{2*n+1}}}
+\saithuong{{{2*n}}}{Còn nhân với $x=x^1$.}
+\saithuong{{{n+3}}}{Lũy thừa của lũy thừa thì nhân hai số mũ.}
+\loigiai{$2\cdot{{n}}+1={{2*n+1}}$.}
+\end{exfb}
+
+\mannho{Tìm số mũ còn thiếu}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2,4,5)
+Tìm số mũ thích hợp. $\left(0{,}5^?\right)^3=0{,}5^{{{3*k}}}$
+\shortans{{{k}}}
+\saithuong{{{3*k-3}}}{Lấy ${{3*k}}$ chia cho $3$, không trừ.}
+\loigiai{${{k}}\cdot 3={{3*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3,5,7)
+Kéo lũy thừa thích hợp. Bình phương của \dien{$2^{{{k}}}$} là $2^{{{2*k}}}$.
+\thenhieu{$2^{{{2*k-2}}}$}{$1^{{{k}}}$}
+\loigiai{$\left(2^{{{k}}}\right)^2=2^{{{k}}\cdot 2}=2^{{{2*k}}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3,5,6)
+Tìm số mũ thích hợp. $\left(7^4\right)^?=7^{{{4*k}}}$
+\shortans{{{k}}}
+\saithuong{{{4*k-4}}}{Lấy ${{4*k}}$ chia cho $4$.}
+\loigiai{$4\cdot{{k}}={{4*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2,3,4)
+Cách viết nào của $x^{{{3*k}}}$ đúng?
+\choice{\True $\left(x^3\right)^{{{k}}}$}{$\left(x^3\right)^{{{3*k-3}}}$ \sai{Tích hai số mũ phải bằng ${{3*k}}$.}}{$x^3\cdot x^{{{k}}}$ \sai{Khi nhân thì các số mũ cộng lại.}}
+\loigiai{$3\cdot{{k}}={{3*k}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi lũy thừa với cách viết khác của nó.
+\pair{$5^{12}$}{$\left(5^3\right)^4$}
+\pair{$5^{15}$}{$\left(5^3\right)^5$}
+\pair{$5^{14}$}{$\left(5^2\right)^7$}
+\loigiai{Tích hai số mũ phải bằng số mũ ban đầu.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3,4,5)
+Viết $3^{{{2*k}}}$ thành lũy thừa cơ số $9$. Chạm vào dòng sai.
+\dong{$3^{{{2*k}}}=\left(3^2\right)^{{{k}}}$}
+\dongsai{$\left(3^2\right)^{{{k}}}=9^{{{2*k}}}$}{$3^2=9$ còn số mũ ngoài giữ nguyên.}
+\loigiai{$3^{{{2*k}}}=9^{{{k}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(5,6,8)
+Tìm số mũ thích hợp. $2^{{{2*k}}}=4^?$
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Cơ số đã đổi từ $2$ sang $4$ nên số mũ thay đổi.}
+\saithuong{{{4*k}}}{$4=2^2$ nên số mũ phải giảm.}
+\loigiai{$2^{{{2*k}}}=\left(2^2\right)^{{{k}}}=4^{{{k}}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rút gọn biểu thức có lũy thừa}
+\muctieu{Đưa các lũy thừa về cùng cơ số rồi tính.}
+\yccd{7.Q3 · Vận dụng được các tính chất của lũy thừa với số mũ tự nhiên.}
+\kinang{k7-b3:4}
+
+\mannho{Đưa về cơ số cho trước}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với lũy thừa bằng nó.
+\pair{$8$}{$2^3$}
+\pair{$16$}{$2^4$}
+\pair{$9$}{$3^2$}
+\loigiai{$2\cdot 2\cdot 2=8$, $8\cdot 2=16$, $3\cdot 3=9$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(2,4)
+Tìm số mũ thích hợp. ${{3^k}}=3^?$
+\shortans{{{k}}}
+\saithuong{{{3^(k-1)}}}{Đếm số thừa số $3$, không lấy ${{3^k}}$ chia cho $3$.}
+\loigiai{$3^{{{k}}}={{3^k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2,3)
+Kéo kết quả thích hợp. $\dfrac{1}{{{5^k}}}=$ \dien{$\left(\dfrac{1}{5}\right)^{{{k}}}$}
+\thenhieu{$\left(\dfrac{1}{5}\right)^{{{k+2}}}$}{$\left(\dfrac{1}{5}\right)^{{{k-1}}}$}
+\loigiai{$5^{{{k}}}={{5^k}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Số $0{,}25$ viết thành lũy thừa cơ số $0{,}5$ là
+\choice{\True $0{,}5^2$}{$0{,}5^5$ \sai{Tính $0{,}5\cdot 0{,}5$.}}
+\loigiai{$0{,}5\cdot 0{,}5=0{,}25$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Tìm số mũ thích hợp. $4^{{{a}}}=2^?$
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{$4^{{{a}}}=\left(2^2\right)^{{{a}}}$, nhân hai số mũ.}
+\saithuong{{{a}}}{Cơ số đổi từ $4$ sang $2$ nên số mũ phải tăng.}
+\loigiai{$4^{{{a}}}=\left(2^2\right)^{{{a}}}=2^{{{2*a}}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,4)
+Nối mỗi lũy thừa với lũy thừa bằng nó.
+\pair{$4^{{{a}}}$}{$2^{{{2*a}}}$}
+\pair{$8^{{{a}}}$}{$2^{{{3*a}}}$}
+\pair{$9^{{{a}}}$}{$3^{{{2*a}}}$}
+\loigiai{$4=2^2$, $8=2^3$, $9=3^2$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,5)
+Tìm số mũ thích hợp. $\left(\dfrac{1}{9}\right)^{{{a}}}=\left(\dfrac{1}{3}\right)^?$
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{Lũy thừa của lũy thừa thì nhân hai số mũ.}
+\saithuong{{{3*a}}}{$\dfrac{1}{9}=\left(\dfrac{1}{3}\right)^2$.}
+\loigiai{$\left(\dfrac{1}{9}\right)^{{{a}}}=\left[\left(\dfrac{1}{3}\right)^2\right]^{{{a}}}=\left(\dfrac{1}{3}\right)^{{{2*a}}}$.}
+\end{exfb}
+
+\mannho{Viết thành một lũy thừa}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,5,7)
+Tìm số mũ thích hợp. $4\cdot 2^{{{n}}}=2^?$
+\shortans{{{n+2}}}
+\saithuong{{{2*n}}}{$4=2^2$, nhân thì cộng số mũ.}
+\saithuong{{{n+4}}}{Viết $4$ thành $2^2$ trước.}
+\loigiai{$2^2\cdot 2^{{{n}}}=2^{{{n+2}}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(5,6,7)
+Kéo kết quả thích hợp. $3^{{{n}}}:9=$ \dien{$3^{{{n-2}}}$}
+\thenhieu{$3^{{{n-9}}}$}{$3^{{{n-1}}}$}
+\loigiai{$9=3^2$ nên số mũ là ${{n}}-2={{n-2}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(4,5,6)
+$2^{{{n}}}+2^{{{n}}}$ bằng
+\choice{\True $2^{{{n+1}}}$}{$2^{{{2*n}}}$ \sai{Đây là phép cộng, không phải phép nhân.}}{$4^{{{n}}}$ \sai{Đặt thừa số chung $2^{{{n}}}$.}}
+\loigiai{$2^{{{n}}}+2^{{{n}}}=2\cdot 2^{{{n}}}=2^{{{n+1}}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4,5)
+Tìm số mũ thích hợp. $8^2\cdot 2^{{{n}}}=2^?$
+\shortans{{{n+6}}}
+\saithuong{{{n+2}}}{Viết $8^2$ thành lũy thừa cơ số $2$ trước.}
+\saithuong{{{n+5}}}{$\left(2^3\right)^2$ thì nhân hai số mũ.}
+\loigiai{$8^2=\left(2^3\right)^2=2^6$ nên tích bằng $2^{{{n+6}}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ n = chon(6,7,8)
+Xếp các bước viết $2^{{{n}}}:4^2$ thành một lũy thừa.
+\buoc{$2^{{{n}}}:\left(2^2\right)^2$}
+\buoc{$2^{{{n}}}:2^4$}
+\buoc{$2^{{{n-4}}}$}
+\loigiai{Đưa về cơ số $2$, nhân số mũ rồi trừ số mũ.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức với kết quả.
+\pair{$3^5\cdot 9$}{$3^7$}
+\pair{$3^5:9$}{$3^3$}
+\pair{$3^5\cdot 3$}{$3^6$}
+\loigiai{$9=3^2$ và $3=3^1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,5,6)
+Tìm số mũ thích hợp. $25\cdot 5^{{{n}}}:5=5^?$
+\shortans{{{n+1}}}
+\saithuong{{{n+2}}}{Còn chia cho $5=5^1$.}
+\saithuong{{{2*n-1}}}{Nhân thì cộng số mũ.}
+\loigiai{$5^2\cdot 5^{{{n}}}:5^1=5^{{{n+1}}}$.}
+\end{exfb}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,5)
+Viết $4^{{{a}}}$ thành lũy thừa cơ số $2$. Chạm vào dòng sai.
+\dong{$4=2^2$}
+\dongsai{$4^{{{a}}}=2^{{{a}}}$}{Phải thay $4$ bằng $2^2$ rồi nhân hai số mũ.}
+\loigiai{$4^{{{a}}}=\left(2^2\right)^{{{a}}}=2^{{{2*a}}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,5)
+Bạn Hà viết $2^{{{a}}}\cdot 3^{{{a}}}=6^{{{2*a}}}$. Kết quả đúng là
+\choice{\True $6^{{{a}}}$}{$5^{{{a}}}$ \sai{Hai cơ số nhân với nhau, không cộng.}}{$6^{{{a*a}}}$ \sai{Có ${{a}}$ cặp thừa số $2\cdot 3$.}}
+\loigiai{Ghép mỗi thừa số $2$ với một thừa số $3$ được ${{a}}$ thừa số $6$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3,4,6)
+Viết $9\cdot 3^{{{n}}}$ thành một lũy thừa. Chạm vào dòng sai.
+\dongsai{$9\cdot 3^{{{n}}}=27^{{{n}}}$}{Phải đưa $9$ về cơ số $3$.}
+\dong{$9=3^2$}
+\loigiai{$9\cdot 3^{{{n}}}=3^2\cdot 3^{{{n}}}=3^{{{n+2}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5,7,9)
+Bạn Tú viết $2^{{{n}}}:2^{{{n-2}}}=1^2$. Tính lại $2^{{{n}}}:2^{{{n-2}}}$.
+\shortans{4}
+\saithuong{2}{Đây là số mũ, còn phải tính giá trị.}
+\saithuong{1}{Cơ số phải giữ nguyên.}
+\loigiai{$2^{{{n}}}:2^{{{n-2}}}=2^2=4$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi phép biến đổi vào nhóm phù hợp.
+\nhom{Đúng}{$8\cdot 2^3=2^6$ \sai{$8=2^3$.}}
+\nhom{Sai}{$2^3+2^3=2^6$ \sai{Tổng bằng $2\cdot 2^3=2^4$.}}{$4^3=2^5$ \sai{$4^3=\left(2^2\right)^3=2^6$.}}
+\loigiai{$8\cdot 2^3=2^3\cdot 2^3=2^6$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(4,5,6)
+Tính $0{,}5^{{{n}}}\cdot 2^{{{n}}}+{{n}}$.
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{$0{,}5\cdot 2$ bằng $1$, không bằng $0$.}
+\loigiai{$(0{,}5\cdot 2)^{{{n}}}=1$ nên tổng bằng ${{n+1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5,6)
+Sửa lại cho đúng. $3^{{{a}}}+3^{{{a}}}+3^{{{a}}}=$ \dien{$3^{{{a+1}}}$}
+\thenhieu{$3^{{{3*a}}}$}{$9^{{{a}}}$}
+\loigiai{Tổng bằng $3\cdot 3^{{{a}}}=3^{{{a+1}}}$.}
+\end{exdien}
+
+\mannho{Rút gọn}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(4,5,6)
+Tính $\dfrac{2^{{{n}}}\cdot 4}{2^{{{n-1}}}}$.
+\shortans{8}
+\saithuong{4}{$2^{{{n}}}:2^{{{n-1}}}=2$, còn nhân với $4$.}
+\saithuong{2}{Còn nhân với $4$.}
+\loigiai{$2^{{{n}}}:2^{{{n-1}}}=2$ và $2\cdot 4=8$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ n = chon(3,4,5)
+Rút gọn $\dfrac{3^{{{n}}}\cdot 9}{3^{{{n+1}}}}$.
+\choice{\True $3$}{$9$ \sai{Còn trừ số mũ của mẫu.}}{$1$ \sai{$9=3^2$.}}
+\loigiai{$\dfrac{3^{{{n+2}}}}{3^{{{n+1}}}}=3^1=3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(3,4,5)
+Tính $\dfrac{5^{{{n}}}}{25\cdot 5^{{{n}}}}$.
+\shortans{1/25}
+\saithuong{25}{Số $25$ nằm ở mẫu.}
+\loigiai{Rút gọn $5^{{{n}}}$ được $\dfrac{1}{25}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+Xếp các bước rút gọn $\dfrac{2^5\cdot 4}{8^2}$.
+\buoc{$\dfrac{2^5\cdot 2^2}{2^6}$}
+\buoc{$\dfrac{2^7}{2^6}$}
+\buoc{$2$}
+\loigiai{Đưa về cơ số $2$, cộng số mũ ở tử rồi trừ số mũ ở mẫu.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k7-b3:1}
+Nối mỗi lũy thừa với kết quả.
+\pair{$(-3)^2$}{$9$}
+\pair{$-3^2$}{$-9$}
+\pair{$(-3)^3$}{$-27$}
+\loigiai{Số mũ chẵn cho kết quả dương khi cơ số âm nằm trong ngoặc.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b3:2}
+%@ n = chon(3,4,6)
+Tìm số mũ thích hợp. $0{,}7^{{{n}}}\cdot 0{,}7^5=0{,}7^?$
+\shortans{{{n+5}}}
+\saithuong{{{5*n}}}{Nhân hai lũy thừa cùng cơ số thì cộng số mũ.}
+\loigiai{${{n}}+5={{n+5}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b3:3}
+%@ n = chon(3,4,5)
+Kéo kết quả thích hợp. $\left(6^2\right)^{{{n}}}=$ \dien{$6^{{{2*n}}}$}
+\thenhieu{$6^{{{n+2}}}$}{$36^{{{2*n}}}$}
+\loigiai{$2\cdot{{n}}={{2*n}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b3:1}
+%@ a = chon(2,3,5)
+Hình vuông có cạnh $\dfrac{{{a}}}{4}$ m. Diện tích bằng bao nhiêu mét vuông?
+\shortans{{{ps(a*a,16)}}}
+\saithuong{{{a}}}{Đây là chu vi hình vuông.}
+\saithuong{{{ps(a,2)}}}{Lấy cạnh nhân với cạnh.}
+\loigiai{$\left(\dfrac{{{a}}}{4}\right)^2=\dfrac{{{a*a}}}{16}$ (m²).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b3:4}
+%@ n = chon(3,4,5)
+Tính $2^{{{n}}}\cdot 4$. Chạm vào dòng sai.
+\dong{$4=2^2$}
+\dongsai{$2^{{{n}}}\cdot 4=8^{{{n}}}$}{Đưa về cùng cơ số $2$ rồi cộng số mũ.}
+\loigiai{$2^{{{n}}}\cdot 2^2=2^{{{n+2}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b3:2}
+%@ k = chon(3,4,5)
+Một loại vi khuẩn cứ mỗi giờ tăng số lượng gấp $2$ lần. Sau ${{k}}$ giờ số lượng gấp bao nhiêu lần ban đầu?
+\shortans{{{2^k}}}
+\saithuong{{{2*k}}}{Mỗi giờ nhân thêm $2$, không phải cộng thêm $2$.}
+\loigiai{$2^{{{k}}}={{2^k}}$ (lần).}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b3:4}
+Số nào lớn hơn, $2^{12}$ hay $5^6$?
+\choice{\True $5^6$}{$2^{12}$ \sai{Viết $2^{12}=\left(2^2\right)^6$ rồi so sánh hai cơ số.}}
+\loigiai{$2^{12}=\left(2^2\right)^6=4^6<5^6$.}
+\end{ex}
+
+\end{tram}

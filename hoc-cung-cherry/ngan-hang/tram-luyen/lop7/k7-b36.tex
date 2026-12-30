@@ -1,0 +1,1431 @@
+% =====================================================================
+% Toán 7 · Chương X. Một số hình khối trong thực tiễn
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b36 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình hộp chữ nhật và hình lập phương}
+
+\begin{tram}{Mô tả hình hộp, hình lập phương và hình khai triển}
+\muctieu{Đếm và gọi tên các yếu tố của hình hộp chữ nhật, hình lập phương; nhận ra hình khai triển đúng.}
+\yccd{7.K1 · Mô tả được một số yếu tố cơ bản (đỉnh, cạnh, góc, đường chéo) của hình hộp chữ nhật và hình lập phương.}
+\kinang{k7-b36:1}
+
+\mannho{Đếm đỉnh, cạnh, mặt}
+
+\begin{exfb}
+\muc{1}
+Hình hộp chữ nhật có tất cả bao nhiêu mặt?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{4}{Em hãy đếm cả hai mặt đáy.}
+\saithuong{3}{Em hãy đếm cả các mặt bị khuất.}
+\loigiai{Có bốn mặt bên và hai mặt đáy, tất cả là $6$ mặt.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình hộp chữ nhật có \dien{$8$} đỉnh và \dien{$12$} cạnh.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\thenhieu{$6$}{$10$}
+\loigiai{Mỗi mặt đáy có $4$ đỉnh, $4$ cạnh. Thêm $4$ cạnh bên thì có $12$ cạnh.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Hình lập phương có bao nhiêu mặt là hình vuông?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(2.2,0.45){C}
+\tkzDefPoint(0.6,0.45){D}
+\tkzDefPoint(0,1.6){E}
+\tkzDefPoint(1.6,1.6){F}
+\tkzDefPoint(2.2,2.05){G}
+\tkzDefPoint(0.6,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{4}{Hai mặt đáy cũng là hình vuông.}
+\saithuong{2}{Các mặt bên cũng là hình vuông.}
+\loigiai{Cả $6$ mặt của hình lập phương đều là hình vuông.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi yếu tố của hình hộp chữ nhật với số lượng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2.8,0.6){C}
+\tkzDefPoint(0.8,0.6){D}
+\tkzDefPoint(0,1.8){E}
+\tkzDefPoint(2,1.8){F}
+\tkzDefPoint(2.8,2.4){G}
+\tkzDefPoint(0.8,2.4){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\pair{Mặt đáy}{$2$}
+\pair{Mặt bên}{$4$}
+\pair{Đỉnh}{$8$}
+\loigiai{Hai mặt đáy, bốn mặt bên và tám đỉnh.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Hình hộp chữ nhật có bao nhiêu đường chéo?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Mỗi đường chéo nối hai đỉnh đối diện, em hãy ghép hết $8$ đỉnh.}
+\saithuong{6}{Em hãy ghép $8$ đỉnh thành từng cặp đỉnh đối diện.}
+\loigiai{Bốn đường chéo là $AC'$, $BD'$, $CA'$, $DB'$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4, 5)
+Ghép khung một hình lập phương bằng que, mỗi cạnh dùng một que. Làm ${{a}}$ khung rời nhau cần bao nhiêu que?
+\shortans{{{12*a}}}
+\saithuong{{{8*a}}}{$8$ là số đỉnh của hình lập phương.}
+\saithuong{{{6*a}}}{$6$ là số mặt của hình lập phương.}
+\loigiai{Mỗi khung có $12$ cạnh nên cần $12\cdot {{a}}={{12*a}}$ que.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Xét hình hộp chữ nhật. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(2.8,0.6){C}
+\tkzDefPoint(1,0.6){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.8,1.7){F}
+\tkzDefPoint(2.8,2.3){G}
+\tkzDefPoint(1,2.3){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\dong{Có $8$ đỉnh.}
+\dong{Có $12$ cạnh.}
+\dongsai{Có $3$ mặt bên.}{Mỗi cạnh của mặt đáy ứng với một mặt bên.}
+\loigiai{Hình hộp chữ nhật có $4$ mặt bên.}
+\end{exloi}
+
+\mannho{Gọi tên các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$. Nối mỗi yếu tố với tên gọi.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H A,G)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\pair{$AA'$}{Cạnh bên}
+\pair{$AB$}{Cạnh đáy}
+\pair{$AC'$}{Đường chéo}
+\loigiai{$AA'$ nối hai đáy, $AB$ nằm trên đáy, $AC'$ nối hai đỉnh không cùng thuộc một mặt.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$. Mặt đáy còn lại là mặt nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\choice{\True $A'B'C'D'$}{$ABB'A'$ \sai{Mặt này chứa cạnh bên nên là mặt bên.}}
+\loigiai{Mặt $A'B'C'D'$ nằm đối diện với mặt $ABCD$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$. Kéo mỗi mặt vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\nhom{Mặt đáy}{$A'B'C'D'$}
+\nhom{Mặt bên}{$ABB'A'$}{$BCC'B'$}{$ADD'A'$}
+\loigiai{Mặt bên chứa hai cạnh bên và hai cạnh đáy.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Hình hộp chữ nhật $MNPQ.M'N'P'Q'$ có đường chéo đi qua $M$ là \dien{$MP'$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$M$}
+\tkzLabelPoint[below right](B){$N$}
+\tkzLabelPoint[right](C){$P$}
+\tkzLabelPoint[above left](D){$Q$}
+\tkzLabelPoint[left](E){$M'$}
+\tkzLabelPoint[below right](F){$N'$}
+\tkzLabelPoint[above right](G){$P'$}
+\tkzLabelPoint[above left](H){$Q'$}
+\end{tikzpicture}
+\thenhieu{$MN'$}{$MP$}
+\loigiai{$P'$ là đỉnh không cùng thuộc mặt nào với $M$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Ba cạnh nào của hình hộp chữ nhật $ABCD.A'B'C'D'$ cùng đi qua đỉnh $B$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\choice{\True $BA$, $BC$, $BB'$}{$BA$, $BC$, $BD$ \sai{$BD$ không là cạnh của hình hộp.}}
+\loigiai{Mỗi đỉnh là điểm chung của ba cạnh.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Hình lập phương $EFGH.IKLM$ có đáy $EFGH$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){B}
+\tkzDefPoint(2.35,0.5){C}
+\tkzDefPoint(0.65,0.5){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.7,1.7){F}
+\tkzDefPoint(2.35,2.2){G}
+\tkzDefPoint(0.65,2.2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$E$}
+\tkzLabelPoint[below right](B){$F$}
+\tkzLabelPoint[right](C){$G$}
+\tkzLabelPoint[above left](D){$H$}
+\tkzLabelPoint[left](E){$I$}
+\tkzLabelPoint[below right](F){$K$}
+\tkzLabelPoint[above right](G){$L$}
+\tkzLabelPoint[above left](H){$M$}
+\end{tikzpicture}
+\dong{$EI$ là một cạnh bên.}
+\dongsai{$EK$ là một đường chéo.}{$E$ và $K$ cùng thuộc mặt $EFKI$.}
+\dong{$EFKI$ là một mặt bên.}
+\loigiai{Đường chéo của hình lập phương nối hai đỉnh không cùng thuộc một mặt, chẳng hạn $EL$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$. Mặt bên đối diện với mặt $ABB'A'$ là \dien{$DCC'D'$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\thenhieu{$BCC'B'$}{$ADD'A'$}
+\loigiai{Hai mặt $ABB'A'$ và $DCC'D'$ không có đỉnh chung.}
+\end{exdien}
+
+\mannho{Các cạnh bằng nhau}
+
+\begin{expl}
+\muc{1}
+Kéo các cạnh của hình hộp chữ nhật $ABCD.A'B'C'D'$ vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\nhom{Bằng $AB$}{$CD$}{$A'B'$}
+\nhom{Bằng $AA'$}{$BB'$}{$CC'$}
+\loigiai{$AB=CD=A'B'=C'D'$ và $AA'=BB'=CC'=DD'$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB={{a+3}}$ cm, $BC={{a}}$ cm. Tính $A'D'$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+3}}}{$A'D'$ bằng cạnh $AD$ ở mặt đáy.}
+\loigiai{$A'D'=AD=BC={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB={{a}}$ cm, $AA'={{b}}$ cm. Điền độ dài theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\oso{$C'D'=$}{{{a}}}
+\oso{$DD'=$}{{{b}}}
+\loigiai{$C'D'=AB={{a}}$ cm, $DD'=AA'={{b}}$ cm.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Hình lập phương $ABCD.A'B'C'D'$ có $AB={{a}}$ cm. Khi đó $CC'=$ \dien{${{a}}$} cm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){B}
+\tkzDefPoint(2.35,0.5){C}
+\tkzDefPoint(0.65,0.5){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.7,1.7){F}
+\tkzDefPoint(2.35,2.2){G}
+\tkzDefPoint(0.65,2.2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{4*a}}$}
+\loigiai{Mọi cạnh của hình lập phương bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 5, 10)
+Hình lập phương có cạnh ${{a}}$ cm. Tính tổng độ dài tất cả các cạnh theo xentimét.
+\shortans{{{12*a}}}
+\saithuong{{{4*a}}}{Hình lập phương có $12$ cạnh.}
+\saithuong{{{6*a}}}{$6$ là số mặt, không phải số cạnh.}
+\loigiai{Có $12$ cạnh bằng nhau nên tổng là $12\cdot {{a}}={{12*a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Trong hình hộp chữ nhật $ABCD.A'B'C'D'$, có bao nhiêu cạnh bằng cạnh $AB$, kể cả $AB$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzDrawSegments[line width=1.5pt](A,B)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\choice{\True $4$}{$2$ \sai{Em hãy tính cả hai cạnh ở đáy còn lại.}}{$12$ \sai{Chỉ hình lập phương mới có $12$ cạnh bằng nhau.}}
+\loigiai{Bốn cạnh bằng nhau là $AB$, $CD$, $A'B'$, $C'D'$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Làm khung hộp quà hình hộp chữ nhật dài $5$ dm, rộng $3$ dm, cao ${{a}}$ dm. Tổng độ dài các cạnh bên là bao nhiêu đề-xi-mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){B}
+\tkzDefPoint(3.4,0.6){C}
+\tkzDefPoint(0.9,0.6){D}
+\tkzDefPoint(0,1.2){E}
+\tkzDefPoint(2.5,1.2){F}
+\tkzDefPoint(3.4,1.8){G}
+\tkzDefPoint(0.9,1.8){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Hình hộp chữ nhật có $4$ cạnh bên bằng nhau.}
+\saithuong{{{12*a}}}{Chỉ tính bốn cạnh bên.}
+\loigiai{Bốn cạnh bên, mỗi cạnh dài ${{a}}$ dm, tổng là ${{4*a}}$ dm.}
+\end{exfb}
+
+\mannho{Hình khai triển}
+
+\begin{ex}
+\muc{1}
+Hình nào gấp được thành hình lập phương?
+\begin{tikzpicture}[scale=.92]
+\draw (0.55,0) rectangle (1.1,-0.55);
+\draw (0,-0.55) rectangle (0.55,-1.1);
+\draw (0.55,-0.55) rectangle (1.1,-1.1);
+\draw (1.1,-0.55) rectangle (1.65,-1.1);
+\draw (0.55,-1.1) rectangle (1.1,-1.65);
+\draw (0.55,-1.65) rectangle (1.1,-2.2);
+\node at (0.825,-2.55) {Hình 1};
+\draw (2.8,-0.5) rectangle (3.35,-1.05);
+\draw (3.35,-0.5) rectangle (3.9,-1.05);
+\draw (3.9,-0.5) rectangle (4.45,-1.05);
+\draw (2.8,-1.05) rectangle (3.35,-1.6);
+\draw (3.35,-1.05) rectangle (3.9,-1.6);
+\draw (3.9,-1.05) rectangle (4.45,-1.6);
+\node at (3.625,-1.95) {Hình 2};
+\end{tikzpicture}
+\choice{\True Hình 1}{Hình 2 \sai{Khi gấp, có hai ô vuông chồng lên nhau.}}
+\loigiai{Hình 1 có bốn ô liên tiếp tạo mặt bên và hai ô ở hai phía tạo hai đáy.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Hình khai triển của hình lập phương gồm bao nhiêu hình vuông bằng nhau?
+\shortans{6}
+\saithuong{4}{Em hãy tính cả hai mặt đáy.}
+\saithuong{5}{Hình lập phương không thiếu mặt nào.}
+\loigiai{Mỗi mặt cho một hình vuông nên có $6$ hình vuông.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào đúng nhóm.
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.42,-0.42);
+\draw (0,-0.42) rectangle (0.42,-0.84);
+\draw (0.42,-0.42) rectangle (0.84,-0.84);
+\draw (0.84,-0.42) rectangle (1.26,-0.84);
+\draw (1.26,-0.42) rectangle (1.68,-0.84);
+\draw (1.26,-0.84) rectangle (1.68,-1.26);
+\node at (0.84,-1.61) {Hình 1};
+\draw (2.1,0) rectangle (2.52,-0.42);
+\draw (2.1,-0.42) rectangle (2.52,-0.84);
+\draw (2.52,-0.42) rectangle (2.94,-0.84);
+\draw (2.94,-0.42) rectangle (3.36,-0.84);
+\draw (3.36,-0.42) rectangle (3.78,-0.84);
+\draw (3.78,-0.42) rectangle (4.2,-0.84);
+\node at (3.15,-1.19) {Hình 2};
+\draw (4.6,0) rectangle (5.02,-0.42);
+\draw (5.02,0) rectangle (5.44,-0.42);
+\draw (5.44,0) rectangle (5.86,-0.42);
+\draw (5.02,-0.42) rectangle (5.44,-0.84);
+\draw (5.02,-0.84) rectangle (5.44,-1.26);
+\draw (5.02,-1.26) rectangle (5.44,-1.68);
+\node at (5.23,-2.03) {Hình 3};
+\end{tikzpicture}
+\nhom{Gấp được hình lập phương}{Hình 1}{Hình 3}
+\nhom{Không gấp được}{Hình 2 \sai{Có năm ô vuông liên tiếp trên một hàng nên hai ô chồng lên nhau.}}
+\loigiai{Hình 2 có năm ô liên tiếp nên ô thứ năm chồng lên ô thứ nhất.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình sau có gấp được thành hình lập phương không?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.55,-0.55);
+\draw (0.55,0) rectangle (1.1,-0.55);
+\draw (0.55,-0.55) rectangle (1.1,-1.1);
+\draw (1.1,-0.55) rectangle (1.65,-1.1);
+\draw (1.1,-1.1) rectangle (1.65,-1.65);
+\draw (1.65,-1.1) rectangle (2.2,-1.65);
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Em hãy gấp thử từng bậc của hình.}}
+\loigiai{Hình bậc thang gồm ba cặp ô vuông này là một hình khai triển của hình lập phương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình khai triển gồm bốn ô vuông $a$, $b$, $c$, $d$ liên tiếp và hai ô $m$, $n$. Khi gấp lại, mặt đối diện với $a$ là \dien{$c$}, mặt đối diện với $m$ là \dien{$n$}.
+\begin{tikzpicture}[scale=.92]
+\draw (0.55,0) rectangle (1.1,-0.55);
+\draw (0,-0.55) rectangle (0.55,-1.1);
+\draw (0.55,-0.55) rectangle (1.1,-1.1);
+\draw (1.1,-0.55) rectangle (1.65,-1.1);
+\draw (1.65,-0.55) rectangle (2.2,-1.1);
+\draw (0.55,-1.1) rectangle (1.1,-1.65);
+\node at (0.825,-0.275) {$m$};
+\node at (0.275,-0.825) {$a$};
+\node at (0.825,-0.825) {$b$};
+\node at (1.375,-0.825) {$c$};
+\node at (1.925,-0.825) {$d$};
+\node at (0.825,-1.375) {$n$};
+\end{tikzpicture}
+\thenhieu{$b$}{$d$}
+\loigiai{Trong bốn ô liên tiếp, hai ô cách nhau một ô là hai mặt đối diện.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Cắt và trải phẳng một hộp giấy hình hộp chữ nhật có nắp thì được bao nhiêu hình chữ nhật?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (1.1,0.8);
+\draw (1.1,0) rectangle (1.7,0.8);
+\draw (1.7,0) rectangle (2.8,0.8);
+\draw (2.8,0) rectangle (3.4,0.8);
+\draw (0,0.8) rectangle (1.1,1.4);
+\draw (0,-0.6) rectangle (1.1,0);
+\end{tikzpicture}
+\shortans{6}
+\saithuong{5}{Hộp có nắp nên có đủ hai đáy.}
+\saithuong{4}{Đó chỉ là số mặt bên.}
+\loigiai{Hộp có $4$ mặt bên và $2$ mặt đáy nên có $6$ hình chữ nhật.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Vì sao hình sau không gấp được thành hình lập phương?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.55,-0.55);
+\draw (0.55,0) rectangle (1.1,-0.55);
+\draw (1.1,0) rectangle (1.65,-0.55);
+\draw (1.65,0) rectangle (2.2,-0.55);
+\draw (2.2,0) rectangle (2.75,-0.55);
+\draw (2.75,0) rectangle (3.3,-0.55);
+\end{tikzpicture}
+\choice{\True Có hai ô chồng lên nhau}{Thiếu một ô vuông \sai{Em hãy đếm lại số ô vuông.}}
+\loigiai{Hình có đủ $6$ ô nhưng sáu ô thẳng hàng nên khi gấp có ô chồng lên nhau và thiếu hai đáy.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích xung quanh}
+\muctieu{Tính chu vi đáy rồi nhân với chiều cao để có diện tích xung quanh.}
+\yccd{7.K2 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình hộp chữ nhật, hình lập phương.}
+\kinang{k7-b36:2}
+
+\mannho{Chu vi đáy}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 7)
+%@ b = ngaunhien(2, 4)
+Hình hộp chữ nhật có đáy là hình chữ nhật dài ${{a}}$ cm, rộng ${{b}}$ cm. Tính chu vi đáy theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{2*(a+b)}}}
+\saithuong{{{a+b}}}{Em hãy nhân đôi tổng chiều dài và chiều rộng.}
+\saithuong{{{a*b}}}{Đó là diện tích đáy.}
+\loigiai{Chu vi đáy là $2\cdot ({{a}}+{{b}})={{2*(a+b)}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 7, 8)
+Hình lập phương có cạnh ${{a}}$ cm. Tính chu vi đáy theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){B}
+\tkzDefPoint(2.35,0.5){C}
+\tkzDefPoint(0.65,0.5){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.7,1.7){F}
+\tkzDefPoint(2.35,2.2){G}
+\tkzDefPoint(0.65,2.2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a*a}}}{Đó là diện tích đáy.}
+\saithuong{{{6*a}}}{Đáy là hình vuông có bốn cạnh.}
+\loigiai{Đáy là hình vuông nên chu vi là $4\cdot {{a}}={{4*a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$. Phép tính nào cho chu vi đáy?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[left](E){$A'$}
+\tkzLabelPoint[below right](F){$B'$}
+\tkzLabelPoint[above right](G){$C'$}
+\tkzLabelPoint[above left](H){$D'$}
+\end{tikzpicture}
+\choice{\True $2\cdot (AB+BC)$}{$2\cdot (AB+AA')$ \sai{$AA'$ là cạnh bên, không thuộc đáy.}}{$AB\cdot BC$ \sai{Đó là diện tích đáy.}}
+\loigiai{Đáy $ABCD$ là hình chữ nhật có hai kích thước $AB$ và $BC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Đáy hình hộp chữ nhật dài ${{a}}$ m, rộng $2$ m. Chu vi đáy là \dien{${{2*a+4}}$} m.
+\thenhieu{${{a+2}}$}{${{2*a}}$}
+\loigiai{Chu vi đáy là $2\cdot ({{a}}+2)={{2*a+4}}$ m.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(6, 8)
+%@ b = ngaunhien(2, 4)
+Chu vi đáy của hình hộp chữ nhật là ${{2*(a+b)}}$ cm, chiều dài đáy ${{a}}$ cm. Tính chiều rộng đáy theo xentimét.
+\shortans{{{b}}}
+\saithuong{{{a+2*b}}}{Em hãy lấy nửa chu vi rồi trừ chiều dài.}
+\loigiai{Nửa chu vi là ${{a+b}}$ cm nên chiều rộng là ${{a+b}}-{{a}}={{b}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(4, 7)
+Hình hộp chữ nhật có đáy dài ${{a}}$ cm, rộng $3$ cm, chiều cao ${{a+3}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(2.3,0.5){C}
+\tkzDefPoint(0.7,0.5){D}
+\tkzDefPoint(0,2){E}
+\tkzDefPoint(1.6,2){F}
+\tkzDefPoint(2.3,2.5){G}
+\tkzDefPoint(0.7,2.5){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\dong{Đáy là hình chữ nhật.}
+\dongsai{Chu vi đáy là $2\cdot ({{a}}+{{a+3}})$ cm.}{${{a+3}}$ cm là chiều cao, không thuộc đáy.}
+\loigiai{Chu vi đáy là $2\cdot ({{a}}+3)={{2*a+6}}$ cm.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối kích thước đáy với chu vi đáy.
+\pair{$4$ cm và $3$ cm}{$14$ cm}
+\pair{$5$ cm và $5$ cm}{$20$ cm}
+\pair{$6$ cm và $2$ cm}{$16$ cm}
+\loigiai{Lấy tổng hai kích thước rồi nhân đôi.}
+\end{exmatch}
+
+\mannho{Chu vi đáy nhân chiều cao}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 8)
+%@ h = chon(3, 5)
+Hình hộp chữ nhật có chu vi đáy ${{2*a}}$ cm, chiều cao ${{h}}$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{2*a*h}}}
+\saithuong{{{2*a+h}}}{Em hãy nhân chu vi đáy với chiều cao.}
+\loigiai{Diện tích xung quanh là ${{2*a}}\cdot {{h}}={{2*a*h}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Diện tích xung quanh của hình hộp chữ nhật bằng \dien{chu vi đáy} nhân với \dien{chiều cao}.
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (1.1,1);
+\draw (1.1,0) rectangle (1.7,1);
+\draw (1.7,0) rectangle (2.8,1);
+\draw (2.8,0) rectangle (3.4,1);
+\end{tikzpicture}
+\thenhieu{diện tích đáy}{chiều dài}
+\loigiai{Trải bốn mặt bên ra được một hình chữ nhật có hai kích thước là chu vi đáy và chiều cao.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = ngaunhien(3, 9)
+Hình hộp chữ nhật có đáy dài $4$ cm, rộng $1$ cm, chiều cao ${{h}}$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{10*h}}}
+\saithuong{{{5*h}}}{Em hãy tính chu vi đáy, không chỉ nửa chu vi.}
+\saithuong{{{4*h}}}{Đó là diện tích một mặt bên.}
+\loigiai{Chu vi đáy là $2\cdot (4+1)=10$ cm nên diện tích xung quanh là $10\cdot {{h}}={{10*h}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ h = ngaunhien(2, 6)
+Hình hộp chữ nhật có đáy dài $6$ cm, rộng $4$ cm, chiều cao ${{h}}$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(3.2,0.7){C}
+\tkzDefPoint(1,0.7){D}
+\tkzDefPoint(0,1.2){E}
+\tkzDefPoint(2.2,1.2){F}
+\tkzDefPoint(3.2,1.9){G}
+\tkzDefPoint(1,1.9){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{20*h}}}
+\saithuong{{{24*h}}}{$24$ là diện tích đáy.}
+\saithuong{{{10*h}}}{Em hãy tính chu vi đáy, không chỉ nửa chu vi.}
+\loigiai{Chu vi đáy là $2\cdot (6+4)=20$ cm nên diện tích xung quanh là $20\cdot {{h}}={{20*h}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ h = ngaunhien(4, 9)
+Hình hộp chữ nhật có đáy $5\times 3$ (cm), chiều cao ${{h}}$ cm. Phép tính nào cho diện tích xung quanh?
+\choice{\True $2\cdot (5+3)\cdot {{h}}$}{$5\cdot 3\cdot {{h}}$ \sai{Phép tính này nhân diện tích đáy với chiều cao.}}{$(5+3)\cdot {{h}}$ \sai{Em hãy dùng cả chu vi đáy.}}
+\loigiai{Lấy chu vi đáy $2\cdot (5+3)$ nhân với chiều cao ${{h}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(3, 4, 5, 10)
+Hình hộp chữ nhật có diện tích xung quanh ${{12*h}}$ xentimét vuông, chu vi đáy $12$ cm. Tính chiều cao theo xentimét.
+\shortans{{{h}}}
+\saithuong{{{12*h-12}}}{Em hãy chia diện tích xung quanh cho chu vi đáy.}
+\loigiai{Chiều cao là ${{12*h}}:12={{h}}$ cm.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ h = chon(2, 3, 5)
+Tính diện tích xung quanh của hình hộp chữ nhật dài $5$ cm, rộng $2$ cm, cao ${{h}}$ cm. Xếp các bước.
+\buoc{Tính $5+2=7$ (cm)}
+\buoc{Tính chu vi đáy $2\cdot 7=14$ (cm)}
+\buoc{Tính $14\cdot {{h}}={{14*h}}$}
+\loigiai{Tính chu vi đáy trước, rồi nhân với chiều cao.}
+\end{exsx}
+
+\mannho{Hình lập phương}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Hình lập phương cạnh ${{a}}$ cm có diện tích xung quanh tính bằng phép tính nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){B}
+\tkzDefPoint(2.35,0.5){C}
+\tkzDefPoint(0.65,0.5){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.7,1.7){F}
+\tkzDefPoint(2.35,2.2){G}
+\tkzDefPoint(0.65,2.2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\choice{\True $4\cdot {{a}}^2$}{$6\cdot {{a}}^2$ \sai{Phép tính này gồm cả hai mặt đáy.}}{${{a}}^3$ \sai{Đây là phép tính thể tích.}}
+\loigiai{Có bốn mặt bên, mỗi mặt có diện tích ${{a}}^2$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 6, 7)
+Hình lập phương có cạnh ${{a}}$ cm. Tính diện tích một mặt theo xentimét vuông.
+\shortans{{{a*a}}}
+\saithuong{{{4*a}}}{Đó là chu vi một mặt.}
+\saithuong{{{2*a}}}{Em hãy nhân cạnh với chính nó.}
+\loigiai{Mỗi mặt là hình vuông có diện tích ${{a}}\cdot {{a}}={{a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 10)
+Mỗi mặt của hình lập phương có diện tích ${{a*a}}$ xentimét vuông. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{4*a*a}}}
+\saithuong{{{6*a*a}}}{Diện tích xung quanh chỉ gồm bốn mặt bên.}
+\loigiai{Bốn mặt bên có diện tích $4\cdot {{a*a}}={{4*a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Hình lập phương có cạnh ${{a}}$ dm. Điền kết quả theo đề-xi-mét vuông.
+\oso{Diện tích xung quanh}{{{4*a*a}}}
+\oso{Diện tích sáu mặt}{{{6*a*a}}}
+\loigiai{Mỗi mặt có diện tích ${{a*a}}$. Bốn mặt bên là ${{4*a*a}}$, sáu mặt là ${{6*a*a}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5, 6)
+Hình lập phương có diện tích xung quanh ${{4*a*a}}$ xentimét vuông. Mỗi mặt có diện tích \dien{${{a*a}}$} xentimét vuông, cạnh dài \dien{${{a}}$} cm.
+\thenhieu{${{2*a*a}}$}
+\loigiai{Diện tích một mặt là ${{4*a*a}}:4={{a*a}}$, mà ${{a*a}}={{a}}^2$ nên cạnh dài ${{a}}$ cm.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Hình lập phương có cạnh ${{a}}$ cm.
+\choiceTF{\True Chu vi đáy là ${{4*a}}$ cm.}{Diện tích xung quanh là ${{4*a}}$ xentimét vuông. \sai{Em hãy nhân chu vi đáy với chiều cao.}}
+\loigiai{Diện tích xung quanh là ${{4*a}}\cdot {{a}}={{4*a*a}}$ xentimét vuông.}
+\end{extf}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6, 10)
+Dán giấy màu bốn mặt bên của hộp hình lập phương cạnh ${{a}}$ dm. Cần bao nhiêu đề-xi-mét vuông giấy?
+\shortans{{{4*a*a}}}
+\saithuong{{{6*a*a}}}{Chỉ dán bốn mặt bên.}
+\saithuong{{{a*a}}}{Đó là diện tích một mặt.}
+\loigiai{Cần $4\cdot {{a}}^2={{4*a*a}}$ đề-xi-mét vuông.}
+\end{exfb}
+
+\mannho{Lỗi hay gặp}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(2, 5, 10)
+Tính diện tích xung quanh hình hộp chữ nhật dài $5$ cm, rộng $3$ cm, cao ${{h}}$ cm. Chạm vào dòng sai.
+\dong{Chu vi đáy là $2\cdot (5+3)=16$ cm.}
+\dongsai{Diện tích xung quanh là $16\cdot {{h}}+2\cdot 15$.}{Diện tích xung quanh không gồm hai đáy.}
+\loigiai{Diện tích xung quanh là $16\cdot {{h}}={{16*h}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Sơn bốn bức tường trong phòng dài $5$ m, rộng $4$ m, cao $3$ m (kể cả cửa). Diện tích cần sơn là diện tích nào?
+\choice{\True Diện tích xung quanh}{Diện tích cả sáu mặt \sai{Trần và sàn không sơn.}}{Diện tích đáy \sai{Đáy là sàn phòng.}}
+\loigiai{Bốn bức tường là bốn mặt bên của căn phòng dạng hình hộp chữ nhật.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(3, 5, 7)
+Hình hộp chữ nhật có đáy $6\times 4$ (cm), cao ${{h}}$ cm. Chạm vào dòng sai.
+\dong{Diện tích đáy là $24$ xentimét vuông.}
+\dongsai{Diện tích xung quanh là $24\cdot {{h}}$ xentimét vuông.}{Em cần dùng chu vi đáy.}
+\dong{Chu vi đáy là $20$ cm.}
+\loigiai{Diện tích xung quanh là $20\cdot {{h}}={{20*h}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Hộp không nắp hình lập phương cạnh ${{a}}$ dm cần dán giấy mọi mặt ngoài. Có bao nhiêu mặt cần dán?
+\shortans{5}
+\saithuong{6}{Hộp không có nắp nên bớt một mặt.}
+\saithuong{4}{Hộp vẫn có mặt đáy dưới.}
+\loigiai{Có bốn mặt bên và một mặt đáy.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(16, 18, 20)
+Căn phòng có chu vi đáy ${{p}}$ m, cao $3$ m, diện tích các cửa là $6$ mét vuông. Tính diện tích tường cần sơn theo mét vuông.
+\shortans{{{3*p-6}}}
+\saithuong{{{3*p}}}{Em hãy bớt diện tích các cửa.}
+\saithuong{{{3*p+6}}}{Cửa không sơn nên phải trừ đi.}
+\loigiai{Diện tích bốn bức tường là ${{p}}\cdot 3={{3*p}}$ mét vuông, bớt cửa còn ${{3*p-6}}$ mét vuông.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+Tăng chiều cao của hình hộp chữ nhật gấp đôi và giữ nguyên đáy.
+\choiceTF{\True Diện tích xung quanh tăng gấp đôi.}{Chu vi đáy tăng gấp đôi. \sai{Đáy được giữ nguyên.}}
+\loigiai{Chu vi đáy không đổi, chiều cao gấp đôi nên tích gấp đôi.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+Diện tích sáu mặt của hình hộp chữ nhật bằng diện tích xung quanh cộng với \dien{hai} lần diện tích \dien{đáy}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\thenhieu{bốn}{mặt bên}
+\loigiai{Sáu mặt gồm bốn mặt bên và hai mặt đáy bằng nhau.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tính thể tích}
+\muctieu{Tính thể tích hình hộp chữ nhật, hình lập phương và giải bài toán bể nước, thùng hàng.}
+\yccd{7.K2 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình hộp chữ nhật, hình lập phương.}
+\kinang{k7-b36:3}
+
+\mannho{Dài nhân rộng nhân cao}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 7, 8, 9)
+Hình hộp chữ nhật dài ${{a}}$ cm, rộng $2$ cm, cao $3$ cm. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(3.2,0.55){C}
+\tkzDefPoint(0.8,0.55){D}
+\tkzDefPoint(0,1.5){E}
+\tkzDefPoint(2.4,1.5){F}
+\tkzDefPoint(3.2,2.05){G}
+\tkzDefPoint(0.8,2.05){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{6*a}}}
+\saithuong{{{a+5}}}{Em hãy nhân ba kích thước.}
+\saithuong{{{2*a}}}{Em hãy nhân thêm chiều cao.}
+\loigiai{Thể tích là ${{a}}\cdot 2\cdot 3={{6*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ c = ngaunhien(2, 9)
+Hình hộp chữ nhật có ba kích thước $5$, $4$, ${{c}}$ (cm). Phép tính nào cho thể tích?
+\choice{\True $5\cdot 4\cdot {{c}}$}{$2\cdot (5+4)\cdot {{c}}$ \sai{Đây là phép tính diện tích xung quanh.}}{$5+4+{{c}}$ \sai{Thể tích là tích ba kích thước.}}
+\loigiai{Thể tích bằng tích của ba kích thước.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ s = chon(6, 8, 10, 12)
+Hình hộp chữ nhật có diện tích đáy ${{s}}$ xentimét vuông, chiều cao $5$ cm. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(3.2,0.7){C}
+\tkzDefPoint(1,0.7){D}
+\tkzDefPoint(0,1.3){E}
+\tkzDefPoint(2.2,1.3){F}
+\tkzDefPoint(3.2,2){G}
+\tkzDefPoint(1,2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{5*s}}}
+\saithuong{{{s+5}}}{Em hãy nhân diện tích đáy với chiều cao.}
+\loigiai{Thể tích là ${{s}}\cdot 5={{5*s}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(6, 8, 10)
+Hộp xếp đầy các khối lập phương cạnh $1$ cm. Mỗi lớp có ${{n}}$ khối, có $3$ lớp. Thể tích hộp là \dien{${{3*n}}$} xentimét khối.
+\thenhieu{${{n+3}}$}{${{n}}$}
+\loigiai{Có ${{n}}\cdot 3={{3*n}}$ khối, mỗi khối có thể tích $1$ xentimét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 5, 10)
+Hình hộp chữ nhật có thể tích ${{12*h}}$ xentimét khối, diện tích đáy $12$ xentimét vuông. Tính chiều cao theo xentimét.
+\shortans{{{h}}}
+\saithuong{{{12*h-12}}}{Em hãy chia thể tích cho diện tích đáy.}
+\loigiai{Chiều cao là ${{12*h}}:12={{h}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(2, 5, 10)
+Tính thể tích hình hộp chữ nhật dài $4$ cm, rộng $3$ cm, cao ${{h}}$ cm. Chạm vào dòng sai.
+\dong{Diện tích đáy là $4\cdot 3=12$ xentimét vuông.}
+\dongsai{Thể tích là $2\cdot (4+3)\cdot {{h}}$ xentimét khối.}{Biểu thức này cho diện tích xung quanh.}
+\loigiai{Thể tích là $12\cdot {{h}}={{12*h}}$ xentimét khối.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Xếp ba hình hộp chữ nhật theo thể tích từ nhỏ đến lớn.
+\buoc{Hộp $1\times 2\times 3$}
+\buoc{Hộp $2\times 2\times 2$}
+\buoc{Hộp $1\times 3\times 4$}
+\loigiai{Các thể tích lần lượt là $6$, $8$ và $12$.}
+\end{exsx}
+
+\mannho{Thể tích hình lập phương}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 5)
+Hình lập phương có cạnh ${{a}}$ cm. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){B}
+\tkzDefPoint(2.35,0.5){C}
+\tkzDefPoint(0.65,0.5){D}
+\tkzDefPoint(0,1.7){E}
+\tkzDefPoint(1.7,1.7){F}
+\tkzDefPoint(2.35,2.2){G}
+\tkzDefPoint(0.65,2.2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{a*a*a}}}
+\saithuong{{{3*a}}}{Em hãy nhân ba thừa số bằng nhau.}
+\saithuong{{{a*a}}}{Đó là diện tích một mặt.}
+\loigiai{Thể tích là ${{a}}^3={{a*a*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối cạnh của hình lập phương với thể tích.
+\pair{$1$ cm}{$1$ xentimét khối}
+\pair{$2$ cm}{$8$ xentimét khối}
+\pair{$3$ cm}{$27$ xentimét khối}
+\loigiai{Thể tích bằng lập phương của cạnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 7)
+Hình lập phương cạnh ${{a}}$ cm. Phép tính nào cho thể tích?
+\choice{\True ${{a}}^3$}{$3\cdot {{a}}$ \sai{Đây là tổng của ba cạnh.}}{$6\cdot {{a}}^2$ \sai{Đây là diện tích của sáu mặt.}}
+\loigiai{Ba kích thước đều bằng ${{a}}$ cm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4, 10)
+Hình lập phương có thể tích ${{a*a*a}}$ xentimét khối. Tính độ dài cạnh theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Em hãy tìm số có lập phương bằng thể tích.}
+\loigiai{${{a}}^3={{a*a*a}}$ nên cạnh dài ${{a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Gấp đôi cạnh của hình lập phương cạnh $1$ cm. Thể tích mới là \dien{$8$} xentimét khối, gấp \dien{$8$ lần} thể tích ban đầu.
+\thenhieu{$2$}{$2$ lần}
+\loigiai{Cạnh mới dài $2$ cm nên thể tích là $2^3=8$ xentimét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Khối lập phương lớn ghép từ các khối lập phương nhỏ, mỗi cạnh gồm ${{a}}$ khối nhỏ. Có bao nhiêu khối nhỏ?
+\shortans{{{a*a*a}}}
+\saithuong{{{a*a}}}{Đó là số khối nhỏ trong một lớp.}
+\saithuong{{{6*a*a}}}{Em hãy đếm số khối, không đếm số ô ở mặt ngoài.}
+\loigiai{Có ${{a}}$ lớp, mỗi lớp ${{a*a}}$ khối nên có ${{a*a*a}}$ khối.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Hình lập phương có cạnh ${{a}}$ dm. Chạm vào dòng sai.
+\dong{Diện tích một mặt là ${{a*a}}$ đề-xi-mét vuông.}
+\dongsai{Thể tích là ${{6*a*a}}$ đề-xi-mét khối.}{Con số này là diện tích của sáu mặt.}
+\loigiai{Thể tích là ${{a}}^3={{a*a*a}}$ đề-xi-mét khối.}
+\end{exloi}
+
+\mannho{Bể nước, thùng hàng}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Bể nước hình hộp chữ nhật dài ${{a}}$ m, rộng $2$ m, sâu $1$ m. Bể chứa nhiều nhất bao nhiêu mét khối nước?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(3.6,0.7){C}
+\tkzDefPoint(1,0.7){D}
+\tkzDefPoint(0,1){E}
+\tkzDefPoint(2.6,1){F}
+\tkzDefPoint(3.6,1.7){G}
+\tkzDefPoint(1,1.7){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a+3}}}{Em hãy nhân ba kích thước.}
+\loigiai{Thể tích bể là ${{a}}\cdot 2\cdot 1={{2*a}}$ mét khối.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(5, 6, 8, 10)
+Bể có đáy rộng ${{s}}$ mét vuông. Nước trong bể cao $2$ m. Lượng nước trong bể là bao nhiêu mét khối?
+\shortans{{{2*s}}}
+\saithuong{{{s+2}}}{Em hãy nhân diện tích đáy với chiều cao mực nước.}
+\loigiai{Lượng nước là ${{s}}\cdot 2={{2*s}}$ mét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 7)
+Xếp các hộp lập phương cạnh $1$ dm vào thùng dài ${{a}}$ dm, rộng $3$ dm, cao $2$ dm. Xếp được nhiều nhất bao nhiêu hộp?
+\choice{\True ${{6*a}}$ hộp}{${{a+5}}$ hộp \sai{Em hãy nhân số hộp theo ba chiều.}}{${{3*a}}$ hộp \sai{Đây mới là số hộp của một lớp.}}
+\loigiai{Mỗi lớp có ${{3*a}}$ hộp, có $2$ lớp nên xếp được ${{6*a}}$ hộp.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(2, 3)
+Đổ thêm nước vào bể có đáy $10$ mét vuông để mực nước tăng ${{h}}$ m. Lượng nước đổ thêm là \dien{${{10*h}}$} mét khối.
+\thenhieu{${{10+h}}$}{${{h}}$}
+\loigiai{Lượng nước đổ thêm là $10\cdot {{h}}={{10*h}}$ mét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 4)
+Đổ ${{20*h}}$ mét khối nước vào bể trống có đáy $20$ mét vuông. Nước cao bao nhiêu mét?
+\shortans{{{h}}}
+\saithuong{{{20*h-20}}}{Em hãy chia thể tích nước cho diện tích đáy.}
+\loigiai{Mực nước cao ${{20*h}}:20={{h}}$ m.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+Bể cá dài $5$ dm, rộng $4$ dm, cao $3$ dm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){B}
+\tkzDefPoint(3.5,0.7){C}
+\tkzDefPoint(1,0.7){D}
+\tkzDefPoint(0,1.3){E}
+\tkzDefPoint(2.5,1.3){F}
+\tkzDefPoint(3.5,2){G}
+\tkzDefPoint(1,2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\choiceTF{\True Bể chứa nhiều nhất $60$ đề-xi-mét khối nước.}{Khi mực nước cao $2$ dm, bể có $20$ đề-xi-mét khối nước. \sai{Em hãy nhân diện tích đáy với chiều cao mực nước.}}
+\loigiai{Diện tích đáy là $20$ đề-xi-mét vuông. Mực nước cao $2$ dm thì có $40$ đề-xi-mét khối nước.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Đào hố dạng hình hộp chữ nhật dài $5$ m, rộng ${{a}}$ m, sâu $2$ m. Tính lượng đất đào lên. Chạm vào dòng sai.
+\dong{Cần tính thể tích của hố.}
+\dongsai{Thể tích là $5+{{a}}+2={{a+7}}$ mét khối.}{Thể tích là tích của ba kích thước.}
+\loigiai{Lượng đất đào lên là $5\cdot {{a}}\cdot 2={{10*a}}$ mét khối.}
+\end{exloi}
+
+\mannho{Đổi đơn vị rồi tính}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(20, 35, 50)
+Bể nước có thể tích ${{a}}$ đề-xi-mét khối chứa được bao nhiêu lít nước?
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{Một đề-xi-mét khối bằng một lít.}
+\loigiai{$1$ đề-xi-mét khối bằng $1$ lít nên bể chứa được ${{a}}$ lít.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 5)
+Bể nước có thể tích ${{a}}$ mét khối chứa được bao nhiêu lít nước?
+\shortans{{{1000*a}}}
+\saithuong{{{100*a}}}{Một mét khối bằng một nghìn lít.}
+\saithuong{{{10*a}}}{Một mét khối bằng một nghìn lít.}
+\loigiai{$1$ mét khối bằng $1\,000$ lít nên bể chứa được ${{a}}\,000$ lít.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ h = chon(3, 4)
+Bể cá dài $50$ cm, rộng $40$ cm, cao ${{10*h}}$ cm. Bể chứa được nhiều nhất bao nhiêu lít nước?
+\choice{\True ${{20*h}}$ lít}{${{200*h}}$ lít \sai{Em hãy đổi ba kích thước sang đề-xi-mét trước.}}{${{2*h}}$ lít \sai{Em hãy tính lại $5\cdot 4\cdot {{h}}$.}}
+\loigiai{Đổi ra $5$ dm, $4$ dm, ${{h}}$ dm. Thể tích là $5\cdot 4\cdot {{h}}={{20*h}}$ đề-xi-mét khối, tức là ${{20*h}}$ lít.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+Khối gỗ dài $2$ m, rộng $3$ dm, cao $1$ dm. Đổi $2$ m bằng \dien{$20$} dm thì thể tích là \dien{$60$} đề-xi-mét khối.
+\thenhieu{$6$}{$200$}
+\loigiai{Các kích thước phải cùng đơn vị. Thể tích là $20\cdot 3\cdot 1=60$ đề-xi-mét khối.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfbs}
+\muc{1}
+\kn{k7-b36:1}
+Một hộp quà hình hộp chữ nhật. Điền số lượng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2.9,0.6){C}
+\tkzDefPoint(0.9,0.6){D}
+\tkzDefPoint(0,1.4){E}
+\tkzDefPoint(2,1.4){F}
+\tkzDefPoint(2.9,2){G}
+\tkzDefPoint(0.9,2){H}
+\tkzDrawSegments(A,B B,C E,F F,G G,H H,E A,E B,F C,G)
+\tkzDrawSegments[dashed](A,D D,C D,H)
+\end{tikzpicture}
+\oso{Số cạnh}{12}
+\oso{Số đỉnh}{8}
+\loigiai{Hình hộp chữ nhật có $12$ cạnh và $8$ đỉnh.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b36:2}
+%@ a = chon(2, 3, 5)
+Hình lập phương có cạnh ${{a}}$ cm. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{4*a*a}}}
+\saithuong{{{a*a*a}}}{Đó là thể tích.}
+\saithuong{{{6*a*a}}}{Diện tích xung quanh không gồm hai đáy.}
+\loigiai{Diện tích xung quanh là $4\cdot {{a}}^2={{4*a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+\kn{k7-b36:2}
+Kéo mỗi việc vào đại lượng cần tính.
+\nhom{Diện tích xung quanh}{Sơn bốn bức tường}{Dán giấy quanh bốn mặt bên}
+\nhom{Thể tích}{Tính lượng nước trong bể}
+\loigiai{Sơn, dán giấy bốn mặt bên cần diện tích xung quanh. Lượng nước cần thể tích.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b36:1}
+Hình sau có gấp được thành hình lập phương không?
+\begin{tikzpicture}[scale=.92]
+\draw (0,0) rectangle (0.55,-0.55);
+\draw (0.55,0) rectangle (1.1,-0.55);
+\draw (0,-0.55) rectangle (0.55,-1.1);
+\draw (0.55,-0.55) rectangle (1.1,-1.1);
+\draw (1.1,-0.55) rectangle (1.65,-1.1);
+\draw (1.65,-0.55) rectangle (2.2,-1.1);
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Bốn ô vuông xếp thành hình vuông lớn không gấp được.}}
+\loigiai{Khi gấp, bốn ô chung một đỉnh không thể tạo thành các mặt của hình lập phương.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b36:3}
+%@ h = chon(1, 2, 3)
+Bể nước dài $4$ m, rộng $2$ m, nước cao ${{h}}$ m. Lượng nước trong bể là bao nhiêu mét khối?
+\shortans{{{8*h}}}
+\saithuong{{{12*h}}}{Em hãy dùng diện tích đáy, không dùng chu vi đáy.}
+\saithuong{{{h+6}}}{Em hãy nhân ba kích thước.}
+\loigiai{Lượng nước là $4\cdot 2\cdot {{h}}={{8*h}}$ mét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b36:3}
+%@ s = chon(20, 30, 40)
+Hai hộp cùng có diện tích đáy ${{s}}$ xentimét vuông. Hộp cao gấp $3$ lần thì thể tích gấp \dien{$3$ lần}.
+\thenhieu{$6$ lần}{$9$ lần}
+\loigiai{Thể tích bằng diện tích đáy nhân chiều cao, diện tích đáy không đổi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b36:3}
+%@ h = chon(2, 3, 5)
+Thùng dài $6$ dm, rộng $4$ dm, cao ${{2*h}}$ dm. Xếp được nhiều nhất bao nhiêu hộp lập phương cạnh $2$ dm?
+\shortans{{{6*h}}}
+\saithuong{{{48*h}}}{Mỗi hộp có cạnh $2$ dm, không phải $1$ dm.}
+\saithuong{{{24*h}}}{Mỗi hộp có thể tích $8$ đề-xi-mét khối.}
+\loigiai{Theo ba chiều xếp được $3$, $2$ và ${{h}}$ hộp nên có $3\cdot 2\cdot {{h}}={{6*h}}$ hộp.}
+\end{exfb}
+
+\end{tram}

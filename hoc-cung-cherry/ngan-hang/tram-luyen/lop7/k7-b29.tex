@@ -1,0 +1,491 @@
+% =====================================================================
+% Toán 7 · Chương VIII. Làm quen với biến cố và xác suất của biến cố
+% Mã bài: k7-b29 · phan: thong-ke
+% Claude soạn và soát (30/12/2026), theo màn nhỏ
+% =====================================================================
+\chude{Làm quen với biến cố}
+
+\begin{tram}{Phân loại biến cố}
+\muctieu{Nhận ra biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên.}
+\yccd{7.S4 · Làm quen với khái niệm mở đầu về biến cố ngẫu nhiên trong các ví dụ đơn giản.}
+\kinang{k7-b29:1}
+
+\mannho{Chắc chắn, không thể, ngẫu nhiên}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(7, 8, 9)
+Gieo một con xúc xắc. Xếp mỗi biến cố vào đúng nhóm.
+\nhom{Chắc chắn}{Số chấm nhỏ hơn ${{k}}$}
+\nhom{Không thể}{Số chấm bằng ${{k}}$}
+\nhom{Ngẫu nhiên}{Số chấm bằng $6$}{Số chấm là số lẻ}
+\loigiai{Số chấm chỉ có thể là $1$, $2$, $3$, $4$, $5$, $6$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Biến cố biết trước được luôn xảy ra là biến cố \dien{chắc chắn}.
+\thenhieu{không thể}{ngẫu nhiên}
+\loigiai{Luôn xảy ra là chắc chắn, không bao giờ xảy ra là không thể.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi biến cố vào đúng nhóm.
+\nhom{Chắc chắn}{Mặt Trời mọc ở phía Đông}
+\nhom{Không thể}{Tháng Tư có $31$ ngày}
+\nhom{Ngẫu nhiên}{Ngày này năm sau trời mưa}
+\loigiai{Tháng Tư có $30$ ngày. Ta không biết trước thời tiết ngày này năm sau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(8, 10, 12)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. “Rút được số lớn hơn ${{n}}$” là biến cố
+\choice{\True không thể}{ngẫu nhiên \sai{Tìm xem có thẻ nào ghi số như vậy không.}}{chắc chắn \sai{Tìm xem có thẻ nào ghi số như vậy không.}}
+\loigiai{Không có thẻ nào ghi số lớn hơn ${{n}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(4, 5, 6)
+Hộp có ${{k}}$ viên bi, tất cả đều màu đỏ. Lấy một viên và nối.
+\pair{Lấy được bi đỏ}{Chắc chắn}
+\pair{Lấy được bi xanh}{Không thể}
+\loigiai{Hộp chỉ có bi đỏ.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Lấy ngẫu nhiên một viên bi trong hộp ở hình. “Lấy được bi đỏ” là biến cố \dien{ngẫu nhiên}.
+\begin{tikzpicture}
+\draw[rounded corners=4pt] (0,0) rectangle (2.6,1.6);
+\foreach \x in {0.5,1.3,2.1}{\draw[fill=red!75] (\x,0.45) circle (0.28);}
+\foreach \x in {0.9,1.7}{\draw[fill=blue!60] (\x,1.12) circle (0.28);}
+\end{tikzpicture}
+\thenhieu{chắc chắn}{không thể}
+\loigiai{Hộp có cả bi đỏ và bi xanh nên chưa biết trước lấy được màu nào.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tung một đồng xu. “Xuất hiện mặt sấp” là biến cố
+\choice{\True ngẫu nhiên}{chắc chắn \sai{Đồng xu cũng có thể xuất hiện mặt ngửa.}}{không thể \sai{Đồng xu có mặt sấp.}}
+\loigiai{Không biết trước đồng xu xuất hiện mặt nào.}
+\end{ex}
+
+\mannho{Tìm biến cố theo loại}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(9, 10, 12)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Biến cố nào là ngẫu nhiên?
+\choice{\True Rút được số chẵn}{Rút được số nhỏ hơn ${{n+1}}$ \sai{Mọi thẻ đều thỏa mãn.}}{Rút được số $0$ \sai{Không có thẻ nào ghi số này.}}
+\loigiai{Có thẻ ghi số chẵn và có thẻ ghi số lẻ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(8, 9, 11)
+Túi có ba quả cầu ghi số $2$, $4$, $6$. Lấy một quả rồi xếp mỗi biến cố.
+\nhom{Chắc chắn}{Lấy được số chẵn}{Lấy được số nhỏ hơn ${{k}}$}
+\nhom{Không thể}{Lấy được số lẻ}{Lấy được số ${{k}}$}
+\loigiai{Kiểm tra từng quả $2$, $4$, $6$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Quay mũi tên trên vòng quay ở hình. “Mũi tên dừng ở phần màu tím” là biến cố \dien{không thể}.
+\begin{tikzpicture}
+\draw[fill=red!65] (0,0) -- (90:1.4) arc (90:210:1.4) -- cycle;
+\draw[fill=blue!50] (0,0) -- (210:1.4) arc (210:330:1.4) -- cycle;
+\draw[fill=yellow!80] (0,0) -- (330:1.4) arc (330:450:1.4) -- cycle;
+\node at (150:0.85) {Đỏ};
+\node at (270:0.85) {Xanh};
+\node at (30:0.85) {Vàng};
+\draw[line width=1.4pt,->] (0,0) -- (105:1.2);
+\end{tikzpicture}
+\thenhieu{ngẫu nhiên}{chắc chắn}
+\loigiai{Vòng quay chỉ có màu đỏ, xanh và vàng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(7, 8, 10)
+Gieo một con xúc xắc. Biến cố nào là chắc chắn?
+\choice{\True Số chấm nhỏ hơn ${{k}}$}{Số chấm là số chẵn \sai{Có thể xuất hiện mặt $1$ chấm.}}{Số chấm lớn hơn $1$ \sai{Có thể xuất hiện mặt $1$ chấm.}}
+\loigiai{Số chấm nhiều nhất là $6$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Gieo một con xúc xắc. Nối mỗi biến cố với loại của nó.
+\pair{Số chấm nhỏ hơn $7$}{Chắc chắn}
+\pair{Số chấm bằng $0$}{Không thể}
+\pair{Số chấm bằng $5$}{Ngẫu nhiên}
+\loigiai{Số chấm có thể là các số từ $1$ đến $6$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(13, 14, 15)
+Gieo hai con xúc xắc. “Tổng số chấm bằng ${{k}}$” là biến cố \dien{không thể}.
+\thenhieu{ngẫu nhiên}{chắc chắn}
+\loigiai{Tổng số chấm lớn nhất là $6+6=12$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Biến cố nào là không thể?
+\choice{\True Tháng Hai có $30$ ngày}{Tháng Hai có $29$ ngày \sai{Điều này xảy ra ở năm nhuận.}}{Tháng Ba có $31$ ngày \sai{Điều này xảy ra mọi năm.}}
+\loigiai{Tháng Hai chỉ có $28$ hoặc $29$ ngày.}
+\end{ex}
+
+\mannho{Đúng hay sai}
+
+\begin{ex}
+\muc{2}
+Biến cố ngẫu nhiên là biến cố luôn xảy ra.
+\choice{\True Sai}{Đúng \sai{Luôn xảy ra là tính chất của biến cố chắc chắn.}}
+\loigiai{Biến cố ngẫu nhiên có thể xảy ra hoặc không, ta không biết trước.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Gieo một con xúc xắc. Xếp mỗi câu vào đúng nhóm.
+\nhom{Câu đúng}{“Số chấm bằng $3$” là ngẫu nhiên}{“Số chấm lớn hơn $0$” là chắc chắn}
+\nhom{Câu sai}{“Số chấm bằng $1$” là không thể}{“Số chấm bằng $6$” là chắc chắn}
+\loigiai{Mỗi mặt từ $1$ đến $6$ chấm đều có thể xuất hiện.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Hộp có $5$ bi đỏ và ${{k}}$ bi xanh. Phải bỏ ra ít nhất bao nhiêu bi để “lấy được bi đỏ” là biến cố chắc chắn?
+\shortans{{{k}}}
+\saithuong{5}{Nếu bỏ hết bi đỏ thì không thể lấy được bi đỏ.}
+\loigiai{Bỏ hết ${{k}}$ bi xanh thì hộp chỉ còn bi đỏ.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+An xét túi có ba quả cầu ghi số $1$, $3$, $5$. Chạm vào dòng sai.
+\dong{Cả ba quả đều ghi số lẻ}
+\dongsai{“Lấy được số chẵn” là biến cố ngẫu nhiên}{Trong túi không có quả nào ghi số chẵn.}
+\loigiai{“Lấy được số chẵn” là biến cố không thể.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Hộp có $4$ bi đỏ và $1$ bi xanh. Lấy ra cùng lúc hai viên. “Có ít nhất một bi đỏ” là biến cố \dien{chắc chắn}.
+\thenhieu{ngẫu nhiên}{không thể}
+\loigiai{Chỉ có $1$ bi xanh nên trong hai viên luôn có bi đỏ.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 5, 8)
+Đã gieo xúc xắc ${{k}}$ lần đều không ra mặt $6$ chấm. Lần sau, “ra mặt $6$ chấm” là biến cố không thể.
+\choice{\True Sai}{Đúng \sai{Kết quả các lần trước không làm mất mặt $6$ chấm.}}
+\loigiai{Xúc xắc vẫn có mặt $6$ chấm nên biến cố là ngẫu nhiên.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(6, 7, 9)
+Các thẻ ghi số ${{k}}$, ${{k+1}}$, ${{k+2}}$. “Rút được số lớn hơn $m$” là biến cố chắc chắn. Số tự nhiên $m$ lớn nhất là
+\shortans{{{k-1}}}
+\saithuong{{{k}}}{Khi đó thẻ nhỏ nhất không thỏa mãn.}
+\loigiai{Cần $m<{{k}}$, số tự nhiên lớn nhất là ${{k-1}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{So sánh khả năng xảy ra}
+\muctieu{So sánh xem biến cố nào có nhiều khả năng xảy ra hơn.}
+\yccd{7.S4 · Làm quen với khái niệm mở đầu về biến cố ngẫu nhiên trong các ví dụ đơn giản.}
+\kinang{k7-b29:2}
+
+\mannho{Dễ xảy ra hơn}
+
+\begin{ex}
+\muc{1}
+Lấy ngẫu nhiên một viên bi trong hộp ở hình. Khả năng lấy được bi màu nào lớn hơn?
+\begin{tikzpicture}
+\draw[rounded corners=4pt] (0,0) rectangle (3.35,1.6);
+\foreach \x in {0.5,1.25,2,2.75}{\draw[fill=red!75] (\x,0.45) circle (0.28);}
+\foreach \x in {0.9}{\draw[fill=red!75] (\x,1.12) circle (0.28);}
+\foreach \x in {1.9,2.9}{\draw[fill=blue!60] (\x,1.12) circle (0.28);}
+\end{tikzpicture}
+\choice{\True Màu đỏ}{Màu xanh \sai{Đếm số bi của mỗi màu.}}
+\loigiai{Có $5$ bi đỏ và $2$ bi xanh.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7, 8, 9)
+Hộp có ${{a}}$ bi đỏ và $2$ bi vàng. Lấy một viên thì ít khả năng lấy được bi màu \dien{vàng} hơn.
+\thenhieu{đỏ}
+\loigiai{Số bi vàng ít hơn số bi đỏ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Quay mũi tên trên vòng quay ở hình. Mũi tên dễ dừng ở màu nào hơn?
+\begin{tikzpicture}
+\draw[fill=blue!50] (0,0) -- (90:1.4) arc (90:360:1.4) -- cycle;
+\draw[fill=yellow!80] (0,0) -- (0:1.4) arc (0:90:1.4) -- cycle;
+\node at (225:0.8) {Xanh};
+\node at (45:0.85) {Vàng};
+\end{tikzpicture}
+\choice{\True Xanh}{Vàng \sai{So sánh độ lớn của hai phần.}}
+\loigiai{Phần màu xanh lớn hơn phần màu vàng.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(2, 3, 5)
+Hộp có $8$ bi đỏ và ${{k}}$ bi xanh. Thêm bao nhiêu bi xanh để khả năng lấy được mỗi màu như nhau?
+\shortans{{{8-k}}}
+\saithuong{8}{Hộp đã có sẵn một số bi xanh.}
+\loigiai{Cần $8$ bi xanh, nên thêm $8-{{k}}={{8-k}}$ viên.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hộp với màu bi dễ lấy được hơn.
+\pair{Hộp có $6$ đỏ, $1$ xanh}{Đỏ}
+\pair{Hộp có $2$ đỏ, $9$ xanh}{Xanh}
+\loigiai{Màu có nhiều bi hơn thì dễ lấy được hơn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(9, 10, 12)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Biến cố nào dễ xảy ra hơn?
+\choice{\True Rút được số lớn hơn $2$}{Rút được số nhỏ hơn $3$ \sai{Chỉ có hai thẻ $1$ và $2$ thỏa mãn.}}
+\loigiai{Có ${{n-2}}$ thẻ ghi số lớn hơn $2$, chỉ $2$ thẻ ghi số nhỏ hơn $3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Gieo một con xúc xắc. “Số chấm lớn hơn $1$” \dien{dễ xảy ra hơn} “Số chấm bằng $1$”.
+\thenhieu{khó xảy ra hơn}{có khả năng như}
+\loigiai{Có năm mặt nhiều hơn $1$ chấm, chỉ một mặt có $1$ chấm.}
+\end{exdien}
+
+\mannho{Xếp theo khả năng}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(1, 2)
+%@ b = chon(4, 5)
+%@ c = chon(8, 9)
+Hộp có ${{b}}$ bi xanh, ${{c}}$ bi vàng, ${{a}}$ bi đỏ. Xếp khả năng lấy được mỗi màu từ thấp đến cao.
+\buoc{Đỏ}
+\buoc{Xanh}
+\buoc{Vàng}
+\loigiai{${{a}}<{{b}}<{{c}}$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Gieo một con xúc xắc. Xếp khả năng xảy ra từ thấp đến cao.
+\buoc{Số chấm bằng $7$}
+\buoc{Số chấm bằng $2$}
+\buoc{Số chấm nhỏ hơn $7$}
+\loigiai{Lần lượt là không thể, ngẫu nhiên, chắc chắn.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Quay mũi tên trên vòng quay ở hình. Mũi tên khó dừng ở màu nào nhất?
+\begin{tikzpicture}
+\draw[fill=blue!50] (0,0) -- (0:1.4) arc (0:180:1.4) -- cycle;
+\draw[fill=yellow!80] (0,0) -- (180:1.4) arc (180:300:1.4) -- cycle;
+\draw[fill=red!65] (0,0) -- (300:1.4) arc (300:360:1.4) -- cycle;
+\node at (90:0.75) {Xanh};
+\node at (240:0.85) {Vàng};
+\node at (330:0.95) {Đỏ};
+\end{tikzpicture}
+\choice{\True Đỏ}{Vàng \sai{Còn một phần nhỏ hơn phần này.}}{Xanh \sai{Đây là phần lớn nhất.}}
+\loigiai{Phần màu đỏ nhỏ nhất.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Gieo một con xúc xắc. So sánh khả năng với biến cố “Số chấm bằng $6$”.
+\nhom{Bằng nhau}{Số chấm bằng $1$}{Số chấm bằng $4$}
+\nhom{Lớn hơn}{Số chấm là số chẵn}{Số chấm nhỏ hơn $5$}
+\loigiai{Các mặt có khả năng xuất hiện như nhau, biến cố ứng với nhiều mặt hơn thì dễ xảy ra hơn.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(5, 6, 7)
+Hộp có $2$ bi đỏ và ${{k}}$ bi xanh. Cần thêm ít nhất bao nhiêu bi đỏ để dễ lấy được bi đỏ hơn bi xanh?
+\shortans{{{k-1}}}
+\saithuong{{{k-2}}}{Khi đó hai màu mới chỉ bằng nhau.}
+\loigiai{Cần ít nhất ${{k+1}}$ bi đỏ, nên thêm ${{k+1}}-2={{k-1}}$ viên.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ n = chon(20, 30)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Xếp khả năng xảy ra từ thấp đến cao.
+\buoc{Rút được số $7$}
+\buoc{Rút được số có một chữ số}
+\buoc{Rút được số có hai chữ số}
+\loigiai{Có $1$ thẻ, rồi $9$ thẻ, rồi ${{n-9}}$ thẻ.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Hộp có ${{a}}$ bi đỏ và ${{a+3}}$ bi xanh. Chạm vào dòng sai.
+\dong{Có thể lấy được bi đỏ hoặc bi xanh}
+\dongsai{Hai màu nên khả năng lấy được mỗi màu như nhau}{Phải so sánh số bi, không đếm số màu.}
+\loigiai{Số bi xanh nhiều hơn nên dễ lấy được bi xanh hơn.}
+\end{exloi}
+
+\mannho{Khả năng như nhau}
+
+\begin{ex}
+\muc{2}
+Tung một đồng xu cân đối. Khả năng xuất hiện mặt sấp và mặt ngửa như nhau.
+\choice{\True Đúng}{Sai \sai{Đồng xu cân đối không nghiêng về mặt nào.}}
+\loigiai{Hai mặt của đồng xu cân đối có khả năng xuất hiện như nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Hộp có ${{k}}$ bi đỏ và \dien{${{k}}$} bi xanh thì khả năng lấy được mỗi màu như nhau.
+\thenhieu{${{k+1}}$}{${{2*k}}$}
+\loigiai{Hai màu phải có số bi bằng nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Lấy ngẫu nhiên một viên bi. Xếp mỗi hộp vào đúng nhóm.
+\nhom{Hai màu có khả năng như nhau}{${{k}}$ đỏ, ${{k}}$ xanh}{$1$ đỏ, $1$ xanh}
+\nhom{Hai màu có khả năng khác nhau}{${{k}}$ đỏ, ${{k+1}}$ xanh}{$1$ đỏ, $2$ xanh}
+\loigiai{So sánh số bi của hai màu.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Gieo một con xúc xắc cân đối. Hai biến cố nào có khả năng xảy ra như nhau?
+\choice{\True “Ra số chẵn” và “ra số lẻ”}{“Ra số $1$” và “ra số lớn hơn $1$” \sai{Một biến cố ứng với một mặt, biến cố kia ứng với năm mặt.}}
+\loigiai{Có ba mặt ghi số chẵn và ba mặt ghi số lẻ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Lớp có một nhóm gồm ${{k}}$ bạn nam và một số bạn nữ. Gọi ngẫu nhiên một bạn thì khả năng gọi được nam hay nữ như nhau. Nhóm có bao nhiêu bạn?
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Đây mới là số bạn nam.}
+\loigiai{Số bạn nữ cũng là ${{k}}$, nên nhóm có ${{2*k}}$ bạn.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp biến cố khi gieo xúc xắc cân đối với kết luận.
+\pair{“Ra mặt $2$ chấm” và “ra mặt $5$ chấm”}{Khả năng như nhau}
+\pair{“Ra mặt $2$ chấm” và “ra số lẻ”}{Khả năng khác nhau}
+\loigiai{Số lẻ ứng với ba mặt, còn mặt $2$ chấm chỉ có một.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Quay mũi tên trên vòng quay ở hình. Khả năng dừng ở mỗi màu như nhau.
+\begin{tikzpicture}
+\draw[fill=red!65] (0,0) -- (0:1.4) arc (0:90:1.4) -- cycle;
+\draw[fill=blue!50] (0,0) -- (90:1.4) arc (90:180:1.4) -- cycle;
+\draw[fill=yellow!80] (0,0) -- (180:1.4) arc (180:360:1.4) -- cycle;
+\node at (45:0.85) {Đỏ};
+\node at (135:0.85) {Xanh};
+\node at (270:0.75) {Vàng};
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{So sánh độ lớn của các phần.}}
+\loigiai{Phần màu vàng lớn hơn hai phần còn lại.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k7-b29:1}
+%@ n = chon(5, 6, 8)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Nối mỗi biến cố với loại.
+\pair{Rút được số lớn hơn $0$}{Chắc chắn}
+\pair{Rút được số ${{n+1}}$}{Không thể}
+\pair{Rút được số ${{n}}$}{Ngẫu nhiên}
+\loigiai{Xem mọi thẻ, không thẻ nào, hay chỉ một số thẻ thỏa mãn.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{1}
+\kn{k7-b29:2}
+%@ a = chon(1, 2)
+%@ b = chon(3, 5)
+%@ c = chon(6, 7)
+Lớp có ${{c}}$ vé xem phim, ${{a}}$ vé xem kịch, ${{b}}$ vé xem xiếc. Rút một vé, xếp khả năng từ thấp đến cao.
+\buoc{Vé xem kịch}
+\buoc{Vé xem xiếc}
+\buoc{Vé xem phim}
+\loigiai{${{a}}<{{b}}<{{c}}$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b29:1}
+Gieo hai con xúc xắc. “Tổng số chấm bằng $1$” là biến cố \dien{không thể}.
+\thenhieu{ngẫu nhiên}{chắc chắn}
+\loigiai{Tổng số chấm nhỏ nhất là $1+1=2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b29:2}
+%@ k = chon(3, 4, 5)
+Hộp có $9$ bi đỏ và ${{k}}$ bi xanh. Bỏ ra bao nhiêu bi đỏ để khả năng lấy được mỗi màu như nhau?
+\shortans{{{9-k}}}
+\saithuong{{{k}}}{Đây là số bi đỏ cần giữ lại.}
+\loigiai{Giữ lại ${{k}}$ bi đỏ, bỏ ra $9-{{k}}={{9-k}}$ viên.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b29:1}
+Túi I chỉ có bi đen. Lấy từ mỗi túi một viên. Túi II cần có bi thế nào để “có bi đỏ trong hai viên” là chắc chắn?
+\choice{\True Chỉ có bi đỏ}{Có cả bi đỏ và bi đen \sai{Khi đó có thể lấy được hai bi đen.}}{Chỉ có bi đen \sai{Khi đó không có bi đỏ nào.}}
+\loigiai{Viên lấy từ túi II phải luôn màu đỏ.}
+\end{ex}
+
+\begin{exloi}
+\muc{3}
+\kn{k7-b29:2}
+Rút một thẻ trong các thẻ ghi số $1$, $2$, $3$, $4$, $5$. Chạm vào dòng sai.
+\dong{Có thể rút được số chẵn hoặc số lẻ}
+\dong{Có ba thẻ ghi số lẻ}
+\dongsai{Khả năng rút được số chẵn và số lẻ như nhau}{So sánh số thẻ của hai loại.}
+\loigiai{Có ba thẻ lẻ, hai thẻ chẵn, nên dễ rút được số lẻ hơn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b29:1}
+%@ k = chon(3, 4, 5)
+Hộp có $6$ bi đỏ và ${{k}}$ bi xanh. Cần lấy ra cùng lúc ít nhất bao nhiêu viên để chắc chắn có bi đỏ?
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Có thể lấy phải toàn bi xanh.}
+\loigiai{Xấu nhất là lấy hết ${{k}}$ bi xanh, thêm một viên nữa phải là bi đỏ.}
+\end{exfb}
+
+\end{tram}
