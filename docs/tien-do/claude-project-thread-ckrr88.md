@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-ckrr88`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đã lên app, chờ hình và chờ gộp PR
+- Trạng thái: đã lên app, chờ gộp PR
 
 ## Bắt đầu từ đâu
 Bài đã xong là file `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-bN.tex`. Kiểm tra: `cd hoc-cung-cherry && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop7/k7-b1.tex`.
@@ -23,7 +23,7 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] 30/12: ghi đè 7 bài đang giao trên D1 (bản cũ ở `ban_truoc`), 0 lỗi, 631 câu. Slug: `lop7-b1-tap-hop-cac-so-huu-ti`, `lop7-b2-cong-tru-nhan-chia-so-huu-ti`, `lop7-b3-luy-thua-so-huu-ti`, `lop7-b4-thu-tu-phep-tinh-chuyen-ve`, `lop7-b5-lam-quen-voi-so-thap-phan-vo-han-tuan-hoan`, `lop7-b6-so-vo-ti-can-bac-hai-so-hoc`, `lop7-b7-tap-hop-cac-so-thuc`
 
 ## Còn lại
-- [ ] Hình của Bài 6 (4) và Bài 7 (3) chờ workflow `tu-dich-hinh`; Bài 1 đã đủ 29 hình lúc 11:17. Đừng bấm chạy thêm khi còn lượt đang chờ (lượt chờ sẽ bị huỷ).
+- [ ] Gộp PR #336 (đủ 36 hình trên app từ 11:19 ngày 30/12)
 
 ## Lưu ý cho người tiếp quản
 Cảnh báo "câu Đúng/Sai nên có đúng 4 ý" là cố ý: luật màn nhỏ cho tối đa 2 ý.
