@@ -1,0 +1,452 @@
+% =====================================================================
+% Toán 6 · Chương III. Số nguyên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b17 · phan: dai-so
+% =====================================================================
+\chude{Phép chia hết. Ước và bội của một số nguyên}
+
+\begin{tram}{Chia hết hai số nguyên}
+\muctieu{Tìm thương của hai số nguyên và dấu của thương.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b17:1}
+
+\mannho{Dấu của thương}
+
+\begin{expl}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Không tính, xếp mỗi thương vào đúng nhóm.
+\nhom{Thương là số âm}{$(-{{b*k}}):{{b}}$}{${{b*k}}:(-{{b}})$}
+\nhom{Thương là số dương}{$(-{{b*k}}):(-{{b}})$}{${{b*k}}:{{b}}$}
+\loigiai{Hai số khác dấu thì thương là số âm, cùng dấu thì thương là số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ s = chon(-1, 1)
+%@ t = chon(-1, 1)
+%@ x = s*b*k
+%@ y = t*b
+Thương ${{~x}}:{{~y}}$ là số âm hay số dương?
+\choice{\Neu{s*t < 0} Số âm \sai{Hai số cùng dấu.}}{\Neu{s*t > 0} Số dương \sai{Hai số khác dấu.}}
+\loigiai{Hai số khác dấu thì thương là số âm, cùng dấu thì thương là số dương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Kéo dấu thích hợp vào chỗ trống. $(-{{b*k}}):{{b}}$ \dien{$<$} $0$
+\thenhieu{$>$}{$=$}
+\loigiai{Hai số khác dấu nên thương là số âm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{${{b*k}}:(-{{b}})$ là số âm}
+\dong{$(-{{b*k}}):{{b}}$ là số âm}
+\dongsai{$(-{{b*k}}):(-{{b}})$ là số âm}{Hai số cùng dấu thì thương là số dương.}
+\loigiai{$(-{{b*k}}):(-{{b}})={{k}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(3, 9)
+$(-{{b}})\cdot {{k}}=-{{b*k}}$ nên phép chia nào đúng?
+\choice{\True $(-{{b*k}}):{{k}}=-{{b}}$}{$(-{{b*k}}):{{k}}={{b}}$ \sai{Hai số khác dấu thì thương là số âm.}}{${{b*k}}:{{k}}=-{{b}}$ \sai{Hai số cùng dấu thì thương là số dương.}}
+\loigiai{Lấy tích chia cho một thừa số thì được thừa số kia.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 40)
+Tính $0:(-{{b}})$.
+\shortans{0}
+\saithuong{{{-b}}}{Thử lại, thương nhân với số chia phải bằng số bị chia.}
+\loigiai{$(-{{b}})\cdot 0=0$ nên $0:(-{{b}})=0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+$-{{b*k}}={{b}}\cdot (-{{k}})$ nên $-{{b*k}}$ \dien{chia hết} cho ${{b}}$ và thương là \dien{$-{{k}}$}
+\thenhieu{không chia hết}{${{k}}$}
+\loigiai{Có số nguyên $-{{k}}$ để $-{{b*k}}={{b}}\cdot (-{{k}})$.}
+\end{exdien}
+
+\mannho{Tính thương}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tính $(-{{b*k}}):{{b}}$.
+\shortans{{{-k}}}
+\saithuong{{{k}}}{Hai số khác dấu thì thương là số âm.}
+\loigiai{${{b*k}}:{{b}}={{k}}$ nên thương là $-{{k}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tính $(-{{b*k}}):(-{{b}})$.
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Hai số cùng dấu thì thương là số dương.}
+\loigiai{${{b*k}}:{{b}}={{k}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ b = ngaunhien(2, 6)
+%@ k = ngaunhien(2, 9)
+Nối mỗi phép chia với thương.
+\pair{${{b*k}}:(-{{b}})$}{$-{{k}}$}
+\pair{$(-{{b*k}}):(-{{b}})$}{${{k}}$}
+\pair{$0:(-{{b}})$}{$0$}
+\loigiai{Chia hai phần số tự nhiên rồi xác định dấu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Tính ${{10*b*k}}:(-{{b}})$.
+\shortans{{{-10*k}}}
+\saithuong{{{10*k}}}{Hai số khác dấu thì thương là số âm.}
+\loigiai{${{10*b*k}}:{{b}}={{10*k}}$ nên thương là $-{{10*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 5)
+%@ k = ngaunhien(6, 9)
+Chạm vào dòng sai.
+\dong{$(-{{b*k}}):{{b}}=-{{k}}$}
+\dongsai{${{b*k}}:(-{{k}})={{b}}$}{Hai số khác dấu thì thương là số âm.}
+\dong{$(-{{b*k}}):(-{{k}})={{b}}$}
+\loigiai{${{b*k}}:(-{{k}})=-{{b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ k = ngaunhien(2, 20)
+Tính $(-{{k}}):(-1)$.
+\choice{\True ${{k}}$}{$-{{k}}$ \sai{Hai số cùng dấu thì thương là số dương.}}{$1$ \sai{Chia cho $-1$ được số đối của số bị chia.}}
+\loigiai{Chia cho $-1$ được số đối của $-{{k}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = ngaunhien(2, 40)
+Tính $(-{{k}}):{{k}}$.
+\shortans{-1}
+\saithuong{1}{Hai số khác dấu thì thương là số âm.}
+\saithuong{0}{Đây là phép chia, không phải phép cộng.}
+\loigiai{${{k}}:{{k}}=1$ và hai số khác dấu nên thương là $-1$.}
+\end{exfb}
+
+\mannho{Tìm số chưa biết}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tìm $x$ biết ${{b}}\cdot x=-{{b*k}}$.
+\shortans{{{-k}}}
+\saithuong{{{k}}}{Tích là số âm nên $x$ là số âm.}
+\loigiai{$x=(-{{b*k}}):{{b}}=-{{k}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tìm $x$ biết $(-{{b}})\cdot x=-{{b*k}}$.
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Khi đó tích là số dương.}
+\loigiai{$x=(-{{b*k}}):(-{{b}})={{k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tìm $x$ biết $x:(-{{b}})={{k}}$.
+\choice{\True $x=-{{b*k}}$}{$x={{b*k}}$ \sai{Thử lại, thương này là số âm.}}
+\loigiai{$x={{k}}\cdot (-{{b}})=-{{b*k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+$(-{{b*k}}):$ \dien{$(-{{k}})$} $={{b}}$
+\thenhieu{${{k}}$}{$(-{{b*k-b}})$}
+\loigiai{$(-{{b*k}}):{{b}}=-{{k}}$ nên số chia là $-{{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: b != k
+Tìm $x$ biết $x:{{b}}=-{{k}}$.
+\shortans{{{-b*k}}}
+\saithuong{{{b*k}}}{$(-{{k}})\cdot {{b}}$ là số âm.}
+\loigiai{$x=(-{{k}})\cdot {{b}}=-{{b*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Tìm $x$ biết $(-{{b}})\cdot x={{b*k}}$. Chạm vào dòng sai.
+\dong{$x={{b*k}}:(-{{b}})$}
+\dong{Hai số ${{b*k}}$ và $-{{b}}$ khác dấu}
+\dongsai{$x={{k}}$}{Hai số khác dấu thì thương là số âm.}
+\loigiai{$x=-{{k}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+Sau ${{k}}$ giờ, nhiệt độ thay đổi $-{{b*k}}^\circ$C, mỗi giờ thay đổi như nhau. Mỗi giờ nhiệt độ thay đổi bao nhiêu độ C?
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Nhiệt độ giảm nên dùng số âm.}
+\loigiai{$(-{{b*k}}):{{k}}=-{{b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm ước và bội của một số nguyên}
+\muctieu{Liệt kê đủ ước dương và ước âm; liệt kê bội trong một khoảng cho trước.}
+\yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội trong tập hợp các số nguyên.}
+\kinang{k6-b17:2}
+
+\mannho{Ước dương và ước âm}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(3, 5, 7, 11, 13)
+Tập hợp các ước của $-{{p}}$ là tập nào?
+\choice{\True $\{1; -1; {{p}}; -{{p}}\}$}{$\{1; {{p}}\}$ \sai{Em còn thiếu các ước âm.}}{$\{-1; -{{p}}\}$ \sai{Em còn thiếu các ước dương.}}
+\loigiai{Các ước dương là $1$, ${{p}}$; thêm các số đối là $-1$, $-{{p}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ n = chon(4, 9, 25)
+%@ r = sqrt(n)
+Các ước dương của $-{{n}}$ là $1$, ${{r}}$, ${{n}}$. Điền hai ước âm còn lại của $-{{n}}$, ngoài $-1$, từ bé đến lớn.
+\oso{Số bé}{{{-n}}}
+\oso{Số lớn}{{{-r}}}
+\loigiai{Mỗi ước dương có một ước âm là số đối của nó.}
+\end{exfbs}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(8, 16, 20, 28)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Ước của $-{{n}}$}{$-2$}{$4$}{$-{{n}}$}
+\nhom{Không là ước của $-{{n}}$}{$3$ \sai{$-{{n}}$ không chia hết cho $3$.}}{$0$ \sai{Không chia được cho $0$.}}{$-{{2*n}}$ \sai{Đây là bội của $-{{n}}$.}}
+\loigiai{Số $-{{n}}$ chia hết cho số nào thì số đó là ước của $-{{n}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(6, 10, 14)
+Bạn Hà viết các ước của ${{n}}$. Chạm vào dòng sai.
+\dong{$1$ và $-1$}
+\dong{$2$ và $-2$}
+\dongsai{${{n/2}}$ và $-{{n/2-1}}$}{$-{{n/2-1}}$ không phải số đối của ${{n/2}}$.}
+\dong{${{n}}$ và $-{{n}}$}
+\loigiai{Hai ước đó là ${{n/2}}$ và $-{{n/2}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 9)
+$-{{b*k}}={{b}}\cdot (-{{k}})$ nên ${{b}}$ là \dien{ước} của $-{{b*k}}$, còn $-{{b*k}}$ là \dien{bội} của ${{b}}$.
+\thenhieu{số đối}
+\loigiai{Số bị chia là bội, số chia là ước.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(6, 8, 10, 12, 15, 20)
+Tìm ước nhỏ nhất của ${{n}}$.
+\shortans{{{-n}}}
+\saithuong{1}{Còn các ước âm nhỏ hơn $1$.}
+\saithuong{-1}{Còn các ước âm nhỏ hơn $-1$.}
+\loigiai{Các ước âm là số đối của ước dương. Ước dương lớn nhất là ${{n}}$ nên ước nhỏ nhất là $-{{n}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5, 7, 11, 13, 17)
+Tìm ước $x$ của ${{p}}$ biết $-{{p}}<x<0$.
+\shortans{-1}
+\saithuong{{{-p}}}{Dấu $<$ không lấy số này.}
+\saithuong{1}{Đề cần số âm.}
+\loigiai{Các ước âm của ${{p}}$ là $-1$ và $-{{p}}$.}
+\end{exfb}
+
+\mannho{Đếm số ước}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7, 11, 13, 17)
+Số nguyên ${{p}}$ có bao nhiêu ước, tính cả ước âm?
+\shortans{4}
+\saithuong{2}{Em còn thiếu các ước âm.}
+\loigiai{Các ước là $1$, $-1$, ${{p}}$, $-{{p}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(6, 8, 10, 14, 15, 21)
+Số ${{n}}$ có $4$ ước dương. Số ${{n}}$ có tất cả bao nhiêu ước nguyên?
+\shortans{8}
+\saithuong{4}{Em còn thiếu các ước âm.}
+\loigiai{Mỗi ước dương có một số đối là ước âm nên có $4\cdot 2=8$ ước.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ p = chon(3, 5, 7, 11, 13)
+%@ n = chon(6, 8, 10, 14)
+Nối mỗi số với số ước nguyên của nó.
+\pair{$1$}{$2$ ước}
+\pair{$-{{p}}$}{$4$ ước}
+\pair{${{n}}$}{$8$ ước}
+\loigiai{Lấy số ước dương nhân với $2$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(4, 6, 9, 15)
+Các ước của ${{n}}$ và các ước của $-{{n}}$ là \dien{như nhau}.
+\thenhieu{khác nhau}
+\loigiai{${{n}}$ và $-{{n}}$ cùng chia hết cho những số như nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(2, 3, 5, 7)
+%@ n = p*p
+Số ${{n}}$ có bao nhiêu ước âm?
+\shortans{3}
+\saithuong{6}{Đây là số ước tính cả dương và âm.}
+\saithuong{2}{Đếm cả $-1$ và $-{{n}}$.}
+\loigiai{Các ước âm là $-1$, $-{{p}}$, $-{{n}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi số vào đúng nhóm.
+\nhom{Có $4$ ước nguyên}{$5$}{$-7$}{$11$}
+\nhom{Có $6$ ước nguyên}{$4$ \sai{$4$ có ba ước dương.}}{$-9$ \sai{$-9$ có ba ước dương.}}
+\loigiai{Đếm ước dương rồi nhân với $2$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4, 6, 8, 9, 10, 15)
+Tính tổng tất cả các ước nguyên của ${{n}}$.
+\shortans{0}
+\saithuong{{{n}}}{Các ước chia thành từng cặp số đối nhau.}
+\loigiai{Các ước chia thành từng cặp số đối nhau nên tổng bằng $0$.}
+\end{exfb}
+
+\mannho{Bội trong một khoảng}
+
+\begin{ex}
+\muc{2}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 6)
+Số nào là bội của $-{{b}}$?
+\choice{\True ${{b*k}}$}{$-{{b*k+1}}$ \sai{Số này không chia hết cho ${{b}}$.}}{$1$ \sai{$1$ không chia hết cho $-{{b}}$.}}
+\loigiai{${{b*k}}=(-{{b}})\cdot (-{{k}})$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ b = ngaunhien(3, 9)
+Điền các bội khác $0$ của ${{b}}$ lớn hơn $-{{2*b}}$ và nhỏ hơn ${{2*b}}$, từ bé đến lớn.
+\oso{Số bé}{{{-b}}}
+\oso{Số lớn}{{{b}}}
+\loigiai{Các bội của ${{b}}$ là $0$, ${{b}}$, $-{{b}}$, ${{2*b}}$, $-{{2*b}}$, …}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(4, 9)
+%@ k = ngaunhien(2, 4)
+%@ r = ngaunhien(2, 3)
+Tìm bội nhỏ nhất của ${{b}}$ mà lớn hơn $-{{b*k+r}}$.
+\shortans{{{-b*k}}}
+\saithuong{{{-b*k-b}}}{Số này nhỏ hơn $-{{b*k+r}}$.}
+\saithuong{{{-b*k-r+1}}}{Số này không chia hết cho ${{b}}$.}
+\loigiai{$-{{b*k}}={{b}}\cdot (-{{k}})$ và $-{{b*k}}>-{{b*k+r}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(2, 5)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Bội của ${{b}}$}{$-{{b*k}}$}{$0$ \sai{$0$ chia hết cho ${{b}}$.}}{${{b*(k+1)}}$}
+\nhom{Không là bội của ${{b}}$}{$-1$ \sai{$-1$ không chia hết cho ${{b}}$.}}{$-{{b*k+2}}$ \sai{Số này không chia hết cho ${{b}}$.}}
+\loigiai{Bội của ${{b}}$ là tích của ${{b}}$ với một số nguyên.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 4)
+Có bao nhiêu bội $x$ của ${{b}}$ thỏa mãn $-{{b*k+1}}<x<{{b*k+1}}$?
+\shortans{{{2*k+1}}}
+\saithuong{{{2*k}}}{Em quên đếm số $0$.}
+\saithuong{{{k+1}}}{Em còn thiếu các bội âm.}
+\loigiai{Có ${{k}}$ bội dương, ${{k}}$ bội âm và số $0$, tất cả ${{2*k+1}}$ số.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ b = ngaunhien(3, 9)
+Xếp các bội của ${{b}}$ theo thứ tự tăng dần.
+\buoc{$-{{2*b}}$}
+\buoc{$-{{b}}$}
+\buoc{${{b}}$}
+\loigiai{$-{{2*b}}<-{{b}}<{{b}}$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(2, 5)
+Tìm bội $x$ của ${{b}}$ biết $-{{b*k+3}}<x<-{{b*k-3}}$.
+\shortans{{{-b*k}}}
+\saithuong{{{b*k}}}{Số này không nằm trong khoảng đã cho.}
+\loigiai{Trong khoảng đó chỉ có $-{{b*k}}$ chia hết cho ${{b}}$.}
+\end{exfb}
+
+\end{tram}

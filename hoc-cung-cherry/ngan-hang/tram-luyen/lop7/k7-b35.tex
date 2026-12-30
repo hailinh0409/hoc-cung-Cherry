@@ -1,0 +1,978 @@
+% =====================================================================
+% Toán 7 · Chương IX. Quan hệ giữa các yếu tố trong một tam giác
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b35 · phan: hinh-hoc
+% =====================================================================
+\chude{Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác}
+
+\begin{tram}{Dùng giao điểm ba đường trung trực}
+\muctieu{Nhận ra đường trung trực của tam giác và dùng tính chất cách đều ba đỉnh.}
+\yccd{7.T8 · Nhận biết được các đường đặc biệt trong tam giác và sự đồng quy của các đường đặc biệt đó.}
+\kinang{k7-b35:1}
+
+\mannho{Đường trung trực của cạnh}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $d$ có là đường trung trực của cạnh $BC$ không?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\node[right] at (1.5,1.05) {$d$};
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Em hãy xem $d$ có vuông góc với $BC$ tại trung điểm không.}}
+\loigiai{$d$ vuông góc với $BC$ tại trung điểm của $BC$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Đường thẳng $a$ là đường trung trực của cạnh $BC$, cắt $BC$ tại $M$. Kéo mỗi khẳng định vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){M}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X)
+\tkzMarkRightAngle[size=.2](X,M,C)
+\tkzMarkSegments[mark=|,size=2.5pt](B,M M,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below right](M){$M$}
+\end{tikzpicture}
+\nhom{Đúng}{$a\perp BC$}{$MB=MC$}
+\nhom{Chưa chắc đúng}{$a$ đi qua $A$ \sai{Điều này chỉ đúng khi tam giác cân tại $A$.}}
+\loigiai{Đường trung trực vuông góc với cạnh tại trung điểm, không nhất thiết đi qua đỉnh.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Điểm $M$ nằm trên đường trung trực của cạnh $BC$, $MB={{a}}$ cm. Tính $MC$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,1){M}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.8){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X M,B M,C)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzDrawPoints[size=3](M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](M){$M$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Điểm trên đường trung trực cách đều hai đầu mút.}
+\loigiai{$MC=MB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Đường thẳng $d$ là đường trung trực của cạnh $AC$ và cắt $AC$ tại $N$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(2.05,1.2){N}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(y,Y)
+\tkzMarkRightAngle[size=.2](Y,N,A)
+\tkzMarkSegments[mark=||,size=2.5pt](C,N N,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\dong{$NA=NC$.}
+\dong{$d\perp AC$.}
+\dongsai{$d$ luôn đi qua đỉnh $B$.}{Đường trung trực của một cạnh chưa chắc đi qua đỉnh đối diện.}
+\loigiai{$d$ chỉ đi qua $B$ khi $BA=BC$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Mỗi tam giác có \dien{$3$} đường trung trực, mỗi đường ứng với một \dien{cạnh}.
+\thenhieu{$1$}{đỉnh}
+\loigiai{Mỗi cạnh của tam giác có một đường trung trực.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Đường trung trực của cạnh $BC$ cắt $BC$ tại $M$, $BC={{2*a}}$ cm. Tính $MC$ theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$M$ là trung điểm của $BC$.}
+\loigiai{$MC=BC:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ cân tại $A$. Đường trung trực của cạnh nào chắc chắn đi qua $A$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.04,2.383){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.08,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Cạnh $BC$}{Cạnh $AB$ \sai{Hai cạnh bằng nhau là $AB$ và $AC$.}}
+\loigiai{$AB=AC$ nên $A$ nằm trên đường trung trực của $BC$.}
+\end{ex}
+
+\mannho{Cách đều ba đỉnh}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+$O$ là giao điểm ba đường trung trực của tam giác $ABC$, $OA={{a}}$ cm. Tính $OB$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDefPoint(2.05,1.2){V}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X y,Y z,Z A,O B,O)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkRightAngle[size=.2](Y,V,A)
+\tkzMarkRightAngle[size=.2](Z,W,B)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzMarkSegments[mark=||,size=2.5pt](C,V V,A)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,W W,B)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$O$ cách đều ba đỉnh.}
+\loigiai{$OA=OB=OC$ nên $OB={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+$O$ là giao điểm ba đường trung trực của tam giác $ABC$. $O$ cách đều những gì?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDefPoint(2.05,1.2){V}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X y,Y z,Z)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkRightAngle[size=.2](Y,V,A)
+\tkzMarkRightAngle[size=.2](Z,W,B)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzMarkSegments[mark=||,size=2.5pt](C,V V,A)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,W W,B)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\choice{\True Ba đỉnh}{Ba cạnh \sai{Đó là tính chất của giao điểm ba đường phân giác.}}
+\loigiai{Điểm nằm trên đường trung trực của một cạnh cách đều hai đầu mút của cạnh đó.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hai đường trung trực của $AB$ và $BC$ cắt nhau tại $O$. Khi đó $OA=$ \dien{$OB$} và $OB=$ \dien{$OC$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X z,Z)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkRightAngle[size=.2](Z,W,B)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,W W,B)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\thenhieu{$AB$}{$BC$}
+\loigiai{$O$ nằm trên đường trung trực của $AB$ nên $OA=OB$, nằm trên đường trung trực của $BC$ nên $OB=OC$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+$O$ là giao điểm ba đường trung trực của tam giác $MNP$, $OM={{a}}$ cm. Tính $OM+ON+OP$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3,0){P}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDefPoint(2.05,1.2){V}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(x,X y,Y z,Z M,O N,O P,O)
+\tkzMarkRightAngle[size=.2](X,U,P)
+\tkzMarkRightAngle[size=.2](Y,V,M)
+\tkzMarkRightAngle[size=.2](Z,W,N)
+\tkzMarkSegments[mark=|,size=2.5pt](N,U U,P)
+\tkzMarkSegments[mark=||,size=2.5pt](P,V V,M)
+\tkzMarkSegments[mark=|||,size=2.5pt](M,W W,N)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Tổng này gồm ba đoạn bằng nhau.}
+\loigiai{$OM=ON=OP={{a}}$ cm nên tổng là ${{3*a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+$O$ là giao điểm ba đường trung trực của tam giác $ABC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,O B,O C,O)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\choiceTF{\True Đường tròn tâm $O$ đi qua $A$ cũng đi qua $B$ và $C$.}{$O$ luôn cách đều ba cạnh. \sai{$O$ cách đều ba đỉnh, chưa chắc cách đều ba cạnh.}}
+\loigiai{$OA=OB=OC$ nên ba đỉnh nằm trên một đường tròn tâm $O$.}
+\end{extf}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+$O$ là giao điểm ba đường trung trực của tam giác $DEF$, $OD={{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3,0){F}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDefPoint(2.05,1.2){V}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(x,X y,Y z,Z E,O F,O)
+\tkzMarkRightAngle[size=.2](X,U,F)
+\tkzMarkRightAngle[size=.2](Y,V,D)
+\tkzMarkRightAngle[size=.2](Z,W,E)
+\tkzMarkSegments[mark=|,size=2.5pt](E,U U,F)
+\tkzMarkSegments[mark=||,size=2.5pt](F,V V,D)
+\tkzMarkSegments[mark=|||,size=2.5pt](D,W W,E)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\dong{$OE={{a}}$ cm.}
+\dong{Tam giác $OEF$ cân tại $O$.}
+\dongsai{$EF={{a}}$ cm.}{$O$ cách đều ba đỉnh, chưa cho biết độ dài cạnh.}
+\loigiai{$OD=OE=OF={{a}}$ cm.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hai đường trung trực của cạnh $AB$ và $AC$ cắt nhau tại $O$. Đường trung trực của cạnh $BC$ có đi qua $O$ không?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(2.05,1.2){V}
+\tkzDefPoint(1.147,0.485){Y}
+\tkzDefPoint(2.324,1.417){y}
+\tkzDefPoint(0.55,1.2){W}
+\tkzDefPoint(1.909,0.577){Z}
+\tkzDefPoint(0.232,1.346){z}
+\tkzDefPoint(1.5,0.765){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(y,Y z,Z)
+\tkzMarkRightAngle[size=.2](Y,V,A)
+\tkzMarkRightAngle[size=.2](Z,W,B)
+\tkzMarkSegments[mark=||,size=2.5pt](C,V V,A)
+\tkzMarkSegments[mark=|||,size=2.5pt](A,W W,B)
+\tkzDrawPoints[size=3](O)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Em hãy so sánh $OB$ và $OC$.}}
+\loigiai{$OB=OA=OC$ nên $O$ nằm trên đường trung trực của $BC$.}
+\end{ex}
+
+\mannho{Bài toán thực tế}
+
+\begin{ex}
+\muc{2}
+Ba ngôi nhà $A$, $B$, $C$ là ba đỉnh của một tam giác. Muốn khoan giếng cách đều ba nhà thì chọn điểm nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.1,0){C}
+\tkzDrawSegments[dashed](A,B B,C C,A)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Giao điểm ba đường trung trực}{Giao điểm ba đường phân giác \sai{Điểm này cách đều ba cạnh.}}{Trọng tâm \sai{Trọng tâm chưa chắc cách đều ba đỉnh.}}
+\loigiai{Giao điểm ba đường trung trực cách đều ba đỉnh.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Trạm phát sóng $O$ cách đều ba khu dân cư $A$, $B$, $C$, $OA={{a}}$ km. Tính tổng $OB+OC$ theo ki-lô-mét.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đây là tổng của hai khoảng cách.}
+\saithuong{{{3*a}}}{Tổng chỉ gồm hai khoảng cách.}
+\loigiai{$OB=OC=OA={{a}}$ km nên tổng là ${{2*a}}$ km.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Để tìm điểm cách đều ba cây $A$, $B$, $C$ không thẳng hàng, chỉ cần vẽ \dien{hai} đường \dien{trung trực}.
+\thenhieu{một}{phân giác}
+\loigiai{Hai đường trung trực cắt nhau tại một điểm, đường thứ ba cũng đi qua điểm đó.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+Tìm tâm của một mảnh đĩa tròn bị vỡ. Xếp các bước theo thứ tự.
+\buoc{Lấy ba điểm $A$, $B$, $C$ trên viền đĩa}
+\buoc{Vẽ đường trung trực của $AB$ và $BC$}
+\buoc{Giao điểm hai đường đó là tâm đĩa}
+\loigiai{Tâm đĩa cách đều $A$, $B$, $C$ nên là giao điểm các đường trung trực.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+Chọn vị trí $O$ cách đều ba trường $A$, $B$, $C$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.6,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments[dashed](A,B B,C C,A)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\dong{Cần $OA=OB=OC$.}
+\dongsai{Vẽ hai đường phân giác của tam giác $ABC$.}{Đường phân giác cho điểm cách đều hai cạnh.}
+\loigiai{Cần vẽ hai đường trung trực của tam giác $ABC$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(150, 200, 250)
+Ba điểm dân cư tạo thành tam giác $ABC$. Điểm $O$ có $OA=OB={{a}}$ m, $OC={{a+20}}$ m. $O$ có là giao điểm ba đường trung trực không?
+\choice{\True Không}{Có \sai{Em hãy so sánh $OA$ với $OC$.}}
+\loigiai{Giao điểm ba đường trung trực phải có $OA=OB=OC$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Bồn hoa hình tròn đi qua ba cọc $A$, $B$, $C$. Tâm $O$ của bồn cách $A$ là ${{a}}$ m. Đường kính bồn hoa là bao nhiêu mét?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là bán kính.}
+\loigiai{Bán kính là $OA={{a}}$ m nên đường kính là ${{2*a}}$ m.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Xác định trực tâm, phân biệt bốn đường đặc biệt}
+\muctieu{Nhận ra đường cao, trực tâm và phân biệt đường trung tuyến, phân giác, trung trực, đường cao.}
+\yccd{7.T8 · Nhận biết được các đường đặc biệt trong tam giác và sự đồng quy của các đường đặc biệt đó.}
+\kinang{k7-b35:2}
+
+\mannho{Nhận ra đường cao}
+
+\begin{ex}
+\muc{1}
+Đoạn thẳng nào là đường cao của tam giác $ABC$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.1,0){D}
+\tkzDefPoint(1.9,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D A,M)
+\tkzMarkRightAngle[size=.2](A,D,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $AD$}{$AM$ \sai{$AM$ không vuông góc với $BC$.}}
+\loigiai{$AD$ vuông góc với $BC$ tại $D$ nên $AD$ là đường cao.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cạnh với đường cao ứng với cạnh đó.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.1,0){D}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDefPoint(0.558,1.168){F}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzMarkRightAngle[size=.2](A,D,B)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzMarkRightAngle[size=.2](C,F,A)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\pair{$BC$}{$AD$}
+\pair{$CA$}{$BE$}
+\pair{$AB$}{$CF$}
+\loigiai{Đường cao ứng với một cạnh vuông góc với cạnh đó và đi qua đỉnh đối diện.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(60, 65, 70)
+$AD$ là đường cao của tam giác $ABC$, $\widehat{B}={{a}}^\circ$. Tính số đo góc $BAD$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.1,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkRightAngle[size=.2](A,D,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc nhọn của tam giác vuông phụ nhau.}
+\loigiai{Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}=90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Đường cao của tam giác đi qua một đỉnh và \dien{vuông góc} với đường thẳng chứa cạnh \dien{đối diện}.
+\thenhieu{song song}{bất kì}
+\loigiai{Đường cao là đoạn vuông góc kẻ từ một đỉnh đến đường thẳng chứa cạnh đối diện.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Tam giác $MNP$ có đường cao $NK$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3,0){P}
+\tkzDefPoint(1.783,1.473){K}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(N,K)
+\tkzMarkRightAngle[size=.2](N,K,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[right](K){$K$}
+\end{tikzpicture}
+\dong{$NK\perp MP$.}
+\dong{$\widehat{NKP}=90^\circ$.}
+\dongsai{$KM=KP$.}{Đường cao chưa chắc đi qua trung điểm của cạnh.}
+\loigiai{$K$ là chân đường vuông góc, chưa chắc là trung điểm của $MP$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Đường cao kẻ từ $B$ là đoạn thẳng nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.9){B}
+\tkzDefPoint(2.6,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True $BA$}{$BC$ \sai{$BC$ không vuông góc với $AC$.}}
+\loigiai{$BA\perp AC$ nên $BA$ là đường cao ứng với cạnh $AC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $ABC$ có góc $B$ tù. Đường cao kẻ từ $A$ nằm \dien{ngoài} tam giác.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(-0.9,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.3,0){C}
+\tkzDefPoint(-0.9,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzDrawSegments[dashed](D,B)
+\tkzMarkRightAngle[size=.2](A,D,B)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{trong}
+\loigiai{Chân đường vuông góc kẻ từ $A$ nằm trên tia đối của tia $BC$.}
+\end{exdien}
+
+\mannho{Tên điểm đồng quy}
+
+\begin{exmatch}
+\muc{1}
+Nối ba đường với điểm đồng quy của chúng.
+\pair{Ba đường trung tuyến}{Trọng tâm}
+\pair{Ba đường cao}{Trực tâm}
+\pair{Ba đường trung trực}{Điểm cách đều ba đỉnh}
+\loigiai{Trọng tâm gắn với đường trung tuyến, trực tâm gắn với đường cao.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hai đường cao $BE$, $CF$ của tam giác $ABC$ cắt nhau tại $H$. Điểm $H$ gọi là gì?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDefPoint(0.558,1.168){F}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E C,F)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzMarkRightAngle[size=.2](C,F,A)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\choice{\True Trực tâm}{Trọng tâm \sai{Trọng tâm là giao điểm các đường trung tuyến.}}
+\loigiai{Ba đường cao đồng quy tại trực tâm.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+$H$ là trực tâm của tam giác $ABC$ nên $AH$ \dien{vuông góc} với $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDefPoint(0.558,1.168){F}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E C,F)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzMarkRightAngle[size=.2](C,F,A)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\thenhieu{song song}{trùng}
+\loigiai{Đường cao kẻ từ $A$ đi qua $H$ nên $AH\perp BC$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(40, 50, 55)
+$BE$ là đường cao của tam giác $ABC$, $\widehat{C}={{a}}^\circ$. Tính số đo góc $EBC$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Em hãy xét tam giác vuông $EBC$.}
+\loigiai{Tam giác $EBC$ vuông tại $E$ nên $\widehat{EBC}=90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Hai đường cao $MI$, $NK$ của tam giác $MNP$ cắt nhau tại $H$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3,0){P}
+\tkzDefPoint(1.1,0){I}
+\tkzDefPoint(1.783,1.473){K}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegments(M,I N,K)
+\tkzMarkRightAngle[size=.2](M,I,N)
+\tkzMarkRightAngle[size=.2](N,K,P)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[right](K){$K$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\dong{$H$ là trực tâm.}
+\dong{$PH\perp MN$.}
+\dongsai{$HM=HN=HP$.}{Đó là tính chất của giao điểm ba đường trung trực.}
+\loigiai{Trực tâm chưa chắc cách đều ba đỉnh.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi tính chất vào điểm tương ứng.
+\nhom{Cách đều ba đỉnh}{Giao điểm ba đường trung trực}
+\nhom{Cách đều ba cạnh}{Giao điểm ba đường phân giác}
+\nhom{Cách mỗi đỉnh $\dfrac{2}{3}$ đường trung tuyến}{Giao điểm ba đường trung tuyến}
+\loigiai{Mỗi điểm đồng quy có một tính chất riêng.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ có $BH\perp AC$ và $CH\perp AB$. Khẳng định nào đúng?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDefPoint(0.558,1.168){F}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E C,F)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzMarkRightAngle[size=.2](C,F,A)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\choice{\True $AH\perp BC$}{$AH=HD$ với $D$ thuộc $BC$ \sai{$H$ nằm trên các đường cao, chưa có quan hệ độ dài.}}
+\loigiai{$H$ là trực tâm nên $AH\perp BC$.}
+\end{ex}
+
+\mannho{Phân loại bốn đường}
+
+\begin{exmatch}
+\muc{2}
+Nối dữ kiện với loại đường của tam giác $ABC$, biết $D$ nằm trên cạnh $BC$.
+\pair{$DB=DC$}{$AD$ là đường trung tuyến}
+\pair{$AD\perp BC$}{$AD$ là đường cao}
+\pair{$\widehat{BAD}=\widehat{DAC}$}{$AD$ là đường phân giác}
+\loigiai{Trung điểm cho đường trung tuyến, vuông góc cho đường cao, hai góc bằng nhau cho đường phân giác.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Trong hình, $AD$ là đường gì của tam giác $ABC$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.9,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(1.6,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkSegments[mark=|,size=2.5pt](B,D D,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True Đường trung tuyến}{Đường phân giác \sai{Hình chỉ cho biết $DB=DC$.}}{Đường cao \sai{Hình không cho biết $AD\perp BC$.}}
+\loigiai{$D$ là trung điểm của $BC$ nên $AD$ là đường trung tuyến.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Quan sát hình. $AD$ là đường gì của tam giác $ABC$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.9,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(1.381,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkAngles[size=0.42,mark=|,mksize=2pt](B,A,D)
+\tkzMarkAngles[size=0.5,mark=|,mksize=2pt](D,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True Đường phân giác}{Đường trung tuyến \sai{Hình không cho biết $DB=DC$.}}{Đường cao \sai{Hình không cho biết $AD\perp BC$.}}
+\loigiai{$\widehat{BAD}=\widehat{DAC}$ nên $AD$ là đường phân giác.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Các đường của một tam giác bất kì. Kéo vào đúng nhóm.
+\nhom{Luôn đi qua một đỉnh}{Đường cao}{Đường trung tuyến}{Đường phân giác}
+\nhom{Chưa chắc đi qua đỉnh}{Đường trung trực}
+\loigiai{Đường trung trực của một cạnh chỉ cần vuông góc với cạnh tại trung điểm.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Đường thẳng vuông góc với $BC$ tại trung điểm của $BC$ là đường \dien{trung trực} của $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.5,0){U}
+\tkzDefPoint(1.5,1.215){X}
+\tkzDefPoint(1.5,-0.35){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(x,X)
+\tkzMarkRightAngle[size=.2](X,U,C)
+\tkzMarkSegments[mark=|,size=2.5pt](B,U U,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{cao}{phân giác}
+\loigiai{Có cả hai điều kiện vuông góc và đi qua trung điểm.}
+\end{exdien}
+
+\begin{exld}
+\muc{2}
+Xét đường cao $AD$ của tam giác $ABC$.
+\luon{$AD\perp BC$.}
+\cokhi{$AD$ cũng là đường trung tuyến.}
+\khong{$AD$ song song với $BC$.}
+\loigiai{Đường cao $AD$ cũng là đường trung tuyến khi tam giác cân tại $A$.}
+\end{exld}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 7)
+Tam giác $ABC$ cân tại $A$, $AD$ là đường cao, $BC={{2*a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.04,2.383){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.08,0){C}
+\tkzDefPoint(1.04,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkRightAngle[size=.2](A,D,C)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\dong{$AD$ cũng là đường phân giác.}
+\dong{$DB={{a}}$ cm.}
+\dongsai{$AD$ không là đường trung tuyến.}{Em hãy so sánh $DB$ và $DC$.}
+\loigiai{Trong tam giác cân, đường cao ứng với cạnh đáy cũng là đường trung tuyến và đường phân giác.}
+\end{exloi}
+
+\mannho{Vị trí của trực tâm}
+
+\begin{ex}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$. Trực tâm của tam giác là điểm nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.044,1.392){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Điểm $A$}{Trung điểm của $BC$ \sai{Hai đường cao $BA$ và $CA$ cắt nhau tại đâu?}}{Điểm $B$ \sai{Đường cao kẻ từ $C$ là $CA$, không đi qua $B$.}}
+\loigiai{$BA$ và $CA$ là hai đường cao, chúng cắt nhau tại $A$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối loại tam giác với vị trí của trực tâm.
+\pair{Tam giác nhọn}{Nằm trong tam giác}
+\pair{Tam giác vuông}{Trùng với đỉnh góc vuông}
+\pair{Tam giác tù}{Nằm ngoài tam giác}
+\loigiai{Vị trí của trực tâm phụ thuộc vào loại tam giác.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(30, 40, 50)
+Tam giác $DEF$ có $\widehat{D}={{a}}^\circ$, $\widehat{E}={{90-a}}^\circ$. Trực tâm của tam giác là điểm \dien{$F$}.
+\thenhieu{$D$}{$E$}
+\loigiai{$\widehat{F}=180^\circ-{{a}}^\circ-{{90-a}}^\circ=90^\circ$ nên tam giác vuông tại $F$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(100, 110, 120)
+Tam giác $MNP$ có $\widehat{M}={{a}}^\circ$. Trực tâm của tam giác nằm ở đâu?
+\choice{\True Ngoài tam giác}{Trong tam giác \sai{Góc $M$ là góc tù.}}
+\loigiai{Góc $M$ tù nên hai đường cao kẻ từ $N$ và $P$ nằm ngoài tam giác.}
+\end{ex}
+
+\begin{extf}
+\muc{2}
+Tam giác $ABC$ vuông tại $B$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choiceTF{\True $AB$ là một đường cao.}{Trực tâm nằm bên trong tam giác. \sai{Hai cạnh góc vuông là hai đường cao cắt nhau tại một đỉnh.}}
+\loigiai{$AB\perp BC$ nên $AB$ là đường cao. Trực tâm trùng với $B$.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ nhọn có trực tâm $H$. Tìm trực tâm của tam giác $HBC$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.1,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(1.783,1.473){E}
+\tkzDefPoint(0.558,1.168){F}
+\tkzDefPoint(1.1,0.909){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,E C,F)
+\tkzMarkRightAngle[size=.2](B,E,C)
+\tkzMarkRightAngle[size=.2](C,F,A)
+\tkzDrawPoints[size=3](H)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[right](H){$H$}
+\end{tikzpicture}
+\dong{$AB\perp HC$.}
+\dong{$AC\perp HB$.}
+\dongsai{Trực tâm của tam giác $HBC$ là $H$.}{$H$ là đỉnh nhưng tam giác $HBC$ không vuông tại $H$.}
+\loigiai{$BA$ và $CA$ nằm trên hai đường cao của tam giác $HBC$ nên trực tâm là $A$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác đều, trọng tâm và trực tâm \dien{trùng nhau}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.25,2.165){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.5,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B B,C C,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\thenhieu{khác nhau}
+\loigiai{Trong tam giác đều, mỗi đường trung tuyến cũng là đường cao.}
+\end{exdien}
+
+\end{tram}

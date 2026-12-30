@@ -1,0 +1,605 @@
+% =====================================================================
+% Toán 7 · Chương VII. Biểu thức đại số và đa thức một biến
+% Mã bài: k7-b24 · phan: dai-so
+% Claude soạn và soát (30/12/2026), theo màn nhỏ
+% =====================================================================
+\chude{Biểu thức đại số}
+
+\begin{tram}{Viết biểu thức từ lời}
+\muctieu{Chỉ ra biến và viết được biểu thức đại số từ lời mô tả.}
+\yccd{7.B1 · Nhận biết được biểu thức số, biểu thức đại số; tính được giá trị của một biểu thức đại số.}
+\kinang{k7-b24:1}
+
+\mannho{Chỉ ra biến}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 5, 7)
+%@ b = chon(2, 4, 6)
+Trong biểu thức ${{a}}x+{{b}}y$, xếp mỗi kí hiệu vào đúng nhóm.
+\nhom{Là biến}{$x$}{$y$}
+\nhom{Là số}{${{a}}$}{${{b}}$}
+\loigiai{Các chữ $x$, $y$ đại diện cho số nên là biến.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 8)
+%@ b = chon(3, 5, 9)
+Biến của biểu thức ${{a}}t-{{b}}$ là
+\choice{\True $t$}{${{a}}$ \sai{Số không phải là biến.}}{${{a}}t$ \sai{Đây là tích của một số với biến.}}
+\loigiai{Chữ $t$ đại diện cho số nên là biến.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Biểu thức ${{a}}x+y-6z$ có bao nhiêu biến?
+\shortans{3}
+\saithuong{5}{Chỉ đếm các chữ, không đếm các số.}
+\loigiai{Các biến là $x$, $y$ và $z$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Biểu thức ${{a}}(u+v)$ có hai biến là $u$ và \dien{$v$}.
+\thenhieu{${{a}}$}{$u+v$}
+\loigiai{Hai chữ có trong biểu thức là $u$ và $v$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Xếp mỗi biểu thức vào đúng nhóm.
+\nhom{Có biến}{${{a}}x$}{$x^2-1$}
+\nhom{Không có biến}{${{a}}^2+1$}{$6\cdot 2$}
+\loigiai{Biểu thức có biến là biểu thức có chữ đại diện cho số.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Nối mỗi biểu thức với biến của nó.
+\pair{${{a}}m-1$}{$m$}
+\pair{$n^2+n$}{$n$}
+\pair{$5-{{a}}p$}{$p$}
+\loigiai{Biến là chữ có trong biểu thức.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Chu vi đường tròn được tính theo biểu thức $2\pi r$. Biến là
+\choice{\True $r$}{$\pi$ \sai{$\pi$ là một số xác định, không thay đổi.}}{$2$ \sai{Đây là một số.}}
+\loigiai{Bán kính $r$ thay đổi được, còn $2$ và $\pi$ là số.}
+\end{ex}
+
+\mannho{Chu vi, diện tích}
+
+\begin{ex}
+\muc{1}
+Biểu thức nào biểu thị chu vi hình chữ nhật trong hình?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(3.4,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=3pt] at (1.7,0) {$x$};
+\node[left=3pt] at (0,0.9) {$y$};
+\end{tikzpicture}
+\choice{\True $2(x+y)$}{$xy$ \sai{Đây là diện tích.}}{$x+y$ \sai{Đây mới là nửa chu vi.}}
+\loigiai{Chu vi bằng hai lần tổng chiều dài và chiều rộng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình vuông cạnh $x$ có chu vi là \dien{$4x$}.
+\thenhieu{$x^2$}{$x+4$}
+\loigiai{Bốn cạnh bằng nhau và cùng bằng $x$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(3, 5, 6)
+Hình chữ nhật có hai kích thước là $y$ và ${{k}}$. Nối mỗi đại lượng với biểu thức.
+\pair{Chu vi}{$2(y+{{k}})$}
+\pair{Diện tích}{${{k}}y$}
+\loigiai{Chu vi bằng hai lần tổng, diện tích bằng tích hai kích thước.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Biểu thức nào biểu thị chu vi tam giác đều trong hình?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(1.2,2.078){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|](A,B B,C C,A)
+\node[below=5pt] at (1.2,0) {$x$};
+\end{tikzpicture}
+\choice{\True $3x$}{$x^3$ \sai{Cộng ba cạnh bằng nhau, không nhân chúng.}}{$x+3$ \sai{Số $3$ là số cạnh, không phải độ dài một đoạn.}}
+\loigiai{Ba cạnh cùng bằng $x$ nên chu vi là $x+x+x=3x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 4, 5)
+Hình chữ nhật có chiều rộng $x$, chiều dài hơn chiều rộng ${{k}}$. Chiều dài là \dien{$x+{{k}}$}.
+\thenhieu{${{k}}x$}{$x-{{k}}$}
+\loigiai{Hơn ${{k}}$ thì cộng thêm ${{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Tam giác có ba cạnh là ${{a}}$, $6$ và $y$. Chu vi là $y$ cộng với số nào?
+\shortans{{{a+6}}}
+\saithuong{{{a*6}}}{Chu vi là tổng các cạnh, không phải tích.}
+\loigiai{Chu vi là $y+{{a}}+6=y+{{a+6}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(4, 6, 8)
+Tam giác có một cạnh dài $y$, chiều cao ứng với cạnh đó bằng ${{k}}$. Diện tích là
+\choice{\True ${{k/2}}y$}{${{k}}y$ \sai{Diện tích tam giác bằng nửa tích này.}}
+\loigiai{Diện tích là $\frac{1}{2}\cdot {{k}}\cdot y={{k/2}}y$.}
+\end{ex}
+
+\mannho{Giá tiền, quãng đường}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(6, 8, 9)
+Mỗi quyển vở giá ${{k}}$ nghìn đồng. Mua $x$ quyển hết \dien{${{k}}x$} nghìn đồng.
+\thenhieu{$x+{{k}}$}{$x-{{k}}$}
+\loigiai{Số tiền bằng giá một quyển nhân số quyển.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7, 8, 9)
+%@ b = chon(4, 5)
+Mua $x$ quyển vở giá ${{a}}$ nghìn đồng và một bút giá ${{b}}$ nghìn đồng hết bao nhiêu nghìn đồng?
+\choice{\True ${{a}}x+{{b}}$}{${{b}}x+{{a}}$ \sai{Số quyển vở phải nhân với giá một quyển vở.}}{${{a+b}}x$ \sai{Chỉ mua một bút, không phải $x$ bút.}}
+\loigiai{Tiền vở là ${{a}}x$, tiền bút là ${{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Mỗi hộp có $6$ chiếc bánh, mỗi chiếc giá ${{k}}$ nghìn đồng. Giá $x$ hộp là bao nhiêu lần $x$ (nghìn đồng)?
+\shortans{{{6*k}}}
+\saithuong{{{6+k}}}{Giá một hộp bằng số bánh nhân giá một chiếc.}
+\loigiai{Một hộp giá $6\cdot {{k}}={{6*k}}$ nghìn đồng, $x$ hộp giá ${{6*k}}x$ nghìn đồng.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(2, 3, 5)
+An có $x$ nghìn đồng. Nối mỗi tình huống với số tiền tính theo nghìn đồng.
+\pair{Được cho thêm ${{k}}$ nghìn}{$x+{{k}}$}
+\pair{Tiêu hết ${{k}}$ nghìn}{$x-{{k}}$}
+\pair{Có gấp ${{k}}$ lần}{${{k}}x$}
+\loigiai{Thêm thì cộng, bớt thì trừ, gấp lên thì nhân.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5)
+%@ b = chon(10, 12)
+Đi bộ $x$ giờ với tốc độ ${{a}}$ km/h, rồi đạp xe $y$ giờ với tốc độ ${{b}}$ km/h. Quãng đường (km) là
+\choice{\True ${{a}}x+{{b}}y$}{${{b}}x+{{a}}y$ \sai{Mỗi tốc độ phải nhân với đúng thời gian của nó.}}{${{a+b}}(x+y)$ \sai{Hai đoạn đường có tốc độ khác nhau nên tính riêng.}}
+\loigiai{Quãng đường bằng tốc độ nhân thời gian, rồi cộng hai đoạn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Lan có $50$ nghìn đồng, mua $x$ bút giá ${{k}}$ nghìn đồng. Lan còn lại \dien{$50-{{k}}x$} nghìn đồng.
+\thenhieu{${{k}}x-50$}{${{50-k}}x$}
+\loigiai{Tiền còn lại bằng tiền có trừ tiền mua bút.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(20, 30, 40)
+Vé người lớn giá ${{p}}$ nghìn đồng, vé trẻ em giá bằng một nửa. Giá $y$ vé trẻ em là bao nhiêu lần $y$ (nghìn đồng)?
+\shortans{{{p/2}}}
+\saithuong{{{p}}}{Đây là giá vé người lớn.}
+\loigiai{Một vé trẻ em giá ${{p/2}}$ nghìn đồng nên $y$ vé giá ${{p/2}}y$ nghìn đồng.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(2, 3, 5)
+Viết biểu thức “hiệu của $x$ và $y$ rồi nhân với ${{k}}$”. Chạm vào dòng sai.
+\dong{Hiệu của $x$ và $y$ là $x-y$}
+\dongsai{Nhân với ${{k}}$ được $x-{{k}}y$}{Phải nhân cả hiệu, nên cần dấu ngoặc.}
+\loigiai{Biểu thức đúng là ${{k}}(x-y)$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+“Bình phương của tổng $x$ và $y$” viết là
+\choice{\True $(x+y)^2$}{$x^2+y^2$ \sai{Đây là tổng các bình phương.}}
+\loigiai{Tính tổng trước, rồi bình phương cả tổng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+“Tổng các bình phương của $x$ và $y$” viết là \dien{$x^2+y^2$}.
+\thenhieu{$(x+y)^2$}{$2x+2y$}
+\loigiai{Bình phương từng số rồi cộng lại.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 6, 8)
+Viết biểu thức “nửa tổng của $x$ và ${{k}}$”. Chạm vào dòng sai.
+\dong{Tổng của $x$ và ${{k}}$ là $x+{{k}}$}
+\dongsai{Nửa tổng là $x+{{k/2}}$}{Phải lấy một nửa của cả tổng, không chỉ của số sau.}
+\loigiai{Biểu thức đúng là $\frac{1}{2}(x+{{k}})$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cách nói với biểu thức.
+\pair{Tích của $x$ và $y$}{$xy$}
+\pair{Tổng của $x$ và $y$}{$x+y$}
+\pair{Thương của $x$ và $y$}{$\frac{x}{y}$}
+\loigiai{Tích là kết quả nhân, tổng là kết quả cộng, thương là kết quả chia.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 7)
+“Số bé hơn $y$ là ${{k}}$ đơn vị” viết là $y-{{k}}$.
+\choice{\True Đúng}{Sai \sai{Bé hơn ${{k}}$ đơn vị thì lấy $y$ bớt đi ${{k}}$.}}
+\loigiai{Số bé hơn $y$ là ${{k}}$ đơn vị bằng $y-{{k}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 5, 7)
+Tính chu vi hình chữ nhật có hai kích thước $x$ và ${{k}}$. Chạm vào dòng sai.
+\dong{Nửa chu vi là $x+{{k}}$}
+\dongsai{Chu vi là $2x+{{k}}$}{Phải nhân đôi cả hai kích thước.}
+\loigiai{Chu vi là $2(x+{{k}})$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị biểu thức đại số}
+\muctieu{Thay số đúng chỗ, chú ý dấu và ngoặc, rồi tính.}
+\yccd{7.B1 · Nhận biết được biểu thức số, biểu thức đại số; tính được giá trị của một biểu thức đại số.}
+\kinang{k7-b24:2}
+
+\mannho{Thay một biến}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Tính giá trị của ${{k}}x-1$ tại $x=2$.
+\shortans{{{2*k-1}}}
+\saithuong{{{10*k+1}}}{${{k}}x$ là ${{k}}$ nhân với $x$, không phải viết hai chữ số cạnh nhau.}
+\loigiai{${{k}}\cdot 2-1={{2*k-1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(1, 3, 4)
+Thay $x=5$ vào $2x+{{k}}$ được \dien{$2\cdot 5+{{k}}$}.
+\thenhieu{$25+{{k}}$}{$2+5+{{k}}$}
+\loigiai{Giữa $2$ và $x$ là phép nhân.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ v = chon(3, 4, 5)
+Giá trị của $x^2+1$ tại $x={{v}}$ là
+\choice{\True ${{v*v+1}}$}{${{2*v+1}}$ \sai{$x^2$ là $x\cdot x$, không phải $2x$.}}
+\loigiai{${{v}}^2+1={{v*v}}+1={{v*v+1}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ v = chon(3, 4, 5)
+Tại $x={{v}}$, nối mỗi biểu thức với giá trị của nó.
+\pair{$x+2$}{${{v+2}}$}
+\pair{$2x$}{${{2*v}}$}
+\pair{$x^2$}{${{v*v}}$}
+\loigiai{Thay $x={{v}}$ rồi tính.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ v = chon(2, 3, 4)
+Tính giá trị của $20-3x$ tại $x={{v}}$.
+\shortans{{{20-3*v}}}
+\saithuong{{{17*v}}}{Nhân trước, trừ sau.}
+\loigiai{$20-3\cdot {{v}}=20-{{3*v}}={{20-3*v}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ k = chon(1, 2, 3)
+Xếp các bước tính $2x^2+{{k}}$ tại $x=3$.
+\buoc{$2\cdot 3^2+{{k}}$}
+\buoc{$2\cdot 9+{{k}}$}
+\buoc{${{18+k}}$}
+\loigiai{Thay số, tính lũy thừa, rồi nhân và cộng.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+%@ v = chon(4, 5, 6)
+Tính giá trị của $x(x+1)$ tại $x={{v}}$.
+\shortans{{{v*(v+1)}}}
+\saithuong{{{v*v+1}}}{Tính trong ngoặc trước, rồi nhân.}
+\loigiai{${{v}}\cdot({{v}}+1)={{v}}\cdot {{v+1}}={{v*(v+1)}}$.}
+\end{exfb}
+
+\mannho{Thay số âm}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(2, 3, 5)
+Tính giá trị của $2x+7$ tại $x=-{{v}}$.
+\shortans{{{7-2*v}}}
+\saithuong{{{7+2*v}}}{$2$ nhân với số âm được số âm.}
+\loigiai{$2\cdot(-{{v}})+7=-{{2*v}}+7={{7-2*v}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ v = chon(2, 3, 4)
+Thay $x=-{{v}}$ vào $x^2$ được \dien{$(-{{v}})^2$}.
+\thenhieu{$-{{v}}^2$}{$-{{v}}\cdot 2$}
+\loigiai{Số âm thay vào lũy thừa phải đặt trong ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(3, 4, 5)
+Tính giá trị của $x^2+x$ tại $x=-{{v}}$.
+\shortans{{{v*v-v}}}
+\saithuong{{{v*v+v}}}{Hạng tử thứ hai là số âm.}
+\saithuong{{{-v*v-v}}}{Bình phương của số âm là số dương.}
+\loigiai{$(-{{v}})^2+(-{{v}})={{v*v}}-{{v}}={{v*v-v}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ v = chon(2, 3, 4)
+Tại $x=-{{v}}$, xếp mỗi biểu thức vào đúng nhóm.
+\nhom{Giá trị dương}{$x^2$}{$-x$}
+\nhom{Giá trị âm}{$x^3$}{$2x$}
+\loigiai{Bình phương và số đối của số âm là số dương.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(2, 3, 4)
+Tính giá trị của $5-x$ tại $x=-{{v}}$.
+\shortans{{{5+v}}}
+\saithuong{{{5-v}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$5-(-{{v}})=5+{{v}}={{5+v}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Giá trị của $-3x$ tại $x=-{{k}}$ là
+\choice{\True ${{3*k}}$}{$-{{3*k}}$ \sai{Tích của hai số âm là số dương.}}
+\loigiai{$(-3)\cdot(-{{k}})={{3*k}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(10, 11, 13)
+Tính giá trị của $x^3+{{k}}$ tại $x=-2$.
+\shortans{{{k-8}}}
+\saithuong{{{k+8}}}{Lũy thừa bậc ba của số âm là số âm.}
+\saithuong{{{k-6}}}{$x^3$ là $x\cdot x\cdot x$, không phải $3x$.}
+\loigiai{$(-2)^3+{{k}}=-8+{{k}}={{k-8}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ v = chon(3, 4, 5)
+Tính $-x^2$ tại $x=-{{v}}$. Chạm vào dòng sai.
+\dong{Thay số được $-(-{{v}})^2$}
+\dongsai{Kết quả là ${{v*v}}$}{Bình phương trước, rồi mới lấy số đối.}
+\loigiai{$-(-{{v}})^2=-{{v*v}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ v = chon(3, 4, 5)
+Tính $2x^2$ tại $x={{v}}$. Chạm vào dòng sai.
+\dong{Thay số được $2\cdot {{v}}^2$}
+\dongsai{Bằng ${{2*v}}^2$}{Lũy thừa làm trước phép nhân.}
+\loigiai{$2\cdot {{v}}^2=2\cdot {{v*v}}={{2*v*v}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ v = chon(2, 3, 4)
+An tính $10-2x$ tại $x={{v}}$ được ${{8*v}}$. An sai vì
+\choice{\True trừ trước khi nhân}{thay sai số \sai{An đã thay đúng $x={{v}}$.}}
+\loigiai{Đúng ra $10-2\cdot {{v}}=10-{{2*v}}={{10-2*v}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(5, 6, 7)
+Tính ${{k}}-x$ tại $x=-2$. Chạm vào dòng sai.
+\dong{Thay số được ${{k}}-(-2)$}
+\dongsai{Kết quả là ${{k-2}}$}{Trừ số âm thì chuyển thành cộng số đối.}
+\loigiai{${{k}}-(-2)={{k}}+2={{k+2}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ v = chon(4, 5, 6)
+Mai viết giá trị của $3x$ tại $x={{v}}$ là $3{{v}}$. Giá trị đúng là \dien{${{3*v}}$}.
+\thenhieu{${{3+v}}$}{${{30-v}}$}
+\loigiai{$3x$ là $3\cdot x$, nên giá trị là $3\cdot {{v}}={{3*v}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ v = chon(3, 5, 6)
+Giá trị của $x^2$ tại $x={{v}}$ và tại $x=-{{v}}$ bằng nhau.
+\choice{\True Đúng}{Sai \sai{Hãy tính bình phương của từng số.}}
+\loigiai{Cả hai đều bằng ${{v*v}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ v = chon(3, 4, 5)
+Tính $(x+2)^2$ tại $x={{v}}$. Chạm vào dòng sai.
+\dong{Thay số được $({{v}}+2)^2$}
+\dongsai{Bằng ${{v*v}}+4$}{Tính tổng trong ngoặc trước, rồi bình phương.}
+\loigiai{$({{v}}+2)^2={{v+2}}^2={{(v+2)^2}}$.}
+\end{exloi}
+
+\mannho{Hai biến}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2, 4)
+Tính giá trị của $2x-y$ tại $x=3$, $y=-{{k}}$.
+\shortans{{{6+k}}}
+\saithuong{{{6-k}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$2\cdot 3-(-{{k}})=6+{{k}}={{6+k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(3, 4, 5)
+Giá trị của $xy$ tại $x=-2$, $y={{k}}$ là \dien{$-{{2*k}}$}.
+\thenhieu{${{2*k}}$}{${{k-2}}$}
+\loigiai{$(-2)\cdot {{k}}=-{{2*k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(2, 4, 5)
+Tính giá trị của $x^2+y$ tại $x=-3$, $y=-{{k}}$.
+\shortans{{{9-k}}}
+\saithuong{{{-9-k}}}{Bình phương của số âm là số dương.}
+\loigiai{$(-3)^2+(-{{k}})=9-{{k}}={{9-k}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{3}
+%@ v = chon(3, 4, 5)
+Tại $x={{v}}$, $y=-{{v}}$, nối mỗi biểu thức với giá trị của nó.
+\pair{$x+y$}{$0$}
+\pair{$x-y$}{${{2*v}}$}
+\pair{$xy$}{$-{{v*v}}$}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(2, 3, 4)
+Một quyển vở giá $8$ nghìn đồng, một bút giá $5$ nghìn đồng. Mua $2$ quyển vở và ${{k}}$ bút hết bao nhiêu nghìn đồng?
+\shortans{{{16+5*k}}}
+\saithuong{{{13*(2+k)}}}{Tính riêng tiền vở và tiền bút rồi cộng.}
+\loigiai{$8\cdot 2+5\cdot {{k}}=16+{{5*k}}={{16+5*k}}$ (nghìn đồng).}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b24:1}
+%@ k = chon(3, 4, 6)
+Mỗi vé xe buýt giá ${{k}}$ nghìn đồng. Mua $n$ vé hết \dien{${{k}}n$} nghìn đồng.
+\thenhieu{$n+{{k}}$}{$\frac{n}{ {{k}} }$}
+\loigiai{Số tiền bằng giá một vé nhân số vé.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b24:2}
+%@ v = chon(3, 4, 5)
+Tính giá trị của $4x+1$ tại $x={{v}}$.
+\shortans{{{4*v+1}}}
+\saithuong{{{5+v}}}{$4x$ là $4$ nhân với $x$.}
+\loigiai{$4\cdot {{v}}+1={{4*v+1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k7-b24:1}
+%@ k = chon(2, 3, 5)
+Nối mỗi cách nói với biểu thức.
+\pair{Tổng của $x$ và ${{k}}$ rồi nhân đôi}{$2(x+{{k}})$}
+\pair{Nhân đôi $x$ rồi cộng ${{k}}$}{$2x+{{k}}$}
+\loigiai{Thứ tự làm khác nhau nên biểu thức khác nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b24:2}
+%@ v = chon(2, 3, 4)
+Tính giá trị của $x^2-x$ tại $x=-{{v}}$.
+\shortans{{{v*v+v}}}
+\saithuong{{{v*v-v}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$(-{{v}})^2-(-{{v}})={{v*v}}+{{v}}={{v*v+v}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b24:1}
+Biểu thức nào biểu thị diện tích phần tô màu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\fill[teal!22] (2.6,0) rectangle (4,1.8);
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.6,0) -- (2.6,1.8);
+\node[left=3pt] at (0,0.9) {$y$};
+\node[below=3pt] at (1.3,0) {$x$};
+\node[below=3pt] at (3.3,0) {$3$};
+\end{tikzpicture}
+\choice{\True $3y$}{$xy$ \sai{Đây là phần không tô màu.}}{$x+3$ \sai{Đây là chiều dài của cả hình.}}
+\loigiai{Phần tô màu là hình chữ nhật có hai kích thước $3$ và $y$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b24:2}
+%@ k = chon(3, 4, 6)
+Chiếc taxi có giá mở cửa $10$ nghìn đồng, sau đó mỗi kilômét giá $12$ nghìn đồng. Đi ${{k}}$ km hết bao nhiêu nghìn đồng?
+\shortans{{{10+12*k}}}
+\saithuong{{{22*k}}}{Giá mở cửa chỉ tính một lần.}
+\loigiai{$10+12\cdot {{k}}={{10+12*k}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+\kn{k7-b24:2}
+%@ v = chon(2, 3, 4)
+Tính $x-2y$ tại $x=1$, $y=-{{v}}$. Chạm vào dòng sai.
+\dong{Thay số được $1-2\cdot(-{{v}})$}
+\dongsai{Bằng $1-{{2*v}}$}{Tích của hai số âm là số dương.}
+\loigiai{$1-2\cdot(-{{v}})=1+{{2*v}}={{1+2*v}}$.}
+\end{exloi}
+
+\end{tram}

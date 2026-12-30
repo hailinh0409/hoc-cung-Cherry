@@ -1,0 +1,605 @@
+% =====================================================================
+% Toán 6 · Chương VII. Số thập phân · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b28 · phan: dai-so
+% =====================================================================
+\chude{Số thập phân}
+
+\begin{tram}{Đổi phân số thập phân sang số thập phân}
+\muctieu{Nhận ra phân số thập phân, viết phân số thập phân thành số thập phân và ngược lại.}
+\yccd{6.D1 · Nhận biết được số thập phân âm.}
+\kinang{k6-b28:1}
+
+\mannho{Phân số thập phân}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,7,9)
+Phân số nào là phân số thập phân?
+\choice{\True $\dfrac{-{{a}}}{100}$}{$\dfrac{{{a}}}{20}$ \sai{Mẫu số phải là $10$, $100$, $1\,000$, …}}
+\loigiai{Phân số thập phân có mẫu số là lũy thừa của $10$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(3,7)
+Xếp mỗi phân số vào đúng nhóm.
+\nhom{Là phân số thập phân}{$\dfrac{{{a}}}{10}$}{$\dfrac{-{{a}}}{100}$}
+\nhom{Không là phân số thập phân}{$\dfrac{{{a}}}{5}$ \sai{Mẫu số không là lũy thừa của $10$.}}{$\dfrac{10}{{{a}}}$ \sai{Số $10$ phải ở mẫu số.}}
+\loigiai{Xem mẫu số có là $10$, $100$, $1\,000$, … hay không.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(1,2,3)
+Viết $\dfrac{{{a}}}{5}$ thành phân số thập phân có mẫu số $10$. Tử số là bao nhiêu?
+\shortans{{{2*a}}}
+\saithuong{{{a+5}}}{Mẫu số nhân với $2$ thì tử số cũng nhân với $2$.}
+\loigiai{Ta có $\dfrac{{{a}}}{5}=\dfrac{{{2*a}}}{10}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(1,3)
+Phân số thập phân bằng $\dfrac{{{a}}}{4}$ là \dien{$\dfrac{{{25*a}}}{100}$}.
+\thenhieu{$\dfrac{{{a}}}{100}$}{$\dfrac{{{4*a}}}{10}$}
+\loigiai{Nhân cả tử số và mẫu số với $25$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(7,9,11)
+Viết $\dfrac{-{{a}}}{50}$ thành phân số thập phân có mẫu số $100$. Tử số là bao nhiêu?
+\shortans{{{-2*a}}}
+\saithuong{{{2*a}}}{Phân số đã cho là số âm.}
+\loigiai{Nhân cả tử số và mẫu số với $2$, được $\dfrac{{{-2*a}}}{100}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phân số với phân số thập phân bằng nó.
+\pair{$\dfrac{1}{2}$}{$\dfrac{5}{10}$}
+\pair{$\dfrac{-1}{20}$}{$\dfrac{-5}{100}$}
+\pair{$\dfrac{2}{25}$}{$\dfrac{8}{100}$}
+\loigiai{Nhân cả tử số và mẫu số lần lượt với $5$, $5$, $4$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,7)
+Phân số nào viết được thành phân số thập phân?
+\choice{\True $\dfrac{{{a}}}{2}$}{$\dfrac{1}{3}$ \sai{Không có số nguyên nào nhân với $3$ được $10$, $100$ hay $1\,000$.}}
+\loigiai{Nhân cả tử số và mẫu số với $5$, được $\dfrac{{{5*a}}}{10}$.}
+\end{ex}
+
+\mannho{Viết thành số thập phân}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(23,37,41)
+Viết $\dfrac{{{a}}}{10}$ dưới dạng số thập phân.
+\shortans{{{a/10}}}
+\saithuong{{{a/100}}}{Mẫu số $10$ có một chữ số $0$ nên phần thập phân có một chữ số.}
+\loigiai{Ta có $\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(7,9)
+Viết $\dfrac{-{{a}}}{100}$ dưới dạng số thập phân.
+\choice{\True ${{-a/100}}$}{${{-a/10}}$ \sai{Phần thập phân phải có hai chữ số.}}
+\loigiai{Mẫu số $100$ nên phần thập phân có hai chữ số.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a=chon(3,6)
+Nối mỗi phân số thập phân với số thập phân bằng nó.
+\pair{$\dfrac{{{a}}}{10}$}{${{a/10}}$}
+\pair{$\dfrac{{{a}}}{100}$}{${{a/100}}$}
+\pair{$\dfrac{-{{a}}}{10}$}{${{-a/10}}$}
+\loigiai{Mẫu số có bao nhiêu chữ số $0$ thì phần thập phân có bấy nhiêu chữ số.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(125,317,409)
+Viết $\dfrac{-{{a}}}{100}$ dưới dạng số thập phân.
+\shortans{{{-a/100}}}
+\saithuong{{{-a/10}}}{Phần thập phân phải có hai chữ số.}
+\loigiai{Ta có $\dfrac{-{{a}}}{100}={{-a/100}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,7)
+Viết ${{a/10}}$ thành phân số thập phân. \dien{$\dfrac{{{a}}}{10}$}
+\thenhieu{$\dfrac{{{a}}}{100}$}{$\dfrac{10}{{{a}}}$}
+\loigiai{Phần thập phân có một chữ số nên mẫu số là $10$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(3,9)
+Chạm vào dòng sai.
+\dong{$\dfrac{{{a}}}{100}={{a/100}}$}
+\dongsai{$\dfrac{1{{a}}}{100}=1{,}{{a}}$}{Phần thập phân phải có hai chữ số.}
+\dong{$\dfrac{-1{{a}}}{10}=-1{,}{{a}}$}
+\loigiai{Viết đúng là $\dfrac{1{{a}}}{100}=0{,}1{{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,34,56)
+Viết ${{a/100}}$ thành phân số có mẫu số $100$. Tử số là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{{{a*10}}}{Nhân số thập phân với $100$ để được tử số.}
+\loigiai{Ta có ${{a/100}}=\dfrac{{{a}}}{100}$.}
+\end{exfb}
+
+\mannho{Phần nguyên, phần thập phân}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,25,48)
+Số ${{a}}{,}37$ có phần nguyên là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{37}{Đây là phần ở bên phải dấu phẩy.}
+\loigiai{Phần nguyên ở bên trái dấu phẩy là ${{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số thập phân với cách đọc.
+\pair{$-2{,}5$}{âm hai phẩy năm}
+\pair{$2{,}05$}{hai phẩy không năm}
+\pair{$5{,}2$}{năm phẩy hai}
+\loigiai{Đọc phần nguyên, dấu phẩy rồi đến phần thập phân.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Số âm ba phẩy sáu được viết là bao nhiêu?
+\shortans{-3,6}
+\saithuong{3,6}{Số cần viết là số âm.}
+\loigiai{Phần nguyên là $3$, phần thập phân là $6$, thêm dấu âm phía trước.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(5,8)
+Số gồm $7$ đơn vị và ${{a}}$ phần trăm viết là \dien{${{7+a/100}}$}.
+\thenhieu{${{7+a/10}}$}{${{a+0.07}}$}
+\loigiai{Chữ số ${{a}}$ đứng ở hàng phần trăm, hàng phần mười là $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,4)
+Trong số $6{,}{{a}}9$, chữ số ${{a}}$ ở hàng nào?
+\choice{\True Hàng phần mười}{Hàng phần trăm \sai{Đây là hàng của chữ số $9$.}}{Hàng đơn vị \sai{Đây là hàng của chữ số $6$.}}
+\loigiai{Chữ số đầu tiên sau dấu phẩy ở hàng phần mười.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Cả dải giấy là một đơn vị, chia thành $10$ ô bằng nhau. Phần tô màu là số thập phân nào?
+\begin{tikzpicture}
+\fill[teal!35] (0,0) rectangle (1.92,.6);
+\foreach \i in {0,...,9} \draw[thick] (\i*0.48,0) rectangle (\i*0.48+0.48,.6);
+\end{tikzpicture}
+\shortans{0,4}
+\saithuong{4}{Đã tô bốn trong mười phần của một đơn vị.}
+\loigiai{Phần tô màu là $\dfrac{4}{10}=0{,}4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,5)
+Nhiệt độ thấp hơn $0\,^\circ$C là ${{a}}{,}5$ độ được viết là \dien{$-{{a}}{,}5\,^\circ$C}.
+\thenhieu{${{a}}{,}5\,^\circ$C}{$-{{a}}{,}05\,^\circ$C}
+\loigiai{Nhiệt độ dưới $0\,^\circ$C được viết bằng số âm.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tìm số đối của số thập phân}
+\muctieu{Viết số đối của số thập phân và đọc số thập phân trên trục số.}
+\yccd{6.D1 · Nhận biết được số đối của một số thập phân.}
+\kinang{k6-b28:2}
+
+\mannho{Số đối}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,25,37)
+Tìm số đối của ${{a/10}}$.
+\shortans{{{-a/10}}}
+\saithuong{{{a/10}}}{Số khác $0$ không là số đối của chính nó.}
+\loigiai{Hai số đối nhau có tổng bằng $0$ nên số đối là ${{-a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(15,34)
+Tìm số đối của ${{-a/10}}$.
+\choice{\True ${{a/10}}$}{$\dfrac{1}{{{a/10}}}$ \sai{Hai số đối nhau có tổng bằng $0$.}}
+\loigiai{Vì ${{-a/10}}+{{a/10}}=0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a=chon(2,3)
+Nối mỗi số với số đối của nó.
+\pair{${{a}}{,}1$}{$-{{a}}{,}1$}
+\pair{$-1{,}{{a}}$}{$1{,}{{a}}$}
+\pair{$-0{,}{{a}}$}{$0{,}{{a}}$}
+\loigiai{Hai số đối nhau chỉ khác nhau về dấu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(14,26,58)
+Điền số thích hợp. ${{a/10}}+\square=0$
+\shortans{{{-a/10}}}
+\saithuong{0}{Tổng của một số khác $0$ với $0$ thì khác $0$.}
+\loigiai{Hai số có tổng bằng $0$ là hai số đối nhau.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,7)
+Viết số đối của $\dfrac{{{a}}}{10}$ dưới dạng số thập phân. \dien{${{-a/10}}$}
+\thenhieu{${{a/10}}$}{${{-a/100}}$}
+\loigiai{Ta có $\dfrac{{{a}}}{10}={{a/10}}$, số đối là ${{-a/10}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(5,6)
+Xếp mỗi cặp số vào đúng nhóm.
+\nhom{Đối nhau}{${{a/10}}$ và ${{-a/10}}$}{$-1{,}2$ và $1{,}2$}
+\nhom{Không đối nhau}{${{a/10}}$ và ${{-a/100}}$ \sai{Hai số này khác nhau cả ở phần thập phân.}}{$1{,}2$ và $-2{,}1$}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(11,22,33)
+Tàu ngầm ở độ cao ${{-a/10}}$ m so với mực nước biển. Số đối của ${{-a/10}}$ là bao nhiêu?
+\shortans{{{a/10}}}
+\saithuong{{{-a/10}}}{Đây là chính số đã cho.}
+\loigiai{Số đối của ${{-a/10}}$ là ${{a/10}}$.}
+\end{exfb}
+
+\mannho{Trên trục số}
+
+\begin{exfb}
+\muc{1}
+Mỗi đơn vị trên trục số được chia thành $10$ phần bằng nhau. Điểm $A$ biểu diễn số nào?
+\begin{tikzpicture}
+\draw[thick,-stealth] (-.4,0) -- (6.0,0);
+\foreach \i in {0,...,10} \draw[thick] (\i*0.54,-.09) -- (\i*0.54,.09);
+\node[below=3pt] at (0.0,0) {$0$};
+\node[below=3pt] at (5.4,0) {$1$};
+\fill[red] (3.78,0) circle (2.2pt) node[above=3pt] {$A$};
+\end{tikzpicture}
+\shortans{0,7}
+\saithuong{7}{Mỗi phần bằng một phần mười đơn vị.}
+\loigiai{Điểm $A$ cách $0$ bảy vạch về bên phải nên biểu diễn $0{,}7$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Điểm $B$ biểu diễn số nào?
+\begin{tikzpicture}
+\draw[thick,-stealth] (-.4,0) -- (6.0,0);
+\foreach \i in {0,...,10} \draw[thick] (\i*0.54,-.09) -- (\i*0.54,.09);
+\node[below=3pt] at (0.0,0) {$-1$};
+\node[below=3pt] at (5.4,0) {$0$};
+\fill[red] (3.24,0) circle (2.2pt) node[above=3pt] {$B$};
+\end{tikzpicture}
+\choice{\True $-0{,}4$}{$-0{,}6$ \sai{Đếm số vạch từ điểm $0$ sang trái.}}
+\loigiai{Điểm $B$ cách $0$ bốn vạch về bên trái.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm $C$ biểu diễn số \dien{$1{,}3$}.
+\begin{tikzpicture}
+\draw[thick,-stealth] (-.4,0) -- (6.0,0);
+\foreach \i in {0,...,10} \draw[thick] (\i*0.54,-.09) -- (\i*0.54,.09);
+\node[below=3pt] at (0.0,0) {$1$};
+\node[below=3pt] at (5.4,0) {$2$};
+\fill[red] (1.62,0) circle (2.2pt) node[above=3pt] {$C$};
+\end{tikzpicture}
+\thenhieu{$0{,}3$}{$1{,}7$}
+\loigiai{Từ $1$ sang phải ba vạch, mỗi vạch $0{,}1$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm với số mà nó biểu diễn.
+\begin{tikzpicture}
+\draw[thick,-stealth] (-.4,0) -- (6.0,0);
+\foreach \i in {0,...,10} \draw[thick] (\i*0.54,-.09) -- (\i*0.54,.09);
+\node[below=3pt] at (0.0,0) {$-1$};
+\node[below=3pt] at (2.7,0) {$0$};
+\node[below=3pt] at (5.4,0) {$1$};
+\fill[red] (0.54,0) circle (2.2pt) node[above=3pt] {$M$};
+\fill[red] (2.16,0) circle (2.2pt) node[above=3pt] {$N$};
+\fill[red] (4.32,0) circle (2.2pt) node[above=3pt] {$P$};
+\end{tikzpicture}
+\pair{$M$}{$-0{,}8$}
+\pair{$N$}{$-0{,}2$}
+\pair{$P$}{$0{,}6$}
+\loigiai{Mỗi đơn vị chia thành $5$ phần, mỗi vạch ứng với $0{,}2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,7)
+Số $-0{,}{{a}}$ nằm ở đâu trên trục số nằm ngang?
+\choice{\True Giữa $-1$ và $0$}{Giữa $0$ và $1$ \sai{Số âm nằm bên trái điểm $0$.}}
+\loigiai{Vì $-1<-0{,}{{a}}<0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(15,24,38)
+Điểm ${{-a/10}}$ và điểm nào cách đều điểm $0$ về hai phía?
+\shortans{{{a/10}}}
+\saithuong{0}{Cần tìm điểm ở bên phải số $0$.}
+\loigiai{Hai điểm biểu diễn hai số đối nhau cách đều điểm $0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,5)
+Số $-{{a}}{,}4$ nằm giữa hai số nguyên liên tiếp \dien{$-{{a+1}}$} và $-{{a}}$.
+\thenhieu{$-{{a-1}}$}{${{a+1}}$}
+\loigiai{Vì $-{{a+1}}<-{{a}}{,}4<-{{a}}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{So sánh hai số thập phân}
+\muctieu{So sánh hai số thập phân dương, hai số thập phân có số âm và sắp thứ tự.}
+\yccd{6.D1 · So sánh được hai số thập phân cho trước.}
+\kinang{k6-b28:3}
+
+\mannho{Hai số dương}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+Điền dấu thích hợp. ${{a}}{,}8$ \dien{$<$} ${{a+1}}{,}1$
+\thenhieu{$>$}{$=$}
+\loigiai{Phần nguyên ${{a}}<{{a+1}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,5)
+Số nào lớn hơn?
+\choice{\True ${{a}}{,}2$}{${{a}}{,}15$ \sai{So sánh chữ số ở hàng phần mười trước.}}
+\loigiai{Hai số cùng phần nguyên, hàng phần mười có $2>1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(4,6)
+Chạm vào dòng sai.
+\dong{$0{,}{{a}}=0{,}{{a}}0$}
+\dongsai{$0{,}{{a}}<0{,}{{a-1}}9$}{So sánh hàng phần mười trước, không đếm số chữ số.}
+\dong{$0{,}{{a}}>0{,}0{{a}}$}
+\loigiai{Vì ${{a}}>{{a-1}}$ ở hàng phần mười nên $0{,}{{a}}>0{,}{{a-1}}9$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,5,6)
+Tìm chữ số lớn nhất điền được vào ô trống. $7{,}\square<7{,}{{a}}$
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Khi đó hai số bằng nhau.}
+\loigiai{Chữ số hàng phần mười phải nhỏ hơn ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(13,27)
+Điền dấu thích hợp. ${{a/10}}$ \dien{$=$} ${{a/10}}0$
+\thenhieu{$<$}{$>$}
+\loigiai{Thêm chữ số $0$ vào tận cùng phần thập phân thì giá trị không đổi.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(82,85)
+Hai bạn chạy $60$ m. An chạy hết ${{a/10+1}}$ giây, Bình chạy hết ${{a/10}}$ giây. Ai chạy nhanh hơn?
+\choice{\True Bình}{An \sai{Thời gian ít hơn thì chạy nhanh hơn.}}
+\loigiai{Vì ${{a/10}}<{{a/10+1}}$ nên Bình chạy nhanh hơn.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a=chon(1,4)
+Xếp các số theo thứ tự tăng dần.
+\buoc{${{a}}{,}05$}
+\buoc{${{a}}{,}3$}
+\buoc{${{a}}{,}42$}
+\loigiai{So sánh hàng phần mười có $0<3<4$.}
+\end{exsx}
+
+\mannho{Có số âm}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(12,25)
+Điền dấu thích hợp. ${{-a/10}}$ \dien{$<$} $0{,}1$
+\thenhieu{$>$}{$=$}
+\loigiai{Số âm luôn nhỏ hơn số dương.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+Điền dấu thích hợp. $-1{,}{{a}}$ \dien{$>$} $-1{,}5$
+\thenhieu{$<$}{$=$}
+\loigiai{Vì $1{,}{{a}}<1{,}5$ nên $-1{,}{{a}}>-1{,}5$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Số nào nhỏ hơn?
+\choice{\True $-{{a}}{,}7$}{$-{{a}}{,}1$ \sai{Trong hai số âm, số nào có số đối lớn hơn thì nhỏ hơn.}}
+\loigiai{Vì ${{a}}{,}7>{{a}}{,}1$ nên $-{{a}}{,}7<-{{a}}{,}1$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(3,4)
+So sánh mỗi số với $-0{,}5$.
+\nhom{Nhỏ hơn $-0{,}5$}{$-0{,}{{a+3}}$}{$-1{,}{{a}}$}
+\nhom{Lớn hơn $-0{,}5$}{$-0{,}{{a}}$ \sai{Số đối của nó nhỏ hơn $0{,}5$.}}{$0{,}{{a}}$}
+\loigiai{Số âm có số đối lớn hơn $0{,}5$ thì nhỏ hơn $-0{,}5$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,8)
+Tìm số nguyên lớn nhất nhỏ hơn $-{{a}}{,}2$.
+\shortans{{{-a-1}}}
+\saithuong{{{-a}}}{Số này lớn hơn số đã cho.}
+\loigiai{Ta có $-{{a+1}}<-{{a}}{,}2<-{{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(5,6)
+Chạm vào dòng sai.
+\dong{$-2{,}{{a}}<0$}
+\dongsai{$-2{,}{{a}}>-2{,}1$}{Khi so sánh hai số âm, thứ tự ngược với thứ tự của hai số đối.}
+\dong{$-2{,}{{a}}<2{,}1$}
+\loigiai{Vì $2{,}{{a}}>2{,}1$ nên $-2{,}{{a}}<-2{,}1$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,5)
+Nhiệt độ ở Sa Pa là $-1{,}{{a}}\,^\circ$C, ở Mẫu Sơn là $-2{,}{{a}}\,^\circ$C. Nơi nào lạnh hơn?
+\choice{\True Mẫu Sơn}{Sa Pa \sai{Nơi lạnh hơn có nhiệt độ thấp hơn.}}
+\loigiai{Vì $-2{,}{{a}}<-1{,}{{a}}$.}
+\end{ex}
+
+\mannho{Sắp thứ tự}
+
+\begin{exsx}
+\muc{3}
+%@ a=chon(2,4)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-0{,}{{a+3}}$}
+\buoc{$-0{,}{{a}}$}
+\buoc{$0{,}0{{a}}$}
+\loigiai{Vì $0{,}{{a+3}}>0{,}{{a}}$ nên $-0{,}{{a+3}}<-0{,}{{a}}$, số dương lớn nhất.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-1{,}5$}
+\buoc{$\dfrac{-1}{2}$}
+\buoc{$0{,}25$}
+\loigiai{Ta có $\dfrac{-1}{2}=-0{,}5$ và $-1{,}5<-0{,}5<0{,}25$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(3,6)
+Có bao nhiêu số nguyên $x$ thỏa mãn $-{{a}}{,}5<x<0{,}5$?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Đếm cả số $0$.}
+\loigiai{Các số nguyên từ $-{{a}}$ đến $0$, có ${{a+1}}$ số.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Trong ba số $-3{,}2$, $-3{,}02$ và $-3{,}22$, số lớn nhất là \dien{$-3{,}02$}.
+\thenhieu{$-3{,}2$}{$-3{,}22$}
+\loigiai{Vì $3{,}02<3{,}2<3{,}22$ nên $-3{,}02>-3{,}2>-3{,}22$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b28:1}
+%@ a=chon(19,43,71)
+Viết $\dfrac{-{{a}}}{10}$ dưới dạng số thập phân.
+\shortans{{{-a/10}}}
+\saithuong{{{-a/100}}}{Phần thập phân chỉ có một chữ số.}
+\loigiai{Ta có $\dfrac{-{{a}}}{10}={{-a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b28:3}
+%@ a=chon(3,4)
+Điền dấu thích hợp. $-0{,}{{a}}$ \dien{$>$} $-0{,}{{a+2}}$
+\thenhieu{$<$}{$=$}
+\loigiai{Vì $0{,}{{a}}<0{,}{{a+2}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b28:2}
+Nối mỗi số với số đối của nó, viết dưới dạng số thập phân.
+\pair{$\dfrac{1}{2}$}{$-0{,}5$}
+\pair{$\dfrac{-1}{4}$}{$0{,}25$}
+\pair{$\dfrac{1}{5}$}{$-0{,}2$}
+\loigiai{Viết mỗi phân số thành số thập phân rồi đổi dấu.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b28:3}
+%@ a=chon(1,2)
+Nước biển đóng băng ở khoảng $-1{,}9\,^\circ$C. Ở nhiệt độ nào nước biển đóng băng?
+\choice{\True $-{{a+1}}{,}5\,^\circ$C}{$-1{,}{{a}}\,^\circ$C \sai{Nhiệt độ phải thấp hơn hoặc bằng $-1{,}9\,^\circ$C.}}
+\loigiai{Vì $-{{a+1}}{,}5<-1{,}9$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b28:1}
+$\dfrac{3}{4}$ mét là bao nhiêu mét, viết dưới dạng số thập phân?
+\shortans{0,75}
+\saithuong{3,4}{Viết phân số thành phân số thập phân có mẫu số $100$ trước.}
+\loigiai{Ta có $\dfrac{3}{4}=\dfrac{75}{100}=0{,}75$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b28:3}
+Xếp các nhiệt độ từ thấp đến cao.
+\buoc{$-4{,}1\,^\circ$C}
+\buoc{$-1{,}4\,^\circ$C}
+\buoc{$0{,}4\,^\circ$C}
+\loigiai{Ta có $-4{,}1<-1{,}4<0{,}4$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b28:3}
+%@ a=chon(2,4,6)
+Tìm chữ số $x$, biết $-1{,}{{a+1}}<-1{,}x<-1{,}{{a-1}}$.
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Khi đó hai số bằng nhau.}
+\loigiai{Các số đối thỏa mãn $1{,}{{a-1}}<1{,}x<1{,}{{a+1}}$ nên $x={{a}}$.}
+\end{exfb}
+
+\end{tram}

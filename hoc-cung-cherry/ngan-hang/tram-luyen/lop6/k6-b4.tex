@@ -1,0 +1,1024 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b4 · phan: dai-so
+% =====================================================================
+\chude{Phép cộng và phép trừ số tự nhiên}
+
+\begin{tram}{Cộng nhẩm nhờ giao hoán, kết hợp}
+\muctieu{Nhóm các số hạng thích hợp để cộng nhanh.}
+\yccd{6.N4 · Vận dụng được các tính chất giao hoán, kết hợp của phép cộng trong tính toán.}
+\kinang{k6-b4:1}
+
+\mannho{Ghép cặp tròn trăm}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Nối hai số có tổng bằng $100$.
+\pair{${{30+a}}$}{${{70-a}}$}
+\pair{${{50+a}}$}{${{50-a}}$}
+\pair{${{80+a}}$}{${{20-a}}$}
+\loigiai{Chữ số hàng đơn vị của hai số có tổng bằng $10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(25, 40, 65)
+Tìm số cộng với ${{a}}$ để được $100$.
+\shortans{{{100-a}}}
+\saithuong{{{110-a}}}{Cộng thử lại xem có tròn một trăm không.}
+\loigiai{$100-{{a}}={{100-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Điền vào chỗ trống. $48+$ \dien{$52$} $=100$
+\thenhieu{$62$}{$42$}
+\loigiai{$8+2=10$, nhớ $1$, rồi $4+5+1=10$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Hai số nào có tổng là số tròn trăm?
+\choice{\True ${{100*a+30}}$ và $70$}{${{100*a+30}}$ và $60$ \sai{Tổng này có chữ số hàng chục khác $0$.}}{${{100*a+30}}$ và $17$ \sai{Tổng này có chữ số hàng đơn vị khác $0$.}}
+\loigiai{${{100*a+30}}+70={{100*a+100}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 2, 4)
+Nối hai số có tổng bằng $1\,000$.
+\pair{${{a}}00$}{${{10-a}}00$}
+\pair{$950$}{$50$}
+\pair{$750$}{$250$}
+\loigiai{Cộng thử từng cặp để được $1\,000$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Kéo mỗi tổng vào nhóm phù hợp.
+\nhom{Bằng $100$}{${{60+a}}+{{40-a}}$}{$85+15$}
+\nhom{Khác $100$}{${{60+a}}+{{50-a}}$ \sai{Chữ số hàng chục cộng lại đã thừa.}}{$85+25$ \sai{Tính lại, chú ý có nhớ sang hàng chục.}}
+\loigiai{${{60+a}}+{{40-a}}=100$ và $85+15=100$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(120, 150, 170)
+Tìm số cộng với ${{a}}$ để được $200$.
+\shortans{{{200-a}}}
+\saithuong{{{300-a}}}{Cộng thử lại xem tổng có bằng $200$ không.}
+\loigiai{$200-{{a}}={{200-a}}$.}
+\end{exfb}
+
+\mannho{Nhóm để tính nhanh}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(48, 37, 69)
+Điền vào chỗ trống. $25+{{a}}+75=(25+75)+$ \dien{${{a}}$}
+\thenhieu{$100$}{$75$}
+\loigiai{Đổi chỗ rồi nhóm $25$ với $75$ để được $100$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(27, 58, 89)
+Muốn tính nhanh $36+{{a}}+64$, nên nhóm hai số nào?
+\choice{\True $36$ và $64$}{$36$ và ${{a}}$ \sai{Tổng hai số này không tròn trăm.}}{${{a}}$ và $64$ \sai{Tổng hai số này không tròn trăm.}}
+\loigiai{$36+64=100$.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(29, 45, 56)
+Sắp xếp các bước tính nhanh $17+{{a}}+83$.
+\buoc{$17+83+{{a}}$}
+\buoc{$100+{{a}}$}
+\buoc{${{100+a}}$}
+\loigiai{Đổi chỗ các số hạng, rồi nhóm $17$ với $83$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(43, 57, 76)
+Điền vào chỗ trống. $({{a}}+19)+81={{a}}+($ \dien{$19$} $+$ \dien{$81$} $)$
+\thenhieu{${{a}}$}
+\loigiai{Tính chất kết hợp cho phép nhóm hai số hạng sau trước.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(38, 47, 59)
+Nối mỗi tổng với cách nhóm để tính nhanh.
+\pair{$20+{{a}}+80$}{$(20+80)+{{a}}$}
+\pair{$55+{{a}}+45$}{$(55+45)+{{a}}$}
+\pair{$90+{{a}}+10$}{$(90+10)+{{a}}$}
+\loigiai{Nhóm hai số có tổng bằng $100$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(26, 35, 77)
+Chạm vào dòng sai khi tính $42+{{a}}+58$.
+\dong{$42+{{a}}+58=(42+58)+{{a}}$}
+\dongsai{$42+58=90$}{Hàng đơn vị $2+8=10$ nên có nhớ $1$ sang hàng chục.}
+\loigiai{$42+58=100$ nên tổng bằng ${{100+a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(34, 49, 63)
+Tính $(28+72)+{{a}}$.
+\shortans{{{100+a}}}
+\saithuong{{{90+a}}}{Tính lại tổng trong ngoặc, chú ý có nhớ.}
+\loigiai{$100+{{a}}={{100+a}}$.}
+\end{exfb}
+
+\mannho{Tính nhanh}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(17, 28, 39)
+Tính nhanh $46+{{a}}+54$.
+\shortans{{{100+a}}}
+\saithuong{{{90+a}}}{$6+4=10$ nên có nhớ $1$ sang hàng chục.}
+\loigiai{$(46+54)+{{a}}={{100+a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 40, 60)
+Tính nhanh $30+{{a}}+70+5$.
+\shortans{{{105+a}}}
+\saithuong{{{100+a}}}{Còn một số hạng chưa cộng.}
+\loigiai{$(30+70)+({{a}}+5)={{105+a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(16, 24, 53)
+Điền vào chỗ trống. $99+{{a}}=100+$ \dien{${{a-1}}$}
+\thenhieu{${{a}}$}{${{a+1}}$}
+\loigiai{Tách ${{a}}=1+{{a-1}}$ rồi cộng $99+1=100$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(36, 48, 66)
+Tính nhanh $98+{{a}}$.
+\shortans{{{98+a}}}
+\saithuong{{{100+a}}}{Đã cộng thêm $2$ đơn vị thì phải bớt đi.}
+\loigiai{$98+2+{{a-2}}=100+{{a-2}}={{98+a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(7, 8, 9)
+Nối mỗi tổng với kết quả.
+\pair{$25+{{a}}+75$}{${{100+a}}$}
+\pair{$150+{{a}}+50$}{${{200+a}}$}
+\pair{$240+{{a}}+60$}{${{300+a}}$}
+\loigiai{Nhóm hai số có tổng tròn trăm trước.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 7)
+Tính nhanh ${{100*a+15}}+85$.
+\shortans{{{100*a+100}}}
+\saithuong{{{100*a+90}}}{$15+85$ bằng một số tròn trăm.}
+\loigiai{${{100*a}}+(15+85)={{100*a+100}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Để tính nhanh $1+2+\ldots+9$, ta ghép các cặp có tổng bằng nhau. Cặp nào có tổng bằng $1+9$?
+\choice{\True $2+8$}{$2+9$ \sai{Tăng một số hạng thì phải giảm số hạng kia.}}{$3+8$ \sai{Tính thử từng tổng rồi so sánh.}}
+\loigiai{$1+9=2+8=10$.}
+\end{ex}
+
+\mannho{Tính chất đã dùng}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Kéo mỗi đẳng thức vào tính chất tương ứng.
+\nhom{Giao hoán}{${{a}}+3=3+{{a}}$}{$x+y=y+x$}
+\nhom{Kết hợp}{$({{a}}+3)+2={{a}}+(3+2)$}{$(x+y)+z=x+(y+z)$}
+\loigiai{Giao hoán là đổi chỗ, kết hợp là đổi cách nhóm.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(12, 23, 34)
+Nối mỗi đẳng thức với tính chất đã dùng.
+\pair{${{a}}+8=8+{{a}}$}{Giao hoán}
+\pair{$({{a}}+8)+2={{a}}+(8+2)$}{Kết hợp}
+\pair{${{a}}+0={{a}}$}{Cộng với số $0$}
+\loigiai{Xem các số hạng đổi chỗ, đổi cách nhóm hay cộng với $0$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Tính chất giao hoán của phép cộng là $a+b=$ \dien{$b+a$}.
+\thenhieu{$a-b$}{$a+a$}
+\loigiai{Đổi chỗ hai số hạng thì tổng không đổi.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(14, 25, 58)
+Phép biến đổi $67+(33+{{a}})=(67+33)+{{a}}$ dùng tính chất nào?
+\choice{\True Kết hợp}{Giao hoán \sai{Thứ tự các số hạng vẫn giữ nguyên.}}
+\loigiai{Chỉ thay đổi cách nhóm các số hạng.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(26, 45, 67)
+Tính $18+{{a}}+82$. Chạm vào dòng ghi sai tính chất.
+\dongsai{$18+{{a}}+82=18+82+{{a}}$ (kết hợp)}{Ở dòng này hai số hạng đổi chỗ cho nhau.}
+\dong{$18+82+{{a}}=(18+82)+{{a}}$ (kết hợp)}
+\loigiai{Dòng đầu đã dùng tính chất giao hoán.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(137, 256, 418)
+%@ b = chon(59, 84)
+Biết ${{a}}+{{b}}={{b}}+x$. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{b}}}{Số này đã có mặt ở vế phải.}
+\loigiai{Đổi chỗ hai số hạng thì tổng không đổi nên $x={{a}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+Xét các phép tính với số tự nhiên $a$.
+\choiceTF{\True $a+0=a$}{$a+5=a+a+a+a+a$ \sai{Vế phải là tổng của năm số $a$.}}
+\loigiai{Cộng một số với $0$ được chính số đó.}
+\end{extf}
+
+\end{tram}
+
+\begin{tram}{Thực hiện phép trừ}
+\muctieu{Nhận ra khi nào phép trừ thực hiện được trong tập hợp số tự nhiên và tính nhẩm hiệu.}
+\yccd{6.N4 · Thực hiện được phép tính trừ trong tập hợp số tự nhiên.}
+\kinang{k6-b4:2}
+
+\mannho{Trừ được hay không}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5, 7, 9)
+Xét trong tập hợp $\mathbb{N}$. Kéo mỗi phép trừ vào nhóm phù hợp.
+\nhom{Thực hiện được}{${{a+3}}-{{a}}$}{${{a}}-{{a}}$ \sai{Hiệu bằng $0$ cũng là số tự nhiên.}}
+\nhom{Không thực hiện được}{${{a}}-{{a+3}}$ \sai{Số bị trừ nhỏ hơn số trừ.}}{$0-{{a}}$ \sai{Số bị trừ nhỏ hơn số trừ.}}
+\loigiai{Trong $\mathbb{N}$, phép trừ $a-b$ thực hiện được khi $a\ge b$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Trong tập hợp $\mathbb{N}$, phép trừ $a-b$ thực hiện được khi $a$ \dien{$\ge$} $b$.
+\thenhieu{$<$}{$\le$}
+\loigiai{Số bị trừ phải lớn hơn hoặc bằng số trừ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(12, 25, 40)
+Trong tập hợp $\mathbb{N}$, phép trừ nào không thực hiện được?
+\choice{\True ${{a}}-{{a+1}}$}{${{a+1}}-{{a}}$ \sai{Số bị trừ lớn hơn số trừ nên trừ được.}}{${{a}}-0$ \sai{Bớt đi $0$ thì vẫn trừ được.}}
+\loigiai{${{a}}<{{a+1}}$ nên không có hiệu là số tự nhiên.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 6)
+%@ b = chon(8, 9)
+Trong phép trừ ${{a+b}}-{{a}}={{b}}$, nối mỗi số với tên gọi của nó.
+\pair{${{a+b}}$}{Số bị trừ}
+\pair{${{a}}$}{Số trừ}
+\pair{${{b}}$}{Hiệu}
+\loigiai{Số bị trừ trừ đi số trừ được hiệu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 15, 20)
+Phép trừ ${{a}}-x$ thực hiện được trong $\mathbb{N}$. Số tự nhiên $x$ lớn nhất bằng bao nhiêu?
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Hiệu có thể bằng $0$.}
+\loigiai{$x\le{{a}}$ nên $x$ lớn nhất là ${{a}}$, khi đó hiệu bằng $0$.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(6, 10, 14)
+Xét phép trừ trong tập hợp $\mathbb{N}$.
+\choiceTF{\True ${{a}}-{{a}}$ thực hiện được.}{${{a}}-{{a+2}}$ thực hiện được. \sai{Số bị trừ nhỏ hơn số trừ.}}
+\loigiai{Hiệu ${{a}}-{{a}}=0$ là số tự nhiên.}
+\end{extf}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7, 11, 18)
+Chạm vào phép tính không thực hiện được trong $\mathbb{N}$.
+\dong{${{a}}-3$}
+\dong{${{a}}-0$}
+\dongsai{$3-{{a}}$}{Số bị trừ nhỏ hơn số trừ.}
+\loigiai{$3<{{a}}$ nên phép trừ $3-{{a}}$ không thực hiện được.}
+\end{exloi}
+
+\mannho{Trừ nhẩm}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(37, 46, 64)
+Tính $100-{{a}}$.
+\shortans{{{100-a}}}
+\saithuong{{{110-a}}}{Nhớ trừ cả phần đã mượn ở hàng chục.}
+\loigiai{${{a}}+{{100-a}}=100$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(75, 88, 93)
+Tính ${{a}}-20$.
+\shortans{{{a-20}}}
+\saithuong{{{a-2}}}{Trừ $2$ chục chứ không phải $2$ đơn vị.}
+\loigiai{Bớt $2$ ở hàng chục.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(80, 90, 70)
+Điền vào chỗ trống. ${{a}}-$ \dien{$30$} $={{a-30}}$
+\thenhieu{$20$}{$3$}
+\loigiai{${{a}}-{{a-30}}=30$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Nối mỗi phép trừ với kết quả.
+\pair{$200-{{10*a}}$}{${{200-10*a}}$}
+\pair{$200-{{a}}$}{${{200-a}}$}
+\pair{$200-{{a}}0-10$}{${{190-10*a}}$}
+\loigiai{Phân biệt trừ số chục với trừ số đơn vị.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Tính ${{100*a}}-50$.
+\shortans{{{100*a-50}}}
+\saithuong{{{100*a+50}}}{Phép trừ cho kết quả nhỏ hơn số bị trừ.}
+\loigiai{${{100*a}}-50={{100*a-50}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Chạm vào phép tính sai.
+\dong{${{10*a}}-1={{10*a-1}}$}
+\dongsai{$100-{{a}}1={{100-10*a}}$}{Còn phải bớt $1$ đơn vị nữa.}
+\dong{$100-{{a}}0={{100-10*a}}$}
+\loigiai{$100-{{a}}1={{99-10*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(300, 600, 850)
+Tính $1\,000-{{a}}$.
+\shortans{{{1000-a}}}
+\saithuong{{{1100-a}}}{Cộng thử lại hiệu với số trừ.}
+\loigiai{${{a}}+{{1000-a}}=1\,000$.}
+\end{exfb}
+
+\mannho{Trừ nhờ số tròn}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(253, 347, 561)
+Điền vào chỗ trống. ${{a}}-98={{a}}-100+$ \dien{$2$}
+\thenhieu{$98$}{$8$}
+\loigiai{Đã trừ thừa $2$ đơn vị nên phải cộng lại $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(180, 265, 432)
+Cách nào tính đúng ${{a}}-99$?
+\choice{\True ${{a}}-100+1$}{${{a}}-100-1$ \sai{Đã trừ thừa thì phải cộng lại.}}{${{a}}-90-1$ \sai{$90+1$ chưa bằng $99$.}}
+\loigiai{$99=100-1$ nên trừ $100$ rồi cộng lại $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(150, 230, 341)
+Tính nhanh ${{a}}-99$.
+\shortans{{{a-99}}}
+\saithuong{{{a-101}}}{Đã trừ thừa thì phải cộng lại $1$.}
+\loigiai{${{a}}-100+1={{a-99}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(320, 450, 610)
+Nối mỗi phép trừ với cách tính nhanh.
+\pair{${{a}}-98$}{${{a}}-100+2$}
+\pair{${{a}}-102$}{${{a}}-100-2$}
+\pair{${{a}}-198$}{${{a}}-200+2$}
+\loigiai{Trừ thừa thì cộng lại, trừ thiếu thì trừ thêm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(168, 245, 387)
+Tính nhanh ${{a}}-27-73$.
+\shortans{{{a-100}}}
+\saithuong{{{a-46}}}{Phải trừ cả hai số.}
+\loigiai{${{a}}-(27+73)={{a}}-100={{a-100}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(200, 300, 500)
+Sắp xếp các bước tính nhanh ${{a}}-97$.
+\buoc{${{a}}-100+3$}
+\buoc{${{a-100}}+3$}
+\buoc{${{a-97}}$}
+\loigiai{Trừ $100$ là đã trừ thừa $3$, nên cộng lại $3$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(153, 224, 370)
+Chạm vào dòng sai khi tính ${{a}}-96$.
+\dong{$96=100-4$}
+\dongsai{${{a}}-96={{a}}-100-4$}{Đã trừ thừa thì phải cộng lại.}
+\loigiai{${{a}}-96={{a}}-100+4={{a-96}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tìm số chưa biết trong phép cộng, trừ}
+\muctieu{Tìm số hạng, số bị trừ, số trừ chưa biết trong một đẳng thức.}
+\yccd{6.N4 · Thực hiện được các phép tính cộng, trừ trong tập hợp số tự nhiên.}
+\kinang{k6-b4:3}
+
+\mannho{Tìm số hạng}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 12, 18)
+%@ b = chon(40, 50)
+Tìm $x$, biết $x+{{a}}={{b}}$.
+\shortans{{{b-a}}}
+\saithuong{{{b+a}}}{Lấy tổng trừ đi số hạng đã biết.}
+\loigiai{$x={{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(23, 31, 34)
+%@ b = chon(60, 70)
+Tìm $x$, biết ${{a}}+x={{b}}$. Ta có $x={{b}}$ \dien{$-$} ${{a}}$.
+\thenhieu{$+$}
+\loigiai{Số hạng chưa biết bằng tổng trừ số hạng đã biết.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(45, 60, 82)
+Tìm $x$, biết ${{a}}+x=100$.
+\shortans{{{100-a}}}
+\saithuong{{{100+a}}}{Lấy tổng trừ đi số hạng đã biết.}
+\loigiai{$x=100-{{a}}={{100-a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6, 8, 9)
+Nối mỗi đẳng thức với giá trị của $x$.
+\pair{$x+{{a}}={{a+5}}$}{$x=5$}
+\pair{${{a}}+x={{a+7}}$}{$x=7$}
+\pair{$x+{{a}}={{a}}$}{$x=0$}
+\loigiai{Lấy tổng trừ đi ${{a}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(13, 27, 35)
+Số tự nhiên $x$ nào thỏa mãn $x+{{a}}={{a+20}}$?
+\choice{\True $20$}{${{2*a+20}}$ \sai{Thay thử vào vế trái rồi so sánh hai vế.}}{${{a}}$ \sai{Đây là số hạng đã biết.}}
+\loigiai{$x={{a+20}}-{{a}}=20$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(26, 37, 44)
+%@ b = chon(80, 90)
+Tổng của hai số là ${{b}}$, một số là ${{a}}$. Tìm số còn lại.
+\shortans{{{b-a}}}
+\saithuong{{{b+a}}}{Đề đã cho tổng, cần tìm một số hạng.}
+\loigiai{${{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(14, 25, 32)
+Tìm $x$, biết $x+{{a}}={{a+30}}$. Chạm vào dòng sai.
+\dongsai{$x={{a+30}}+{{a}}$}{Lấy tổng trừ đi số hạng đã biết.}
+\dong{Thử lại bằng cách thay $x$ vào vế trái.}
+\loigiai{$x={{a+30}}-{{a}}=30$.}
+\end{exloi}
+
+\mannho{Cộng hay trừ}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5, 8, 9)
+Để tìm $x$, ta dùng phép cộng hay phép trừ? Kéo mỗi đẳng thức vào nhóm phù hợp.
+\nhom{Phép cộng}{$x-{{a}}=12$}
+\nhom{Phép trừ}{$x+{{a}}=12$}{$12-x={{a}}$ \sai{$x$ là số trừ, không phải số bị trừ.}}
+\loigiai{$x-{{a}}=12$ thì $x=12+{{a}}$. Hai trường hợp còn lại đều có $x=12-{{a}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 7, 9)
+%@ b = chon(15, 21)
+Tìm $x$, biết $x-{{a}}={{b}}$. Ta có $x={{b}}$ \dien{$+$} ${{a}}$.
+\thenhieu{$-$}
+\loigiai{Số bị trừ bằng hiệu cộng số trừ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(12, 16, 17)
+%@ b = chon(30, 45)
+Biết ${{b}}-x={{a}}$. Chọn cách tính đúng.
+\choice{\True $x={{b}}-{{a}}$}{$x={{b}}+{{a}}$ \sai{$x$ là số trừ nên nhỏ hơn số bị trừ.}}
+\loigiai{Số trừ bằng số bị trừ trừ đi hiệu.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số chưa biết với cách tìm.
+\pair{Số hạng}{Tổng trừ số hạng đã biết}
+\pair{Số bị trừ}{Hiệu cộng số trừ}
+\pair{Số trừ}{Số bị trừ trừ đi hiệu}
+\loigiai{Có thể thử với một phép tính đơn giản như $8-3=5$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(13, 25, 34)
+Tìm $x$, biết $x-{{a}}=20$.
+\shortans{{{a+20}}}
+\saithuong{{{abs(20-a)}}}{Số bị trừ bằng hiệu cộng số trừ.}
+\loigiai{$x=20+{{a}}={{a+20}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(18, 32, 41)
+Tìm $x$, biết $50-x={{a}}$.
+\shortans{{{50-a}}}
+\saithuong{{{50+a}}}{Số trừ bằng số bị trừ trừ đi hiệu.}
+\loigiai{$x=50-{{a}}={{50-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(19, 36, 72)
+Tìm $x$, biết $x-{{a}}=0$. Ta có $x=$ \dien{${{a}}$}.
+\thenhieu{$0$}{$1$}
+\loigiai{Hiệu bằng $0$ khi số bị trừ bằng số trừ.}
+\end{exdien}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 18, 24)
+Tìm $x$, biết $x-7={{a}}$. Chạm vào dòng sai.
+\dongsai{$x={{a}}-7$}{Số bị trừ bằng hiệu cộng số trừ.}
+\dong{Thử lại, $x-7$ phải bằng ${{a}}$.}
+\loigiai{$x={{a}}+7={{a+7}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 26, 38)
+Bạn An tìm được $x={{a}}$ từ đẳng thức $x+15={{a+15}}$. Thử lại bằng cách nào?
+\choice{\True Tính ${{a}}+15$ rồi so với ${{a+15}}$}{Tính ${{a+15}}+15$ rồi so với ${{a}}$ \sai{Phải thay $x$ vào vế trái.}}
+\loigiai{${{a}}+15={{a+15}}$ nên kết quả đúng.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ b = chon(45, 60, 75)
+Tìm $x$, biết ${{b}}-x=20$. Chạm vào dòng sai.
+\dong{$x$ là số trừ.}
+\dongsai{$x={{b}}+20$}{Số trừ bằng số bị trừ trừ đi hiệu.}
+\loigiai{$x={{b}}-20={{b-20}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(6, 7, 9)
+Kéo mỗi kết luận vào nhóm phù hợp.
+\nhom{Đúng}{$x+{{a}}=20$ thì $x={{20-a}}$}{$x-{{a}}=20$ thì $x={{20+a}}$}
+\nhom{Sai}{$20-x={{a}}$ thì $x={{20+a}}$ \sai{$x$ là số trừ nên nhỏ hơn $20$.}}
+\loigiai{Thay $x$ vào từng đẳng thức để kiểm tra. Từ $20-x={{a}}$ ta có $x={{20-a}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 14, 17)
+Bạn Bình tìm $x$ từ $x-{{a}}=30$ và viết $x={{30-a}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{30+a}}}
+\saithuong{{{30-a}}}{Đây là kết quả sai của Bình, hãy thử lại.}
+\loigiai{$x=30+{{a}}={{30+a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(35, 48, 67)
+Tìm $x$, biết ${{a}}+x=90$. Sắp xếp các bước giải.
+\buoc{$x=90-{{a}}$}
+\buoc{$x={{90-a}}$}
+\buoc{Thử lại, ${{a}}+{{90-a}}=90$}
+\loigiai{Lấy tổng trừ số hạng đã biết rồi thử lại.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(23, 35, 52)
+Tìm $x$, biết $80-x={{a}}$.
+\shortans{{{80-a}}}
+\saithuong{{{80+a}}}{$x$ là số trừ nên không lớn hơn $80$.}
+\loigiai{$x=80-{{a}}={{80-a}}$.}
+\end{exfb}
+
+\mannho{Tính vế phải rồi tìm x}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(10, 12, 15)
+Tìm $x$, biết $x+8=30-{{a}}$.
+\shortans{{{22-a}}}
+\saithuong{{{30-a}}}{Đây mới là vế phải, còn phải trừ $8$.}
+\saithuong{{{38-a}}}{$x$ là số hạng, lấy tổng trừ số hạng đã biết.}
+\loigiai{$x+8={{30-a}}$ nên $x={{22-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 4, 10)
+Tìm $x$, biết $x-5=20+{{a}}$.
+\shortans{{{25+a}}}
+\saithuong{{{15+a}}}{$x$ là số bị trừ, lấy hiệu cộng số trừ.}
+\loigiai{$x-5={{20+a}}$ nên $x={{25+a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(10, 15, 20)
+Tìm $x$, biết $40-x={{a}}+5$. Sắp xếp các bước giải.
+\buoc{$40-x={{a+5}}$}
+\buoc{$x=40-{{a+5}}$}
+\buoc{$x={{35-a}}$}
+\loigiai{Tính vế phải trước rồi tìm số trừ.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 7, 9)
+Tìm $x$, biết $(x+{{a}})-10=20$.
+\shortans{{{30-a}}}
+\saithuong{{{30}}}{Đây là giá trị của $x+{{a}}$.}
+\loigiai{$x+{{a}}=30$ nên $x={{30-a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với cộng, trừ}
+\muctieu{Chọn phép cộng hoặc phép trừ phù hợp với tình huống rồi tính.}
+\yccd{6.N7 · Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính.}
+\kinang{k6-b4:4}
+
+\mannho{Chọn phép tính}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(12, 18, 25)
+Lan có $50$ nghìn đồng, mua bút hết ${{a}}$ nghìn đồng. Phép tính nào cho biết số tiền còn lại?
+\choice{\True $50-{{a}}$}{$50+{{a}}$ \sai{Mua hàng thì số tiền giảm đi.}}
+\loigiai{Tiền còn lại bằng tiền ban đầu trừ tiền đã tiêu.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(18, 20)
+%@ b = chon(17, 21)
+Lớp 6A có ${{a}}$ học sinh nam và ${{b}}$ học sinh nữ. Số học sinh cả lớp là ${{a}}$ \dien{$+$} ${{b}}$.
+\thenhieu{$-$}
+\loigiai{Cả lớp gồm cả nam và nữ nên dùng phép cộng.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(8, 9, 12)
+Kéo mỗi câu hỏi vào phép tính phù hợp.
+\nhom{Phép cộng}{Có $30$ viên bi, được cho thêm ${{a}}$ viên. Có tất cả bao nhiêu viên?}
+\nhom{Phép trừ}{Có $30$ viên bi, cho bạn ${{a}}$ viên. Còn lại bao nhiêu viên?}{Có $30$ viên bi đỏ và ${{a}}$ viên bi xanh. Bi đỏ hơn bi xanh bao nhiêu viên?}
+\loigiai{"Thêm", "tất cả" gắn với phép cộng. "Còn lại", "hơn bao nhiêu" gắn với phép trừ.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(120, 150, 230)
+Một thư viện có ${{a}}$ quyển truyện, mua thêm $40$ quyển. Thư viện có tất cả bao nhiêu quyển truyện?
+\shortans{{{a+40}}}
+\saithuong{{{a-40}}}{Mua thêm thì số quyển tăng lên.}
+\loigiai{${{a}}+40={{a+40}}$ quyển.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(75, 90, 110)
+Quãng đường dài ${{a}}$ km, xe đã đi $30$ km. Phép tính nào cho biết quãng đường còn lại?
+\choice{\True ${{a}}-30$}{${{a}}+30$ \sai{Phần còn lại phải ngắn hơn cả quãng đường.}}
+\loigiai{Lấy cả quãng đường trừ phần đã đi.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(15, 25, 35)
+Nối mỗi tình huống với phép tính.
+\pair{Trong kho có $60$ thùng, nhập thêm ${{a}}$ thùng}{$60+{{a}}$}
+\pair{Trong kho có $60$ thùng, xuất đi ${{a}}$ thùng}{$60-{{a}}$}
+\loigiai{Nhập thêm thì cộng, xuất đi thì trừ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(35, 55, 70)
+Bể có $100$ lít nước, đã dùng ${{a}}$ lít. Trong bể còn bao nhiêu lít nước?
+\shortans{{{100-a}}}
+\saithuong{{{100+a}}}{Dùng nước thì lượng nước giảm đi.}
+\loigiai{$100-{{a}}={{100-a}}$ lít.}
+\end{exfb}
+
+\mannho{Nhiều hơn, ít hơn}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 18, 23)
+An có ${{a}}$ nhãn vở. Bình có ít hơn An $5$ nhãn vở. Bình có bao nhiêu nhãn vở?
+\shortans{{{a-5}}}
+\saithuong{{{a+5}}}{"Ít hơn" thì số nhãn vở nhỏ hơn.}
+\loigiai{${{a}}-5={{a-5}}$ nhãn vở.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(90, 110, 145)
+Cây cam cao ${{a}}$ cm. Cây bưởi cao hơn cây cam $30$ cm. Cây bưởi cao bao nhiêu xentimét?
+\shortans{{{a+30}}}
+\saithuong{{{a-30}}}{"Cao hơn" thì số đo lớn hơn.}
+\loigiai{${{a}}+30={{a+30}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 6, 7)
+Hà có $20$ cái kẹo. Nối mỗi bạn với phép tính số kẹo của bạn đó.
+\pair{Mai có nhiều hơn Hà ${{a}}$ cái}{$20+{{a}}$}
+\pair{Nam có ít hơn Hà ${{a}}$ cái}{$20-{{a}}$}
+\pair{Tú có bằng Hà}{$20$}
+\loigiai{Nhiều hơn thì cộng, ít hơn thì trừ.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(142, 148, 151)
+An cao ${{a}}$ cm, An thấp hơn Bình $4$ cm. Chiều cao của Bình là ${{a}}$ \dien{$+$} $4$ (cm).
+\thenhieu{$-$}
+\loigiai{An thấp hơn Bình nghĩa là Bình cao hơn An.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Tổ Một trồng $30$ cây. Kéo mỗi tổ vào nhóm phù hợp.
+\nhom{Trồng nhiều hơn $30$ cây}{Tổ Hai trồng hơn tổ Một ${{a}}$ cây}
+\nhom{Trồng ít hơn $30$ cây}{Tổ Ba trồng kém tổ Một ${{a}}$ cây}{Tổ Bốn, biết tổ Một trồng hơn tổ Bốn ${{a}}$ cây \sai{Đọc lại xem tổ nào trồng nhiều hơn.}}
+\loigiai{Tổ Một hơn tổ Bốn nghĩa là tổ Bốn kém tổ Một.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(11, 12, 13)
+Năm nay An ${{a}}$ tuổi, mẹ hơn An $28$ tuổi. Mẹ bao nhiêu tuổi?
+\shortans{{{a+28}}}
+\saithuong{{{28-a}}}{Mẹ nhiều tuổi hơn An.}
+\loigiai{${{a}}+28={{a+28}}$ tuổi.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(35, 37, 41)
+Lớp 6A có ${{a}}$ học sinh, lớp 6B có $32$ học sinh. Lớp 6A nhiều hơn lớp 6B bao nhiêu học sinh?
+\shortans{{{a-32}}}
+\saithuong{{{a+32}}}{So sánh hơn kém thì lấy số lớn trừ số nhỏ.}
+\loigiai{${{a}}-32={{a-32}}$ học sinh.}
+\end{exfb}
+
+\mannho{Tiền trả lại}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(65, 72, 84)
+Mai mua một quyển sách giá ${{a}}$ nghìn đồng và đưa $100$ nghìn đồng. Mai được trả lại bao nhiêu nghìn đồng?
+\shortans{{{100-a}}}
+\saithuong{{{110-a}}}{Cộng thử tiền sách với tiền trả lại.}
+\loigiai{$100-{{a}}={{100-a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 18, 33)
+Một cốc sữa giá ${{a}}$ nghìn đồng. Đưa tờ $50$ nghìn đồng thì được trả lại bao nhiêu nghìn đồng?
+\shortans{{{50-a}}}
+\saithuong{{{60-a}}}{Cộng thử giá cốc sữa với tiền trả lại.}
+\loigiai{$50-{{a}}={{50-a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(40, 60, 90)
+Nam đưa $200$ nghìn đồng và được trả lại ${{a}}$ nghìn đồng. Món hàng có giá \dien{${{200-a}}$} nghìn đồng.
+\thenhieu{${{200+a}}$}{${{a}}$}
+\loigiai{$200-{{a}}={{200-a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Nối mỗi món hàng với số tiền được trả lại khi đưa $100$ nghìn đồng.
+\pair{Mũ giá ${{a}}0$ nghìn đồng}{${{100-10*a}}$ nghìn đồng}
+\pair{Áo giá $90$ nghìn đồng}{$10$ nghìn đồng}
+\pair{Vở giá ${{a}}$ nghìn đồng}{${{100-a}}$ nghìn đồng}
+\loigiai{Lấy $100$ trừ giá của mỗi món.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(58, 67, 76)
+Mua hộp màu giá ${{a}}$ nghìn đồng, đưa $100$ nghìn đồng. Chạm vào dòng sai.
+\dong{Tiền trả lại là $100-{{a}}$ (nghìn đồng).}
+\dongsai{Tiền trả lại là ${{110-a}}$ nghìn đồng.}{Cộng thử với giá hộp màu thì vượt quá $100$.}
+\loigiai{$100-{{a}}={{100-a}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(26, 31, 38)
+Hà còn thiếu bao nhiêu nghìn đồng để mua quyển truyện giá $45$ nghìn đồng, biết Hà có ${{a}}$ nghìn đồng?
+\shortans{{{45-a}}}
+\saithuong{{{45+a}}}{Lấy giá tiền trừ số tiền đang có.}
+\loigiai{$45-{{a}}={{45-a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(15, 30, 45)
+Đưa tờ $100$ nghìn đồng mua một món hàng, được trả lại ${{a}}$ nghìn đồng. Giá món hàng là bao nhiêu?
+\choice{\True ${{100-a}}$ nghìn đồng}{${{100+a}}$ nghìn đồng \sai{Giá món hàng không thể hơn số tiền đã đưa.}}{${{a}}$ nghìn đồng \sai{Đây là số tiền trả lại.}}
+\loigiai{$100-{{a}}={{100-a}}$.}
+\end{ex}
+
+\mannho{Bài toán hai bước}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(8, 12, 14)
+Mua một bút giá $10$ nghìn đồng và một vở giá ${{a}}$ nghìn đồng, đưa $50$ nghìn đồng. Được trả lại bao nhiêu nghìn đồng?
+\shortans{{{40-a}}}
+\saithuong{{{10+a}}}{Đây mới là tổng số tiền phải trả.}
+\loigiai{Phải trả $10+{{a}}={{10+a}}$, được trả lại $50-{{10+a}}={{40-a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(15, 25, 30)
+Có $40$ quả trứng, bán ${{a}}$ quả rồi nhập thêm $20$ quả. Sắp xếp các bước tính số trứng hiện có.
+\buoc{$40-{{a}}+20$}
+\buoc{${{40-a}}+20$}
+\buoc{${{60-a}}$ quả}
+\loigiai{Bán thì trừ, nhập thêm thì cộng.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(17, 20, 26)
+Xe buýt có ${{a}}$ khách. Đến bến có $5$ khách xuống và $8$ khách lên. Trên xe có bao nhiêu khách?
+\shortans{{{a+3}}}
+\saithuong{{{a+13}}}{Khách xuống thì số khách giảm.}
+\saithuong{{{a-3}}}{Số khách lên nhiều hơn số khách xuống.}
+\loigiai{${{a}}-5+8={{a+3}}$ khách.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(10, 11, 14)
+Minh có ${{a}}$ viên bi, Tuấn có ít hơn Minh $4$ viên. Cả hai bạn có bao nhiêu viên bi?
+\shortans{{{2*a-4}}}
+\saithuong{{{a-4}}}{Đây mới là số bi của Tuấn.}
+\loigiai{Tuấn có ${{a-4}}$ viên, cả hai có ${{a}}+{{a-4}}={{2*a-4}}$ viên.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b4:1}
+%@ a = chon(18, 27, 48)
+Tính nhanh $35+{{a}}+65$.
+\shortans{{{100+a}}}
+\saithuong{{{90+a}}}{$35+65$ có nhớ $1$ sang hàng chục.}
+\loigiai{$(35+65)+{{a}}={{100+a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b4:4}
+%@ a = chon(35, 42, 60)
+An có ${{a}}$ nghìn đồng, An có nhiều hơn Bình $10$ nghìn đồng. Bình có bao nhiêu nghìn đồng?
+\choice{\True ${{a-10}}$}{${{a+10}}$ \sai{Đọc lại xem ai có nhiều tiền hơn.}}
+\loigiai{Bình có ít hơn An nên có ${{a}}-10={{a-10}}$ nghìn đồng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b4:2}
+%@ a = chon(214, 336, 520)
+Điền vào chỗ trống. ${{a}}-97={{a}}-100+$ \dien{$3$}
+\thenhieu{$97$}{$7$}
+\loigiai{Đã trừ thừa $3$ nên cộng lại $3$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b4:3}
+%@ a = chon(18, 26, 33)
+Tìm $x$, biết $x-{{a}}=50$. Chạm vào dòng sai.
+\dong{$x$ là số bị trừ.}
+\dongsai{$x=50-{{a}}$}{Số bị trừ bằng hiệu cộng số trừ.}
+\loigiai{$x=50+{{a}}={{50+a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b4:3}
+%@ a = chon(24, 45, 56)
+Tìm $x$, biết $70-x={{a}}$.
+\shortans{{{70-a}}}
+\saithuong{{{70+a}}}{Số trừ bằng số bị trừ trừ đi hiệu.}
+\loigiai{$x=70-{{a}}={{70-a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+\kn{k6-b4:1}
+%@ a = chon(30, 40, 70)
+Sắp xếp các bước tính nhanh $12+{{a}}+88+5$.
+\buoc{$(12+88)+({{a}}+5)$}
+\buoc{$100+{{a+5}}$}
+\buoc{${{105+a}}$}
+\loigiai{Nhóm hai số có tổng tròn trăm.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b4:4}
+%@ a = chon(300, 400, 450)
+Đoạn đường từ nhà đến trường dài $900$ m. An đi bộ ${{a}}$ m rồi nghỉ, sau đó đi tiếp $200$ m. An còn cách trường bao nhiêu mét?
+\shortans{{{700-a}}}
+\saithuong{{{a+200}}}{Đây là quãng đường An đã đi.}
+\loigiai{$900-{{a}}-200={{700-a}}$ m.}
+\end{exfb}
+
+\end{tram}

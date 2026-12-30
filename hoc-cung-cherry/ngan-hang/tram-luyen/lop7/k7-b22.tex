@@ -1,0 +1,659 @@
+% =====================================================================
+% Toán 7 · Chương VI. Tỉ lệ thức và đại lượng tỉ lệ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b22 · phan: dai-so
+% =====================================================================
+\chude{Đại lượng tỉ lệ thuận}
+
+\begin{tram}{Nhận ra hai đại lượng tỉ lệ thuận}
+\muctieu{Kiểm tra thương không đổi và tìm hệ số tỉ lệ.}
+\yccd{7.L2 · Nhận biết được hai đại lượng tỉ lệ thuận.}
+\kinang{k7-b22:1}
+
+\mannho{Công thức y = ax}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Công thức nào cho biết $y$ tỉ lệ thuận với $x$?
+\choice{$y=x+{{a}}$ \sai{Đây là cộng thêm ${{a}}$, không phải nhân với ${{a}}$.}}{\True $y={{a}}x$}
+\loigiai{$y$ tỉ lệ thuận với $x$ khi $y=ax$ với $a$ là hằng số khác $0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 8)
+Cho $y={{a}}x$. Hệ số tỉ lệ của $y$ đối với $x$ là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{1}{Hệ số tỉ lệ là số nhân với $x$.}
+\loigiai{Trong $y=ax$, hệ số tỉ lệ là $a$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+$y$ tỉ lệ thuận với $x$ theo hệ số tỉ lệ $-{{a}}$. Công thức là $y=$ \dien{$-{{a}}x$}.
+\thenhieu{${{a}}x$}{$x-{{a}}$}
+\loigiai{Thay $a=-{{a}}$ vào $y=ax$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Xếp mỗi công thức vào đúng nhóm.
+\nhom{$y$ tỉ lệ thuận với $x$}{$y={{a}}x$}{$y=\dfrac{x}{4}$ \sai{$\dfrac{x}{4}=\dfrac{1}{4}x$ nên có dạng $y=ax$.}}
+\nhom{$y$ không tỉ lệ thuận với $x$}{$y={{a}}x+1$}
+\loigiai{Chỉ công thức viết được dạng $y=ax$ mới là tỉ lệ thuận.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ v = chon(40, 50, 60)
+Nối mỗi tình huống với công thức.
+\pair{Đi đều ${{v}}$ km mỗi giờ trong $x$ giờ}{$y={{v}}x$}
+\pair{Mua $x$ quyển vở giá $9$ nghìn đồng}{$y=9x$}
+\pair{Hình vuông cạnh $x$ có chu vi $y$}{$y=4x$}
+\loigiai{Các công thức đều có dạng $y=ax$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+$y$ tỉ lệ thuận với $x$ theo hệ số tỉ lệ ${{a}}$. Khi đó $x$ tỉ lệ thuận với $y$ theo hệ số nào?
+\choice{\True $\dfrac{1}{{{a}}}$}{${{a}}$ \sai{Muốn tính $x$ theo $y$ thì phải chia cho ${{a}}$.}}{$-{{a}}$ \sai{Đây là số đối, cần số nghịch đảo.}}
+\loigiai{$x=y:{{a}}=\dfrac{1}{{{a}}}y$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Cho $y={{a}}x$. Chạm vào dòng sai.
+\dong{$y$ tỉ lệ thuận với $x$.}
+\dong{Khi $x=1$ thì $y={{a}}$.}
+\dongsai{Khi $x=2$ thì $y={{a+2}}$.}{Phải nhân ${{a}}$ với $2$, không cộng.}
+\loigiai{Khi $x=2$ thì $y={{2*a}}$.}
+\end{exloi}
+
+\mannho{Thương không đổi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Hai đại lượng $x$ và $y$ trong bảng có tỉ lệ thuận không?
+$$\begin{array}{l|ccc}x & 1 & 2 & 3\\ \hline y & {{a}} & {{2*a}} & {{3*a}}\end{array}$$
+\choice{\True Có}{Không \sai{Hãy tính thương $y:x$ ở từng cột.}}
+\loigiai{Các thương đều bằng ${{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 9)
+$x$ và $y$ tỉ lệ thuận. Thương $\dfrac{y}{x}$ luôn bằng bao nhiêu?
+$$\begin{array}{l|ccc}x & 2 & 3 & 5\\ \hline y & {{2*a}} & {{3*a}} & {{5*a}}\end{array}$$
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Còn phải chia cho $2$.}
+\loigiai{${{2*a}}:2={{3*a}}:3={{5*a}}:5={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Trong bảng, cột có $x=4$ làm cho $x$ và $y$ \dien{không tỉ lệ thuận}.
+$$\begin{array}{l|ccc}x & 1 & 2 & 4\\ \hline y & {{a}} & {{2*a}} & {{4*a+1}}\end{array}$$
+\thenhieu{tỉ lệ thuận}
+\loigiai{${{4*a+1}}:4$ khác ${{a}}$ nên thương thay đổi.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Xét điều kiện $\dfrac{y}{x}={{a}}$. Xếp mỗi cặp số $(x;y)$ vào đúng nhóm.
+\nhom{Thỏa mãn}{$(1;{{a}})$}{$(4;{{4*a}})$}
+\nhom{Không thỏa mãn}{$({{3*a}};3)$ \sai{Đây là $\dfrac{x}{y}={{a}}$.}}
+\loigiai{Lấy số đứng sau chia cho số đứng trước.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+$x$ và $y$ tỉ lệ thuận. Tỉ lệ thức nào đúng?
+$$\begin{array}{l|cc}x & {{a}} & {{a+3}}\\ \hline y & {{5*a}} & {{5*a+15}}\end{array}$$
+\choice{$\dfrac{{{a}}}{{{a+3}}}=\dfrac{{{5*a+15}}}{{{5*a}}}$ \sai{Hai tỉ số viết theo thứ tự ngược nhau.}}{\True $\dfrac{{{a}}}{{{a+3}}}=\dfrac{{{5*a}}}{{{5*a+15}}}$}
+\loigiai{Tỉ số hai giá trị của $x$ bằng tỉ số hai giá trị tương ứng của $y$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Hai đại lượng $x$ và $y$ tỉ lệ thuận. Chạm vào dòng sai.
+\dong{$x$ gấp $2$ lần thì $y$ gấp $2$ lần.}
+\dong{$x$ gấp ${{a}}$ lần thì $y$ gấp ${{a}}$ lần.}
+\dongsai{$x$ tăng thêm ${{a}}$ thì $y$ luôn tăng thêm ${{a}}$.}{$y$ tăng gấp bao nhiêu lần, không tăng thêm cùng một số.}
+\loigiai{Chỉ đúng về số lần, vì $y=ax$.}
+\end{exloi}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Dựa vào bảng, mỗi câu sau đúng hay sai?
+$$\begin{array}{l|cc}x & 1 & 2\\ \hline y & {{a}} & {{2*a}}\\ \hline z & {{a}} & {{a+1}}\end{array}$$
+\choiceTF{\True $y$ tỉ lệ thuận với $x$}{$z$ tỉ lệ thuận với $x$ \sai{${{a}}:1$ khác ${{a+1}}:2$.}}
+\loigiai{Chỉ thương $\dfrac{y}{x}$ không đổi.}
+\end{extf}
+
+\mannho{Tìm hệ số tỉ lệ}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+%@ x = chon(2, 6)
+$y$ tỉ lệ thuận với $x$. Khi $x={{x}}$ thì $y={{a*x}}$. Tìm hệ số tỉ lệ $a$ của $y$ đối với $x$.
+\shortans{{{a}}}
+\saithuong{{{a*x-x}}}{Lấy $y$ chia cho $x$, không trừ.}
+\loigiai{$a=\dfrac{y}{x}={{a*x}}:{{x}}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(7, 8, 9)
+Mua $5$ quyển vở hết ${{5*a}}$ nghìn đồng. Số tiền tỉ lệ thuận với số vở theo hệ số tỉ lệ \dien{${{a}}$}.
+\thenhieu{$5$}{${{5*a}}$}
+\loigiai{${{5*a}}:5={{a}}$, đó là giá một quyển vở.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ x = chon(3, 5, 7)
+$y=2$ khi $x={{x}}$. $y$ tỉ lệ thuận với $x$ theo hệ số tỉ lệ nào?
+\choice{$\dfrac{{{x}}}{2}$ \sai{Đây là $\dfrac{x}{y}$, cần $\dfrac{y}{x}$.}}{\True $\dfrac{2}{{{x}}}$}
+\loigiai{$a=\dfrac{y}{x}=\dfrac{2}{{{x}}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 6, 10)
+$y$ tỉ lệ thuận với $x$. Khi $x=4$ thì $y=-{{4*a}}$. Tìm hệ số tỉ lệ $a$ của $y$ đối với $x$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{$y$ là số âm nên hệ số tỉ lệ là số âm.}
+\loigiai{$a=-{{4*a}}:4=-{{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 5, 6)
+$y$ tỉ lệ thuận với $x$, khi $x=3$ thì $y={{3*a}}$. Tìm công thức. Chạm vào dòng sai.
+\dong{${{3*a}}=a\cdot3$.}
+\dongsai{$a=3:{{3*a}}$.}{Từ $a\cdot3={{3*a}}$ suy ra $a={{3*a}}:3$.}
+\loigiai{$a={{a}}$ nên $y={{a}}x$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4, 5)
+Nối mỗi cặp giá trị với công thức $y=ax$ phù hợp.
+\pair{$x=3$, $y=6$}{$y=2x$}
+\pair{$x=2$, $y={{2*a}}$}{$y={{a}}x$}
+\pair{$x=6$, $y=2$}{$y=\dfrac{1}{3}x$}
+\loigiai{Hệ số tỉ lệ là $\dfrac{y}{x}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 15, 18)
+Xe máy đi đều, $2$ giờ đi được ${{2*a}}$ km. Quãng đường tỉ lệ thuận với thời gian theo hệ số nào?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đây là quãng đường đi trong $2$ giờ.}
+\loigiai{${{2*a}}:2={{a}}$, đó là quãng đường đi trong một giờ.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị tương ứng}
+\muctieu{Dùng công thức y = ax hoặc tỉ số bằng nhau để tìm giá trị còn thiếu.}
+\yccd{7.L2 · Nhận biết được các tính chất của đại lượng tỉ lệ thuận.}
+\kinang{k7-b22:2}
+
+\mannho{Biết x, tìm y}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 6)
+%@ x = chon(5, 7)
+Cho $y={{a}}x$. Tính $y$ khi $x={{x}}$.
+\shortans{{{a*x}}}
+\saithuong{{{a+x}}}{${{a}}x$ là ${{a}}$ nhân với $x$.}
+\loigiai{$y={{a}}\cdot{{x}}={{a*x}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Cho $y={{a}}x$. Điền $y$ vào bảng.
+$$\begin{array}{l|cc}x & 2 & 4\\ \hline y & ? & ?\end{array}$$
+\oso{Khi $x=2$}{{{2*a}}}
+\oso{Khi $x=4$}{{{4*a}}}
+\loigiai{Lần lượt nhân ${{a}}$ với $2$ và với $4$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Cho $y=-{{a}}x$. Khi $x=3$ thì $y=$ \dien{$-{{3*a}}$}.
+\thenhieu{${{3*a}}$}{${{3-a}}$}
+\loigiai{$y=-{{a}}\cdot3=-{{3*a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(7, 8, 9)
+Cho $y={{a}}x$. Nối mỗi giá trị của $x$ với giá trị của $y$.
+\pair{$x=1$}{$y={{a}}$}
+\pair{$x=2$}{$y={{2*a}}$}
+\pair{$x=0$}{$y=0$}
+\loigiai{Thay $x$ vào $y={{a}}x$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+$y$ tỉ lệ thuận với $x$. Khi $x=1$ thì $y={{a}}$. Khi $x=6$ thì $y$ bằng bao nhiêu?
+\choice{\True ${{6*a}}$}{${{a+5}}$ \sai{$x$ gấp $6$ lần thì $y$ gấp $6$ lần.}}
+\loigiai{$y=6\cdot{{a}}={{6*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(10, 12, 14)
+$x$ và $y$ tỉ lệ thuận. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 3 & 6\\ \hline y & {{b}} & ?\end{array}$$
+\shortans{{{2*b}}}
+\saithuong{{{b+3}}}{$x$ gấp $2$ lần nên $y$ gấp $2$ lần.}
+\loigiai{$6=2\cdot3$ nên $y=2\cdot{{b}}={{2*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(4, 5, 7)
+$x$ và $y$ tỉ lệ thuận, $x=2$ thì $y={{b}}$. Tính $y$ khi $x=10$. Chạm vào dòng sai.
+\dong{Từ $2$ đến $10$, $x$ gấp $5$ lần.}
+\dongsai{$y$ tăng thêm $8$ nên $y={{b+8}}$.}{$y$ cũng phải gấp $5$ lần.}
+\loigiai{$y=5\cdot{{b}}={{5*b}}$.}
+\end{exloi}
+
+\mannho{Biết y, tìm x}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 5)
+%@ x = chon(6, 8)
+Cho $y={{a}}x$. Tìm $x$ khi $y={{a*x}}$.
+\shortans{{{x}}}
+\saithuong{{{a*x-a}}}{Muốn tìm $x$ phải chia cho ${{a}}$, không trừ.}
+\loigiai{$x={{a*x}}:{{a}}={{x}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ x = chon(3, 5, 9)
+Cho $y=2x$. Khi $y={{2*x}}$ thì $x=$ \dien{${{x}}$}.
+\thenhieu{${{4*x}}$}{${{2*x-2}}$}
+\loigiai{$x={{2*x}}:2={{x}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ x = chon(11, 12, 13)
+$y$ tỉ lệ thuận với $x$ theo hệ số tỉ lệ $10$. Khi $y={{10*x}}$ thì $x$ bằng bao nhiêu?
+\choice{${{100*x}}$ \sai{Đây là ${{10*x}}\cdot10$, cần chia cho $10$.}}{\True ${{x}}$}
+\loigiai{$x={{10*x}}:10={{x}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Cho $y={{a}}x$. Tìm $x$.
+$$\begin{array}{l|cc}x & ? & ?\\ \hline y & {{4*a}} & {{7*a}}\end{array}$$
+\oso{Khi $y={{4*a}}$}{4}
+\oso{Khi $y={{7*a}}$}{7}
+\loigiai{Chia từng giá trị của $y$ cho ${{a}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(5, 7, 8)
+$x$ và $y$ tỉ lệ thuận. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 2 & ?\\ \hline y & {{b}} & {{5*b}}\end{array}$$
+\shortans{10}
+\saithuong{5}{Đây là số lần gấp lên, còn phải nhân với $2$.}
+\loigiai{${{5*b}}$ gấp $5$ lần ${{b}}$ nên $x=5\cdot2=10$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Cho $y=-{{a}}x$. Tìm $x$ khi $y={{2*a}}$. Chạm vào dòng sai.
+\dong{${{2*a}}=-{{a}}x$.}
+\dongsai{$x={{2*a}}:{{a}}=2$.}{Phải chia cho $-{{a}}$.}
+\loigiai{$x={{2*a}}:(-{{a}})=-2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ x = chon(15, 20, 25)
+Vòi nước chảy đều, mỗi phút được $4$ lít. Sau bao nhiêu phút được ${{4*x}}$ lít?
+\shortans{{{x}}}
+\saithuong{{{16*x}}}{Biết số lít, tìm số phút thì phải chia.}
+\loigiai{$x={{4*x}}:4={{x}}$ (phút).}
+\end{exfb}
+
+\mannho{Dùng tỉ số bằng nhau}
+
+\begin{exfbs}
+\muc{2}
+%@ b = chon(4, 5, 7)
+$x$ và $y$ tỉ lệ thuận. Điền hai số còn thiếu.
+$$\begin{array}{l|ccc}x & 1 & 2 & 3\\ \hline y & {{b}} & ? & ?\end{array}$$
+\oso{Khi $x=2$}{{{2*b}}}
+\oso{Khi $x=3$}{{{3*b}}}
+\loigiai{$y={{b}}x$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 7)
+$y$ tỉ lệ thuận với $x$. Biết $x_1=2$, $x_2={{a}}$, $y_1=6$. Tỉ lệ thức nào đúng?
+\choice{\True $\dfrac{y_1}{y_2}=\dfrac{2}{{{a}}}$}{$\dfrac{y_1}{y_2}=\dfrac{{{a}}}{2}$ \sai{$y_1$ ứng với $x_1=2$ nên $2$ ở tử.}}
+\loigiai{$\dfrac{y_1}{y_2}=\dfrac{x_1}{x_2}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$x$ và $y$ tỉ lệ thuận. Khi $x$ gấp ${{k}}$ lần thì $y$ \dien{gấp ${{k}}$ lần}.
+\thenhieu{giảm ${{k}}$ lần}{tăng thêm ${{k}}$ đơn vị}
+\loigiai{$\dfrac{y_2}{y_1}=\dfrac{x_2}{x_1}={{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(7, 8, 9)
+$x$ và $y$ tỉ lệ thuận. Biết $\dfrac{x_1}{x_2}=\dfrac{1}{3}$ và $y_1={{k}}$. Tính $y_2$.
+\shortans{{{3*k}}}
+\saithuong{{{k+2}}}{$x_2$ gấp $3$ lần $x_1$ nên $y_2$ gấp $3$ lần $y_1$.}
+\loigiai{$\dfrac{y_1}{y_2}=\dfrac{1}{3}$ nên $y_2={{3*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 5)
+$x$ và $y$ tỉ lệ thuận. Khi $x=4$ thì $y=6$. Tính $y$ khi $x={{2*k}}$.
+\shortans{{{3*k}}}
+\saithuong{{{2*k+2}}}{$y$ không hơn $x$ một số cố định.}
+\loigiai{Hệ số tỉ lệ là $6:4=1{,}5$ nên $y=1{,}5\cdot{{2*k}}={{3*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 5, 6)
+$x$ và $y$ tỉ lệ thuận, $x_1=3$, $x_2=5$, $y_1={{3*k}}$. Tìm $y_2$. Chạm vào dòng sai.
+\dongsai{$\dfrac{{{3*k}}}{y_2}=\dfrac{5}{3}$.}{$y_1$ ứng với $x_1=3$ nên $3$ phải ở tử.}
+\dong{$y_2$ lớn hơn $y_1$.}
+\loigiai{$\dfrac{{{3*k}}}{y_2}=\dfrac{3}{5}$ nên $y_2={{5*k}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ b = chon(6, 9, 12)
+$x$ và $y$ tỉ lệ thuận, $x=3$ thì $y={{b}}$. Nối $x$ với $y$ tương ứng.
+\pair{$x=1$}{$y={{b/3}}$}
+\pair{$x=2$}{$y={{2*b/3}}$}
+\pair{$x=6$}{$y={{2*b}}$}
+\loigiai{Hệ số tỉ lệ là ${{b}}:3={{b/3}}$.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán tỉ lệ thuận}
+\muctieu{Giải bài toán mua hàng, chia theo tỉ lệ thuận.}
+\yccd{7.L2 · Giải được một số bài toán đơn giản về đại lượng tỉ lệ thuận (ví dụ: bài toán về tổng sản phẩm thu được và năng suất lao động).}
+\kinang{k7-b22:3}
+
+\mannho{Lập tỉ số từ bài toán}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi cặp đại lượng vào đúng nhóm.
+\nhom{Tỉ lệ thuận}{Số vở và số tiền}{Thể tích và khối lượng của nước}
+\nhom{Không tỉ lệ thuận}{Tuổi và chiều cao của một người}
+\loigiai{Tuổi gấp đôi không làm chiều cao gấp đôi.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7, 9, 12)
+Mua $3$ quyển vở hết ${{3*a}}$ nghìn đồng. Một quyển giá bao nhiêu nghìn đồng?
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đây là giá của $3$ quyển.}
+\loigiai{${{3*a}}:3={{a}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 7, 8)
+$2$ kg gạo giá $36$ nghìn đồng, ${{a}}$ kg giá $x$ nghìn đồng. Tỉ lệ thức nào đúng?
+\choice{$\dfrac{2}{{{a}}}=\dfrac{x}{36}$ \sai{$36$ ứng với $2$ kg nên $36$ ở tử.}}{\True $\dfrac{2}{{{a}}}=\dfrac{36}{x}$}
+\loigiai{Số tiền tỉ lệ thuận với số gạo.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$5$ lít dầu nặng $4$ kg. ${{5*k}}$ lít dầu có thể tích gấp ${{k}}$ lần nên khối lượng \dien{gấp ${{k}}$ lần}.
+\thenhieu{tăng thêm ${{k}}$ kg}{giảm ${{k}}$ lần}
+\loigiai{Khối lượng tỉ lệ thuận với thể tích.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(2, 3, 5)
+$4$ hộp bút có $40$ chiếc. Nối số hộp với số chiếc bút.
+\pair{$1$ hộp}{$10$ chiếc}
+\pair{${{k+4}}$ hộp}{${{10*k+40}}$ chiếc}
+\loigiai{Mỗi hộp có $40:4=10$ chiếc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6, 8, 9)
+$2$ cuộn dây dài ${{2*a}}$ m. Tính độ dài $5$ cuộn. Chạm vào dòng sai.
+\dong{Một cuộn dài ${{a}}$ m.}
+\dongsai{$5$ cuộn dài ${{2*a}}\cdot5={{10*a}}$ m.}{${{2*a}}$ m là độ dài của $2$ cuộn, không phải $1$ cuộn.}
+\loigiai{$5$ cuộn dài ${{a}}\cdot5={{5*a}}$ m.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(6, 7, 8)
+$2$ giờ máy in được $100$ trang. Trong ${{2*k}}$ giờ máy in được gấp bao nhiêu lần số trang đó?
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{So ${{2*k}}$ giờ với $2$ giờ.}
+\loigiai{${{2*k}}:2={{k}}$ (lần).}
+\end{exfb}
+
+\mannho{Mua hàng, làm việc}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8, 9, 11)
+$3$ quyển vở giá ${{3*a}}$ nghìn đồng. $5$ quyển như thế giá bao nhiêu nghìn đồng?
+\shortans{{{5*a}}}
+\saithuong{{{3*a+2}}}{Thêm $2$ quyển thì thêm tiền của $2$ quyển, không thêm $2$ nghìn đồng.}
+\loigiai{Một quyển giá ${{a}}$ nghìn đồng nên $5$ quyển giá ${{5*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$10$ kg thóc xay được $7$ kg gạo. ${{10*k}}$ kg thóc xay được bao nhiêu kilôgam gạo?
+\shortans{{{7*k}}}
+\saithuong{{{10*k-3}}}{Thóc gấp ${{k}}$ lần thì gạo gấp ${{k}}$ lần.}
+\loigiai{$7\cdot{{k}}={{7*k}}$ (kg).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(20, 30, 40)
+Một công nhân $2$ giờ làm được ${{2*k}}$ sản phẩm. Trong $3$ giờ, người đó làm được \dien{${{3*k}}$} sản phẩm.
+\thenhieu{${{2*k+1}}$}{${{6*k}}$}
+\loigiai{Mỗi giờ làm được ${{k}}$ sản phẩm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 6, 7)
+$6$ m vải may được $4$ áo. ${{6*k}}$ m vải may được bao nhiêu áo? Chạm vào dòng sai.
+\dong{$\dfrac{6}{{{6*k}}}=\dfrac{4}{x}$.}
+\dongsai{$x=\dfrac{6\cdot{{6*k}}}{4}$.}{Nhân chéo được $6\cdot x={{6*k}}\cdot4$.}
+\loigiai{$x=\dfrac{{{6*k}}\cdot4}{6}={{4*k}}$ (áo).}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Ô tô đi đều, $4$ lít xăng đi được $50$ km. Muốn đi ${{50*k}}$ km cần bao nhiêu lít xăng?
+\choice{\True ${{4*k}}$ lít}{${{200*k}}$ lít \sai{Đi $50$ km chỉ hết $4$ lít xăng.}}
+\loigiai{Quãng đường gấp ${{k}}$ lần nên xăng gấp ${{k}}$ lần.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 5, 9)
+Trên bản đồ, $2$ cm ứng với $10$ km. Quãng đường dài ${{5*k}}$ km ứng với bao nhiêu xentimét?
+\shortans{{{k}}}
+\saithuong{{{25*k}}}{$1$ cm ứng với $5$ km nên phải chia.}
+\loigiai{$x={{5*k}}\cdot2:10={{k}}$ (cm).}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(13, 14, 17)
+$2$ vé xem phim giá ${{10*a}}$ nghìn đồng. Điền số tiền (nghìn đồng).
+\oso{$1$ vé}{{{5*a}}}
+\oso{$4$ vé}{{{20*a}}}
+\loigiai{${{10*a}}:2={{5*a}}$ và ${{10*a}}\cdot2={{20*a}}$.}
+\end{exfbs}
+
+\mannho{Chia theo tỉ lệ thuận}
+
+\begin{exfbs}
+\muc{3}
+%@ k = chon(4, 5, 6)
+Hai đội có $3$ và $7$ người, cùng làm được ${{10*k}}$ m đường. Số mét đường tỉ lệ thuận với số người.
+\oso{Đội $3$ người (m)}{{{3*k}}}
+\oso{Đội $7$ người (m)}{{{7*k}}}
+\loigiai{Mỗi người làm được ${{10*k}}:10={{k}}$ m.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(20, 30, 40)
+Hai thanh sắt cùng loại dài $2$ m và $5$ m. Thanh dài nặng hơn thanh ngắn ${{3*k}}$ g. Thanh ngắn nặng bao nhiêu gam?
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Đây là khối lượng của $1$ m.}
+\saithuong{{{3*k}}}{Đây là phần nặng hơn.}
+\loigiai{Mỗi mét nặng ${{3*k}}:(5-2)={{k}}$ g nên thanh ngắn nặng ${{2*k}}$ g.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(50, 60, 70)
+Hai bạn làm $1$ giờ và $4$ giờ, được trả tất cả ${{5*k}}$ nghìn đồng theo giờ làm. Bạn làm $4$ giờ nhận \dien{${{4*k}}$} nghìn đồng.
+\thenhieu{${{k}}$}{${{5*k-4}}$}
+\loigiai{Mỗi giờ được trả ${{5*k}}:5={{k}}$ nghìn đồng.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+%@ k = chon(6, 8, 9)
+Ba lớp có số cây tỉ lệ thuận với số tổ là $2$; $3$; $4$, tất cả ${{9*k}}$ cây.
+\oso{Lớp $2$ tổ}{{{2*k}}}
+\oso{Lớp $4$ tổ}{{{4*k}}}
+\loigiai{Mỗi tổ trồng ${{9*k}}:9={{k}}$ cây.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b22:1}
+%@ a = chon(3, 5, 9)
+$y$ tỉ lệ thuận với $x$, khi $x=2$ thì $y={{2*a}}$. Công thức là $y=$ \dien{${{a}}x$}.
+\thenhieu{${{2*a}}x$}{$x+{{2*a-2}}$}
+\loigiai{$a={{2*a}}:2={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b22:2}
+%@ b = chon(5, 8, 11)
+$x$ và $y$ tỉ lệ thuận. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 4 & 12\\ \hline y & {{b}} & ?\end{array}$$
+\shortans{{{3*b}}}
+\saithuong{{{b+8}}}{$x$ gấp $3$ lần nên $y$ gấp $3$ lần.}
+\loigiai{$y=3\cdot{{b}}={{3*b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b22:1}
+%@ a = chon(2, 4, 5)
+Bảng nào có $x$ và $y$ tỉ lệ thuận?
+\choice{$x$ là $1$; $2$ và $y$ là ${{a}}$; ${{a+1}}$ \sai{${{a+1}}$ khác $2\cdot{{a}}$.}}{\True $x$ là $1$; $3$ và $y$ là ${{a}}$; ${{3*a}}$}
+\loigiai{${{a}}:1={{3*a}}:3={{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b22:3}
+%@ k = chon(3, 4, 5)
+$100$ g mì có $11$ g chất đạm. ${{100*k}}$ g mì có bao nhiêu gam chất đạm?
+\shortans{{{11*k}}}
+\saithuong{{{11+k}}}{Lượng mì gấp ${{k}}$ lần thì chất đạm gấp ${{k}}$ lần.}
+\loigiai{$11\cdot{{k}}={{11*k}}$ (g).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b22:2}
+%@ a = chon(3, 4, 6)
+Cho $y={{a}}x$ và $x_1+x_2=5$. Tính $y_1+y_2$. Chạm vào dòng sai.
+\dong{$y_1+y_2={{a}}x_1+{{a}}x_2$.}
+\dongsai{$y_1+y_2=5+{{a}}$.}{${{a}}x_1+{{a}}x_2={{a}}(x_1+x_2)$ nên phải nhân.}
+\loigiai{$y_1+y_2={{a}}\cdot5={{5*a}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+\kn{k7-b22:3}
+%@ k = chon(10, 12, 15)
+Chia ${{7*k}}$ quyển sách cho hai lớp tỉ lệ thuận với số giải thưởng là $2$ và $5$.
+\oso{Lớp $2$ giải}{{{2*k}}}
+\oso{Lớp $5$ giải}{{{5*k}}}
+\loigiai{Mỗi giải ứng với ${{7*k}}:7={{k}}$ quyển.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+\kn{k7-b22:2}
+%@ a = chon(3, 6, 7)
+Cho $y={{a}}x$. Nối các cặp giá trị tương ứng.
+\pair{$x=-1$}{$y=-{{a}}$}
+\pair{$x=5$}{$y={{5*a}}$}
+\pair{$x=10$}{$y={{10*a}}$}
+\loigiai{Thay từng giá trị của $x$ vào công thức.}
+\end{exmatch}
+
+\end{tram}

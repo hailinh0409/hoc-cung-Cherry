@@ -1,0 +1,970 @@
+% =====================================================================
+% Toán 6 · Chương II. Tính chia hết trong tập hợp các số tự nhiên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b12 · phan: dai-so
+% =====================================================================
+\chude{Bội chung. Bội chung nhỏ nhất}
+
+\begin{tram}{Tìm bội chung bằng liệt kê}
+\muctieu{Liệt kê bội của từng số rồi lấy phần chung.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b12:1}
+
+\mannho{Có là bội chung không}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 8)
+%@ b = chon(3, 5, 7)
+%@ k = ngaunhien(1, 2)
+%@ r = ngaunhien(0, 1)
+%@ n = a*b*k - r*a
+%@ t = n%b
+${{n}}$ có là bội chung của ${{a}}$ và ${{b}}$ không?
+\choice{\Neu{t == 0} Có \sai{${{n}}$ không chia hết cho ${{b}}$.}}{\Neu{t != 0} Không \sai{${{n}}$ chia hết cho cả ${{a}}$ và ${{b}}$.}}
+\loigiai{${{n}}\,\vdots\,{{a}}$, còn ${{n}}$ chia ${{b}}$ dư ${{t}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 5, 7)
+%@ b = chon(3, 6, 9)
+%@ k = ngaunhien(1, 2)
+%@ n = a*b*k
+${{n}}\,\vdots\,{{a}}$ và ${{n}}\,\vdots\,{{b}}$ nên ${{n}}$ là \dien{bội chung} của ${{a}}$ và ${{b}}$.
+\thenhieu{ước chung}{tổng}
+\loigiai{${{n}}$ là bội của cả hai số.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(1, 2, 4, 5)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Bội chung của $4$ và $6$}{$0$ \sai{$0$ chia hết cho cả $4$ và $6$.}}{${{12*k}}$}{$36$}
+\nhom{Không là bội chung của $4$ và $6$}{${{12*k+4}}$ \sai{Số này không chia hết cho $6$.}}{${{12*k+6}}$ \sai{Số này không chia hết cho $4$.}}
+\loigiai{Bội chung phải chia hết cho cả $4$ và $6$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 7)
+%@ b = chon(4, 8)
+Số nào là bội chung của ${{a}}$ và ${{b}}$?
+\choice{\True ${{a*b}}$}{${{2*a}}$ \sai{Số này không chia hết cho ${{b}}$.}}{${{a+b}}$ \sai{Hãy tìm số chia hết cho cả hai số.}}
+\loigiai{${{a*b}}\,\vdots\,{{a}}$ và ${{a*b}}\,\vdots\,{{b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(1, 3, 5, 7)
+Chạm vào dòng sai.
+\dong{${{10*k}}$ là bội của $2$}
+\dong{${{10*k}}$ là bội của $5$}
+\dongsai{${{10*k}}$ là bội chung của $4$ và $5$}{${{10*k}}$ không chia hết cho $4$.}
+\loigiai{${{10*k}}\,\not\vdots\,4$.}
+\end{exloi}
+
+\begin{exld}
+\muc{1}
+Với hai số tự nhiên $a$, $b$ khác $0$ bất kì, xếp mỗi câu vào đúng nhóm.
+\luon{$a\cdot b$ là bội chung của $a$ và $b$}
+\cokhi{$a$ là bội chung của $a$ và $b$ \sai{Đúng với $6$ và $3$, sai với $6$ và $4$.}}
+\khong{$1$ là bội chung của $a$ và $b$ khi $a>1$ \sai{$1$ không chia hết cho $a$.}}
+\loigiai{Tích hai số luôn chia hết cho từng số.}
+\end{exld}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(4, 5, 6, 7, 8, 9)
+%@ k = ngaunhien(2, 3)
+Tìm bội chung nhỏ nhất khác $0$ của ${{b}}$ và ${{b*k}}$.
+\shortans{{{b*k}}}
+\saithuong{{{b}}}{${{b}}$ không chia hết cho ${{b*k}}$.}
+\saithuong{{{b*b*k}}}{Còn bội chung nhỏ hơn.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên ${{b*k}}$ là bội chung nhỏ nhất khác $0$.}
+\end{exfb}
+
+\mannho{Lấy phần chung của hai danh sách}
+
+\begin{exfb}
+\muc{1}
+Các bội nhỏ hơn $25$ của $4$ và $6$ được ghi trong hình. Điền số còn thiếu ở phần chung.
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (1.5); \draw[thick] (1.9,0) circle (1.5);
+\node[above] at (-0.4,1.45) {\text{B}(4)}; \node[above] at (2.3,1.45) {\text{B}(6)};
+\node at (-0.97,0.25) {$4$};
+\node at (-0.43,0.25) {$8$};
+\node at (-0.97,-0.25) {$16$};
+\node at (-0.43,-0.25) {$20$};
+\node at (0.95,0.50) {$0$};
+\node at (0.95,0.00) {$?$};
+\node at (0.95,-0.50) {$24$};
+\node at (2.60,0.25) {$6$};
+\node at (2.60,-0.25) {$18$};
+\end{tikzpicture}
+\shortans{12}
+\saithuong{18}{$18$ không chia hết cho $4$.}
+\saithuong{16}{$16$ không chia hết cho $6$.}
+\loigiai{$12\,\vdots\,4$ và $12\,\vdots\,6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+$\text{B}(6)=\{0; 6; 12; 18; 24; \dots\}$ và $\text{B}(9)=\{0; 9; 18; 27; \dots\}$. Bội chung khác $0$ đầu tiên của $6$ và $9$ là \dien{$18$}
+\thenhieu{$12$}{$27$}{$54$}
+\loigiai{$18$ là số khác $0$ đầu tiên có mặt ở cả hai danh sách.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Dựa vào hình, chọn các bội chung nhỏ hơn $20$ của $3$ và $6$.
+\begin{tikzpicture}
+\draw[thick] (0,0) circle (1.5); \draw[thick] (1.9,0) circle (1.5);
+\node[above] at (-0.4,1.45) {\text{B}(3)}; \node[above] at (2.3,1.45) {\text{B}(6)};
+\node at (-0.70,0.50) {$3$};
+\node at (-0.70,0.00) {$9$};
+\node at (-0.70,-0.50) {$15$};
+\node at (0.68,0.25) {$0$};
+\node at (1.22,0.25) {$6$};
+\node at (0.68,-0.25) {$12$};
+\node at (1.22,-0.25) {$18$};
+\end{tikzpicture}
+\choice{\True $0$, $6$, $12$, $18$}{$3$, $9$, $15$ \sai{Các số này không chia hết cho $6$.}}{$6$, $12$, $18$ \sai{Em còn thiếu số $0$.}}
+\loigiai{Lấy các số ở phần chung của hai vòng tròn.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ m = chon(10, 12, 15, 20)
+Các bội chung của hai số là các bội của ${{m}}$. Điền hai bội chung khác $0$ nhỏ nhất.
+\oso{Số bé}{{{m}}}
+\oso{Số lớn}{{{2*m}}}
+\loigiai{Các bội của ${{m}}$ là $0$, ${{m}}$, ${{2*m}}$, …}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+Tìm $\text{BC}(2, 5)$. Chạm vào dòng sai.
+\dong{$\text{B}(2)=\{0; 2; 4; 6; 8; 10; \dots\}$}
+\dong{$\text{B}(5)=\{0; 5; 10; 15; \dots\}$}
+\dongsai{$\text{BC}(2, 5)=\{10\}$}{Còn thiếu $0$, $20$, $30$ và nhiều số nữa.}
+\loigiai{$\text{BC}(2, 5)=\{0; 10; 20; 30; \dots\}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 5, 6)
+%@ m = chon(10, 12, 15)
+Các bội chung của hai số là $0$, ${{m}}$, ${{2*m}}$, … Tìm bội chung lớn nhất nhỏ hơn ${{k*m+5}}$.
+\shortans{{{k*m}}}
+\saithuong{{{(k+1)*m}}}{Số này lớn hơn ${{k*m+5}}$.}
+\loigiai{Các bội chung đều chia hết cho ${{m}}$, số cần tìm là ${{m}}\cdot {{k}}={{k*m}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chỉ thuộc $\text{B}(4)$}{$4$}{$16$}
+\nhom{Thuộc cả $\text{B}(4)$ và $\text{B}(10)$}{$20$}{$40$}
+\nhom{Chỉ thuộc $\text{B}(10)$}{$10$}{$30$}
+\loigiai{Số thuộc cả hai tập hợp phải chia hết cho cả $4$ và $10$.}
+\end{expl}
+
+\mannho{Bội chung nhỏ nhất}
+
+\begin{exfb}
+\muc{2}
+%@ m = chon(12, 14, 15, 18, 20, 24)
+Các bội chung của hai số là $0$, ${{m}}$, ${{2*m}}$, ${{3*m}}$, … Tìm bội chung nhỏ nhất của hai số đó.
+\shortans{{{m}}}
+\saithuong{0}{Bội chung nhỏ nhất phải khác $0$.}
+\saithuong{{{2*m}}}{Còn bội chung khác $0$ nhỏ hơn.}
+\loigiai{Bội chung nhỏ nhất là số nhỏ nhất khác $0$ trong các bội chung.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ m = chon(12, 15, 20, 24)
+Biết $\text{BCNN}(a, b)={{m}}$. Các bội chung của $a$ và $b$ là các \dien{bội} của ${{m}}$.
+\thenhieu{ước}
+\loigiai{Mọi bội chung của hai số đều là bội của bội chung nhỏ nhất.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+%@ b = chon(7, 8, 9, 11)
+%@ dieukien: ucln(a, b) == 1
+Tìm $\text{BCNN}({{a}}, {{b}})$ bằng cách liệt kê bội.
+\shortans{{{a*b}}}
+\saithuong{{{a+b}}}{Số này không là bội của ${{a}}$ và ${{b}}$.}
+\loigiai{Trong các bội khác $0$ của ${{b}}$, số đầu tiên chia hết cho ${{a}}$ là ${{a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 5)
+%@ k = ngaunhien(0, 1)
+%@ a = 2*h
+%@ b = 4*h
+%@ c = 3*h
+Tìm $\text{BCNN}({{a}}, {{c}})$ bằng cách liệt kê bội.
+\shortans{{{6*h}}}
+\saithuong{{{a*c}}}{Còn bội chung khác $0$ nhỏ hơn tích hai số.}
+\saithuong{{{c}}}{${{c}}$ không chia hết cho ${{a}}$.}
+\loigiai{Các bội của ${{c}}$ là $0$, ${{c}}$, ${{2*c}}$, …; ${{2*c}}$ là số khác $0$ đầu tiên chia hết cho ${{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ m = chon(12, 15, 20)
+%@ k = ngaunhien(2, 4)
+Biết $\text{BCNN}(a, b)={{m}}$. Số nào cũng là bội chung của $a$ và $b$?
+\choice{\True ${{m*k}}$}{${{m*k+5}}$ \sai{Số này không chia hết cho ${{m}}$.}}{${{m-5}}$ \sai{Số này nhỏ hơn bội chung nhỏ nhất.}}
+\loigiai{${{m*k}}\,\vdots\,{{m}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Tìm $\text{BCNN}(6, 8)$. Chạm vào dòng sai.
+\dong{$24\,\vdots\,6$ và $24\,\vdots\,8$}
+\dong{$48\,\vdots\,6$ và $48\,\vdots\,8$}
+\dongsai{$\text{BCNN}(6, 8)=48$}{$24$ cũng là bội chung và nhỏ hơn $48$.}
+\loigiai{$\text{BCNN}(6, 8)=24$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ m = chon(12, 15, 20)
+%@ k = ngaunhien(2, 5)
+Biết $\text{BCNN}(a, b)={{m}}$. Có bao nhiêu bội chung khác $0$ của $a$ và $b$ nhỏ hơn ${{m*k+1}}$?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Đề không tính số $0$.}
+\loigiai{Các bội chung khác $0$ là các bội của ${{m}}$, từ ${{m}}$ đến ${{m*k}}$ có ${{k}}$ số.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm BCNN bằng phân tích ra thừa số nguyên tố}
+\muctieu{Chọn mọi thừa số chung và riêng với số mũ lớn nhất.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b12:2}
+
+\mannho{Chọn thừa số chung và riêng}
+
+\begin{exdien}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3$ và $b=3\cdot {{p}}$. Các thừa số cần chọn khi tìm $\text{BCNN}(a, b)$ là $3$, \dien{$2$} và \dien{${{p}}$}
+\thenhieu{$1$}{$6$}
+\loigiai{Chọn cả thừa số chung $3$ và các thừa số riêng $2$, ${{p}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3$ và $b=2\cdot {{p}}$. Tìm $\text{BCNN}(a, b)$.
+\choice{\True $2\cdot 3\cdot {{p}}$}{$2$ \sai{Đây là ước chung lớn nhất.}}{$3\cdot {{p}}$ \sai{Em còn thiếu thừa số chung $2$.}}
+\loigiai{Chọn thừa số chung $2$ và các thừa số riêng $3$, ${{p}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ p = chon(7, 11, 13)
+Cho $a=2^2\cdot 3\cdot 5$ và $b=2\cdot 5\cdot {{p}}$. Xếp mỗi thừa số nguyên tố vào đúng nhóm.
+\nhom{Thừa số chung}{$2$}{$5$}
+\nhom{Thừa số riêng}{$3$ \sai{Chỉ có ở $a$.}}{${{p}}$ \sai{Chỉ có ở $b$.}}
+\loigiai{Khi tìm $\text{BCNN}$, chọn cả thừa số chung và thừa số riêng.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+%@ q = chon(2, 3)
+Cho $a={{q}}\cdot {{p}}$ và $b={{p}}$. Tìm $\text{BCNN}(a, b)$.
+\shortans{{{q*p}}}
+\saithuong{{{p}}}{Đây là ước chung lớn nhất.}
+\saithuong{{{q*p*p}}}{Thừa số ${{p}}$ có số mũ lớn nhất là $1$.}
+\loigiai{$\text{BCNN}(a, b)={{q}}\cdot {{p}}={{q*p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(3, 5, 7, 11)
+Cho $a=2\cdot {{p}}$ và $b=11$. Tìm $\text{BCNN}(a, b)$.
+\choice{\True $2\cdot {{p}}\cdot 11$}{$11$ \sai{Còn các thừa số của $a$.}}{$1$ \sai{Đây là ước chung lớn nhất.}}
+\loigiai{Hai số không có thừa số chung, chọn mọi thừa số riêng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3$ và $b=2\cdot {{p}}$. Chạm vào dòng sai.
+\dong{$2$ là thừa số chung}
+\dong{$3$ và ${{p}}$ là thừa số riêng}
+\dongsai{$\text{BCNN}(a, b)=2\cdot 2\cdot 3\cdot {{p}}$}{Thừa số $2$ có số mũ lớn nhất là $1$.}
+\loigiai{$\text{BCNN}(a, b)=2\cdot 3\cdot {{p}}={{6*p}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot {{p}}$ và $b=3\cdot {{p}}$. Tìm $\text{BCNN}(a, b)$.
+\shortans{{{6*p}}}
+\saithuong{{{p}}}{Đây là ước chung lớn nhất.}
+\saithuong{6}{Em còn thiếu thừa số chung ${{p}}$.}
+\loigiai{$\text{BCNN}(a, b)=2\cdot 3\cdot {{p}}={{6*p}}$.}
+\end{exfb}
+
+\mannho{Chọn số mũ lớn nhất}
+
+\begin{exdien}
+\muc{1}
+%@ m = ngaunhien(3, 5)
+%@ p = chon(3, 5, 7, 11)
+Cho $a=2^{{m}}\cdot {{p}}$ và $b=2^2$. Trong $\text{BCNN}(a, b)$, thừa số $2$ có số mũ là \dien{${{m}}$}
+\thenhieu{$2$}{${{m+2}}$}
+\loigiai{Chọn số mũ lớn nhất trong ${{m}}$ và $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ m = ngaunhien(2, 3)
+%@ k = ngaunhien(4, 5)
+%@ p = chon(3, 5, 7, 11)
+Cho $a=2^{{m}}\cdot {{p}}^2$ và $b=2^{{k}}\cdot {{p}}$. Tìm $\text{BCNN}(a, b)$.
+\choice{\True $2^{{k}}\cdot {{p}}^2$}{$2^{{m}}\cdot {{p}}$ \sai{Em đã chọn số mũ nhỏ nhất.}}{$2^{{{k+m}}}\cdot {{p}}^3$ \sai{Không cộng các số mũ.}}
+\loigiai{Số mũ lớn nhất của $2$ là ${{k}}$, của ${{p}}$ là $2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ m = ngaunhien(1, 5)
+%@ k = ngaunhien(1, 5)
+%@ dieukien: m != k
+%@ p = chon(3, 5, 7, 11)
+Cho $a={{p}}^{{{m}}}$ và $b={{p}}^{{{k}}}$. Biết $\text{BCNN}(a, b)={{p}}^x$. Tìm $x$.
+\shortans{{{max(m, k)}}}
+\saithuong{{{min(m, k)}}}{Cần chọn số mũ lớn nhất.}
+\saithuong{{{m+k}}}{Không cộng hai số mũ.}
+\loigiai{Số mũ lớn nhất trong ${{m}}$ và ${{k}}$ là ${{max(m, k)}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = ngaunhien(3, 5)
+Nối mỗi cặp số với bội chung nhỏ nhất.
+\pair{$2^{{k}}$ và $2^2$}{$2^{{k}}$}
+\pair{$2^2$ và $3^2$}{$2^2\cdot 3^2$}
+\pair{$2^{{k}}$ và $2\cdot 3$}{$2^{{k}}\cdot 3$}
+\loigiai{Lấy mọi thừa số với số mũ lớn nhất.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7, 11)
+Cho $a=2^2$ và $b=2\cdot {{p}}$. Tìm $\text{BCNN}(a, b)$.
+\shortans{{{4*p}}}
+\saithuong{{{2*p}}}{Số mũ lớn nhất của $2$ là $2$.}
+\saithuong{{{8*p}}}{Không cộng các số mũ của $2$.}
+\loigiai{$\text{BCNN}(a, b)=2^2\cdot {{p}}={{4*p}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3^2$ và $b=3\cdot {{p}}$. Chạm vào dòng sai.
+\dong{Các thừa số cần chọn là $2$, $3$, ${{p}}$}
+\dongsai{Số mũ lớn nhất của $3$ là $1$}{Trong $a$, thừa số $3$ có số mũ $2$.}
+\dong{Số mũ lớn nhất của ${{p}}$ là $1$}
+\loigiai{$\text{BCNN}(a, b)=2\cdot 3^2\cdot {{p}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = ngaunhien(2, 4)
+%@ p = chon(5, 7, 11, 13)
+Cho $a=2\cdot 3^{{k}}$ và $b=3^{{k+1}}\cdot {{p}}$. Trong $\text{BCNN}(a, b)$, thừa số $3$ có số mũ là bao nhiêu?
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Cần chọn số mũ lớn nhất.}
+\saithuong{{{2*k+1}}}{Không cộng hai số mũ.}
+\loigiai{Số mũ lớn nhất trong ${{k}}$ và ${{k+1}}$ là ${{k+1}}$.}
+\end{exfb}
+
+\mannho{Tính BCNN}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+$4=2^2$ và ${{2*p}}=2\cdot {{p}}$. Tìm $\text{BCNN}(4, {{2*p}})$.
+\shortans{{{4*p}}}
+\saithuong{{{8*p}}}{Còn bội chung khác $0$ nhỏ hơn tích hai số.}
+\saithuong{2}{Đây là ước chung lớn nhất.}
+\loigiai{$\text{BCNN}(4, {{2*p}})=2^2\cdot {{p}}={{4*p}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ p = chon(5, 7, 11)
+Tìm $\text{BCNN}(12, {{4*p}})$. Xếp các bước đúng thứ tự.
+\buoc{Phân tích hai số ra thừa số nguyên tố}
+\buoc{Chọn các thừa số chung và riêng}
+\buoc{Lấy số mũ lớn nhất rồi nhân lại}
+\loigiai{Phân tích, chọn thừa số, lấy số mũ lớn nhất.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+$8=2^3$ và $12=2^2\cdot 3$. Tìm $\text{BCNN}(8, 12)$.
+\shortans{24}
+\saithuong{96}{Còn bội chung khác $0$ nhỏ hơn tích hai số.}
+\saithuong{4}{Đây là ước chung lớn nhất.}
+\loigiai{$\text{BCNN}(8, 12)=2^3\cdot 3=24$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ p = chon(2, 5, 7)
+$9=3^2$ và ${{3*p}}=3\cdot {{p}}$ nên $\text{BCNN}(9, {{3*p}})=$ \dien{${{9*p}}$}
+\thenhieu{$3$}{${{27*p}}$}{${{3*p}}$}
+\loigiai{$\text{BCNN}(9, {{3*p}})=3^2\cdot {{p}}={{9*p}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+$20=2^2\cdot 5$ và $30=2\cdot 3\cdot 5$. Tìm $\text{BCNN}(20, 30)$.
+\choice{\True $60$}{$10$ \sai{Đây là ước chung lớn nhất.}}{$600$ \sai{Còn bội chung khác $0$ nhỏ hơn tích hai số.}}
+\loigiai{$\text{BCNN}(20, 30)=2^2\cdot 3\cdot 5=60$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Tìm $\text{BCNN}(18, 12)$. Chạm vào dòng sai.
+\dong{$18=2\cdot 3^2$}
+\dong{$12=2^2\cdot 3$}
+\dongsai{$\text{BCNN}(18, 12)=2\cdot 3$}{Phải lấy số mũ lớn nhất.}
+\loigiai{$\text{BCNN}(18, 12)=2^2\cdot 3^2=36$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 5, 10)
+%@ c = chon(3, 5, 7)
+%@ dieukien: h != c
+Tìm $\text{BCNN}({{2*h}}, {{c*h}})$.
+\shortans{{{2*c*h}}}
+\saithuong{{{2*c*h*h}}}{Còn bội chung khác $0$ nhỏ hơn tích hai số.}
+\saithuong{{{h}}}{Đây là ước của cả hai số, không là bội.}
+\loigiai{${{2*c*h}}={{2*h}}\cdot {{c}}={{c*h}}\cdot 2$, và không có bội chung khác $0$ nào nhỏ hơn.}
+\end{exfb}
+
+\mannho{Trường hợp đặc biệt}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(5, 12)
+%@ k = ngaunhien(2, 5)
+Biết ${{b*k}}\,\vdots\,{{b}}$. Tìm $\text{BCNN}({{b*k}}, {{b}})$.
+\shortans{{{b*k}}}
+\saithuong{{{b}}}{Đây là ước chung lớn nhất.}
+\saithuong{{{b*b*k}}}{Còn bội chung khác $0$ nhỏ hơn.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên bội chung nhỏ nhất là số lớn, tức là ${{b*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+%@ b = chon(4, 8, 10, 11)
+%@ dieukien: ucln(a, b) == 1
+Hai số ${{a}}$ và ${{b}}$ nguyên tố cùng nhau. Tìm $\text{BCNN}({{a}}, {{b}})$.
+\choice{\True ${{a*b}}$}{${{b}}$ \sai{${{b}}$ không chia hết cho ${{a}}$.}}{$1$ \sai{Đây là ước chung lớn nhất.}}
+\loigiai{Hai số nguyên tố cùng nhau có bội chung nhỏ nhất bằng tích ${{a}}\cdot {{b}}={{a*b}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ b = chon(6, 7, 8)
+%@ k = chon(3, 4)
+Nối mỗi cặp số với bội chung nhỏ nhất.
+\pair{${{b}}$ và ${{b*k}}$}{${{b*k}}$}
+\pair{$5$ và $9$}{$45$}
+\pair{$4$ và $6$}{$12$}
+\loigiai{Xét xem số lớn có chia hết cho số bé không, hai số có nguyên tố cùng nhau không.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(12, 60)
+Tìm $\text{BCNN}(1, {{n}})$.
+\shortans{{{n}}}
+\saithuong{1}{$1$ không chia hết cho ${{n}}$.}
+\loigiai{${{n}}\,\vdots\,1$ nên bội chung nhỏ nhất là ${{n}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi cặp số vào đúng nhóm.
+\nhom{$\text{BCNN}$ bằng số lớn}{$5$ và $20$}{$8$ và $24$}
+\nhom{$\text{BCNN}$ bằng tích hai số}{$4$ và $9$}{$5$ và $7$}
+\loigiai{Nhóm đầu có số lớn chia hết cho số bé. Nhóm sau gồm hai số nguyên tố cùng nhau.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+%@ b = chon(4, 5, 7)
+%@ c = 1
+%@ m = chon(1, 2)
+%@ dieukien: ucln(a, b) == 1
+Tìm $\text{BCNN}({{a}}, {{b}}, {{a*b*m}})$.
+\shortans{{{a*b*m}}}
+\saithuong{{{a*b*a*b*m}}}{${{a*b*m}}$ đã chia hết cho hai số còn lại.}
+\loigiai{${{a*b*m}}\,\vdots\,{{a}}$ và ${{a*b*m}}\,\vdots\,{{b}}$ nên bội chung nhỏ nhất là ${{a*b*m}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ b = chon(6, 8, 9, 10)
+%@ k = ngaunhien(2, 5)
+$\text{ƯCLN}({{b}}, {{b*k}})=$ \dien{${{b}}$} còn $\text{BCNN}({{b}}, {{b*k}})=$ \dien{${{b*k}}$}
+\thenhieu{$1$}{${{b*k+b}}$}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên ước chung lớn nhất là số bé, bội chung nhỏ nhất là số lớn.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Cộng, trừ phân số nhờ BCNN}
+\muctieu{Lấy BCNN của các mẫu làm mẫu chung rồi cộng, trừ.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\kinang{k6-b12:3}
+
+\mannho{Tìm mẫu chung nhỏ nhất}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3)
+%@ b = chon(5, 7, 11, 13)
+Tìm mẫu chung nhỏ nhất của $\dfrac{1}{{{a}}}$ và $\dfrac{1}{{{b}}}$.
+\shortans{{{a*b}}}
+\saithuong{{{a+b}}}{Mẫu chung phải chia hết cho cả hai mẫu.}
+\loigiai{$\text{BCNN}({{a}}, {{b}})={{a*b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(3, 4, 5, 6)
+%@ k = chon(2, 3)
+Tìm mẫu chung nhỏ nhất của $\dfrac{1}{{{b}}}$ và $\dfrac{1}{{{b*k}}}$.
+\choice{\True ${{b*k}}$}{${{b*b*k}}$ \sai{Còn mẫu chung nhỏ hơn.}}{${{b}}$ \sai{${{b}}$ không chia hết cho ${{b*k}}$.}}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên $\text{BCNN}({{b}}, {{b*k}})={{b*k}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp phân số với mẫu chung nhỏ nhất.
+\pair{$\dfrac{1}{4}$ và $\dfrac{1}{6}$}{$12$}
+\pair{$\dfrac{1}{4}$ và $\dfrac{3}{5}$}{$20$}
+\pair{$\dfrac{2}{3}$ và $\dfrac{1}{9}$}{$9$}
+\loigiai{Mẫu chung nhỏ nhất là bội chung nhỏ nhất của hai mẫu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ h = chon(2, 3, 4)
+%@ c = chon(3, 5)
+Tìm mẫu chung nhỏ nhất của $\dfrac{1}{{{2*h}}}$ và $\dfrac{1}{{{c*h}}}$.
+\shortans{{{2*c*h}}}
+\saithuong{{{2*c*h*h}}}{Còn mẫu chung nhỏ hơn tích hai mẫu.}
+\loigiai{$\text{BCNN}({{2*h}}, {{c*h}})={{2*c*h}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 5, 7, 11)
+Chọn mẫu chung nhỏ nhất của $\dfrac{1}{2}$, $\dfrac{1}{{{k}}}$ và $\dfrac{1}{{{2*k}}}$.
+\choice{\True ${{2*k}}$}{${{4*k*k}}$ \sai{Còn mẫu chung nhỏ hơn.}}{${{k}}$ \sai{${{k}}$ không chia hết cho $2$.}}
+\loigiai{${{2*k}}$ chia hết cho $2$ và cho ${{k}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(3, 5, 7, 11)
+Tìm mẫu chung của $\dfrac{1}{4}$ và $\dfrac{1}{{{2*k}}}$. Chạm vào dòng sai.
+\dong{${{8*k}}$ là một mẫu chung}
+\dong{${{4*k}}$ là một mẫu chung}
+\dongsai{${{2*k}}$ là một mẫu chung}{${{2*k}}$ không chia hết cho $4$.}
+\loigiai{Mẫu chung nhỏ nhất là $\text{BCNN}(4, {{2*k}})={{4*k}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(5, 7, 9, 11)
+Mẫu chung nhỏ nhất của $\dfrac{3}{8}$ và $\dfrac{1}{{{b}}}$ là \dien{${{8*b}}$}
+\thenhieu{${{8+b}}$}{$8$}
+\loigiai{$8$ và ${{b}}$ nguyên tố cùng nhau nên $\text{BCNN}(8, {{b}})={{8*b}}$.}
+\end{exdien}
+
+\mannho{Quy đồng mẫu}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 5)
+%@ a = 2
+%@ dieukien: b*k != 0 && k != a
+Tìm số thích hợp ở ô $?$ trong $\dfrac{{{a}}}{{{b}}}=\dfrac{?}{{{b*k}}}$.
+\shortans{{{a*k}}}
+\saithuong{{{a}}}{Mẫu nhân với ${{k}}$ thì tử cũng nhân với ${{k}}$.}
+\saithuong{{{k}}}{Đây là số cần nhân, còn phải nhân với tử.}
+\loigiai{${{b*k}}:{{b}}={{k}}$ nên tử là ${{a}}\cdot {{k}}={{a*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(4, 5, 7)
+%@ k = ngaunhien(2, 4)
+$\dfrac{3}{{{b}}}=$ \dien{$\dfrac{{{3*k}}}{{{b*k}}}$}
+\thenhieu{$\dfrac{3}{{{b*k}}}$}{$\dfrac{{{3+k}}}{{{b*k}}}$}
+\loigiai{Nhân cả tử và mẫu với ${{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(3, 4, 5, 6)
+%@ k = ngaunhien(2, 6)
+%@ dieukien: k != b
+Mẫu chung là ${{b*k}}$. Cần nhân cả tử và mẫu của $\dfrac{1}{{{b}}}$ với số nào?
+\shortans{{{k}}}
+\saithuong{{{b*k}}}{Hãy lấy mẫu chung chia cho mẫu ban đầu.}
+\loigiai{${{b*k}}:{{b}}={{k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 3, 5)
+%@ b = chon(4, 8)
+Quy đồng $\dfrac{{{a}}}{{{b}}}$ về mẫu ${{3*b}}$.
+\choice{\True $\dfrac{{{3*a}}}{{{3*b}}}$}{$\dfrac{{{a}}}{{{3*b}}}$ \sai{Em chưa nhân tử với $3$.}}{$\dfrac{{{a+3}}}{{{3*b}}}$ \sai{Phải nhân tử với $3$, không cộng.}}
+\loigiai{Nhân cả tử và mẫu với $3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(5, 7, 11, 13)
+Quy đồng $\dfrac{1}{4}$ và $\dfrac{3}{{{2*k}}}$. Chạm vào dòng sai.
+\dong{Mẫu chung là ${{4*k}}$}
+\dong{$\dfrac{1}{4}=\dfrac{{{k}}}{{{4*k}}}$}
+\dongsai{$\dfrac{3}{{{2*k}}}=\dfrac{3}{{{4*k}}}$}{Tử cũng phải nhân với $2$.}
+\loigiai{$\dfrac{3}{{{2*k}}}=\dfrac{6}{{{4*k}}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(1, 2, 3)
+Quy đồng về mẫu ${{12*k}}$. Nối mỗi phân số với kết quả.
+\pair{$\dfrac{1}{3}$}{$\dfrac{{{4*k}}}{{{12*k}}}$}
+\pair{$\dfrac{1}{4}$}{$\dfrac{{{3*k}}}{{{12*k}}}$}
+\pair{$\dfrac{1}{2}$}{$\dfrac{{{6*k}}}{{{12*k}}}$}
+\loigiai{Lấy ${{12*k}}$ chia cho mẫu để biết số cần nhân.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Quy đồng $\dfrac{1}{3}$ và $\dfrac{2}{{{p}}}$ về mẫu ${{3*p}}$. Điền hai tử số mới.
+\oso{Tử của $\dfrac{1}{3}$}{{{p}}}
+\oso{Tử của $\dfrac{2}{{{p}}}$}{6}
+\loigiai{$\dfrac{1}{3}=\dfrac{{{p}}}{{{3*p}}}$ và $\dfrac{2}{{{p}}}=\dfrac{6}{{{3*p}}}$.}
+\end{exfbs}
+
+\mannho{Cộng, trừ khi đã quy đồng}
+
+\begin{exfb}
+\muc{2}
+%@ m = chon(11, 13, 17, 19)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 5)
+Tính $\dfrac{{{a}}}{{{m}}}+\dfrac{{{b}}}{{{m}}}$.
+\shortans{{{ps(a+b, m)}}}
+\saithuong{{{ps(a+b, 2*m)}}}{Giữ nguyên mẫu, không cộng hai mẫu.}
+\loigiai{Cộng hai tử, giữ nguyên mẫu, được ${{ps(a+b, m)}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ m = chon(11, 13, 17)
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(1, 4)
+$\dfrac{{{a}}}{{{m}}}-\dfrac{{{b}}}{{{m}}}=$ \dien{$\dfrac{{{a-b}}}{{{m}}}$}
+\thenhieu{$\dfrac{{{a+b}}}{{{m}}}$}{$\dfrac{{{a-b}}}{{{2*m}}}$}
+\loigiai{Trừ hai tử, giữ nguyên mẫu.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(5, 7, 9)
+%@ a = ngaunhien(2, 4)
+$\dfrac{1}{2}+\dfrac{{{a}}}{{{b}}}=\dfrac{{{b}}}{{{2*b}}}+\dfrac{{{2*a}}}{{{2*b}}}$. Tính kết quả.
+\shortans{{{ps(b+2*a, 2*b)}}}
+\saithuong{{{ps(a+1, b+2)}}}{Phải cộng hai phân số đã quy đồng.}
+\loigiai{${{b}}+{{2*a}}={{b+2*a}}$ nên kết quả là ${{ps(b+2*a, 2*b)}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(5, 7, 9, 11)
+Tính $\dfrac{1}{2}-\dfrac{1}{{{b}}}$.
+\choice{\True $\dfrac{{{b-2}}}{{{2*b}}}$}{$\dfrac{1}{{{2*b}}}$ \sai{Em chưa quy đồng tử của hai phân số.}}
+\loigiai{$\dfrac{1}{2}-\dfrac{1}{{{b}}}=\dfrac{{{b}}}{{{2*b}}}-\dfrac{2}{{{2*b}}}=\dfrac{{{b-2}}}{{{2*b}}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ b = chon(5, 7, 9, 11)
+Tính $\dfrac{1}{2}+\dfrac{1}{{{b}}}$. Chạm vào dòng sai.
+\dong{Mẫu chung là ${{2*b}}$}
+\dong{$\dfrac{1}{2}=\dfrac{{{b}}}{{{2*b}}}$}
+\dongsai{$\dfrac{1}{2}+\dfrac{1}{{{b}}}=\dfrac{2}{{{b+2}}}$}{Không cộng tử với tử, mẫu với mẫu.}
+\loigiai{Kết quả là $\dfrac{{{b+2}}}{{{2*b}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(4, 5, 6, 7, 8)
+%@ k = 2
+Tính $\dfrac{1}{{{b}}}+\dfrac{1}{{{2*b}}}$.
+\shortans{{{ps(3, 2*b)}}}
+\saithuong{{{ps(2, 3*b)}}}{Không cộng tử với tử, mẫu với mẫu.}
+\loigiai{$\dfrac{2}{{{2*b}}}+\dfrac{1}{{{2*b}}}={{ps(3, 2*b)}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ b = chon(5, 7, 9, 11)
+Xếp các bước tính $\dfrac{1}{4}+\dfrac{1}{{{b}}}$ đúng thứ tự.
+\buoc{Tìm mẫu chung ${{4*b}}$}
+\buoc{Quy đồng thành $\dfrac{{{b}}}{{{4*b}}}$ và $\dfrac{4}{{{4*b}}}$}
+\buoc{Cộng hai tử được $\dfrac{{{b+4}}}{{{4*b}}}$}
+\loigiai{Tìm mẫu chung, quy đồng rồi cộng.}
+\end{exsx}
+
+\mannho{Cộng, trừ trọn vẹn}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+%@ b = chon(5, 7)
+Tính $\dfrac{1}{{{a}}}+\dfrac{1}{{{b}}}$.
+\shortans{{{ps(a+b, a*b)}}}
+\saithuong{{{ps(2, a+b)}}}{Không cộng tử với tử, mẫu với mẫu.}
+\loigiai{$\dfrac{{{b}}}{{{a*b}}}+\dfrac{{{a}}}{{{a*b}}}={{ps(a+b, a*b)}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 5, 7, 11)
+Tính $\dfrac{{{a}}}{4}-\dfrac{1}{6}$.
+\shortans{{{ps(3*a-2, 12)}}}
+\saithuong{{{ps(a-1, 12)}}}{Em chưa quy đồng tử của hai phân số.}
+\loigiai{$\dfrac{{{3*a}}}{12}-\dfrac{2}{12}={{ps(3*a-2, 12)}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ b = chon(3, 5, 7, 11)
+$\dfrac{1}{2}+\dfrac{1}{{{2*b}}}=$ \dien{${{ps(b+1, 2*b)}}$}
+\thenhieu{$\dfrac{2}{{{2*b+2}}}$}{$\dfrac{1}{{{4*b}}}$}
+\loigiai{$\dfrac{{{b}}}{{{2*b}}}+\dfrac{1}{{{2*b}}}={{ps(b+1, 2*b)}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ b = chon(3, 5, 7, 9)
+Mai uống $\dfrac{1}{2}$ chai nước, rồi uống thêm $\dfrac{1}{{{b}}}$ chai. Mai đã uống bao nhiêu phần chai nước?
+\shortans{{{ps(b+2, 2*b)}}}
+\saithuong{{{ps(2, b+2)}}}{Không cộng tử với tử, mẫu với mẫu.}
+\loigiai{$\dfrac{1}{2}+\dfrac{1}{{{b}}}=\dfrac{{{b}}}{{{2*b}}}+\dfrac{2}{{{2*b}}}={{ps(b+2, 2*b)}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán gặp lại cùng lúc}
+\muctieu{Nhận ra bài toán cần BCNN và giải.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+\kinang{k6-b12:4}
+
+\mannho{Bài toán cần tìm gì}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 8)
+%@ b = chon(5, 9, 10)
+Đèn đỏ nháy ${{a}}$ giây một lần, đèn xanh nháy ${{b}}$ giây một lần. Số giây từ lúc hai đèn cùng nháy đến lần cùng nháy tiếp theo là gì?
+\choice{\True $\text{BCNN}({{a}}, {{b}})$}{$\text{ƯCLN}({{a}}, {{b}})$ \sai{Số giây phải chia hết cho cả ${{a}}$ và ${{b}}$.}}
+\loigiai{Số giây chia hết cho cả ${{a}}$ và ${{b}}$, nhỏ nhất khác $0$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi bài toán vào đúng nhóm.
+\nhom{Cần tìm ƯCLN}{Chia vở, bút thành nhiều phần nhất}{Cắt hai sợi dây thành đoạn dài nhất}
+\nhom{Cần tìm BCNN}{Hai xe buýt lại cùng rời bến}{Số cây ít nhất xếp được cả hàng $4$ và hàng $6$}
+\loigiai{Chia nhỏ ra thì tìm ước chung. Lặp lại, gộp thêm thì tìm bội chung.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 8)
+%@ b = chon(5, 9, 10)
+Số học sinh xếp hàng ${{a}}$ hay hàng ${{b}}$ đều vừa đủ. Số học sinh là \dien{bội chung} của ${{a}}$ và ${{b}}$.
+\thenhieu{ước chung}
+\loigiai{Số học sinh chia hết cho cả ${{a}}$ và ${{b}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6)
+%@ b = chon(5, 7)
+%@ k = chon(1, 2)
+Số bi chia đều được cho ${{a}}$ bạn hoặc ${{b}}$ bạn. Số bi có thể là bao nhiêu?
+\choice{\True ${{a*b*k}}$ viên}{${{a*b*k+a}}$ viên \sai{Số này không chia hết cho ${{b}}$.}}{${{a*b*k-b}}$ viên \sai{Số này không chia hết cho ${{a}}$.}}
+\loigiai{${{a*b*k}}$ chia hết cho cả ${{a}}$ và ${{b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+An đến thư viện $4$ ngày một lần, Bình đến $6$ ngày một lần. Hôm nay hai bạn gặp nhau. Chạm vào dòng sai.
+\dong{Sau $12$ ngày hai bạn lại gặp nhau}
+\dong{Sau $24$ ngày hai bạn lại gặp nhau}
+\dongsai{Sau $16$ ngày hai bạn lại gặp nhau}{$16$ không chia hết cho $6$.}
+\loigiai{Số ngày phải là bội chung của $4$ và $6$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi bài toán với phép tính cần dùng.
+\pair{$8$ ngày và $12$ ngày, lại gặp nhau sớm nhất}{$\text{BCNN}(8, 12)$}
+\pair{$8$ bút và $12$ vở, nhiều phần quà nhất}{$\text{ƯCLN}(8, 12)$}
+\pair{$8$ bút và $12$ vở, có bao nhiêu đồ vật}{$8+12$}
+\loigiai{Gặp lại sớm nhất là bội chung nhỏ nhất, nhiều phần nhất là ước chung lớn nhất.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 5, 6)
+%@ k = ngaunhien(2, 4)
+Chuông A reo ${{a}}$ phút một lần, chuông B reo ${{a*k}}$ phút một lần. Vừa cùng reo xong, sau ít nhất mấy phút hai chuông lại cùng reo?
+\shortans{{{a*k}}}
+\saithuong{{{a}}}{Lúc đó chỉ có chuông A reo.}
+\saithuong{{{a*a*k}}}{Còn lần cùng reo sớm hơn.}
+\loigiai{${{a*k}}\,\vdots\,{{a}}$ nên $\text{BCNN}({{a}}, {{a*k}})={{a*k}}$.}
+\end{exfb}
+
+\mannho{Lần gặp lại đầu tiên}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+%@ b = chon(7, 11)
+An trực nhật ${{a}}$ ngày một lần, Bình ${{b}}$ ngày một lần. Hôm nay hai bạn cùng trực. Sau ít nhất mấy ngày hai bạn lại cùng trực?
+\shortans{{{a*b}}}
+\saithuong{{{a+b}}}{Số ngày phải chia hết cho cả ${{a}}$ và ${{b}}$.}
+\loigiai{$\text{BCNN}({{a}}, {{b}})={{a*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Xe A cứ $10$ phút rời bến một lần, xe B cứ $15$ phút. Hai xe vừa cùng rời bến. Sau ít nhất \dien{$30$} phút hai xe lại cùng rời bến.
+\thenhieu{$5$}{$25$}{$150$}
+\loigiai{$\text{BCNN}(10, 15)=30$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 4, 5)
+Đèn đỏ nháy ${{2*h}}$ giây một lần, đèn xanh ${{3*h}}$ giây một lần. Vừa cùng nháy xong, sau ít nhất mấy giây hai đèn lại cùng nháy?
+\shortans{{{6*h}}}
+\saithuong{{{5*h}}}{Không cộng hai khoảng thời gian.}
+\saithuong{{{6*h*h}}}{Còn lần cùng nháy sớm hơn.}
+\loigiai{$\text{BCNN}({{2*h}}, {{3*h}})={{6*h}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(7, 8, 9)
+Hai xe buýt $20$ phút và $30$ phút rời bến một lần. Cùng rời bến lúc ${{k}}$ giờ, hai xe lại cùng rời bến sớm nhất lúc nào?
+\choice{\True ${{k+1}}$ giờ}{${{k}}$ giờ $50$ phút \sai{$50$ không chia hết cho $20$ và $30$.}}{${{k}}$ giờ $10$ phút \sai{Đây là ước chung lớn nhất, không phải bội chung.}}
+\loigiai{$\text{BCNN}(20, 30)=60$ phút, tức là $1$ giờ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 4)
+%@ c = chon(3, 5)
+Số cây ít nhất xếp được vừa đủ cả hàng ${{2*h}}$ lẫn hàng ${{c*h}}$ là bao nhiêu?
+\shortans{{{2*c*h}}}
+\saithuong{{{2*c*h*h}}}{Còn số nhỏ hơn thỏa mãn.}
+\saithuong{{{h}}}{Số cây phải chia hết cho cả hai số.}
+\loigiai{$\text{BCNN}({{2*h}}, {{c*h}})={{2*c*h}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hai đèn nháy $8$ giây và $12$ giây một lần, vừa cùng nháy. Tìm lần cùng nháy tiếp theo. Chạm vào dòng sai.
+\dong{$8=2^3$ và $12=2^2\cdot 3$}
+\dongsai{$\text{BCNN}(8, 12)=2^2=4$}{Đây là ước chung lớn nhất.}
+\loigiai{$\text{BCNN}(8, 12)=2^3\cdot 3=24$ nên sau $24$ giây.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7, 9)
+%@ k = 2
+Bút bán theo hộp $4$ chiếc, vở bán theo tập ${{a}}$ quyển. Muốn số bút bằng số vở thì mua ít nhất bao nhiêu chiếc bút?
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Đây là số hộp bút, chưa phải số bút.}
+\loigiai{$\text{BCNN}(4, {{a}})={{4*a}}$.}
+\end{exfb}
+
+\mannho{Tìm số lượng trong khoảng cho trước}
+
+\begin{exfb}
+\muc{3}
+%@ k = ngaunhien(3, 7)
+Số học sinh xếp hàng $4$, hàng $5$ đều vừa đủ, trong khoảng từ ${{20*k-8}}$ đến ${{20*k+8}}$. Có bao nhiêu học sinh?
+\shortans{{{20*k}}}
+\saithuong{{{20*k+5}}}{Số này không chia hết cho $4$.}
+\saithuong{{{20*k+4}}}{Số này không chia hết cho $5$.}
+\loigiai{$\text{BCNN}(4, 5)=20$. Bội của $20$ trong khoảng đó là ${{20*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ k = ngaunhien(3, 8)
+Số sách xếp mỗi chồng $4$ quyển hay $6$ quyển đều vừa hết, trong khoảng từ ${{12*k-5}}$ đến ${{12*k+5}}$. Có bao nhiêu quyển sách?
+\shortans{{{12*k}}}
+\saithuong{{{12*k+4}}}{Số này không chia hết cho $6$.}
+\loigiai{$\text{BCNN}(4, 6)=12$. Bội của $12$ trong khoảng đó là ${{12*k}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+Tìm số học sinh từ $50$ đến $70$, xếp hàng $4$ hay hàng $5$ đều vừa đủ. Xếp các bước.
+\buoc{$\text{BCNN}(4, 5)=20$}
+\buoc{Các bội của $20$ là $0$, $20$, $40$, $60$, $80$, …}
+\buoc{Trong khoảng cho trước chỉ có $60$}
+\loigiai{Tìm bội chung nhỏ nhất, liệt kê bội rồi chọn số trong khoảng.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 4, 5)
+%@ b = chon(7, 11)
+%@ r = chon(1, 2)
+Số kẹo ít nhất lớn hơn ${{r}}$, chia cho ${{a}}$ bạn hay ${{b}}$ bạn đều dư ${{r}}$ cái. Có bao nhiêu cái kẹo?
+\shortans{{{a*b+r}}}
+\saithuong{{{a*b}}}{Còn phải cộng số kẹo dư.}
+\loigiai{Bớt ${{r}}$ cái thì chia hết cho cả hai số. $\text{BCNN}({{a}}, {{b}})+{{r}}={{a*b}}+{{r}}={{a*b+r}}$.}
+\end{exfb}
+
+\end{tram}

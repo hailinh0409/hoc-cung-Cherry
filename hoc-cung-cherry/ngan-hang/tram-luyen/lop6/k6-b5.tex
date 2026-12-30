@@ -1,0 +1,1085 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b5 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân và phép chia số tự nhiên}
+
+\begin{tram}{Nhân nhẩm nhờ tính chất}
+\muctieu{Dùng tính chất giao hoán, kết hợp và phân phối để nhân nhanh.}
+\yccd{6.N4 · Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
+\kinang{k6-b5:1}
+
+\mannho{Ghép tích tròn chục, tròn trăm}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tích với kết quả.
+\pair{$2\cdot5$}{$10$}
+\pair{$4\cdot25$}{$100$}
+\pair{$8\cdot125$}{$1\,000$}
+\loigiai{Ba tích này giúp nhân nhẩm rất nhanh.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7, 13, 37)
+Điền vào chỗ trống. $25\cdot{{a}}\cdot4=(25\cdot4)\cdot$ \dien{${{a}}$}
+\thenhieu{$25$}{$100$}
+\loigiai{Đổi chỗ hai thừa số rồi nhóm $25$ với $4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(17, 23, 38)
+Tính nhanh $5\cdot{{a}}\cdot2$.
+\shortans{{{10*a}}}
+\saithuong{{{7*a}}}{Nhân $5$ với $2$ chứ không cộng.}
+\loigiai{$(5\cdot2)\cdot{{a}}=10\cdot{{a}}={{10*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9, 17, 31)
+Muốn tính nhanh $4\cdot{{a}}\cdot25$, nên nhóm hai thừa số nào?
+\choice{\True $4$ và $25$}{$4$ và ${{a}}$ \sai{Tích này không tròn trăm.}}{${{a}}$ và $25$ \sai{Tích này không tròn trăm.}}
+\loigiai{$4\cdot25=100$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 9, 11)
+Tính nhanh $25\cdot{{a}}\cdot4$.
+\shortans{{{100*a}}}
+\saithuong{{{29*a}}}{Nhân $25$ với $4$ chứ không cộng.}
+\saithuong{{{10*a}}}{Tính lại tích $25\cdot4$.}
+\loigiai{$(25\cdot4)\cdot{{a}}=100\cdot{{a}}={{100*a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(8, 14, 43)
+Sắp xếp các bước tính nhanh $5\cdot{{a}}\cdot20$.
+\buoc{$(5\cdot20)\cdot{{a}}$}
+\buoc{$100\cdot{{a}}$}
+\buoc{${{100*a}}$}
+\loigiai{Nhóm hai thừa số có tích bằng $100$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7, 12, 16)
+Chạm vào dòng sai khi tính $50\cdot{{a}}\cdot2$.
+\dong{$50\cdot{{a}}\cdot2=(50\cdot2)\cdot{{a}}$}
+\dongsai{$50\cdot2=52$}{Đây là phép nhân, không phải phép cộng.}
+\loigiai{$50\cdot2=100$ nên tích bằng ${{100*a}}$.}
+\end{exloi}
+
+\mannho{Nhân với 9, 11, 99, 101}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(17, 23, 45)
+Điền vào chỗ trống. ${{a}}\cdot99={{a}}\cdot100-$ \dien{${{a}}$}
+\thenhieu{$99$}{$1$}
+\loigiai{$99=100-1$ nên trừ đi một lần ${{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(14, 26, 53)
+Điền vào chỗ trống. ${{a}}\cdot101={{a}}\cdot100+$ \dien{${{a}}$}
+\thenhieu{$1$}{$101$}
+\loigiai{$101=100+1$ nên cộng thêm một lần ${{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(12, 23, 34)
+Tính nhanh ${{a}}\cdot11$.
+\shortans{{{11*a}}}
+\saithuong{{{10*a+1}}}{Phải cộng thêm một lần thừa số đầu, không phải cộng $1$.}
+\loigiai{${{a}}\cdot10+{{a}}={{10*a}}+{{a}}={{11*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(15, 24, 32)
+Chọn cách tính nhanh đúng của ${{a}}\cdot9$.
+\choice{\True ${{a}}\cdot10-{{a}}$}{${{a}}\cdot10-1$ \sai{Bớt đi một lần thừa số, không phải bớt $1$.}}{${{a}}\cdot10+{{a}}$ \sai{Đây là cách nhân với $11$.}}
+\loigiai{$9=10-1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Tính nhanh ${{a}}\cdot99$.
+\shortans{{{99*a}}}
+\saithuong{{{100*a-1}}}{Bớt đi một lần thừa số, không phải bớt $1$.}
+\loigiai{${{100*a}}-{{a}}={{99*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(16, 27, 42)
+Nối mỗi tích với cách tính nhanh.
+\pair{${{a}}\cdot9$}{${{a}}\cdot10-{{a}}$}
+\pair{${{a}}\cdot11$}{${{a}}\cdot10+{{a}}$}
+\pair{${{a}}\cdot12$}{${{a}}\cdot10+{{a}}\cdot2$}
+\loigiai{Viết $9=10-1$, $11=10+1$, $12=10+2$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2, 4)
+Chạm vào dòng sai khi tính $12\cdot{{a}}01$.
+\dong{${{a}}01={{a}}00+1$}
+\dongsai{$12\cdot{{a}}01=12\cdot{{a}}00+1$}{$12$ phải nhân với cả hai số hạng.}
+\loigiai{$12\cdot{{a}}01=12\cdot{{a}}00+12$.}
+\end{exloi}
+
+\mannho{Đặt thừa số chung}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(45, 48)
+%@ b = chon(55, 62)
+Điền vào chỗ trống. $37\cdot{{a}}+37\cdot{{b}}=37\cdot($ \dien{${{a}}$} $+$ \dien{${{b}}$} $)$
+\thenhieu{$37$}
+\loigiai{Thừa số chung là $37$, đặt ra ngoài dấu ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(12, 29, 37)
+Tính nhanh ${{k}}\cdot45+{{k}}\cdot55$.
+\shortans{{{100*k}}}
+\saithuong{{{200*k}}}{Thừa số chung chỉ viết một lần.}
+\loigiai{${{k}}\cdot(45+55)={{k}}\cdot100={{100*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(23, 41, 56)
+Thừa số chung của ${{a}}\cdot18+{{a}}\cdot82$ là số nào?
+\choice{\True ${{a}}$}{$18$ \sai{Số này chỉ có trong tích thứ nhất.}}{$82$ \sai{Số này chỉ có trong tích thứ hai.}}
+\loigiai{Cả hai tích đều có thừa số ${{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(13, 26, 48)
+Tính nhanh ${{k}}\cdot17-{{k}}\cdot7$.
+\shortans{{{10*k}}}
+\saithuong{{{24*k}}}{Hai tích trừ cho nhau, không phải cộng.}
+\loigiai{${{k}}\cdot(17-7)={{k}}\cdot10={{10*k}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(3, 6, 7)
+Nối mỗi biểu thức với kết quả.
+\pair{${{k}}\cdot4+{{k}}\cdot6$}{${{10*k}}$}
+\pair{${{k}}\cdot30+{{k}}\cdot70$}{${{100*k}}$}
+\pair{${{k}}\cdot15+{{k}}\cdot5$}{${{20*k}}$}
+\loigiai{Đặt ${{k}}$ làm thừa số chung rồi cộng trong ngoặc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(8, 15, 19)
+Chạm vào dòng sai khi tính ${{k}}\cdot64+{{k}}\cdot36$.
+\dong{Thừa số chung là ${{k}}$.}
+\dongsai{${{k}}\cdot64+{{k}}\cdot36={{2*k}}\cdot100$}{Thừa số chung chỉ viết một lần.}
+\loigiai{${{k}}\cdot(64+36)={{k}}\cdot100={{100*k}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(14, 25, 43)
+Tính nhanh ${{k}}\cdot99+{{k}}$.
+\shortans{{{100*k}}}
+\saithuong{{{99*k+1}}}{Số hạng sau là một lần thừa số chung.}
+\loigiai{${{k}}\cdot99+{{k}}\cdot1={{k}}\cdot100={{100*k}}$.}
+\end{exfb}
+
+\mannho{Tính chất đã dùng}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(4, 7, 9)
+Kéo mỗi đẳng thức vào tính chất tương ứng của phép nhân.
+\nhom{Giao hoán}{${{a}}\cdot5=5\cdot{{a}}$}
+\nhom{Phân phối}{${{a}}\cdot(5+2)={{a}}\cdot5+{{a}}\cdot2$}{${{a}}\cdot3+{{a}}\cdot7={{a}}\cdot(3+7)$ \sai{Đẳng thức này đưa thừa số chung ra ngoài dấu ngoặc.}}
+\loigiai{Giao hoán là đổi chỗ hai thừa số, phân phối là nhân với từng số hạng trong ngoặc.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Tính chất phân phối cho ta $a\cdot(b+c)=a\cdot b+$ \dien{$a\cdot c$}.
+\thenhieu{$c$}{$b\cdot c$}
+\loigiai{$a$ nhân với từng số hạng trong ngoặc.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6, 8, 11)
+Phép biến đổi nào đúng?
+\choice{\True ${{a}}\cdot(10+3)={{a}}\cdot10+{{a}}\cdot3$}{${{a}}\cdot(10+3)={{a}}\cdot10+3$ \sai{Thừa số ngoài ngoặc phải nhân với cả hai số hạng.}}{${{a}}\cdot(10+3)=({{a}}+10)\cdot3$ \sai{Đây không phải là đổi cách nhóm trong một tích.}}
+\loigiai{Đây là tính chất phân phối của phép nhân đối với phép cộng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(13, 19, 28)
+Nối mỗi đẳng thức với tính chất đã dùng.
+\pair{${{a}}\cdot4=4\cdot{{a}}$}{Giao hoán}
+\pair{$({{a}}\cdot5)\cdot2={{a}}\cdot(5\cdot2)$}{Kết hợp}
+\pair{${{a}}\cdot3+{{a}}\cdot7={{a}}\cdot(3+7)$}{Phân phối}
+\loigiai{Đổi chỗ thừa số là giao hoán, đổi cách nhóm là kết hợp, đặt thừa số chung là phân phối.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(16, 24, 35)
+Điền số thích hợp vào dấu hỏi. ${{a}}\cdot(20-1)={{a}}\cdot20-\,?$
+\shortans{{{a}}}
+\saithuong{1}{Thừa số ngoài ngoặc phải nhân với cả hai số trong ngoặc.}
+\loigiai{${{a}}\cdot(20-1)={{a}}\cdot20-{{a}}\cdot1$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5, 9, 12)
+Chạm vào đẳng thức sai.
+\dong{${{a}}\cdot0=0$}
+\dong{${{a}}\cdot1={{a}}$}
+\dongsai{${{a}}\cdot(2+3)={{a}}\cdot2+3$}{Thừa số ngoài ngoặc phải nhân với cả hai số hạng.}
+\loigiai{${{a}}\cdot(2+3)={{a}}\cdot2+{{a}}\cdot3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(27, 46, 95)
+Tính ${{a}}\cdot8\cdot0$.
+\shortans{0}
+\saithuong{{{8*a}}}{Xem lại thừa số cuối cùng của tích.}
+\loigiai{Tích có thừa số $0$ thì bằng $0$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Thực hiện phép chia hết và chia có dư}
+\muctieu{Tìm thương và số dư, viết số bị chia theo số chia, thương và số dư.}
+\yccd{6.N4, 6.C5 · Nhận biết được phép chia có dư, định lí về phép chia có dư.}
+\kinang{k6-b5:2}
+
+\mannho{Thương và số dư}
+
+\begin{exfbs}
+\muc{1}
+Tìm thương và số dư của phép chia $47$ cho $5$.
+\oso{Thương}{9}
+\oso{Số dư}{2}
+\loigiai{$5\cdot9=45$ và $47-45=2$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ q = chon(2, 5, 6)
+Tìm thương và số dư của phép chia ${{8*q+3}}$ cho $8$.
+\oso{Thương}{{{q}}}
+\oso{Số dư}{3}
+\loigiai{$8\cdot{{q}}={{8*q}}$ và ${{8*q+3}}-{{8*q}}=3$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Tìm số dư khi chia ${{10*a+7}}$ cho $10$.
+\shortans{7}
+\saithuong{{{a}}}{Đây là thương của phép chia.}
+\loigiai{${{10*a+7}}=10\cdot{{a}}+7$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ q = chon(3, 4, 5)
+Nối mỗi phép chia với số dư.
+\pair{${{6*q}}:6$}{Dư $0$}
+\pair{${{6*q+1}}:6$}{Dư $1$}
+\pair{${{6*q+4}}:6$}{Dư $4$}
+\loigiai{$6\cdot{{q}}={{6*q}}$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ q = chon(3, 4, 6)
+Phép chia ${{7*q+2}}$ cho $7$ có thương là \dien{${{q}}$} và số dư là \dien{$2$}.
+\thenhieu{${{q+1}}$}
+\loigiai{$7\cdot{{q}}={{7*q}}$ và ${{7*q+2}}-{{7*q}}=2$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ q = chon(3, 6, 8)
+Kéo mỗi phép chia vào nhóm phù hợp.
+\nhom{Phép chia hết}{${{4*q}}:4$}{${{9*q}}:9$}
+\nhom{Phép chia có dư}{${{4*q+1}}:4$}{${{9*q+2}}:9$}
+\loigiai{Phép chia hết có số dư bằng $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ q = chon(4, 5, 8)
+Tìm thương của phép chia ${{9*q}}$ cho $9$.
+\shortans{{{q}}}
+\saithuong{{{q+1}}}{Nhân thử lại với số chia.}
+\loigiai{$9\cdot{{q}}={{9*q}}$.}
+\end{exfb}
+
+\mannho{Số dư nhỏ hơn số chia}
+
+\begin{ex}
+\muc{1}
+Chia một số tự nhiên cho $4$, số dư có thể bằng bao nhiêu?
+\choice{\True $3$}{$4$ \sai{Khi đó vẫn còn chia thêm được một lần nữa.}}{$5$ \sai{Số dư phải nhỏ hơn số chia.}}
+\loigiai{Số dư khi chia cho $4$ là $0$, $1$, $2$ hoặc $3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(6, 8, 9)
+Số dư lớn nhất khi chia một số cho ${{b}}$ là số nào?
+\shortans{{{b-1}}}
+\saithuong{{{b}}}{Số dư phải nhỏ hơn số chia.}
+\loigiai{Số dư nhỏ hơn ${{b}}$ nên lớn nhất là ${{b-1}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ b = chon(5, 7, 8)
+Một phép chia có số chia là ${{b}}$. Kéo mỗi số vào nhóm phù hợp.
+\nhom{Có thể là số dư}{$0$ \sai{Phép chia hết có số dư bằng $0$.}}{${{b-1}}$}
+\nhom{Không thể là số dư}{${{b}}$ \sai{Số dư phải nhỏ hơn số chia.}}{${{b+2}}$}
+\loigiai{Số dư từ $0$ đến ${{b-1}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Trong phép chia có dư $a=b\cdot q+r$, số dư $r$ thỏa mãn $0<r$ \dien{$<$} $b$.
+\thenhieu{$>$}{$=$}
+\loigiai{Số dư luôn nhỏ hơn số chia.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Chia $29$ cho $6$. Chạm vào dòng sai.
+\dong{$6\cdot4=24$}
+\dong{$29-24=5$}
+\dongsai{Thương là $3$, số dư là $11$.}{Số dư phải nhỏ hơn số chia.}
+\loigiai{Thương là $4$, số dư là $5$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(4, 6, 12)
+Chia một số cho ${{b}}$ thì có tất cả bao nhiêu số dư khác nhau có thể xảy ra?
+\shortans{{{b}}}
+\saithuong{{{b-1}}}{Đếm cả số dư $0$.}
+\loigiai{Các số dư là $0$, $1$, …, ${{b-1}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+Xét phép chia một số cho $2$.
+\choiceTF{\True Số chẵn chia cho $2$ dư $0$.}{Số lẻ chia cho $2$ có thể dư $3$. \sai{Số dư phải nhỏ hơn $2$.}}
+\loigiai{Số chẵn chia hết cho $2$, số lẻ chia cho $2$ dư $1$.}
+\end{extf}
+
+\mannho{Viết số bị chia theo thương và số dư}
+
+\begin{exdien}
+\muc{2}
+Điền vào chỗ trống. $47=5\cdot$ \dien{$9$} $+$ \dien{$2$}
+\thenhieu{$5$}{$8$}
+\loigiai{Chia $47$ cho $5$ được thương $9$, dư $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ q = chon(3, 4, 7)
+Chia ${{6*q+5}}$ cho $6$. Chọn cách viết đúng.
+\choice{\True ${{6*q+5}}=6\cdot{{q}}+5$}{${{6*q+5}}=6\cdot{{q-1}}+11$ \sai{Số dư phải nhỏ hơn số chia.}}{${{6*q+5}}=6\cdot5+{{q}}$ \sai{Tính thử vế phải rồi so sánh.}}
+\loigiai{Thương là ${{q}}$, số dư là $5$, nhỏ hơn $6$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ q = chon(5, 6, 9)
+Trong phép chia có dư ${{8*q+3}}=8\cdot{{q}}+3$, nối mỗi số với tên gọi.
+\pair{$8$}{Số chia}
+\pair{${{q}}$}{Thương}
+\pair{$3$}{Số dư}
+\loigiai{Số bị chia bằng số chia nhân thương cộng số dư.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ q = chon(3, 5, 8)
+Điền $q$ và $r$ để ${{7*q+4}}=7\cdot q+r$, với $r<7$.
+\oso{$q=$}{{{q}}}
+\oso{$r=$}{4}
+\loigiai{$7\cdot{{q}}={{7*q}}$ và ${{7*q+4}}-{{7*q}}=4$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ q = chon(3, 4, 7)
+Chạm vào cách viết không phải là phép chia có dư cho $5$.
+\dong{${{5*q+1}}=5\cdot{{q}}+1$}
+\dong{${{5*q+4}}=5\cdot{{q}}+4$}
+\dongsai{${{5*q+6}}=5\cdot{{q}}+6$}{Số dư phải nhỏ hơn số chia.}
+\loigiai{Viết lại là ${{5*q+6}}=5\cdot{{q+1}}+1$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ q = chon(3, 4, 6)
+Kéo mỗi số vào nhóm theo số dư khi chia cho $3$.
+\nhom{Dư $1$}{${{3*q+1}}$}{${{3*q+4}}$}
+\nhom{Dư $2$}{${{3*q+2}}$}{${{3*q+5}}$}
+\loigiai{$3\cdot{{q}}={{3*q}}$ và $3\cdot{{q+1}}={{3*q+3}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(3, 6, 8)
+%@ x = chon(2, 5, 7)
+Biết ${{9*q+x}}=9\cdot{{q}}+r$. Tìm $r$.
+\shortans{{{x}}}
+\saithuong{{{x+9}}}{Tính lại tích ở vế phải.}
+\loigiai{$r={{9*q+x}}-{{9*q}}={{x}}$.}
+\end{exfb}
+
+\mannho{Tìm số bị chia}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(5, 7, 8)
+Một số chia cho $6$ được thương ${{q}}$ và dư $3$. Tìm số đó.
+\shortans{{{6*q+3}}}
+\saithuong{{{6*q}}}{Còn phải cộng số dư.}
+\saithuong{{{6*q-3}}}{Số dư được cộng thêm, không phải trừ đi.}
+\loigiai{Số đó là $6\cdot{{q}}+3={{6*q+3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Số bị chia bằng số chia nhân \dien{thương} rồi cộng \dien{số dư}.
+\thenhieu{hiệu}{tổng}
+\loigiai{Ví dụ $47=5\cdot9+2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(4, 8, 12)
+%@ r = chon(1, 6, 9)
+Một số chia cho $10$ được thương ${{q}}$ và dư ${{r}}$. Tìm số đó.
+\shortans{{{10*q+r}}}
+\saithuong{{{10*q}}}{Còn phải cộng số dư.}
+\saithuong{{{10*r+q}}}{Phải nhân số chia với thương.}
+\loigiai{$10\cdot{{q}}+{{r}}={{10*q+r}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ q = chon(4, 6, 9)
+Sắp xếp các bước tìm số chia cho $7$ được thương ${{q}}$ và dư $2$.
+\buoc{$7\cdot{{q}}+2$}
+\buoc{${{7*q}}+2$}
+\buoc{${{7*q+2}}$}
+\loigiai{Lấy số chia nhân thương rồi cộng số dư.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ q = chon(3, 7, 9)
+Một số chia hết cho $8$ và có thương bằng ${{q}}$. Đó là số nào?
+\choice{\True ${{8*q}}$}{${{8*q+1}}$ \sai{Số này chia cho $8$ còn dư.}}{${{8+q}}$ \sai{Lấy số chia nhân thương, không cộng.}}
+\loigiai{$8\cdot{{q}}={{8*q}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ q = chon(4, 7, 11)
+Một số chia cho $5$ được thương ${{q}}$. Nối mỗi số dư với số bị chia.
+\pair{Dư $0$}{${{5*q}}$}
+\pair{Dư $2$}{${{5*q+2}}$}
+\pair{Dư $4$}{${{5*q+4}}$}
+\loigiai{Lấy $5\cdot{{q}}={{5*q}}$ rồi cộng số dư.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(5, 6, 9)
+Chia một số kẹo cho ${{b}}$ bạn, mỗi bạn được $4$ cái và thừa $2$ cái. Có tất cả bao nhiêu cái kẹo?
+\shortans{{{4*b+2}}}
+\saithuong{{{4*b}}}{Còn phải cộng số kẹo thừa.}
+\loigiai{${{b}}\cdot4+2={{4*b+2}}$ cái kẹo.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm số chưa biết trong phép nhân, chia}
+\muctieu{Tìm thừa số, số bị chia, số chia chưa biết trong một đẳng thức.}
+\yccd{6.N4 · Thực hiện được các phép tính nhân, chia trong tập hợp số tự nhiên.}
+\kinang{k6-b5:3}
+
+\mannho{Tìm thừa số}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7)
+%@ b = chon(8, 9)
+Tìm $x$, biết ${{a}}\cdot x={{a*b}}$.
+\shortans{{{b}}}
+\saithuong{{{a*b-a}}}{$x$ là thừa số, dùng phép chia chứ không trừ.}
+\loigiai{$x={{a*b}}:{{a}}={{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 5)
+%@ b = chon(7, 9)
+Tìm $x$, biết $x\cdot{{a}}={{a*b}}$. Ta có $x={{a*b}}$ \dien{$:$} ${{a}}$.
+\thenhieu{$\cdot$}{$-$}
+\loigiai{Thừa số chưa biết bằng tích chia cho thừa số đã biết.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(15, 23, 40)
+Tìm $x$, biết $10\cdot x={{10*b}}$.
+\shortans{{{b}}}
+\saithuong{{{10*b-10}}}{$x$ là thừa số, dùng phép chia chứ không trừ.}
+\loigiai{$x={{10*b}}:10={{b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3, 8, 9)
+Nối mỗi đẳng thức với giá trị của $x$.
+\pair{${{a}}\cdot x={{5*a}}$}{$x=5$}
+\pair{$x\cdot{{a}}={{6*a}}$}{$x=6$}
+\pair{${{a}}\cdot x={{a}}$}{$x=1$}
+\loigiai{Lấy tích chia cho ${{a}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 9, 14)
+Số tự nhiên $x$ nào thỏa mãn ${{a}}\cdot x=0$?
+\choice{\True $0$}{$1$ \sai{Thay thử vào vế trái, tích sẽ khác $0$.}}{${{a}}$ \sai{Thay thử vào vế trái, tích sẽ khác $0$.}}
+\loigiai{$x=0:{{a}}=0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4)
+%@ b = chon(11, 12)
+Tích của hai số là ${{a*b}}$, một thừa số là ${{a}}$. Tìm thừa số còn lại.
+\shortans{{{b}}}
+\saithuong{{{a*b-a}}}{Đề cho tích, không phải tổng.}
+\loigiai{${{a*b}}:{{a}}={{b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Tìm $x$, biết ${{a}}\cdot x={{7*a}}$. Chạm vào dòng sai.
+\dong{$x$ là thừa số chưa biết.}
+\dongsai{$x={{7*a}}-{{a}}$}{Thừa số chưa biết bằng tích chia cho thừa số đã biết.}
+\loigiai{$x={{7*a}}:{{a}}=7$.}
+\end{exloi}
+
+\mannho{Nhân hay chia}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 6)
+Để tìm $x$, ta dùng phép nhân hay phép chia? Kéo mỗi đẳng thức vào nhóm phù hợp.
+\nhom{Phép nhân}{$x:{{a}}=12$}
+\nhom{Phép chia}{$x\cdot{{a}}=12$}{$12:x={{a}}$ \sai{$x$ là số chia, không phải số bị chia.}}
+\loigiai{$x:{{a}}=12$ thì $x=12\cdot{{a}}$. Hai trường hợp còn lại đều có $x=12:{{a}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5)
+%@ b = chon(9, 12)
+Tìm $x$, biết $x:{{a}}={{b}}$.
+\shortans{{{a*b}}}
+\saithuong{{{a+b}}}{Số bị chia bằng thương nhân số chia, không cộng.}
+\loigiai{$x={{b}}\cdot{{a}}={{a*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 8)
+%@ b = chon(6, 7)
+Tìm $x$, biết $x:{{a}}={{b}}$. Ta có $x={{b}}$ \dien{$\cdot$} ${{a}}$.
+\thenhieu{$:$}{$+$}
+\loigiai{Số bị chia bằng thương nhân số chia.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 6)
+%@ b = chon(7, 8)
+Biết ${{a*b}}:x={{a}}$. Chọn cách tính đúng.
+\choice{\True $x={{a*b}}:{{a}}$}{$x={{a*b}}\cdot{{a}}$ \sai{$x$ là số chia nên không thể lớn hơn số bị chia.}}
+\loigiai{Số chia bằng số bị chia chia cho thương.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số chưa biết với cách tìm.
+\pair{Thừa số}{Tích chia cho thừa số đã biết}
+\pair{Số bị chia}{Thương nhân số chia}
+\pair{Số chia}{Số bị chia chia cho thương}
+\loigiai{Có thể thử với một phép tính đơn giản như $12:3=4$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(7, 13, 26)
+Tìm $x$, biết $x:10={{b}}$.
+\shortans{{{10*b}}}
+\saithuong{{{b}}}{Đây là thương, còn $x$ là số bị chia.}
+\loigiai{$x={{b}}\cdot10={{10*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 15, 24)
+Tìm $x$, biết $x:{{a}}=1$. Ta có $x=$ \dien{${{a}}$}.
+\thenhieu{$1$}{$0$}
+\loigiai{$x=1\cdot{{a}}={{a}}$.}
+\end{exdien}
+
+\mannho{Tìm số chia}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 8)
+%@ b = chon(5, 9)
+Tìm $x$, biết ${{a*b}}:x={{a}}$.
+\shortans{{{b}}}
+\saithuong{{{a*a*b}}}{Số chia bằng số bị chia chia cho thương.}
+\loigiai{$x={{a*b}}:{{a}}={{b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 9, 11)
+Tìm $x$, biết ${{4*a}}:x=4$. Chạm vào dòng sai.
+\dong{$x$ là số chia.}
+\dongsai{$x={{4*a}}\cdot4$}{Số chia bằng số bị chia chia cho thương.}
+\loigiai{$x={{4*a}}:4={{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5, 50)
+Tìm $x$, biết $100:x={{a}}$.
+\shortans{{{100/a}}}
+\saithuong{{{100*a}}}{$x$ là số chia nên không lớn hơn $100$.}
+\loigiai{$x=100:{{a}}={{100/a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đẳng thức với giá trị của $x$.
+\pair{$24:x=8$}{$x=3$}
+\pair{$24:x=6$}{$x=4$}
+\pair{$24:x=1$}{$x=24$}
+\loigiai{Lấy $24$ chia cho thương.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(4, 8, 9)
+Tìm $x$, biết ${{7*a}}:x=7$. Sắp xếp các bước giải.
+\buoc{$x={{7*a}}:7$}
+\buoc{$x={{a}}$}
+\buoc{Thử lại, ${{7*a}}:{{a}}=7$}
+\loigiai{Số chia bằng số bị chia chia cho thương.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7, 8, 12)
+Chia đều ${{6*a}}$ quyển vở cho một số bạn, mỗi bạn được $6$ quyển. Có bao nhiêu bạn?
+\shortans{{{a}}}
+\saithuong{{{6*a-6}}}{Chia đều thì dùng phép chia, không trừ.}
+\loigiai{${{6*a}}:6={{a}}$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 7, 10)
+Bạn An tìm $x$ từ ${{3*a}}:x=3$ và viết $x={{9*a}}$. Bạn sai ở đâu?
+\choice{\True Đã nhân thay vì chia}{Đã trừ thay vì chia \sai{Hai số ${{3*a}}$ và $3$ trừ cho nhau không ra kết quả của An.}}
+\loigiai{$x={{3*a}}:3={{a}}$, còn An đã tính ${{3*a}}\cdot3$.}
+\end{ex}
+
+\mannho{Tìm x qua hai bước}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6, 8, 9)
+Tìm $x$, biết $3\cdot x+5={{3*a+5}}$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đây mới là giá trị của $3\cdot x$.}
+\loigiai{$3\cdot x={{3*a+5}}-5={{3*a}}$ nên $x={{3*a}}:3={{a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ b = chon(4, 6, 10)
+Tìm $x$, biết $2\cdot x-{{b}}=20$. Sắp xếp các bước giải.
+\buoc{$2\cdot x=20+{{b}}$}
+\buoc{$2\cdot x={{20+b}}$}
+\buoc{$x={{(20+b)/2}}$}
+\loigiai{Tìm $2\cdot x$ trước, rồi tìm $x$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 6, 8)
+Tìm $x$, biết $(x-{{a}})\cdot4=20$.
+\shortans{{{a+5}}}
+\saithuong{{{a+20}}}{Tìm giá trị trong ngoặc bằng phép chia trước.}
+\loigiai{$x-{{a}}=20:4=5$ nên $x={{a+5}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 6, 7)
+Tìm $x$, biết $x:5+{{a}}=10$.
+\shortans{{{50-5*a}}}
+\saithuong{{{10-a}}}{Đây mới là giá trị của $x:5$.}
+\loigiai{$x:5=10-{{a}}={{10-a}}$ nên $x={{10-a}}\cdot5={{50-5*a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với nhân, chia}
+\muctieu{Chọn phép nhân hoặc phép chia phù hợp với tình huống rồi tính.}
+\yccd{6.N7 · Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính.}
+\kinang{k6-b5:4}
+
+\mannho{Chọn phép tính}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Có ${{a}}$ hộp bút, mỗi hộp $12$ bút. Phép tính nào cho biết tổng số bút?
+\choice{\True $12\cdot{{a}}$}{$12+{{a}}$ \sai{Số bút được lấy nhiều lần, mỗi lần $12$ cái.}}{$12:{{a}}$ \sai{Tổng số bút phải nhiều hơn số bút trong một hộp.}}
+\loigiai{$12$ bút được lấy ${{a}}$ lần.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 9)
+Xếp ${{8*a}}$ quyển sách vào các ngăn, mỗi ngăn $8$ quyển. Số ngăn cần dùng là ${{8*a}}$ \dien{$:$} $8$.
+\thenhieu{$\cdot$}{$+$}
+\loigiai{Xem ${{8*a}}$ gồm bao nhiêu lần $8$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi câu hỏi vào phép tính phù hợp.
+\nhom{Phép nhân}{Mỗi hàng có $6$ cây, có $4$ hàng. Có tất cả bao nhiêu cây?}
+\nhom{Phép chia}{Có $24$ cây trồng đều thành $4$ hàng. Mỗi hàng có bao nhiêu cây?}{Có $24$ cây, mỗi hàng $6$ cây. Trồng được bao nhiêu hàng?}
+\loigiai{Tìm tổng của nhiều phần bằng nhau thì nhân. Tìm một phần hoặc số phần thì chia.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Mỗi ngày An đọc ${{a}}$ trang sách. Trong $7$ ngày An đọc được bao nhiêu trang?
+\shortans{{{7*a}}}
+\saithuong{{{a+7}}}{Số trang mỗi ngày được lấy $7$ lần.}
+\loigiai{${{a}}\cdot7={{7*a}}$ trang.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 11, 12)
+Một mảnh vườn hình chữ nhật dài ${{a}}$ m, rộng $5$ m. Tính diện tích mảnh vườn theo mét vuông.
+\shortans{{{5*a}}}
+\saithuong{{{2*a+10}}}{Đây là chu vi của mảnh vườn.}
+\loigiai{${{a}}\cdot5={{5*a}}$ m².}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Nối mỗi tình huống với phép tính.
+\pair{Mua ${{a}}$ kg cam giá $30$ nghìn đồng mỗi kg}{$30\cdot{{a}}$}
+\pair{Chia đều $60$ quả cam vào ${{a}}$ túi}{$60:{{a}}$}
+\loigiai{Mua nhiều phần giá như nhau thì nhân, chia đều thì chia.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(40, 50, 60)
+Xe đi mỗi giờ ${{a}}$ km. Trong $3$ giờ xe đi được bao nhiêu kilômét?
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{Quãng đường mỗi giờ được lấy $3$ lần.}
+\loigiai{${{a}}\cdot3={{3*a}}$ km.}
+\end{exfb}
+
+\mannho{Chia đều}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 8, 9)
+Chia đều ${{4*a}}$ cái kẹo cho $4$ bạn. Mỗi bạn được bao nhiêu cái kẹo?
+\shortans{{{a}}}
+\saithuong{{{4*a-4}}}{Chia đều thì dùng phép chia, không trừ.}
+\loigiai{${{4*a}}:4={{a}}$ cái.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 11, 12)
+Một quyển vở giá $7$ nghìn đồng. Có ${{7*a}}$ nghìn đồng thì mua được bao nhiêu quyển vở?
+\shortans{{{a}}}
+\saithuong{{{7*a-7}}}{Xem số tiền gồm bao nhiêu lần giá một quyển.}
+\loigiai{${{7*a}}:7={{a}}$ quyển.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 7, 9)
+Cắt sợi dây dài ${{5*a}}$ m thành $5$ đoạn bằng nhau. Mỗi đoạn dài \dien{${{a}}$} m.
+\thenhieu{${{5*a-5}}$}{${{a+5}}$}
+\loigiai{${{5*a}}:5={{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Chia đều $36$ học sinh thành các nhóm. Nối số nhóm với số học sinh mỗi nhóm.
+\pair{$4$ nhóm}{$9$ học sinh}
+\pair{$6$ nhóm}{$6$ học sinh}
+\pair{$3$ nhóm}{$12$ học sinh}
+\loigiai{Lấy $36$ chia cho số nhóm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7, 13, 15)
+Mua $3$ cái bút như nhau hết ${{3*a}}$ nghìn đồng. Mỗi cái bút giá bao nhiêu nghìn đồng?
+\shortans{{{a}}}
+\saithuong{{{9*a}}}{Giá một cái bút phải nhỏ hơn số tiền mua ba cái.}
+\loigiai{${{3*a}}:3={{a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 10)
+Chia đều ${{8*a}}$ quả táo vào $8$ giỏ thì vừa hết. Mỗi giỏ có bao nhiêu quả?
+\choice{\True ${{a}}$ quả}{${{8*a-8}}$ quả \sai{Chia đều thì dùng phép chia.}}{${{a+8}}$ quả \sai{Nhân thử lại với số giỏ.}}
+\loigiai{${{8*a}}:8={{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(8, 9, 11)
+Xếp ${{6*a}}$ ghế thành $6$ hàng đều nhau. Chạm vào dòng sai.
+\dong{Số ghế mỗi hàng là ${{6*a}}:6$.}
+\dongsai{Mỗi hàng có ${{a+6}}$ ghế.}{Nhân thử lại với số hàng.}
+\loigiai{${{6*a}}:6={{a}}$ ghế.}
+\end{exloi}
+
+\mannho{Chia có dư trong đời sống}
+
+\begin{ex}
+\muc{2}
+Có $45$ người đi xe, mỗi xe chở nhiều nhất $16$ người. Cần ít nhất mấy xe?
+\choice{\True $3$ xe}{$2$ xe \sai{Hai xe chỉ chở được $32$ người.}}{$4$ xe \sai{Số xe ít hơn vẫn đủ chỗ.}}
+\loigiai{$45=16\cdot2+13$. Còn $13$ người nên cần thêm một xe.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(3, 5, 6)
+Có ${{8*q+3}}$ quyển sách, mỗi thùng đựng nhiều nhất $8$ quyển. Cần ít nhất bao nhiêu thùng để đựng hết sách?
+\shortans{{{q+1}}}
+\saithuong{{{q}}}{Khi đó vẫn còn thừa sách chưa có thùng đựng.}
+\loigiai{${{8*q+3}}=8\cdot{{q}}+3$. Còn $3$ quyển nên cần thêm một thùng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(8, 9, 11)
+Mỗi cái áo cần $5$ cúc. Có ${{5*q+2}}$ cúc thì đính đủ được nhiều nhất bao nhiêu áo?
+\shortans{{{q}}}
+\saithuong{{{q+1}}}{Số cúc thừa không đủ cho một áo nữa.}
+\loigiai{${{5*q+2}}=5\cdot{{q}}+2$. Còn thừa $2$ cúc.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Chia $50$ cho $8$ rồi kéo mỗi tình huống vào nhóm phù hợp.
+\nhom{Lấy thương}{Có $50$ nghìn đồng, mua được nhiều nhất mấy vở giá $8$ nghìn đồng?}
+\nhom{Lấy thương cộng $1$}{$50$ khách, mỗi thuyền chở nhiều nhất $8$ khách. Cần ít nhất mấy thuyền?}{$50$ quả trứng, mỗi vỉ đựng nhiều nhất $8$ quả. Cần ít nhất mấy vỉ để đựng hết?}
+\loigiai{$50=8\cdot6+2$. Phải chở hết, đựng hết thì cần thêm một phần nữa.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ q = chon(3, 5, 8)
+Có ${{7*q+4}}$ ngày, tức là \dien{${{q}}$} tuần và \dien{$4$} ngày.
+\thenhieu{$7$}{${{q+1}}$}
+\loigiai{${{7*q+4}}=7\cdot{{q}}+4$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ q = chon(5, 6, 7)
+Có ${{4*q+1}}$ người chơi bóng bàn đôi, mỗi bàn $4$ người. Chạm vào dòng sai.
+\dong{${{4*q+1}}=4\cdot{{q}}+1$}
+\dongsai{Xếp đủ người cho ${{q+1}}$ bàn.}{Người còn lại không đủ cho thêm một bàn.}
+\dong{Còn thừa $1$ người.}
+\loigiai{Xếp đủ người cho ${{q}}$ bàn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ q = chon(3, 7, 9)
+%@ r = chon(1, 2, 5)
+Chia ${{6*q+r}}$ cái bánh vào các hộp, mỗi hộp $6$ cái. Còn thừa bao nhiêu cái bánh?
+\shortans{{{r}}}
+\saithuong{{{q}}}{Đây là số hộp đầy.}
+\loigiai{${{6*q+r}}=6\cdot{{q}}+{{r}}$.}
+\end{exfb}
+
+\mannho{Bài toán hai bước}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 5)
+Mua ${{a}}$ quyển vở giá $8$ nghìn đồng mỗi quyển, đưa $50$ nghìn đồng. Được trả lại bao nhiêu nghìn đồng?
+\shortans{{{50-8*a}}}
+\saithuong{{{8*a}}}{Đây mới là số tiền phải trả.}
+\loigiai{$50-8\cdot{{a}}=50-{{8*a}}={{50-8*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6, 10, 12)
+Có $5$ thùng, mỗi thùng ${{a}}$ chai nước, và $6$ chai để ngoài. Có tất cả bao nhiêu chai nước?
+\shortans{{{5*a+6}}}
+\saithuong{{{5*a}}}{Còn thiếu số chai để ngoài.}
+\loigiai{$5\cdot{{a}}+6={{5*a+6}}$ chai.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ b = chon(10, 15, 20)
+Có $60$ viên bi, cho bạn ${{b}}$ viên rồi chia đều phần còn lại vào $5$ túi. Sắp xếp các bước tính số bi mỗi túi.
+\buoc{$(60-{{b}}):5$}
+\buoc{${{60-b}}:5$}
+\buoc{${{(60-b)/5}}$ viên}
+\loigiai{Tìm số bi còn lại trước rồi chia đều.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(30, 40, 50)
+Mua $2$ kg táo hết ${{2*a}}$ nghìn đồng. Mua $3$ kg táo như thế hết bao nhiêu nghìn đồng?
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đây mới là giá của $1$ kg.}
+\saithuong{{{2*a+3}}}{Tìm giá $1$ kg trước.}
+\loigiai{$1$ kg giá ${{2*a}}:2={{a}}$, $3$ kg giá ${{a}}\cdot3={{3*a}}$ nghìn đồng.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b5:1}
+%@ a = chon(7, 13, 21)
+Tính nhanh $4\cdot{{a}}\cdot25$.
+\shortans{{{100*a}}}
+\saithuong{{{29*a}}}{Nhân $4$ với $25$ chứ không cộng.}
+\loigiai{$(4\cdot25)\cdot{{a}}={{100*a}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+\kn{k6-b5:2}
+%@ q = chon(4, 6, 7)
+Chia ${{9*q+5}}$ cho $9$. Điền thương và số dư.
+\oso{Thương}{{{q}}}
+\oso{Số dư}{5}
+\loigiai{${{9*q+5}}=9\cdot{{q}}+5$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b5:3}
+%@ a = chon(3, 7, 9)
+Tìm $x$, biết $x:{{a}}=6$.
+\choice{\True $x={{6*a}}$}{$x={{a+6}}$ \sai{Số bị chia bằng thương nhân số chia.}}
+\loigiai{$x=6\cdot{{a}}={{6*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b5:4}
+%@ q = chon(3, 5, 8)
+Có ${{7*q+5}}$ học sinh đi thuyền, mỗi thuyền chở nhiều nhất $7$ học sinh. Cần ít nhất bao nhiêu thuyền?
+\shortans{{{q+1}}}
+\saithuong{{{q}}}{Khi đó vẫn còn học sinh chưa có chỗ.}
+\loigiai{${{7*q+5}}=7\cdot{{q}}+5$. Còn $5$ học sinh nên cần thêm một thuyền.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b5:1}
+%@ a = chon(12, 23, 31)
+Chạm vào dòng sai khi tính ${{a}}\cdot102$.
+\dong{$102=100+2$}
+\dongsai{${{a}}\cdot102={{a}}\cdot100+2$}{Thừa số ${{a}}$ phải nhân với cả hai số hạng.}
+\loigiai{${{a}}\cdot102={{a}}\cdot100+{{a}}\cdot2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b5:3}
+%@ b = chon(5, 10, 15)
+Tìm $x$, biết $5\cdot x-{{b}}={{35-b}}$.
+\shortans{7}
+\saithuong{35}{Đây mới là giá trị của $5\cdot x$.}
+\loigiai{$5\cdot x={{35-b}}+{{b}}=35$ nên $x=7$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b5:4}
+%@ a = chon(8, 9, 12)
+Mua $4$ hộp sữa giá ${{a}}$ nghìn đồng mỗi hộp và một cái bánh giá $10$ nghìn đồng. Phải trả tất cả bao nhiêu nghìn đồng?
+\shortans{{{4*a+10}}}
+\saithuong{{{4*a+40}}}{Chỉ mua một cái bánh.}
+\loigiai{$4\cdot{{a}}+10={{4*a+10}}$ nghìn đồng.}
+\end{exfb}
+
+\end{tram}
