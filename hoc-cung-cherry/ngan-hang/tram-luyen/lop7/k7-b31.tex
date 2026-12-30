@@ -1,0 +1,1041 @@
+% =====================================================================
+% Toán 7 · Chương IX. Quan hệ giữa các yếu tố trong một tam giác
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b31 · phan: hinh-hoc
+% =====================================================================
+\chude{Quan hệ giữa góc và cạnh đối diện trong một tam giác}
+
+\begin{tram}{So sánh góc từ cạnh}
+\muctieu{Ghép góc với cạnh đối diện rồi so sánh các góc của tam giác khi biết độ dài các cạnh.}
+\yccd{7.T7 · Nhận biết được quan hệ giữa góc và cạnh đối diện trong một tam giác.}
+\kinang{k7-b31:1}
+
+\mannho{Góc đối diện cạnh}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi góc của tam giác $ABC$ với cạnh đối diện.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.124,1.74){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\pair{$\widehat{A}$}{$BC$}
+\pair{$\widehat{B}$}{$CA$}
+\pair{$\widehat{C}$}{$AB$}
+\loigiai{Cạnh đối diện với một góc không đi qua đỉnh của góc đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $MNP$, cạnh nào đối diện với góc $M$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.497,2.435){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.071,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\choice{\True $NP$}{$MN$ \sai{Cạnh này đi qua đỉnh $M$ nên không đối diện với góc $M$.}}
+\loigiai{Cạnh $NP$ không đi qua đỉnh $M$ nên đối diện với góc $M$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $DEF$, góc đối diện với cạnh $DE$ là góc \dien{$F$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.776,1.74){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.9,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$D$}{$E$}
+\loigiai{Góc đối diện với cạnh $DE$ có đỉnh không nằm trên cạnh $DE$, đó là góc $F$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Cho tam giác $PQR$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.414,2.03){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.486,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\dong{$\widehat{P}$ đối diện với $QR$.}
+\dongsai{$\widehat{Q}$ đối diện với $PQ$.}{Cạnh $PQ$ đi qua đỉnh $Q$.}
+\dong{$\widehat{R}$ đối diện với $PQ$.}
+\loigiai{Góc $Q$ đối diện với cạnh $PR$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Tam giác $HIK$ vuông tại $H$. Cạnh nào đối diện với góc vuông?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.044,1.392){H}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.2](I,H,K)
+\tkzLabelPoint[above](H){$H$}
+\tkzLabelPoint[below left](I){$I$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\choice{\True $IK$}{$HI$ \sai{Cạnh này là một cạnh của góc vuông.}}{$HK$ \sai{Cạnh này là một cạnh của góc vuông.}}
+\loigiai{Cạnh $IK$ không đi qua đỉnh $H$ của góc vuông.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Điểm $D$ nằm trên cạnh $BC$. Trong tam giác $ABD$, nối mỗi góc với cạnh đối diện.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.2,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(1.6,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\pair{$\widehat{ABD}$}{$AD$}
+\pair{$\widehat{BAD}$}{$BD$}
+\pair{$\widehat{ADB}$}{$AB$}
+\loigiai{Chỉ xét ba cạnh $AB$, $BD$, $AD$ của tam giác $ABD$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai đoạn thẳng $AC$ và $BD$ cắt nhau tại $O$. Trong tam giác $OCD$, cạnh đối diện với góc $O$ là \dien{$CD$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.9){A}
+\tkzDefPoint(2.2,1.7){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDefPoint(-0.1,0){D}
+\tkzDefPoint(1.4,0.981){O}
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[right](O){$O$}
+\end{tikzpicture}
+\thenhieu{$OC$}{$AB$}
+\loigiai{Trong tam giác $OCD$, cạnh không đi qua đỉnh $O$ là $CD$.}
+\end{exdien}
+
+\mannho{Góc lớn nhất, góc nhỏ nhất}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(4, 7)
+Tam giác $ABC$ có $AB={{a}}$, $BC={{a+2}}$, $CA={{a+1}}$. Góc nào lớn nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.155,1.843){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Góc $A$}{Góc $C$ \sai{Góc này đối diện với cạnh ngắn nhất.}}{Góc $B$ \sai{Góc này đối diện với cạnh $CA$, chưa phải cạnh dài nhất.}}
+\loigiai{Cạnh $BC$ dài nhất nên góc đối diện là góc $A$ lớn nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(4, 7)
+Tam giác $MNP$ có $MN={{a}}$, $NP={{a+2}}$, $PM={{a+3}}$. Góc nhỏ nhất là góc \dien{$P$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.259,1.794){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.538,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\thenhieu{$M$}{$N$}
+\loigiai{Cạnh $MN$ ngắn nhất nên góc đối diện là góc $P$ nhỏ nhất.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Tam giác $DEF$ có $EF={{a+3}}$ và $DF={{a}}$. Điền dấu, $\widehat{D}$ \dien{$>$} $\widehat{E}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.699,1.358){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.9,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Góc $D$ đối diện với $EF$, góc $E$ đối diện với $DF$. Vì $EF>DF$ nên $\widehat{D}>\widehat{E}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Tam giác $PQR$ có $PQ={{a}}$ và $PR={{a+4}}$. So sánh góc $Q$ và góc $R$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.259,1.794){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.538,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\choice{\True $\widehat{Q}>\widehat{R}$}{$\widehat{Q}<\widehat{R}$ \sai{Góc $Q$ đối diện với cạnh $PR$, là cạnh dài hơn.}}
+\loigiai{Góc $Q$ đối diện với $PR$, góc $R$ đối diện với $PQ$. Vì $PR>PQ$ nên $\widehat{Q}>\widehat{R}$.}
+\end{ex}
+
+\begin{extf}
+\muc{1}
+%@ a = ngaunhien(4, 7)
+Tam giác $GHK$ có $GH={{a+1}}$, $HK={{a+3}}$, $KG={{a}}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.699,1.358){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\choiceTF{\True Góc $H$ nhỏ nhất.}{Góc $K$ lớn nhất. \sai{Góc $K$ đối diện với $GH$, chưa phải cạnh dài nhất.}}
+\loigiai{Cạnh ngắn nhất $KG$ đối diện với góc $H$. Cạnh dài nhất $HK$ đối diện với góc $G$.}
+\end{extf}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Tam giác $XYZ$ có $XY=XZ={{a+3}}$ và $YZ={{a}}$. Góc nhỏ nhất là góc \dien{$X$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.714,2.396){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(1.429,0){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkSegments[mark=|,size=2.5pt](X,Y X,Z)
+\tkzLabelPoint[above](X){$X$}
+\tkzLabelPoint[below left](Y){$Y$}
+\tkzLabelPoint[below right](Z){$Z$}
+\end{tikzpicture}
+\thenhieu{$Y$}{$Z$}
+\loigiai{Cạnh $YZ$ ngắn nhất nên góc đối diện là góc $X$ nhỏ nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 6)
+Tam giác $RST$ có chu vi ${{3*a+3}}$, $RS={{a}}$, $ST={{a+1}}$. Góc nào lớn nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.124,1.74){S}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2.9,0){T}
+\tkzDrawPolygon(S,R,T)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](R){$R$}
+\tkzLabelPoint[below right](T){$T$}
+\end{tikzpicture}
+\choice{\True Góc $S$}{Góc $R$ \sai{Em hãy tính $RT$ trước, rồi mới tìm cạnh dài nhất.}}{Góc $T$ \sai{Góc này đối diện với cạnh $RS$, là cạnh ngắn nhất.}}
+\loigiai{$RT={{3*a+3}}-{{a}}-{{a+1}}={{a+2}}$ là cạnh dài nhất nên góc $S$ lớn nhất.}
+\end{ex}
+
+\mannho{Sắp xếp ba góc}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(4, 7)
+Tam giác $ABC$ có $AB={{a}}$, $BC={{a+1}}$, $CA={{a+3}}$. Xếp ba góc từ nhỏ đến lớn.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(-0.091,1.81){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.175,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\buoc{$\widehat{C}$}
+\buoc{$\widehat{A}$}
+\buoc{$\widehat{B}$}
+\loigiai{Vì $AB<BC<CA$ nên $\widehat{C}<\widehat{A}<\widehat{B}$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Tam giác $DEF$ có $DE={{a+2}}$, $EF={{a}}$, $FD={{a+4}}$. Chọn thứ tự đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,2.32){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.74,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\choice{\True $\widehat{D}<\widehat{F}<\widehat{E}$}{$\widehat{E}<\widehat{F}<\widehat{D}$ \sai{Thứ tự này bị ngược, cạnh ngắn hơn thì góc đối diện nhỏ hơn.}}
+\loigiai{Vì $EF<DE<FD$ nên $\widehat{D}<\widehat{F}<\widehat{E}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Tam giác $MNP$ có $MN={{a+1}}$, $NP={{a+4}}$, $PM={{a}}$. Góc lớn nhất là \dien{$\widehat{M}$}, góc nhỏ nhất là \dien{$\widehat{N}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.638,1.198){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.9,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\thenhieu{$\widehat{P}$}
+\loigiai{Cạnh dài nhất $NP$ đối diện với góc $M$, cạnh ngắn nhất $PM$ đối diện với góc $N$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tam giác $PQR$ có $PQ={{2*a+3}}$, $QR={{2*a+1}}$, $RP={{2*a}}$. Xếp ba góc từ lớn đến nhỏ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.163,1.931){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.256,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\buoc{$\widehat{R}$}
+\buoc{$\widehat{P}$}
+\buoc{$\widehat{Q}$}
+\loigiai{Vì $PQ>QR>RP$ nên $\widehat{R}>\widehat{P}>\widehat{Q}$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+Tam giác $HIK$ có $IK<HK<HI$. Hoàn thành thứ tự \dien{$\widehat{H}$} $<$ \dien{$\widehat{I}$} $<$ \dien{$\widehat{K}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.574,2.435){H}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(2.071,0){K}
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoint[above](H){$H$}
+\tkzLabelPoint[below left](I){$I$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\thenhieu{$90^\circ$}
+\loigiai{Các góc $H$, $I$, $K$ lần lượt đối diện với $IK$, $HK$, $HI$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Tam giác $UVW$ có $UV={{a}}$, $VW={{a+2}}$, $WU={{a+3}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.259,1.794){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.538,0){W}
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoint[above](U){$U$}
+\tkzLabelPoint[below left](V){$V$}
+\tkzLabelPoint[below right](W){$W$}
+\end{tikzpicture}
+\dong{$UV<VW<WU$.}
+\dongsai{$\widehat{W}<\widehat{V}<\widehat{U}$.}{Góc $V$ đối diện với cạnh dài nhất $WU$.}
+\dong{Góc nhỏ nhất là góc $W$.}
+\loigiai{Thứ tự đúng là $\widehat{W}<\widehat{U}<\widehat{V}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 7)
+Tam giác $ABC$ có $AB=AC={{a}}$ và $BC={{a+2}}$. Chọn kết luận đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.45,1.479){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkSegments[mark=|,size=2.5pt](A,B A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True $\widehat{A}>\widehat{B}=\widehat{C}$}{$\widehat{A}<\widehat{B}=\widehat{C}$ \sai{Góc $A$ đối diện với cạnh dài nhất.}}{$\widehat{A}=\widehat{B}>\widehat{C}$ \sai{Hai góc bằng nhau phải đối diện với hai cạnh bằng nhau.}}
+\loigiai{Hai cạnh $AB$, $AC$ bằng nhau nên $\widehat{B}=\widehat{C}$. Cạnh $BC$ dài nhất nên góc $A$ lớn nhất.}
+\end{ex}
+
+\mannho{Lỗi hay gặp}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Tam giác $ABC$ có $AB={{a+2}}$, $AC={{a}}$. So sánh góc $B$ và góc $C$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.16,1.935){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\dong{$AB>AC$.}
+\dongsai{Góc $B$ đối diện với $AB$.}{Cạnh $AB$ đi qua đỉnh $B$.}
+\dong{$\widehat{C}>\widehat{B}$.}
+\loigiai{Góc $B$ đối diện với $AC$, góc $C$ đối diện với $AB$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Tam giác $MNP$ có $MN={{a+4}}$, $MP={{a}}$. Bạn An viết $\widehat{N}>\widehat{P}$. Bạn An sai vì sao?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(2.32,1.74){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.32,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\choice{\True Góc $N$ đối diện với $MP$}{Góc $N$ đối diện với $MN$ \sai{Cạnh $MN$ đi qua đỉnh $N$.}}
+\loigiai{Góc $N$ đối diện với $MP$, là cạnh ngắn hơn, nên $\widehat{N}<\widehat{P}$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(4, 7)
+Tam giác $DEF$ có $DE={{a}}$, $EF={{a+1}}$, $FD={{a+3}}$. Kéo mỗi khẳng định vào nhóm.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(-0.091,1.81){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.175,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\nhom{Đúng}{$\widehat{E}>\widehat{D}$}{$\widehat{F}<\widehat{D}$}
+\nhom{Sai}{$\widehat{F}>\widehat{E}$ \sai{Góc $F$ đối diện với cạnh ngắn nhất.}}
+\loigiai{Vì $DE<EF<FD$ nên $\widehat{F}<\widehat{D}<\widehat{E}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Tam giác $PQR$ có chu vi $12$, $PQ=3$, $QR=5$. Tìm góc lớn nhất. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.044,1.392){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.9,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\dong{$PR=12-3-5=4$.}
+\dong{Cạnh dài nhất là $QR$.}
+\dongsai{Góc lớn nhất là góc $Q$.}{Góc $Q$ có một cạnh nằm trên $QR$.}
+\loigiai{Góc đối diện với $QR$ là góc $P$, nên góc $P$ lớn nhất.}
+\end{exloi}
+
+\begin{extf}
+\muc{2}
+Tam giác $GHK$ có $GH<GK$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.414,2.03){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.486,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\choiceTF{\True $\widehat{K}<\widehat{H}$.}{$\widehat{G}$ là góc lớn nhất. \sai{Chưa biết độ dài $HK$ nên chưa thể kết luận về góc $G$.}}
+\loigiai{Góc $K$ đối diện với $GH$, góc $H$ đối diện với $GK$ nên $\widehat{K}<\widehat{H}$.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(4, 7)
+Điểm $D$ nằm trên cạnh $BC$, $AB={{a+2}}$, $AD={{a}}$. Điền dấu, $\widehat{ADB}$ \dien{$>$} $\widehat{ABD}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.5,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.3,0){C}
+\tkzDefPoint(1.75,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Trong tam giác $ABD$, góc $ADB$ đối diện với $AB$, góc $ABD$ đối diện với $AD$, mà $AB>AD$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+Tam giác $ABC$ có $BC={{a+5}}$, tam giác $DEF$ có $EF={{a}}$. Có chắc chắn $\widehat{A}>\widehat{D}$ không?
+\choice{\True Không chắc chắn}{Chắc chắn \sai{Quan hệ giữa góc và cạnh đối diện chỉ dùng cho các góc, các cạnh của cùng một tam giác.}}
+\loigiai{Hai góc $A$ và $D$ thuộc hai tam giác khác nhau nên chưa thể so sánh theo cách này.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{So sánh cạnh từ góc}
+\muctieu{So sánh các cạnh của tam giác khi biết số đo góc, kể cả khi phải tính góc thứ ba trước.}
+\yccd{7.T7 · Nhận biết được quan hệ giữa góc và cạnh đối diện trong một tam giác.}
+\kinang{k7-b31:2}
+
+\mannho{Cạnh lớn nhất, cạnh nhỏ nhất}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 10, 15)
+Tam giác $ABC$ có $\widehat{A}={{70+a}}^\circ$, $\widehat{B}=60^\circ$, $\widehat{C}={{50-a}}^\circ$. Cạnh nào dài nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.946,1.639){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True $BC$}{$AC$ \sai{Cạnh này đối diện với góc $B$, chưa phải góc lớn nhất.}}{$AB$ \sai{Cạnh này đối diện với góc nhỏ nhất.}}
+\loigiai{Góc $A$ lớn nhất nên cạnh đối diện $BC$ dài nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(35, 40, 45)
+Tam giác $MNP$ có $\widehat{M}={{a}}^\circ$, $\widehat{N}=65^\circ$, $\widehat{P}={{115-a}}^\circ$. Cạnh ngắn nhất là \dien{$NP$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.226,2.628){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(1.93,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\thenhieu{$MP$}{$MN$}
+\loigiai{Góc $M$ nhỏ nhất nên cạnh đối diện $NP$ ngắn nhất.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(40, 45, 50)
+Tam giác $DEF$ có $\widehat{E}={{a+15}}^\circ$, $\widehat{F}={{a}}^\circ$. Điền dấu, $DF$ \dien{$>$} $DE$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.053,1.981){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.9,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{$DF$ đối diện với góc $E$, $DE$ đối diện với góc $F$. Vì $\widehat{E}>\widehat{F}$ nên $DF>DE$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(40, 45, 50)
+Tam giác $PQR$ có $\widehat{P}={{a}}^\circ$, $\widehat{Q}={{a+20}}^\circ$. So sánh $QR$ và $PR$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.226,2.628){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.182,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\choice{\True $QR<PR$}{$QR>PR$ \sai{$QR$ đối diện với góc $P$, là góc nhỏ hơn.}}
+\loigiai{$QR$ đối diện với góc $P$, $PR$ đối diện với góc $Q$. Vì $\widehat{P}<\widehat{Q}$ nên $QR<PR$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $GHK$ có $\widehat{G}=80^\circ$, $\widehat{H}=60^\circ$, $\widehat{K}=40^\circ$. Nối mỗi cạnh với nhận xét đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.946,1.639){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\pair{$HK$}{Dài nhất}
+\pair{$GH$}{Ngắn nhất}
+\loigiai{Góc $G$ lớn nhất nên $HK$ dài nhất. Góc $K$ nhỏ nhất nên $GH$ ngắn nhất.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(45, 50, 55)
+Tam giác $XYZ$ có $\widehat{X}={{a+30}}^\circ$, $\widehat{Y}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.45,1.728){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.9,0){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoint[above](X){$X$}
+\tkzLabelPoint[below left](Y){$Y$}
+\tkzLabelPoint[below right](Z){$Z$}
+\end{tikzpicture}
+\dong{$YZ$ đối diện với góc $X$.}
+\dong{$XZ$ đối diện với góc $Y$.}
+\dongsai{$YZ<XZ$.}{Góc lớn hơn thì cạnh đối diện lớn hơn.}
+\loigiai{Vì $\widehat{X}>\widehat{Y}$ nên $YZ>XZ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Tam giác $STU$ có $\widehat{S}>\widehat{T}>\widehat{U}$. Cạnh dài nhất là \dien{$TU$}, cạnh ngắn nhất là \dien{$ST$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.061,1.839){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.9,0){U}
+\tkzDrawPolygon(S,T,U)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](T){$T$}
+\tkzLabelPoint[below right](U){$U$}
+\end{tikzpicture}
+\thenhieu{$SU$}
+\loigiai{$TU$ đối diện với góc $S$ lớn nhất, $ST$ đối diện với góc $U$ nhỏ nhất.}
+\end{exdien}
+
+\mannho{Tính góc thứ ba rồi so sánh}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(70, 75, 80)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}=60^\circ$. Tính số đo góc $C$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.946,1.639){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{120-a}}}
+\saithuong{{{180-a}}}{Em hãy trừ cả số đo góc $B$.}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-60^\circ={{120-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(30, 40, 45)
+Tam giác $MNP$ có $\widehat{M}=50^\circ$, $\widehat{N}={{a}}^\circ$. Cạnh nào dài nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.198,1.428){P}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.9,0){N}
+\tkzDrawPolygon(P,M,N)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\end{tikzpicture}
+\choice{\True $MN$}{$MP$ \sai{Cạnh này đối diện với góc $N$. Em hãy tính góc $P$ rồi so sánh.}}{$NP$ \sai{Cạnh này đối diện với góc $M$. Em hãy tính góc $P$ rồi so sánh.}}
+\loigiai{$\widehat{P}=180^\circ-50^\circ-{{a}}^\circ={{130-a}}^\circ$ là góc lớn nhất nên $MN$ dài nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(75, 80)
+Tam giác $DEF$ có $\widehat{D}={{a}}^\circ$, $\widehat{E}=70^\circ$. Góc $F$ bằng \dien{${{110-a}}^\circ$} và cạnh ngắn nhất là \dien{$DE$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.537,1.476){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.9,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$EF$}{${{180-a}}^\circ$}
+\loigiai{$\widehat{F}=180^\circ-{{a}}^\circ-70^\circ={{110-a}}^\circ$ là góc nhỏ nhất nên $DE$ ngắn nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tam giác $PQR$ có $\widehat{P}=40^\circ$, $\widehat{Q}=70^\circ$. So sánh $PQ$ và $PR$.
+\choice{\True $PQ=PR$}{$PQ>PR$ \sai{Em hãy tính góc $R$ trước.}}{$PQ<PR$ \sai{Em hãy tính góc $R$ trước.}}
+\loigiai{$\widehat{R}=180^\circ-40^\circ-70^\circ=70^\circ=\widehat{Q}$ nên tam giác $PQR$ cân tại $P$ và $PQ=PR$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(40, 45, 60)
+Tam giác $GHK$ có $\widehat{G}={{a}}^\circ$, $\widehat{H}=80^\circ$. Tìm cạnh dài nhất. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.403,2.285){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.188,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\dong{$\widehat{K}={{100-a}}^\circ$.}
+\dong{Góc lớn nhất là góc $H$.}
+\dongsai{Cạnh dài nhất là $GH$.}{$GH$ đi qua đỉnh $H$ nên không đối diện với góc $H$.}
+\loigiai{Cạnh đối diện với góc $H$ là $GK$, nên $GK$ dài nhất.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 30, 40)
+Tam giác $XYZ$ có $\widehat{X}={{a}}^\circ$, $\widehat{Y}={{2*a}}^\circ$. Tính số đo góc $Z$ theo độ.
+\shortans{{{180-3*a}}}
+\saithuong{{{180-a}}}{Em hãy trừ cả số đo góc $Y$.}
+\saithuong{{{180-2*a}}}{Em hãy trừ cả số đo góc $X$.}
+\loigiai{$\widehat{Z}=180^\circ-{{a}}^\circ-{{2*a}}^\circ={{180-3*a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(30, 40, 45)
+Tam giác $STU$ có $\widehat{S}={{a}}^\circ$, $\widehat{T}={{a+10}}^\circ$. Điền dấu, $ST$ \dien{$>$} $SU$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.864,2.222){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(1.864,0){U}
+\tkzDrawPolygon(S,T,U)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](T){$T$}
+\tkzLabelPoint[below right](U){$U$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{$\widehat{U}=180^\circ-{{a}}^\circ-{{a+10}}^\circ={{170-2*a}}^\circ$, lớn hơn góc $T$, nên $ST>SU$.}
+\end{exdien}
+
+\mannho{Tam giác vuông, tam giác tù}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(30, 35, 40)
+Tam giác $ABC$ vuông tại $A$, $\widehat{B}={{a}}^\circ$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.946,1.363){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](B,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choiceTF{\True $BC$ là cạnh dài nhất.}{$AB$ là cạnh ngắn nhất. \sai{$AB$ đối diện với góc $C$. Em hãy tính góc $C$ rồi so sánh với góc $B$.}}
+\loigiai{Góc $A$ vuông nên lớn nhất, do đó $BC$ dài nhất. Góc $B$ nhỏ nhất nên $AC$ ngắn nhất.}
+\end{extf}
+
+\begin{ex}
+\muc{2}
+Tam giác $MNP$ có góc $N$ tù. Cạnh nào dài nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(-0.9,1.6){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.3,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\choice{\True $MP$}{$NP$ \sai{Cạnh này đi qua đỉnh $N$ của góc tù.}}
+\loigiai{Góc tù là góc lớn nhất nên cạnh đối diện $MP$ dài nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(95, 100, 110)
+Tam giác $DEF$ có $\widehat{D}={{a}}^\circ$. Cạnh dài nhất là \dien{$EF$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.194,1.194){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.9,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\thenhieu{$DE$}{$DF$}
+\loigiai{Góc $D$ tù nên lớn nhất, cạnh đối diện là $EF$.}
+\end{exdien}
+
+\begin{exld}
+\muc{2}
+Xét ba cạnh của một tam giác.
+\luon{Trong tam giác vuông, cạnh huyền dài nhất.}
+\cokhi{Trong tam giác cân, cạnh đáy dài nhất.}
+\khong{Trong tam giác vuông, có cạnh góc vuông dài hơn cạnh huyền.}
+\loigiai{Cạnh huyền đối diện với góc vuông nên luôn dài nhất. Cạnh đáy dài nhất chỉ khi góc ở đỉnh lớn hơn góc ở đáy.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(50, 55, 60)
+Tam giác $PQR$ vuông tại $Q$, $\widehat{P}={{a}}^\circ$. So sánh hai cạnh góc vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,1.4){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.2](P,Q,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\choice{\True $QR>PQ$}{$QR<PQ$ \sai{$QR$ đối diện với góc $P$. Em hãy so sánh góc $P$ với góc $R$.}}
+\loigiai{$\widehat{R}=90^\circ-{{a}}^\circ={{90-a}}^\circ$, nhỏ hơn góc $P$, nên $PQ<QR$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(100, 110, 120)
+Tam giác $GHK$ có $\widehat{G}={{a}}^\circ$, $GH<GK$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.922,0.922){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\dong{Góc $G$ là góc tù.}
+\dongsai{$GK$ là cạnh dài nhất.}{$GK$ đi qua đỉnh $G$ của góc tù.}
+\dong{$\widehat{K}<\widehat{H}$.}
+\loigiai{Góc $G$ tù nên cạnh đối diện $HK$ dài nhất.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(100, 105, 110)
+Điểm $D$ nằm trên cạnh $BC$, $\widehat{ADC}={{a}}^\circ$. Trong tam giác $ADC$, cạnh dài nhất là \dien{$AC$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.9,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(1.35,0){D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\thenhieu{$DC$}{$AB$}
+\loigiai{Góc $ADC$ tù nên cạnh đối diện $AC$ dài nhất trong tam giác $ADC$.}
+\end{exdien}
+
+\mannho{Sắp xếp ba cạnh}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(25, 30, 35)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}=70^\circ$. Xếp ba cạnh từ ngắn đến dài.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.451,1.24){C}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.6,0){A}
+\tkzDrawPolygon(C,B,A)
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](A){$A$}
+\end{tikzpicture}
+\buoc{$BC$}
+\buoc{$AC$}
+\buoc{$AB$}
+\loigiai{$\widehat{C}={{110-a}}^\circ$. Vì $\widehat{A}<\widehat{B}<\widehat{C}$ nên $BC<AC<AB$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(50, 55, 60)
+Tam giác $MNP$ vuông tại $M$, $\widehat{N}={{a}}^\circ$. Xếp ba cạnh từ dài đến ngắn.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.954,1.363){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.9,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.2](N,M,P)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\end{tikzpicture}
+\buoc{$NP$}
+\buoc{$MP$}
+\buoc{$MN$}
+\loigiai{$\widehat{P}={{90-a}}^\circ$. Vì $\widehat{M}>\widehat{N}>\widehat{P}$ nên $NP>MP>MN$.}
+\end{exsx}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(65, 70)
+Tam giác $DEF$ có $\widehat{D}={{a}}^\circ$, $\widehat{E}={{a+10}}^\circ$. Chọn thứ tự đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.394,1.705){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.74,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\choice{\True $DE<EF<DF$}{$EF<DF<DE$ \sai{Em hãy tính góc $F$ trước khi so sánh.}}
+\loigiai{$\widehat{F}={{170-2*a}}^\circ$. Vì $\widehat{F}<\widehat{D}<\widehat{E}$ nên $DE<EF<DF$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(70, 80, 100)
+Tam giác $GHK$ cân tại $G$, $\widehat{G}={{a}}^\circ$. Điền dấu, $HK$ \dien{$>$} $GH$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.45,1.61){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){K}
+\tkzDrawPolygon(G,H,K)
+\tkzMarkSegments[mark=|,size=2.5pt](G,H G,K)
+\tkzLabelPoint[above](G){$G$}
+\tkzLabelPoint[below left](H){$H$}
+\tkzLabelPoint[below right](K){$K$}
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{$\widehat{H}=\widehat{K}=(180^\circ-{{a}}^\circ):2={{(180-a)/2}}^\circ$, nhỏ hơn góc $G$, nên $HK>GH$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k7-b31:2}
+%@ a = chon(75, 80, 95)
+Tam giác $ABC$ có $\widehat{C}={{a}}^\circ$ là góc lớn nhất. Cạnh nào dài nhất?
+\choice{\True $AB$}{$BC$ \sai{Cạnh này đi qua đỉnh $C$.}}{$AC$ \sai{Cạnh này đi qua đỉnh $C$.}}
+\loigiai{Cạnh đối diện với góc $C$ là $AB$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b31:1}
+%@ a = ngaunhien(5, 9)
+Tam giác $MNP$ có $MN={{a}}$, $NP={{a+3}}$, $MP={{a+1}}$. Góc lớn nhất là góc \dien{$M$}.
+\thenhieu{$N$}{$P$}
+\loigiai{Cạnh $NP$ dài nhất nên góc đối diện là góc $M$ lớn nhất.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+\kn{k7-b31:2}
+%@ a = chon(75, 80)
+Tam giác $DEF$ có $\widehat{D}={{a}}^\circ$, $\widehat{E}={{a-20}}^\circ$. Xếp ba cạnh từ ngắn đến dài.
+\buoc{$DE$}
+\buoc{$DF$}
+\buoc{$EF$}
+\loigiai{$\widehat{F}={{200-2*a}}^\circ$. Vì $\widehat{F}<\widehat{E}<\widehat{D}$ nên $DE<DF<EF$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b31:1}
+%@ a = ngaunhien(7, 12)
+Ba bạn đứng ở ba điểm $A$, $B$, $C$ với $AB={{a}}$ m, $BC={{a+3}}$ m, $CA={{a+5}}$ m. Bạn nào đứng ở đỉnh của góc lớn nhất?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.1,1.4){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints[size=3](A,B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Bạn ở $B$}{Bạn ở $A$ \sai{Góc $A$ đối diện với $BC$, chưa phải cạnh dài nhất.}}{Bạn ở $C$ \sai{Góc $C$ đối diện với cạnh ngắn nhất.}}
+\loigiai{$CA$ dài nhất nên góc $B$ lớn nhất.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b31:2}
+%@ a = chon(50, 60, 65)
+Tam giác $PQR$ có $\widehat{P}=90^\circ$, $\widehat{Q}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.814,1.303){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.9,0){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.2](Q,P,R)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](R){$R$}
+\end{tikzpicture}
+\dong{$QR$ là cạnh dài nhất.}
+\dong{$\widehat{R}={{90-a}}^\circ$.}
+\dongsai{$PQ>PR$.}{$PQ$ đối diện với góc $R$, là góc nhỏ hơn góc $Q$.}
+\loigiai{Vì $\widehat{R}<\widehat{Q}$ nên $PQ<PR$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+\kn{k7-b31:1}
+%@ a = ngaunhien(5, 8)
+Tam giác $GHK$ có $GH={{a}}$, $HK={{a+4}}$, $GK={{a+2}}$. Kéo mỗi góc vào nhóm.
+\nhom{Góc lớn nhất}{$\widehat{G}$}
+\nhom{Không là góc lớn nhất}{$\widehat{H}$}{$\widehat{K}$ \sai{Góc $K$ đối diện với cạnh ngắn nhất.}}
+\loigiai{Cạnh $HK$ dài nhất nên góc $G$ lớn nhất.}
+\end{expl}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b31:2}
+%@ a = chon(60, 65, 70)
+Từ vị trí $A$, bạn Lan đi thẳng đến $B$ hoặc $C$. Tam giác $ABC$ có $\widehat{B}={{a}}^\circ$, $\widehat{C}={{a-15}}^\circ$. Đi đến điểm nào gần hơn?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.036,2.222){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.9,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True Điểm $B$}{Điểm $C$ \sai{$AC$ đối diện với góc $B$, là góc lớn hơn.}}
+\loigiai{$AB$ đối diện với góc $C$, $AC$ đối diện với góc $B$. Vì $\widehat{C}<\widehat{B}$ nên $AB<AC$.}
+\end{ex}
+
+\end{tram}
