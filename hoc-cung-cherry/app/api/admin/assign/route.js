@@ -18,7 +18,7 @@ export async function POST(req) {
   if (error) return fail('Chưa lưu được', 500);
   // Báo ngay về máy học sinh khối đó, chỉ em học đúng môn của bài (chỉ khi bài đã duyệt cho học sinh). Lỗi gửi thông báo không làm hỏng việc giao bài.
   let thongBao = 0;
-  if (t.status === 'published') { try { thongBao = (await baoBaiMoi(db, { khoi: lop, mon: lop === SPECIAL_TOPIC ? SPECIAL_TOPIC : monBai(t.phan), title: t.title, due: due ? due.toISOString() : null })).sent || 0; } catch {} }
+  if (t.status === 'published') { try { thongBao = (await baoBaiMoi(db, { khoi: lop, mon: lop === SPECIAL_TOPIC ? SPECIAL_TOPIC : monBai(t.phan), title: t.title, slug: String(b.topicId), due: due ? due.toISOString() : null })).sent || 0; } catch {} }
   return json({ ok: true, thongBao });
 }
 export async function DELETE(req) {

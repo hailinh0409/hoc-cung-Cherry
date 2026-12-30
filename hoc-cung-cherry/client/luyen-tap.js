@@ -43,13 +43,10 @@ function bindLuyen(L){
   const c=$('#ltChest');if(c)c.onclick=()=>{const W=ltw();if(W.r||ltInfo(true).nDone<5)return;W.r=1;const g=addCV(CV_LT.ruong);save();syncMine();sfx.win();confetti(140,.35);
     overlay(`${chestSVG(true,110)}<h2>Rương Luyện tập!</h2><p>Em xong cả 5 nhiệm vụ tuần này.${g?` Em nhận được <b>+${g}</b> ${cvIco(20)}`:''}</p><button class="btn" id="ltOk">Tuyệt!</button>`);
     $('#ltOk').onclick=()=>{closeOvl();jdock()}}}
-// Mở một bài thầy giao: đề ôn tập vào mục Ôn tập; bài trên bản đồ vào thẳng trạm/màn chưa qua đầu tiên
-function ltOpenTopic(t){if(t.khoi===CHUYEN_TOAN)curK=t.khoi;if(isDe(t))return onTap();curK=t.khoi;curT=t;journey();const n=nMan(t);let i=0;while(i<n-1&&P.best[key(t,i)]>0)i++;
-  if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!thDone(t))return lessonPick(t);startLevel(i)}
 function ltGiao(){const A=ltAsg(curK);if(!A.length){jdock();return toast('Em đã làm xong mọi bài thầy giao!')}
   overlay(`<h2>Bài thầy giao</h2><div class="ltlist">${A.map((a,j)=>{const t=TOPICS.find(x=>x.id===a.topicId),s=asgStatus(a,myPt);
     return `<button type="button" class="ltli" data-j="${j}"><span><b>${esc(t.title)}</b><small>${s.passed}/${s.need} · ${dueLabel(a,s)}</small></span><span class="ltq">+${CV.giao}${cvIco(16)}</span></button>`}).join('')}</div><button class="btn alt" id="ltC">Đóng</button>`);
-  $('#ltC').onclick=closeOvl;$$('#panel .ltli').forEach(b=>b.onclick=()=>{sfx.tap();closeOvl();ltOpenTopic(TOPICS.find(x=>x.id===A[+b.dataset.j].topicId))})}
+  $('#ltC').onclick=closeOvl;$$('#panel .ltli').forEach(b=>b.onclick=()=>{sfx.tap();closeOvl();giaoMo(TOPICS.find(x=>x.id===A[+b.dataset.j].topicId))})}
 function ltWeakList(){const W=ltWeak(curK);if(!W.length){jdock();return toast('Em chưa có bài nào cần luyện lại. Giỏi quá!')}
   const nm=x=>{const L=lessonOf(x.t),tr=hasTram(x.t)&&x.t.trams[x.i];return `${L&&L.num?'Bài '+L.num+' · ':''}${esc(tr?tr.name:nMan(x.t)>1?x.t.title+' · màn '+(x.i+1):x.t.title)}`};
   overlay(`<h2>Luyện lại kỹ năng</h2><div class="ltlist">${W.slice(0,40).map((x,j)=>`<button type="button" class="ltli" data-j="${j}"><span><b>${nm(x)}</b><small>${x.b?stars(x.b):'Chưa qua'}</small></span><span class="ltgo">${x.b?'Lượt mới':'Học lại'} ›</span></button>`).join('')}</div><button class="btn alt" id="ltC">Đóng</button>`);

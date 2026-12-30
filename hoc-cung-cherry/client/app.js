@@ -421,9 +421,11 @@ function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.tea
   if(!avaDuoc(P.avatar))P.avatar=AVA_MD[0];/* học sinh ngoài CLB (tự đăng ký, a.ngoaiClb) chỉ dùng 2 avatar mặc định */
   if(!P.nick)P.nick='';curK=ACC.khoi;chaoDa=0;ACH_Q=[];if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
   if(!ACC.teacher&&isDefault){vaoHoc();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
-    $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();if(!P.cvh)setTimeout(cvHello,300)}}
-  else{vaoHoc();if(!ACC.teacher&&!P.cvh)setTimeout(cvHello,400)}
+    $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();giaoDi(300)}}
+  else{vaoHoc();giaoDi(400)}
   if(!ACC.teacher){cvInit();hwReward()}}
+// Còn bài thầy giao thì vào thẳng bài (client/vao-giao.js); không thì ở Trang chủ như cũ
+function giaoDi(ms){if(!(window.giaoVao&&giaoVao())&&!ACC.teacher&&!P.cvh)setTimeout(cvHello,ms)}
 function logout(view){ACC=null;P=null;store.del('ltt:acc');login(view||'in')}
 
 /* ---------- chọn khối ---------- */

@@ -61,8 +61,9 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(c => new URL(c.url).origin === location.origin);
     // app đang mở: báo cho app (lời mời Đấu 1–1 thì app tự mở sảnh), không tải lại trang
-    const dau = new URL(url, location.origin).searchParams.get('dau');
-    if (open && dau) open.postMessage({ dau });
+    // thông báo bài tập thì app đang rảnh sẽ vào thẳng bài thầy giao (client/vao-giao.js)
+    const q = new URL(url, location.origin).searchParams, dau = q.get('dau');
+    if (open) open.postMessage(dau ? { dau } : { giao: 1, bai: q.get('bai') });
     return open ? open.focus() : self.clients.openWindow(url);
   }));
 });

@@ -83,8 +83,8 @@ export function conNhac(a, now = Date.now()) {
 }
 
 // Nội dung thông báo
-export function tinBaiMoi(khoi, title, due) {
-  return { title: 'Thầy giao bài mới', body: `${khoi === CHUYEN ? 'Chuyên Toán' : 'Khối ' + khoi}: ${title} (${hanText(due)}). Em mở app để làm nhé!`, tag: 'bai-moi', url: '/' };
+export function tinBaiMoi(khoi, title, due, slug) {
+  return { title: 'Thầy giao bài mới', body: `${khoi === CHUYEN ? 'Chuyên Toán' : 'Khối ' + khoi}: ${title} (${hanText(due)}). Em mở app để làm nhé!`, tag: 'bai-moi', url: slug ? '/?bai=' + encodeURIComponent(slug) : '/' };
 }
 export function tinNhac(list, now = Date.now()) {
   const quaHan = list.filter(a => a.due_at && Date.parse(a.due_at) < now).length;
@@ -95,7 +95,7 @@ export function tinNhac(list, now = Date.now()) {
 }
 
 // Thông báo ngay khi thầy giao bài: gửi tới mọi máy của học sinh khối đó (đang hoạt động, có học Toán).
-export async function baoBaiMoi(db, { khoi, mon = 'toan', title, due }) {
+export async function baoBaiMoi(db, { khoi, mon = 'toan', title, due, slug }) {
   let q = db.from('ltt_accounts').select('id,khoi,mon,active,role').eq('role', 'student');
   if (String(khoi) !== CHUYEN) q = q.eq('khoi', String(khoi));
   const { data: accs } = await q;
@@ -103,7 +103,7 @@ export async function baoBaiMoi(db, { khoi, mon = 'toan', title, due }) {
   if (!ids.length) return { sent: 0 };
   const { data: subs, error } = await db.from('ltt_push_subs').select('endpoint,account_id,sub').in('account_id', ids);
   if (error) return { sent: 0 };
-  return sendTo(db, subs || [], tinBaiMoi(khoi, title, due));
+  return sendTo(db, subs || [], tinBaiMoi(khoi, title, due, slug));
 }
 
 // Nhắc học sinh chưa làm xong (chạy mỗi tối bằng GitHub Actions: scripts/nhac-bai.mjs).
