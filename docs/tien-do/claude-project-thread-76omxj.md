@@ -1,6 +1,6 @@
 # Tiến độ: Chơi thử, sửa lỗi Toán 7 (Bài 1–37)
 
-- Nhánh: `claude/project-thread-76omxj` · PR: xem tên nhánh
+- Nhánh: `claude/project-thread-76omxj` · PR: #342
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
 - Trạng thái: đang làm
 
@@ -16,13 +16,14 @@ Thầy chọn "Chơi thử và sửa lỗi": "tìm câu khó đọc, hình nhỏ
 ## Đã xong (đã commit)
 - [x] Màn thấp: hình trong đề không nhỏ hơn 1,1 lần cỡ gốc; ô đáp số luôn nằm trên bàn phím; phím và bóng chat thấp hơn; câu xếp bước, câu nhiều ô tự cuộn tới dòng đang điền. File `client/app.js` (qFit), `client/tram.css`, `client/q2.js` (q2Draw).
 - [x] Bài 9: câu xếp bước nhắc góc không có trên hình, đổi thành góc x có vẽ. Bài 18: chữ `\%` hiện thô. Bài 15: bỏ dấu bằng nhau dễ hiểu nhầm. Bài 34, 35: góc bằng nhau vẽ bằng cung 1, 2, 3 nét; dời nhãn I, G khỏi đường kẻ. Bài 37: dời nhãn C, D khỏi nét đứt.
+- [x] Lời giải: phân số ở hai dòng liền nhau không còn chạm nhau (`client/app2.css`, `.mrow>svg`).
+- [x] Bấm lại cả 37 bài sau khi sửa, làm đúng và làm sai: 0 lỗi.
 - [x] Giả lập em đã học bản cũ Bài 11–17: app hiện đúng, không khoá nhầm.
 
 ## Việc tiếp theo
-Chạy lại, nạp hình mới rồi mới ghi đè 6 bài: 9, 15, 18, 34, 35, 37 (hình trước, bài sau).
+Nạp hình mới rồi mới ghi đè 6 bài: 9, 15, 18, 34, 35, 37 (hình trước, bài sau).
 
 ## Còn lại
-- [ ] Chạy lại lượt đúng, lượt sai
 - [ ] Nạp 6 bài lên app
 - [ ] Chờ thầy chọn cách xử lý sao cũ
 
