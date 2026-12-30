@@ -1,0 +1,973 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b33 · phan: hinh-hoc
+% =====================================================================
+\chude{Điểm nằm giữa hai điểm. Tia}
+
+\begin{tram}{Đọc, vẽ tia}
+\muctieu{Chỉ ra điểm nằm giữa hai điểm; đọc đúng tên tia và gốc của tia.}
+\yccd{6.P2 · Nhận biết được khái niệm điểm nằm giữa hai điểm, khái niệm tia.}
+\kinang{k6-b33:1}
+
+\mannho{Điểm nằm giữa hai điểm}
+
+\begin{ex}
+\muc{1}
+Điểm nào nằm giữa hai điểm còn lại?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(5,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $B$}{$A$ \sai{$B$ và $C$ cùng nằm ở một phía của $A$.}}{$C$ \sai{$A$ và $B$ cùng nằm ở một phía của $C$.}}
+\loigiai{Đi từ $A$ đến $C$ phải qua $B$ nên $B$ nằm giữa $A$ và $C$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm \dien{$P$} nằm giữa hai điểm $M$ và $N$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.521,0.748){P}
+\tkzDefPoint(4.891,1.04){M}
+\tkzDefPoint(-0.587,-0.125){z1}
+\tkzDefPoint(5.478,1.164){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](N,P,M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](M)
+\end{tikzpicture}
+\thenhieu{$M$}{$N$}
+\loigiai{$M$ và $N$ nằm về hai phía của $P$ nên $P$ nằm giữa $M$ và $N$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Điểm $I$ có nằm giữa hai điểm $H$ và $K$ không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0.8,0){H}
+\tkzDefPoint(4.2,0){K}
+\tkzDefPoint(0.2,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDefPoint(2.5,1){I}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](H,K,I)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoint[below](z2){$d$}
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{$I$ không thuộc đường thẳng $HK$.}}
+\loigiai{Điểm nằm giữa hai điểm phải thẳng hàng với hai điểm đó. Ba điểm $H$, $I$, $K$ không thẳng hàng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(5,0){D}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\dong{$B$ nằm giữa $A$ và $C$.}
+\dong{$C$ nằm giữa $A$ và $D$.}
+\dongsai{$D$ nằm giữa $B$ và $C$.}{$B$ và $C$ cùng nằm ở một phía của $D$.}
+\loigiai{$D$ nằm ở ngoài cùng nên không nằm giữa hai điểm nào trong hình.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu điểm nằm giữa hai điểm $E$ và $H$?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.4,0){F}
+\tkzDefPoint(3,0){G}
+\tkzDefPoint(4.6,0){H}
+\tkzDefPoint(6,0){K}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(6.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](E,F,G,H,K)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{3}{$K$ nằm bên phải $H$, không nằm giữa $E$ và $H$.}
+\saithuong{4}{Không đếm hai điểm $E$ và $H$.}
+\loigiai{Hai điểm đó là $F$ và $G$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(3,0){Q}
+\tkzDefPoint(4.4,0){B}
+\tkzDefPoint(5.8,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(6.4,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](P,A,Q,B,C)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\nhom{Nằm giữa $P$ và $B$}{$A$}{$Q$}
+\nhom{Không nằm giữa $P$ và $B$}{$C$ \sai{$C$ và $P$ nằm về hai phía của $B$, nên $C$ ở ngoài.}}
+\loigiai{Đi từ $P$ đến $B$ phải qua $A$ và $Q$, không qua $C$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Điểm $D$ nằm giữa hai điểm nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $B$ và $C$}{$A$ và $B$ \sai{$A$, $B$, $D$ không thẳng hàng.}}{$A$ và $C$ \sai{$A$, $C$, $D$ không thẳng hàng.}}
+\loigiai{$B$, $D$, $C$ thẳng hàng và $D$ ở giữa.}
+\end{ex}
+
+\mannho{Cùng phía hay khác phía}
+
+\begin{ex}
+\muc{1}
+Hai điểm $A$ và $C$ nằm thế nào đối với điểm $B$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(5,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True Khác phía}{Cùng phía \sai{Từ $B$ đi về hai hướng ngược nhau mới gặp $A$ và $C$.}}
+\loigiai{$B$ nằm giữa $A$ và $C$ nên $A$, $C$ nằm khác phía đối với $B$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hai điểm $N$ và $P$ nằm \dien{cùng phía} đối với điểm $M$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\thenhieu{khác phía}
+\loigiai{Từ $M$ đi về cùng một hướng thì gặp $N$ rồi đến $P$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hai điểm nào nằm cùng phía đối với $K$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.6,0){I}
+\tkzDefPoint(3.4,0){K}
+\tkzDefPoint(5,0){E}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](H,I,K,E)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\choice{\True $H$ và $I$}{$H$ và $E$ \sai{$K$ nằm giữa $H$ và $E$.}}{$I$ và $E$ \sai{$K$ nằm giữa $I$ và $E$.}}
+\loigiai{$H$ và $I$ cùng nằm bên trái điểm $K$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp các cặp điểm theo vị trí đối với $O$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(3,0){O}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,O,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\nhom{Cùng phía}{$A$ và $B$}
+\nhom{Khác phía}{$A$ và $C$ \sai{Điểm $O$ nằm giữa $A$ và $C$.}}{$B$ và $C$ \sai{Điểm $O$ nằm giữa $B$ và $C$.}}
+\loigiai{$A$, $B$ ở bên trái $O$; $C$ ở bên phải $O$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2,0){S}
+\tkzDefPoint(3.6,0){T}
+\tkzDefPoint(5.2,0){U}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](R,S,T,U)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\dong{$S$ và $U$ nằm cùng phía đối với $R$.}
+\dongsai{$R$ và $S$ nằm khác phía đối với $T$.}{Cả $R$ và $S$ đều nằm bên trái $T$.}
+\dong{$R$ và $T$ nằm khác phía đối với $S$.}
+\loigiai{$R$ và $S$ nằm cùng phía đối với $T$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Ba điểm $X$, $Y$, $Z$ thẳng hàng. $X$ và $Z$ nằm cùng phía đối với $Y$. Điểm nào chắc chắn không nằm giữa hai điểm còn lại?
+\choice{\True $Y$}{$X$ \sai{$X$ có thể nằm giữa $Y$ và $Z$.}}{$Z$ \sai{$Z$ có thể nằm giữa $X$ và $Y$.}}
+\loigiai{$Y$ nằm giữa $X$ và $Z$ khi $X$, $Z$ nằm khác phía đối với $Y$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hai điểm $A$ và $D$ nằm khác phía đối với điểm \dien{$E$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDefPoint(1.58,1.2){E}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[left](E)
+\end{tikzpicture}
+\thenhieu{$B$}{$C$}
+\loigiai{$A$, $E$, $D$ thẳng hàng và $E$ nằm giữa $A$ và $D$.}
+\end{exdien}
+
+\mannho{Tên tia và gốc của tia}
+
+\begin{ex}
+\muc{2}
+Gốc của tia $Ax$ là điểm nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(4.6,0){z1}
+\tkzDrawSegment(A,z1)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$x$}
+\end{tikzpicture}
+\choice{\True $A$}{$B$ \sai{$B$ là một điểm trên tia, không phải điểm bắt đầu.}}
+\loigiai{Tia bắt đầu từ gốc. Tên gốc được viết trước.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Tên nào gọi đúng tia trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.377,0.334){N}
+\tkzDefPoint(4.555,0.64){z1}
+\tkzDrawSegment(M,z1)
+\tkzDrawPoints[fill=black,size=3](M,N)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\choice{\True Tia $MN$}{Tia $NM$ \sai{Gốc phải viết trước.}}{Đường thẳng $MN$ \sai{Hình bị giới hạn ở phía $M$.}}
+\loigiai{Tia có gốc $M$ và đi qua $N$ nên gọi là tia $MN$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tia với gốc của nó.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.4,0){F}
+\tkzDefPoint(5,0){G}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](E,F,G)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](G)
+\end{tikzpicture}
+\pair{Tia $EG$}{$E$}
+\pair{Tia $FG$}{$F$}
+\pair{Tia $GE$}{$G$}
+\loigiai{Trong tên tia, chữ đứng trước là gốc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.8,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(5.4,0){z1}
+\tkzDrawSegment(O,z1)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$y$}
+\end{tikzpicture}
+\dong{Tia $Oy$ còn gọi là tia $OA$.}
+\dong{$B$ thuộc tia $Oy$.}
+\dongsai{Tia $Oy$ còn gọi là tia $AO$.}{Tia $AO$ có gốc là $A$ và đi về phía $O$.}
+\loigiai{Tia $Oy$ có gốc $O$, đi qua $A$ và $B$ nên còn gọi là tia $OA$, tia $OB$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(3.6,0){D}
+\tkzDefPoint(5,0){B}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](C,A,D,B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\nhom{Thuộc tia $AB$}{$D$}{$B$}{$A$}
+\nhom{Không thuộc tia $AB$}{$C$ \sai{$C$ và $B$ nằm khác phía đối với gốc $A$.}}
+\loigiai{Tia $AB$ gồm gốc $A$ và mọi điểm nằm cùng phía với $B$ đối với $A$.}
+\end{expl}
+
+\begin{exsx}
+\muc{2}
+Vẽ tia $Ax$. Xếp các bước theo thứ tự.
+\buoc{Chấm gốc $A$}
+\buoc{Đặt cạnh thước sát điểm $A$}
+\buoc{Vạch từ $A$ về một phía, ghi chữ $x$}
+\loigiai{Tia có gốc $A$ nên phải bắt đầu vạch từ $A$, chỉ vạch về một phía.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+Tia có gốc $Q$ và đi qua điểm $P$ gọi là tia \dien{$QP$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(3.4,0){Q}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(4,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](P,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\thenhieu{$PQ$}
+\loigiai{Tên gốc viết trước nên đó là tia $QP$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Xét hai tia đối nhau, trùng nhau}
+\muctieu{Nhận ra hai tia đối nhau, hai tia trùng nhau và đếm tia.}
+\yccd{6.P2 · Nhận biết được khái niệm tia, hai tia đối nhau.}
+\kinang{k6-b33:2}
+
+\mannho{Hai tia đối nhau}
+
+\begin{ex}
+\muc{1}
+Hai tia $Ox$ và $Oy$ trong hình có đối nhau không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2.3,0){O}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[above](O)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Hai tia chung gốc $O$ và tạo thành một đường thẳng.}}
+\loigiai{$O$ nằm trên đường thẳng $xy$ nên $Ox$ và $Oy$ là hai tia đối nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Hai tia $Om$ và $On$ trong hình có đối nhau không?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){tm}
+\tkzDefPoint(-1.762,1.478){tn}
+\tkzDrawSegment(O,tm)
+\tkzDrawSegment(O,tn)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Hai tia này không tạo thành một đường thẳng.}}
+\loigiai{Hai tia chung gốc nhưng không tạo thành đường thẳng nên không đối nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tia đối của tia $At$ là tia \dien{$Az$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(3,0){A}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A)
+\tkzLabelPoints[above](A)
+\tkzLabelPoint[below](z1){$z$}
+\tkzLabelPoint[below](z2){$t$}
+\end{tikzpicture}
+\thenhieu{$At$}{$zt$}
+\loigiai{Tia đối của $At$ có chung gốc $A$ và nằm về phía còn lại, đó là tia $Az$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tia đối của tia $BC$ là tia nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(5,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True Tia $BA$}{Tia $CB$ \sai{Tia này có gốc là $C$.}}{Tia $AB$ \sai{Tia này có gốc là $A$.}}
+\loigiai{Hai tia đối nhau có chung gốc. Tia $BA$ có gốc $B$ và đi về phía ngược lại.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(5,0){P}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\dong{Tia $NM$ và tia $NP$ đối nhau.}
+\dongsai{Tia $MN$ và tia $PN$ đối nhau.}{Hai tia này không chung gốc.}
+\dong{Tia $NM$ và tia $NP$ chung gốc $N$.}
+\loigiai{Hai tia đối nhau phải chung gốc.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Hai tia nào đối nhau?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(2.8,0){O}
+\tkzDefPoint(4.4,0){B}
+\tkzDefPoint(0.4,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,O,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\nhom{Đối nhau}{$Ox$ và $Oy$}{$OA$ và $OB$}
+\nhom{Không đối nhau}{$AO$ và $BO$ \sai{Hai tia này không chung gốc.}}{$OA$ và $Ox$ \sai{Hai tia này đi về cùng một phía.}}
+\loigiai{Hai tia đối nhau vừa chung gốc, vừa tạo thành một đường thẳng.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+$Ox$ và $Oy$ là hai tia đối nhau, $A$ thuộc tia $Ox$, $B$ thuộc tia $Oy$ ($A$, $B$ khác $O$). Điểm nằm giữa hai điểm còn lại là \dien{$O$}.
+\thenhieu{$A$}{$B$}
+\loigiai{$A$ và $B$ nằm khác phía đối với $O$ nên $O$ nằm giữa $A$ và $B$.}
+\end{exdien}
+
+\mannho{Hai tia trùng nhau}
+
+\begin{ex}
+\muc{2}
+Tia $AB$ và tia $AC$ trong hình thế nào với nhau?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(4.6,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.2,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True Trùng nhau}{Đối nhau \sai{$B$ và $C$ nằm cùng phía đối với $A$.}}
+\loigiai{Hai tia chung gốc $A$ và đi về cùng một phía nên trùng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Tia $OE$ trùng với tia \dien{$OF$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2,0){F}
+\tkzDefPoint(4,0){O}
+\tkzDefPoint(5.4,0){G}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](E,F,O,G)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](G)
+\end{tikzpicture}
+\thenhieu{$OG$}{$EO$}
+\loigiai{$E$ và $F$ nằm cùng phía đối với $O$ nên tia $OE$ trùng với tia $OF$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+So sánh mỗi tia với tia $BC$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(5,0){D}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\nhom{Trùng tia $BC$}{$BD$}
+\nhom{Đối của tia $BC$}{$BA$}
+\nhom{Khác}{$CD$ \sai{Tia $CD$ có gốc là $C$, tia $BC$ có gốc là $B$.}}{$CB$ \sai{Tia $CB$ có gốc là $C$, tia $BC$ có gốc là $B$.}}
+\loigiai{Cả ba tia $BC$, $BD$, $BA$ có gốc $B$; $D$ nằm cùng phía với $C$, $A$ nằm khác phía.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Tia $MN$ và tia $NM$ có trùng nhau không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(4,0){N}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Hãy xem gốc của mỗi tia.}}
+\loigiai{Tia $MN$ có gốc $M$, tia $NM$ có gốc $N$ nên chúng khác nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2,0){I}
+\tkzDefPoint(3.6,0){K}
+\tkzDefPoint(-1,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](H,I,K)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](K)
+\tkzLabelPoint[below](z1){$u$}
+\tkzLabelPoint[below](z2){$v$}
+\end{tikzpicture}
+\dong{Tia $HI$ trùng với tia $Hv$.}
+\dong{Tia $KI$ trùng với tia $KH$.}
+\dongsai{Tia $IK$ trùng với tia $IH$.}{$K$ và $H$ nằm khác phía đối với $I$.}
+\loigiai{Tia $IK$ và tia $IH$ là hai tia đối nhau.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tia với tia trùng với nó.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.6,0){Q}
+\tkzDefPoint(3.4,0){R}
+\tkzDefPoint(5,0){S}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](P,Q,R,S)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[above](S)
+\end{tikzpicture}
+\pair{Tia $PQ$}{Tia $PS$}
+\pair{Tia $QR$}{Tia $QS$}
+\pair{Tia $SR$}{Tia $SP$}
+\loigiai{Hai tia trùng nhau có chung gốc và đi về cùng một phía.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Tia $OA$ trùng với tia $OB$ ($A$ khác $B$). Vị trí của $A$ và $B$ đối với $O$ thế nào?
+\choice{\True Cùng phía}{Khác phía \sai{Khi đó hai tia $OA$ và $OB$ đối nhau.}}
+\loigiai{Hai tia trùng nhau đi về cùng một phía nên $A$, $B$ nằm cùng phía đối với $O$.}
+\end{ex}
+
+\mannho{Đếm số tia}
+
+\begin{exfb}
+\muc{2}
+Trên đường thẳng $xy$ lấy một điểm $O$. Có bao nhiêu tia gốc $O$ nằm trên $xy$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2.3,0){O}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[above](O)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{Từ $O$ có thể đi về hai phía.}
+\loigiai{Hai tia đó là $Ox$ và $Oy$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu tia trong hình? (Hai tia trùng nhau chỉ tính một lần.)
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(-0.2,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Mỗi điểm là gốc của hai tia.}
+\saithuong{3}{Mỗi điểm là gốc của hai tia, và có hai điểm.}
+\loigiai{Gốc $A$ có tia $Ax$, $Ay$; gốc $B$ có tia $Bx$, $By$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu tia trong hình? (Hai tia trùng nhau chỉ tính một lần.)
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){M}
+\tkzDefPoint(2.6,0){N}
+\tkzDefPoint(4.2,0){P}
+\tkzDefPoint(-0.2,0){z1}
+\tkzDefPoint(5.4,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Mỗi điểm là gốc của hai tia.}
+\saithuong{4}{Trong hình có ba điểm, mỗi điểm là gốc của hai tia.}
+\loigiai{Mỗi điểm là gốc của $2$ tia nên có $3\cdot2=6$ tia.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 9)
+Trên một đường thẳng lấy ${{n}}$ điểm phân biệt. Có bao nhiêu tia có gốc là một trong các điểm đó và nằm trên đường thẳng?
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Mỗi điểm là gốc của hai tia, đi về hai phía.}
+\loigiai{Mỗi điểm là gốc của $2$ tia nên có ${{n}}\cdot2={{2*n}}$ tia.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Đếm tia khi có điểm $A$ và $B$ trên đường thẳng $xy$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(-0.2,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\dong{Gốc $A$ có hai tia $Ax$ và $Ay$.}
+\dongsai{Tia $AB$ là tia thứ ba gốc $A$.}{Tia $AB$ trùng với tia $Ay$.}
+\dong{Gốc $B$ có hai tia $Bx$ và $By$.}
+\loigiai{$B$ nằm trên tia $Ay$ nên tia $AB$ trùng với tia $Ay$, không đếm thêm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu tia trong hình?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.125,0.569){ta}
+\tkzDefPoint(1.1,1.905){tb}
+\tkzDefPoint(-0.382,2.167){tc}
+\tkzDefPoint(-1.802,1.262){td}
+\tkzDefPoint(-2.192,-0.192){te}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawSegment(O,td)
+\tkzDrawSegment(O,te)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\tkzLabelPoint[above](td){$d$}
+\tkzLabelPoint[below](te){$e$}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{4}{Hãy đếm lại từng tia, kể cả tia $Oe$.}
+\loigiai{Các tia gốc $O$ là $Oa$, $Ob$, $Oc$, $Od$, $Oe$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Bốn điểm $A$, $B$, $C$, $D$ không có ba điểm nào thẳng hàng. Có bao nhiêu tia có gốc $A$ và đi qua một trong các điểm còn lại?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0.1){B}
+\tkzDefPoint(3,1.8){C}
+\tkzDefPoint(0.6,1.6){D}
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Tia có gốc $A$ phải đi qua một điểm khác $A$.}
+\loigiai{Ba tia đó là $AB$, $AC$ và $AD$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b33:1}
+Điểm nằm giữa hai điểm còn lại là \dien{$S$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(1.379,-0.243){S}
+\tkzDefPoint(4.727,-0.834){R}
+\tkzDefPoint(-0.591,0.104){z1}
+\tkzDefPoint(5.318,-0.938){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](T,S,R)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{$T$}{$R$}
+\loigiai{$T$ và $R$ nằm khác phía đối với $S$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b33:2}
+Tia đối của tia $KE$ là tia nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.4,0){K}
+\tkzDefPoint(4.8,0){F}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.4,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](E,K,F)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\choice{\True Tia $KF$}{Tia $EK$ \sai{Tia này có gốc là $E$.}}{Tia $FK$ \sai{Tia này có gốc là $F$.}}
+\loigiai{Tia đối có chung gốc $K$ và đi về phía ngược lại.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+\kn{k6-b33:1,k6-b33:2}
+Xếp mỗi câu vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(5,0){D}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\nhom{Đúng}{$C$ nằm giữa $B$ và $D$}{Tia $AB$ trùng tia $AD$}
+\nhom{Sai}{$A$, $B$ khác phía đối với $C$ \sai{Cả $A$ và $B$ đều nằm bên trái $C$.}}{Tia $BC$ và $CB$ đối nhau \sai{Hai tia này không chung gốc.}}
+\loigiai{$A$, $B$ nằm cùng phía đối với $C$; hai tia đối nhau phải chung gốc.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b33:1}
+Khi có nguyệt thực, Mặt Trời, Trái Đất, Mặt Trăng gần như thẳng hàng và Trái Đất ở giữa. Mặt Trời và Mặt Trăng nằm \dien{khác phía} đối với Trái Đất.
+\thenhieu{cùng phía}
+\loigiai{Trái Đất nằm giữa nên Mặt Trời và Mặt Trăng ở hai phía của Trái Đất.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b33:2}
+%@ n = ngaunhien(4, 8)
+Trên đường thẳng lấy một số điểm phân biệt, đếm được ${{2*n}}$ tia có gốc là các điểm đó (hai tia trùng nhau chỉ tính một lần). Có bao nhiêu điểm?
+\shortans{{{n}}}
+\saithuong{{{2*n}}}{Mỗi điểm là gốc của hai tia.}
+\loigiai{Mỗi điểm là gốc của $2$ tia nên có $\dfrac{ {{2*n}} }{2}={{n}}$ điểm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b33:1}
+Điểm $I$ nằm giữa những cặp điểm nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,2){A}
+\tkzDefPoint(4.6,2){D}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(2.3,1){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints[fill=black,size=3](A,D,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\choice{\True $A$, $C$ và $B$, $D$}{$A$, $B$ và $C$, $D$ \sai{$A$, $I$, $B$ không thẳng hàng.}}{$A$, $D$ và $B$, $C$ \sai{$A$, $I$, $D$ không thẳng hàng.}}
+\loigiai{$I$ nằm trên cả hai đường chéo $AC$ và $BD$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b33:2}
+$O$ nằm trên cả hai đường thẳng $xy$ và $zt$ cắt nhau. Có bao nhiêu cặp tia đối nhau gốc $O$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.2,-0.8){z1}
+\tkzDefPoint(2.2,0.8){z2}
+\tkzDefPoint(-2.2,0.8){z3}
+\tkzDefPoint(2.2,-0.8){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$y$}
+\tkzLabelPoint[below](z4){$t$}
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[above](z3){$z$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Bốn tia chỉ ghép thành hai cặp tia đối nhau.}
+\saithuong{1}{Mỗi đường thẳng cho một cặp tia đối nhau.}
+\loigiai{Hai cặp đó là $Ox$, $Oy$ và $Oz$, $Ot$.}
+\end{exfb}
+
+\end{tram}

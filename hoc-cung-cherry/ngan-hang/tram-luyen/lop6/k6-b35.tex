@@ -1,0 +1,880 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b35 · phan: hinh-hoc
+% =====================================================================
+\chude{Trung điểm của đoạn thẳng}
+
+\begin{tram}{Tính độ dài khi có trung điểm}
+\muctieu{Nhận ra trung điểm của đoạn thẳng; tính nửa đoạn thẳng và cả đoạn thẳng.}
+\yccd{6.P3 · Nhận biết được khái niệm trung điểm của đoạn thẳng.}
+\kinang{k6-b35:1}
+
+\mannho{Có phải trung điểm không?}
+
+\begin{ex}
+\muc{1}
+Điểm $I$ có là trung điểm của đoạn thẳng $AB$ không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){I}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzMarkSegment[mark=|,size=3pt](A,I)
+\tkzMarkSegment[mark=|,size=3pt](I,B)
+\tkzDrawPoints[fill=black,size=3](A,I,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{$I$ nằm giữa $A$, $B$ và $IA=IB$.}}
+\loigiai{$I$ nằm giữa $A$, $B$ và cách đều $A$, $B$ nên là trung điểm của $AB$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Biết $MC=MD$. Điểm $M$ có là trung điểm của đoạn thẳng $CD$ không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(4,0){D}
+\tkzDefPoint(2,1.3){M}
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(C,M)
+\tkzDrawSegment(M,D)
+\tkzMarkSegment[mark=|,size=3pt](C,M)
+\tkzMarkSegment[mark=|,size=3pt](M,D)
+\tkzDrawPoints[fill=black,size=3](C,D,M)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[above](M)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{$M$ không nằm giữa $C$ và $D$.}}
+\loigiai{$M$ cách đều $C$, $D$ nhưng không nằm giữa $C$ và $D$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm \dien{$K$} là trung điểm của đoạn thẳng $PQ$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.4,0){H}
+\tkzDefPoint(2.6,0){K}
+\tkzDefPoint(4.1,0){G}
+\tkzDefPoint(5.2,0){Q}
+\tkzDrawSegment(P,Q)
+\draw[<->,>=stealth] (0,-0.4) -- (2.6,-0.4) node[midway,below]{$4$ cm};
+\draw[<->,>=stealth] (2.6,-0.4) -- (5.2,-0.4) node[midway,below]{$4$ cm};
+\tkzDrawPoints[fill=black,size=3](P,H,K,G,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\thenhieu{$H$}{$G$}
+\loigiai{$K$ nằm giữa $P$, $Q$ và $KP=KQ=4$ cm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+$I$ là trung điểm của $AB$. Chạm vào câu sai.
+\dong{$I$ nằm giữa $A$ và $B$.}
+\dongsai{$IA$ dài hơn $IB$.}{Trung điểm cách đều hai mút.}
+\dong{$IA=IB$.}
+\loigiai{Trung điểm nằm giữa hai mút và cách đều hai mút, nên $IA=IB$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+$M$ nằm giữa $A$ và $B$. Trường hợp nào $M$ là trung điểm của $AB$?
+\nhom{Là trung điểm}{$MA=MB={{a}}$ cm}{$AB={{2*a}}$ cm, $MA={{a}}$ cm}
+\nhom{Không là trung điểm}{$MA={{a}}$ cm, $MB={{a+1}}$ cm \sai{Hai độ dài $MA$ và $MB$ khác nhau.}}{$AB={{2*a+4}}$ cm, $MA={{a}}$ cm \sai{$MB=AB-MA={{a+4}}$ cm, khác $MA$.}}
+\loigiai{$M$ đã nằm giữa $A$ và $B$ nên chỉ cần kiểm tra $MA=MB$.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+Xét điểm $I$ và đoạn thẳng $AB$.
+\luon{Nếu $I$ là trung điểm của $AB$ thì $IA=IB$}
+\cokhi{Nếu $IA=IB$ thì $I$ là trung điểm của $AB$ \sai{Còn cần $I$ nằm giữa $A$ và $B$}}
+\khong{Nếu $I$ là mút $A$ thì $I$ là trung điểm của $AB$}
+\loigiai{Trung điểm phải thoả mãn cả hai điều kiện là nằm giữa và cách đều hai mút.}
+\end{exld}
+
+\begin{ex}
+\muc{1}
+$E$ là trung điểm của đoạn thẳng nào?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,4){A}
+\tkzDefPoint(5,0){C}
+\tkzDefPoint(3,2){E}
+\tkzDefPoint(5,4){D}
+\tkzDefPoint(1,0){B}
+\draw[gray!50,thin] (0,0) grid (6,4);
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,C,E,D,B)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](E)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\choice{\True $AC$ và $BD$}{$AB$ và $CD$ \sai{$E$ không nằm giữa $A$ và $B$.}}{$AD$ và $BC$ \sai{$E$ không nằm giữa $A$ và $D$.}}
+\loigiai{$E$ là điểm chính giữa của cả hai đường chéo hình vuông $AC$ và $BD$.}
+\end{ex}
+
+\mannho{Tính nửa đoạn thẳng}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+$I$ là trung điểm của $AB$ và $AB={{2*a}}$ cm. Tính $IA$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){I}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzMarkSegment[mark=|,size=3pt](A,I)
+\tkzMarkSegment[mark=|,size=3pt](I,B)
+\tkzDrawPoints[fill=black,size=3](A,I,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{$IA$ bằng một nửa $AB$ nên phải chia.}
+\loigiai{$IA=IB=\dfrac{AB}{2}=\dfrac{ {{2*a}} }{2}={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+$M$ là trung điểm của đoạn thẳng $CD$. Khi đó $MC=MD=$ \dien{$\dfrac{CD}{2}$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(5,0){D}
+\tkzDrawSegment(C,D)
+\tkzDrawPoints[fill=black,size=3](C,M,D)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\thenhieu{$2\cdot CD$}{$CD$}
+\loigiai{Trung điểm chia đoạn thẳng thành hai phần bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+$K$ là trung điểm của $PQ$, $PQ={{2*a}}$ cm. Chạm vào dòng sai.
+\dong{$KP=KQ$}
+\dongsai{$KP=2\cdot PQ={{4*a}}$ cm}{$KP$ bằng một nửa $PQ$, không phải gấp đôi.}
+\loigiai{$KP=\dfrac{PQ}{2}={{a}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+$N$ là trung điểm của $EF$ và $EF={{2*a+1}}$ cm. Tính $NF$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.5,0){N}
+\tkzDefPoint(5,0){F}
+\tkzDrawSegment(E,F)
+\tkzDrawPoints[fill=black,size=3](E,N,F)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\shortans{{{a+0.5}}}
+\saithuong{{{4*a+2}}}{$NF$ bằng một nửa $EF$ nên phải chia.}
+\loigiai{$NF=\dfrac{ {{2*a+1}} }{2}={{a+0.5}}$ (cm).}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+$O$ là trung điểm của $AB$. Nối độ dài $AB$ với độ dài $OA$.
+\pair{$AB={{2*a}}$ cm}{${{a}}$ cm}
+\pair{$AB={{2*a+4}}$ cm}{${{a+2}}$ cm}
+\pair{$AB={{4*a}}$ cm}{${{2*a}}$ cm}
+\loigiai{$OA$ bằng một nửa $AB$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(10, 15)
+Bập bênh là thanh gỗ dài ${{2*a}}$ dm, trục đặt ở trung điểm. Trục cách mỗi đầu bao nhiêu đề-xi-mét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0.6){A}
+\tkzDefPoint(5,1.4){B}
+\tkzDefPoint(2.5,1){O}
+\draw[line width=2pt,blue!60] (A)--(B); \draw[thick] (2.5,1)--(2.1,0)--(2.9,0)--cycle; \draw (-.3,0)--(5.3,0);
+\tkzDrawPoints[fill=black,size=3](A,B,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài cả thanh gỗ.}
+\loigiai{Trục cách mỗi đầu ${{2*a}}:2={{a}}$ (dm).}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+$M$ là trung điểm của $AB$, $AB={{2*a}}$ cm. Điền độ dài theo xăng-ti-mét.
+\oso{$MA=$}{{{a}}}
+\oso{$MA+MB=$}{{{2*a}}}
+\loigiai{$MA=MB={{a}}$ cm và $MA+MB=AB$.}
+\end{exfbs}
+
+\mannho{Tính cả đoạn thẳng}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+$I$ là trung điểm của $AB$ và $IA={{a}}$ cm. Tính $AB$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){I}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzMarkSegment[mark=|,size=3pt](A,I)
+\tkzMarkSegment[mark=|,size=3pt](I,B)
+\tkzDrawPoints[fill=black,size=3](A,I,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{$AB$ gấp đôi $IA$.}
+\loigiai{$AB=2\cdot IA=2\cdot{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+$K$ là trung điểm của $MN$. Nối độ dài $KM$ với độ dài $MN$.
+\pair{$KM={{a}}$ cm}{${{2*a}}$ cm}
+\pair{$KM={{a+3}}$ cm}{${{2*a+6}}$ cm}
+\pair{$KM={{2*a}}$ cm}{${{4*a}}$ cm}
+\loigiai{$MN$ gấp đôi $KM$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 6)
+$O$ là trung điểm của $CD$ và $OC={{a}}{,}5$ cm. Tính $CD$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.5,0){O}
+\tkzDefPoint(5,0){D}
+\tkzDrawSegment(C,D)
+\tkzDrawPoints[fill=black,size=3](C,O,D)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{{{2*a+1}}}
+\saithuong{{{a+0.5}}}{$OD$ mới dài như vậy, còn $CD$ gồm cả $OC$ và $OD$.}
+\loigiai{$CD=2\cdot{{a}}{,}5={{2*a+1}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 6, 8, 10)
+$E$ là trung điểm của $GH$, $EG={{a}}$ cm. Chạm vào dòng sai.
+\dong{$EH={{a}}$ cm}
+\dongsai{$GH=\dfrac{EG}{2}={{a/2}}$ cm}{$EG$ mới là một nửa của $GH$.}
+\dong{$GH=EG+EH$}
+\loigiai{$GH=2\cdot{{a}}={{2*a}}$ (cm).}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+$I$ là trung điểm của $AB$, $IB={{a}}$ cm. Đoạn thẳng $AB$ dài \dien{${{2*a}}$ cm}.
+\thenhieu{${{a}}$ cm}{${{a+2}}$ cm}
+\loigiai{$AB=2\cdot IB={{2*a}}$ (cm).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 6, 7)
+Xe đi được nửa quãng đường $AB$ là ${{10*a}}$ km. Quãng đường $AB$ dài bao nhiêu kilômét?
+\shortans{{{20*a}}}
+\saithuong{{{5*a}}}{Cả quãng đường gấp đôi nửa quãng đường.}
+\loigiai{$AB=2\cdot{{10*a}}={{20*a}}$ (km).}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+$M$ là trung điểm của $AB$, $MA={{a}}$ cm. $C$ nằm giữa $M$ và $B$. So sánh $CA$ với ${{a}}$ cm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,C,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True $CA>{{a}}$ cm}{$CA={{a}}$ cm \sai{$C$ không trùng với trung điểm $M$.}}{$CA<{{a}}$ cm \sai{Đi từ $A$ đến $C$ phải qua $M$.}}
+\loigiai{$M$ nằm giữa $A$ và $C$ nên $CA=MA+MC>{{a}}$ cm.}
+\end{ex}
+
+\mannho{Hai lần trung điểm}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+$E$ là trung điểm của $PQ$, $F$ là trung điểm của $PE$. Biết $PQ={{4*a}}$ cm. Tính $PF$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.3,0){F}
+\tkzDefPoint(2.6,0){E}
+\tkzDefPoint(5.2,0){Q}
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](P,F,E,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $PE$, còn phải chia đôi lần nữa.}
+\loigiai{$PE={{4*a}}:2={{2*a}}$ (cm), $PF={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(3, 8)
+$C$ là trung điểm của $AB$, $D$ là trung điểm của $AC$. Biết $CD={{a}}$ cm. Tính $AB$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){D}
+\tkzDefPoint(2.6,0){C}
+\tkzDefPoint(5.2,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,D,C,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $AC$.}
+\loigiai{$AC=2\cdot{{a}}={{2*a}}$ (cm), $AB=2\cdot{{2*a}}={{4*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 7)
+$F$ là trung điểm của $PE$, $E$ là trung điểm của $PQ$. Biết $PF={{a}}$ cm. Tính $FQ$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.3,0){F}
+\tkzDefPoint(2.6,0){E}
+\tkzDefPoint(5.2,0){Q}
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](P,F,E,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $EQ$, còn đoạn $FE$ nữa.}
+\saithuong{{{4*a}}}{Đó là độ dài $PQ$.}
+\loigiai{$FE={{a}}$ cm, $EQ=PE={{2*a}}$ cm nên $FQ={{a}}+{{2*a}}={{3*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(4, 9)
+$C$ nằm giữa $A$ và $B$. $M$ là trung điểm của $AC$, $N$ là trung điểm của $CB$. Biết $AB={{2*a}}$ cm. Tính $MN$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1,0){M}
+\tkzDefPoint(2,0){C}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(5.2,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,C,N,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$MN$ chỉ là một phần của $AB$.}
+\loigiai{$MN=\dfrac{AC}{2}+\dfrac{CB}{2}=\dfrac{AB}{2}={{a}}$ (cm).}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Vẽ trung điểm}
+\muctieu{Xác định trung điểm bằng thước, trên lưới ô vuông hoặc bằng cách gấp.}
+\yccd{6.P3 · Nhận biết được khái niệm trung điểm của đoạn thẳng; vẽ được trung điểm của đoạn thẳng.}
+\kinang{k6-b35:2}
+
+\mannho{Đặt trung điểm bằng thước}
+
+\begin{exfb}
+\muc{1}
+Trung điểm của đoạn thẳng $AB$ ở vạch số mấy?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0.18){A}
+\tkzDefPoint(6,0.18){B}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (7.35,0);
+\foreach \i in {0,...,7} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,6} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đó là vạch của mút $B$.}
+\loigiai{$AB=6$ cm nên trung điểm cách $A$ là $3$ cm, ở vạch $3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+Mút $A$ ở vạch $0$, mút $B$ ở vạch ${{2*a}}$. Chấm trung điểm của $AB$ ở vạch số mấy?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là vạch của mút $B$.}
+\loigiai{Trung điểm cách $A$ là ${{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+Vẽ trung điểm $M$ của đoạn thẳng $AB$ bằng thước. Xếp các bước.
+\buoc{Đo độ dài đoạn thẳng $AB$}
+\buoc{Tính một nửa độ dài $AB$}
+\buoc{Chấm $M$ trên $AB$ cách $A$ đúng độ dài đó}
+\loigiai{Phải biết $AB$ dài bao nhiêu mới tính được nửa độ dài.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Điểm nào là trung điểm của $EF$?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(1,0.18){E}
+\tkzDefPoint(7,0.18){F}
+\tkzDefPoint(3,0.18){G}
+\tkzDefPoint(4,0.18){H}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (8.35,0);
+\foreach \i in {0,...,8} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,7} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(E,F)
+\tkzDrawPoints[fill=black,size=3](E,F,G,H)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[above](H)
+\end{tikzpicture}
+\choice{\True $H$}{$G$ \sai{$GE=2$ cm nhưng $GF=4$ cm.}}
+\loigiai{$HE=4-1=3$ (cm), $HF=7-4=3$ (cm) nên $H$ là trung điểm của $EF$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(4, 6)
+Mút $C$ ở vạch ${{a}}$, mút $D$ ở vạch ${{a+2*b}}$. Trung điểm của $CD$ ở vạch số mấy?
+\shortans{{{a+b}}}
+\saithuong{{{b}}}{Đó là khoảng cách từ $C$ đến trung điểm, phải tính từ vạch ${{a}}$.}
+\loigiai{$CD={{2*b}}$ cm nên trung điểm cách $C$ là ${{b}}$ cm, ở vạch ${{a}}+{{b}}={{a+b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+$AB=8$ cm, $A$ ở vạch $1$. Tìm vạch của trung điểm $M$. Chạm vào dòng sai.
+\dong{$MA=8:2=4$ (cm)}
+\dongsai{$M$ ở vạch $4$.}{Vạch của $A$ là $1$, không phải $0$.}
+\loigiai{$M$ ở vạch $1+4=5$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Các vạch chia $AB$ thành sáu phần bằng nhau. Trung điểm của $AB$ là \dien{$N$}.
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(6,0){B}
+\tkzDefPoint(2,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(4,0){P}
+\tkzDrawSegment(A,B)
+\foreach \i in {1,2,3,4,5} \draw (\i,-.12)--(\i,.12);
+\tkzDrawPoints[fill=black,size=3](A,B,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\thenhieu{$M$}{$P$}
+\loigiai{Từ $A$ đến $N$ có ba phần, từ $N$ đến $B$ cũng có ba phần.}
+\end{exdien}
+
+\mannho{Trung điểm trên lưới ô vuông}
+
+\begin{ex}
+\muc{2}
+Điểm nào là trung điểm của $AB$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){A}
+\tkzDefPoint(3,1){M}
+\tkzDefPoint(4,1){N}
+\tkzDefPoint(5,1){B}
+\draw[gray!50,thin] (0,0) grid (7,2);
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,N,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True $M$}{$N$ \sai{Từ $A$ đến $N$ có $3$ ô, từ $N$ đến $B$ có $1$ ô.}}
+\loigiai{$MA=MB=2$ ô.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trung điểm của đoạn thẳng $CD$ là \dien{$H$}.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){C}
+\tkzDefPoint(5,5){D}
+\tkzDefPoint(2,2){G}
+\tkzDefPoint(3,3){H}
+\tkzDefPoint(4,4){K}
+\draw[gray!50,thin] (0,0) grid (6,6);
+\tkzDrawSegment(C,D)
+\tkzDrawPoints[fill=black,size=3](C,D,G,H,K)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[right](G)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\thenhieu{$G$}{$K$}
+\loigiai{Từ $C$ đến $H$ là đường chéo của hai ô, từ $H$ đến $D$ cũng vậy.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+$I$ là trung điểm của $MN$. Mỗi ô vuông có cạnh $1$ cm. Tính $IM$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){M}
+\tkzDefPoint(7,1){N}
+\draw[gray!50,thin] (0,0) grid (8,2);
+\tkzDrawSegment(M,N)
+\tkzDrawPoints[fill=black,size=3](M,N)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đó là độ dài $MN$.}
+\loigiai{$MN=6$ cm nên $IM=6:2=3$ (cm).}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Điểm nào là trung điểm của đoạn thẳng chứa nó?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){A}
+\tkzDefPoint(3,5){B}
+\tkzDefPoint(2,3){I}
+\tkzDefPoint(4,1){C}
+\tkzDefPoint(4,5){D}
+\tkzDefPoint(4,2){J}
+\tkzDefPoint(5,4){E}
+\tkzDefPoint(8,1){F}
+\tkzDefPoint(7,2){K}
+\draw[gray!50,thin] (0,0) grid (8,5);
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints[fill=black,size=3](A,B,I,C,D,J,E,F,K)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[left](I)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[right](J)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below](F)
+\tkzLabelPoints[above right](K)
+\end{tikzpicture}
+\nhom{Là trung điểm}{$I$}
+\nhom{Không là trung điểm}{$J$ \sai{$JC=1$ ô, còn $JD=3$ ô.}}{$K$ \sai{Từ $E$ đến $K$ qua hai ô, từ $K$ đến $F$ qua một ô.}}
+\loigiai{Từ $A$ đến $I$ và từ $I$ đến $B$ đều sang phải $1$ ô, lên trên $2$ ô.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+$O$ là trung điểm của $AB$. Điểm $B$ là điểm nào?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){A}
+\tkzDefPoint(4,1){O}
+\tkzDefPoint(6,1){P}
+\tkzDefPoint(7,1){Q}
+\draw[gray!50,thin] (0,0) grid (8,2);
+\tkzDrawPoints[fill=black,size=3](A,O,P,Q)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\choice{\True $Q$}{$P$ \sai{$OP=2$ ô, còn $OA=3$ ô.}}
+\loigiai{$OA=3$ ô nên $B$ cách $O$ về phía bên phải $3$ ô, đó là điểm $Q$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Mỗi ô vuông có cạnh $1$ cm. $E$ là trung điểm của $HK$, $EK={{a}}$ cm. Đoạn thẳng $HK$ dài bao nhiêu ô?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó mới là độ dài $EK$.}
+\loigiai{$HK=2\cdot{{a}}={{2*a}}$ (cm), tức là ${{2*a}}$ ô.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,2){A}
+\tkzDefPoint(3,2){M}
+\tkzDefPoint(5,2){B}
+\tkzDefPoint(2,1){C}
+\tkzDefPoint(4,1){N}
+\tkzDefPoint(7,1){D}
+\draw[gray!50,thin] (0,0) grid (7,3);
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints[fill=black,size=3](A,M,B,C,N,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](N)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{$M$ là trung điểm của $AB$.}
+\dongsai{$N$ là trung điểm của $CD$.}{$NC=2$ ô, còn $ND=3$ ô.}
+\dong{$MB=NC$.}
+\loigiai{$MA=MB=2$ ô; $NC=2$ ô, $ND=3$ ô.}
+\end{exloi}
+
+\mannho{Gấp giấy, gấp dây}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(20, 60)
+Sợi dây dài ${{2*a}}$ cm. Gấp đôi cho hai đầu trùng nhau. Chỗ gấp cách mỗi đầu bao nhiêu xăng-ti-mét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài cả sợi dây.}
+\loigiai{Chỗ gấp là trung điểm nên cách mỗi đầu ${{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Tìm điểm chính giữa thanh gỗ bằng sợi dây. Xếp các bước.
+\buoc{Cắt dây dài bằng thanh gỗ}
+\buoc{Gấp đôi sợi dây}
+\buoc{Đặt một đầu dây ở mép gỗ, chấm tại chỗ gấp}
+\loigiai{Dây dài bằng thanh gỗ, gấp đôi dây cho nửa độ dài thanh gỗ.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Đoạn thẳng $AB$ vẽ trên giấy trong. Gấp giấy thế nào để tìm trung điểm của $AB$?
+\choice{\True Gấp sao cho $A$ trùng với $B$}{Gấp theo đường thẳng $AB$ \sai{Cách này không chia đôi đoạn thẳng $AB$.}}{Gấp qua điểm $A$ \sai{Chỗ gấp khi đó ở mút $A$.}}
+\loigiai{Khi $A$ trùng với $B$, nếp gấp cắt $AB$ tại điểm cách đều $A$ và $B$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+Dây dài ${{4*a}}$ cm. Gấp đôi, rồi gấp đôi lần nữa. Mỗi phần dài bao nhiêu xăng-ti-mét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là sau lần gấp thứ nhất.}
+\loigiai{Gấp hai lần chia dây thành $4$ phần bằng nhau, mỗi phần dài ${{4*a}}:4={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Gấp băng giấy cho hai đầu trùng nhau. Nếp gấp đi qua \dien{trung điểm} của mép băng giấy.
+\thenhieu{mút}
+\loigiai{Nếp gấp chia mép giấy thành hai phần bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(14, 16, 18, 22, 24)
+Gấp đôi sợi dây thì chỗ gấp cách mỗi đầu ${{a}}$ cm. Sợi dây dài bao nhiêu xăng-ti-mét?
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Cả sợi dây gồm hai phần, mỗi phần ${{a}}$ cm.}
+\loigiai{Sợi dây dài $2\cdot{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\dong{Gấp đôi dây thì hai phần dài bằng nhau.}
+\dong{Chỗ gấp là trung điểm của sợi dây khi kéo thẳng.}
+\dongsai{Gấp đôi hai lần thì được ba phần bằng nhau.}{Mỗi lần gấp đôi thì số phần tăng gấp đôi.}
+\loigiai{Gấp đôi hai lần thì được $4$ phần bằng nhau.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b35:1}
+%@ a = ngaunhien(6, 12)
+$M$ là trung điểm của $AB$, $AB={{2*a}}$ cm. Tính $MB$ theo xăng-ti-mét.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{$MB$ bằng một nửa $AB$.}
+\loigiai{$MB={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b35:2}
+Điểm nào là trung điểm của $PQ$?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(2,0.18){P}
+\tkzDefPoint(8,0.18){Q}
+\tkzDefPoint(4,0.18){A}
+\tkzDefPoint(5,0.18){B}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (8.35,0);
+\foreach \i in {0,...,8} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,7} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](P,Q,A,B)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True $B$}{$A$ \sai{$AP=2$ cm nhưng $AQ=4$ cm.}}
+\loigiai{$BP=5-2=3$ (cm), $BQ=8-5=3$ (cm).}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+\kn{k6-b35:1}
+Xếp mỗi câu vào đúng nhóm.
+\nhom{Đúng}{Trung điểm nằm giữa hai mút}{Trung điểm cách đều hai mút}
+\nhom{Sai}{Mọi điểm cách đều hai mút là trung điểm \sai{Điểm đó còn phải nằm giữa hai mút.}}{Đoạn thẳng có hai trung điểm \sai{Chỉ có một điểm chia đoạn thẳng thành hai phần bằng nhau.}}
+\loigiai{Trung điểm vừa nằm giữa, vừa cách đều hai mút, và chỉ có một.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b35:1}
+%@ a = ngaunhien(3, 9)
+$A$ là trung điểm của $OB$, $B$ là trung điểm của $OC$. Biết $OA={{a}}$ cm. Tính $OC$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.3,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(5.2,0){C}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoint[below](z1){$$}
+\tkzLabelPoint[below](z2){$x$}
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $OB$.}
+\saithuong{{{3*a}}}{$OC$ gấp đôi $OB$, không phải $OB$ cộng thêm $OA$.}
+\loigiai{$OB=2\cdot{{a}}={{2*a}}$ (cm), $OC=2\cdot{{2*a}}={{4*a}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b35:1}
+%@ a = ngaunhien(3, 8)
+$OA={{a}}$ cm, $AB={{2*a}}$ cm, $A$ nằm giữa $O$ và $B$, $M$ là trung điểm của $AB$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.7,0){A}
+\tkzDefPoint(3.4,0){M}
+\tkzDefPoint(5.1,0){B}
+\tkzDrawSegment(O,B)
+\tkzDrawPoints[fill=black,size=3](O,A,M,B)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\dong{$AM={{a}}$ cm}
+\dongsai{$OM={{2*a}}-{{a}}$ (cm)}{$A$ nằm giữa $O$ và $M$ nên phải cộng $OA$ với $AM$.}
+\loigiai{$OM=OA+AM={{a}}+{{a}}={{2*a}}$ (cm).}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b35:1}
+%@ a = chon(18, 19, 20)
+Vòng quay có điểm cao nhất $C$ cách mặt đất ${{2*a+6}}$ m, điểm thấp nhất $T$ cách mặt đất $6$ m. Trục $O$ là trung điểm của $CT$. $O$ cách mặt đất bao nhiêu mét?
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoint(0,1.5){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,-1.5){T}
+\draw[thick] (0,0) circle (1.5); \draw (-2.4,-2)--(3.2,-2); \draw[dashed] (0,1.5)--(2.6,1.5) (0,0)--(2.6,0) (0,-1.5)--(2.6,-1.5);
+\tkzDrawSegment(C,T)
+\tkzDrawPoints[fill=black,size=3](C,O,T)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\shortans{{{a+6}}}
+\saithuong{{{a}}}{Đó là độ dài $OT$, còn khoảng cách từ $T$ đến mặt đất.}
+\saithuong{{{a+3}}}{$T$ còn cách mặt đất $6$ m.}
+\loigiai{$CT={{2*a}}$ m nên $OT={{a}}$ m. Trục cách mặt đất ${{a}}+6={{a+6}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b35:1}
+%@ a = ngaunhien(4, 9)
+Bốn cây thẳng hàng $A$, $B$, $C$, $D$. $B$ là trung điểm của $AC$, $C$ là trung điểm của $BD$. Biết $AB={{a}}$ m. Tính $AD$ theo mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(4.8,0){D}
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{4*a}}}{Từ $A$ đến $D$ chỉ có ba khoảng.}
+\saithuong{{{2*a}}}{Đó là độ dài $AC$.}
+\loigiai{$AB=BC=CD={{a}}$ m nên $AD=3\cdot{{a}}={{3*a}}$ (m).}
+\end{exfb}
+
+\end{tram}
