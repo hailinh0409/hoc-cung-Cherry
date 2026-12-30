@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-4u369e`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: soạn và soát xong, đang nạp lên app
+- Trạng thái: soạn và soát xong, đã nạp lên app dạng nháp
 
 ## Bắt đầu từ đâu
 Bài soạn nằm ở `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-b31.tex` đến `k7-b37.tex`; màn nhỏ ở `docs/ban-do-tram/man-nho/k7.md` (Chương IX, X).
@@ -22,10 +22,13 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - Kiểm: `kiem-tram.mjs` 0 lỗi; mọi hình dịch được bằng pdflatex; câu có tham số thử 60 bộ số, không có đáp số lẻ hay phương án trùng đáp án; `npm test` 486 đạt. Chưa chơi thử trong app.
 
 ## Việc tiếp theo
-Nạp 7 bài lên app một lượt từ máy thầy (skill nap-bai-cho-cherry), rồi ghi slug vào đây. Sau đó thầy xem và gộp PR.
+- [x] Nạp 7 bài lên D1 ngày 30/12 (tạo mới, không ghi đè bài nào).
+- [ ] Chờ workflow "Tự dịch hình TikZ" dịch đủ 220 hình của 7 bài.
+- [ ] Giao cho học sinh (thầy đồng ý ngày 30/12, làm khi hình đã đủ).
+- [ ] Thầy xem và gộp PR #333.
 
 ## File liên quan
 - `AGENTS.md`, `docs/ban-do-tram/tram-luyen.md`, `docs/ban-do-tram/man-nho/README.md`, `docs/ban-do-tram/khung-tram/k7.md`
 
 ## Lưu ý cho người tiếp quản
-- Chưa ghi gì lên D1.
+- Slug trên D1: `lop7-b31-quan-he-giua-goc-va-canh-doi-dien`, `lop7-b32-duong-vuong-goc-va-duong-xien`, `lop7-b33-quan-he-giua-ba-canh-cua-mot-tam-giac`, `lop7-b34-ba-duong-trung-tuyen-ba-duong-phan-giac`, `lop7-b35-ba-duong-trung-truc-ba-duong-cao`, `lop7-b36-hinh-hop-chu-nhat-va-hinh-lap-phuong`, `lop7-b37-hinh-lang-tru-dung`. Sửa file .tex thì phải nạp lại.
