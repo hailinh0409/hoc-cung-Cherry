@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-k4udrb`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ gộp PR #337
 
 ## Bắt đầu từ đâu
 Mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-bNN.tex`. Bài nào chưa có file là chưa soạn.
@@ -17,13 +17,13 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 - Bài cuối chương (19, 23) không có rương bài.
 
 ## Việc tiếp theo
-Nạp cả 7 bài lên app trên máy thầy, chờ hình Bài 18, 19 dịch xong rồi giao.
+Thầy xem thử trên điện thoại, báo lỗi nếu có; gộp PR.
 
 ## Còn lại
 - [x] Bài 17–23 đã soạn, máy kiểm đạt
 - [x] Soát từng câu (giải lại), dịch thử 105 hình, xem thử 16 câu trên khung điện thoại, `npm test` đạt 486/486
-- [ ] Nạp lên app một lượt (slug ở dưới)
-- [ ] Giao cho học sinh (thầy chốt 30/12: bài mới giao luôn, khi hình đã hiện đủ; Bài 18, 19 có hình)
+- [x] Nạp lên app 30/12: Bài 20–23 là bài mới; Bài 17–19 ghi đè `soan-k7-b17`, `soan-k7-b18`, `soan-k7-b19` (bản cũ ở `ban_truoc` và `D:/cherry-ban-cu/2026-12-30-toan7-b17-19` trên máy thầy)
+- [x] Giao cho học sinh (thầy chốt 30/12: bài mới giao luôn, khi hình đã hiện đủ; Bài 18, 19 có hình)
 
 ## Slug khi nạp (chỉ dùng khi app chưa có chủ đề mang mã bài đó)
 - k7-b17 `lop7-b17-thu-thap-va-phan-loai-du-lieu`, k7-b18 `lop7-b18-bieu-do-hinh-quat-tron`, k7-b19 `lop7-b19-bieu-do-doan-thang` (phan `thong-ke`)
