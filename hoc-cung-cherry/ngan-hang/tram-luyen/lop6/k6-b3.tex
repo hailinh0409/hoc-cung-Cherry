@@ -1,0 +1,981 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b3 · phan: dai-so
+% =====================================================================
+\chude{Thứ tự trong tập hợp các số tự nhiên}
+
+\begin{tram}{Biểu diễn số trên tia số}
+\muctieu{Đọc số ứng với một điểm trên tia số và đặt một số tự nhiên lên tia số.}
+\yccd{6.N3 · Nhận biết được thứ tự trong tập hợp các số tự nhiên.}
+\kinang{k6-b3:1}
+
+\mannho{Đọc điểm trên tia số}
+
+\begin{ex}
+\muc{1}
+Điểm $A$ trên tia số ứng với số nào?
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (0.95,-.12) {$1$};
+\node[below] at (1.91,-.12) {$2$};
+\node[below] at (2.86,-.12) {$3$};
+\fill (4.77,0) circle (2.2pt); \node[above] at (4.77,.12) {$A$};
+\end{tikzpicture}
+\choice{\True $5$}{$4$ \sai{Đếm tiếp từ số $3$, mỗi vạch thêm $1$.}}{$6$ \sai{Đếm tiếp từ số $3$, mỗi vạch thêm $1$.}}
+\loigiai{Mỗi vạch cách nhau $1$ đơn vị. Điểm $A$ cách số $3$ hai vạch.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Điểm $B$ trên tia số ứng với số nào?
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (0.95,-.12) {$2$};
+\node[below] at (1.91,-.12) {$4$};
+\fill (3.82,0) circle (2.2pt); \node[above] at (3.82,.12) {$B$};
+\end{tikzpicture}
+\shortans{8}
+\saithuong{4}{Mỗi vạch cách nhau $2$ đơn vị, không phải $1$.}
+\saithuong{6}{Đếm lại số vạch từ $0$ đến $B$.}
+\loigiai{Mỗi vạch thêm $2$ đơn vị. Điểm $B$ ở vạch thứ $4$ nên ứng với $4\cdot2=8$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm trên tia số với số tương ứng.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (0.95,-.12) {$10$};
+\fill (1.91,0) circle (2.2pt); \node[above] at (1.91,.12) {$C$};
+\fill (4.77,0) circle (2.2pt); \node[above] at (4.77,.12) {$D$};
+\fill (6.68,0) circle (2.2pt); \node[above] at (6.68,.12) {$E$};
+\end{tikzpicture}
+\pair{$C$}{$20$}
+\pair{$D$}{$50$}
+\pair{$E$}{$70$}
+\loigiai{Mỗi vạch thêm $10$ đơn vị.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(5, 10, 20)
+Trên một tia số, hai vạch liền nhau cách nhau ${{k}}$ đơn vị. Vạch thứ $3$ kể từ số $0$ ứng với số nào?
+\shortans{{{3*k}}}
+\saithuong{{{k+3}}}{Mỗi vạch đều thêm cùng một số đơn vị.}
+\loigiai{Vạch thứ $3$ ứng với số $3\cdot{{k}}={{3*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Mỗi vạch trên tia số cách nhau \dien{$5$} đơn vị nên điểm $M$ ứng với số \dien{$25$}.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.29,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (1.08,.12)--(1.08,-.12);
+\draw[thick] (2.15,.12)--(2.15,-.12);
+\draw[thick] (3.23,.12)--(3.23,-.12);
+\draw[thick] (4.31,.12)--(4.31,-.12);
+\draw[thick] (5.38,.12)--(5.38,-.12);
+\draw[thick] (6.46,.12)--(6.46,-.12);
+\draw[thick] (7.54,.12)--(7.54,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (2.15,-.12) {$10$};
+\fill (5.38,0) circle (2.2pt); \node[above] at (5.38,.12) {$M$};
+\end{tikzpicture}
+\thenhieu{$10$}{$50$}
+\loigiai{Hai vạch là $10$ đơn vị nên mỗi vạch là $5$ đơn vị. Điểm $M$ ở vạch thứ $5$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Điểm $P$ trên tia số ứng với số nào?
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (4.77,-.12) {$50$};
+\fill (5.73,0) circle (2.2pt); \node[above] at (5.73,.12) {$P$};
+\end{tikzpicture}
+\choice{\True $60$}{$51$ \sai{Mỗi vạch không phải là $1$ đơn vị.}}{$55$ \sai{Từ $0$ đến $50$ có $5$ vạch, tính lại mỗi vạch.}}
+\loigiai{Mỗi vạch là $10$ đơn vị, điểm $P$ ở ngay sau số $50$ một vạch.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(13, 28, 36)
+Trên tia số, từ điểm ứng với số ${{a}}$ đếm sang phải $4$ vạch, mỗi vạch $1$ đơn vị. Ta đến số nào?
+\shortans{{{a+4}}}
+\saithuong{{{a-4}}}{Đi sang phải thì số lớn dần.}
+\loigiai{${{a}}+4={{a+4}}$.}
+\end{exfb}
+
+\mannho{Đặt số lên tia số}
+
+\begin{exuoc}
+\muc{1}
+Tia số trong hình chia mỗi vạch $5$ đơn vị. Kéo thanh tới số ứng với điểm $A$.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (7.64,-.12) {$40$};
+\fill (5.73,0) circle (2.2pt); \node[above] at (5.73,.12) {$A$};
+\end{tikzpicture}
+\thanh{0}{40}{5}{30}{0}
+\loigiai{Điểm $A$ ở vạch thứ $6$ nên ứng với số $6\cdot5=30$.}
+\end{exuoc}
+
+\begin{ex}
+\muc{1}
+Số $35$ ứng với điểm nào trên tia số?
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (0.95,-.12) {$5$};
+\node[below] at (1.91,-.12) {$10$};
+\fill (4.77,0) circle (2.2pt); \node[above] at (4.77,.12) {$M$};
+\fill (6.68,0) circle (2.2pt); \node[above] at (6.68,.12) {$N$};
+\fill (7.64,0) circle (2.2pt); \node[above] at (7.64,.12) {$P$};
+\end{tikzpicture}
+\choice{\True $N$}{$M$ \sai{Đếm thêm $5$ qua từng vạch.}}{$P$ \sai{Đếm thêm $5$ qua từng vạch.}}
+\loigiai{$35=7\cdot5$ nên số $35$ ở vạch thứ $7$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 9)
+Tia số có hai vạch liền nhau cách nhau $2$ đơn vị. Số ${{2*a}}$ ở vạch thứ mấy kể từ số $0$?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Mỗi vạch là $2$ đơn vị nên số vạch ít hơn.}
+\loigiai{${{2*a}}={{a}}\cdot2$ nên số này ở vạch thứ ${{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(10, 20, 100)
+Trên tia số, mỗi vạch cách nhau ${{k}}$ đơn vị. Nối mỗi số với vị trí của nó kể từ số $0$.
+\pair{${{2*k}}$}{Vạch thứ $2$}
+\pair{${{4*k}}$}{Vạch thứ $4$}
+\pair{${{7*k}}$}{Vạch thứ $7$}
+\loigiai{Số ở vạch thứ $n$ bằng $n\cdot{{k}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Để biểu diễn số ${{100*a}}$ trên tia số ngắn, nên chọn mỗi vạch là bao nhiêu đơn vị?
+\choice{\True $100$}{$1$ \sai{Khi đó phải vẽ tới hàng trăm vạch.}}{$7$ \sai{Số đã cho không nằm đúng ở một vạch.}}
+\loigiai{Mỗi vạch $100$ đơn vị thì số ${{100*a}}$ ở vạch thứ ${{a}}$.}
+\end{ex}
+
+\begin{exuoc}
+\muc{1}
+Kéo thanh tới số ứng với điểm $B$ trên tia số.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.32,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.78,.12)--(0.78,-.12);
+\draw[thick] (1.56,.12)--(1.56,-.12);
+\draw[thick] (2.33,.12)--(2.33,-.12);
+\draw[thick] (3.11,.12)--(3.11,-.12);
+\draw[thick] (3.89,.12)--(3.89,-.12);
+\draw[thick] (4.67,.12)--(4.67,-.12);
+\draw[thick] (5.44,.12)--(5.44,-.12);
+\draw[thick] (6.22,.12)--(6.22,-.12);
+\draw[thick] (7.00,.12)--(7.00,-.12);
+\draw[thick] (7.78,.12)--(7.78,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (3.89,-.12) {$50$};
+\node[below] at (7.78,-.12) {$100$};
+\fill (6.22,0) circle (2.2pt); \node[above] at (6.22,.12) {$B$};
+\end{tikzpicture}
+\thanh{0}{100}{5}{80}{0}
+\loigiai{Mỗi vạch là $10$ đơn vị, điểm $B$ ở vạch thứ $8$.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 7)
+Số ${{10*a+5}}$ nằm chính giữa hai số tròn chục \dien{${{10*a}}$} và \dien{${{10*a+10}}$} trên tia số.
+\thenhieu{${{10*a+20}}$}
+\loigiai{${{10*a+5}}$ cách mỗi số tròn chục đó $5$ đơn vị.}
+\end{exdien}
+
+\mannho{Trái, phải trên tia số}
+
+\begin{extf}
+\muc{2}
+Quan sát tia số nằm ngang.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (0.95,-.12) {$1$};
+\node[below] at (3.82,-.12) {$4$};
+\node[below] at (6.68,-.12) {$7$};
+\end{tikzpicture}
+\choiceTF{Điểm $7$ nằm bên trái điểm $4$. \sai{Số lớn hơn nằm về phía mũi tên.}}{\True Điểm $1$ nằm bên trái điểm $4$.}
+\loigiai{Trên tia số nằm ngang, số nhỏ hơn nằm bên trái.}
+\end{extf}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(20, 35, 50)
+Trên tia số nằm ngang, kéo mỗi số vào nhóm theo vị trí so với số ${{a}}$.
+\nhom{Bên trái}{${{a-3}}$}{$0$}
+\nhom{Bên phải}{${{a+1}}$}{${{a+10}}$}
+\loigiai{Số nhỏ hơn ${{a}}$ nằm bên trái, số lớn hơn nằm bên phải.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Quan sát hình vẽ và điền dấu thích hợp. $a$ \dien{$<$} $b$
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.29,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (1.08,.12)--(1.08,-.12);
+\draw[thick] (2.15,.12)--(2.15,-.12);
+\draw[thick] (3.23,.12)--(3.23,-.12);
+\draw[thick] (4.31,.12)--(4.31,-.12);
+\draw[thick] (5.38,.12)--(5.38,-.12);
+\draw[thick] (6.46,.12)--(6.46,-.12);
+\draw[thick] (7.54,.12)--(7.54,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\fill (2.15,0) circle (2.2pt); \node[above] at (2.15,.12) {$a$};
+\fill (5.38,0) circle (2.2pt); \node[above] at (5.38,.12) {$b$};
+\end{tikzpicture}
+\thenhieu{$>$}{$=$}
+\loigiai{Điểm $a$ nằm bên trái điểm $b$ nên $a<b$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8, 14, 25)
+Điểm $x$ nằm giữa điểm ${{a}}$ và điểm ${{a+4}}$ trên tia số. Số tự nhiên $x$ có thể bằng bao nhiêu?
+\choice{\True ${{a+3}}$}{${{a-1}}$ \sai{Số này nằm bên trái cả hai điểm.}}{${{a+6}}$ \sai{Số này nằm bên phải cả hai điểm.}}
+\loigiai{Số ${{a+3}}$ lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(17, 28, 46)
+Sắp xếp các số theo thứ tự từ trái sang phải trên tia số nằm ngang.
+\buoc{${{a-8}}$}
+\buoc{${{a}}$}
+\buoc{${{a+5}}$}
+\loigiai{Đi từ trái sang phải, các số lớn dần.}
+\end{exsx}
+
+\begin{expl}
+\muc{2}
+Quan sát tia số và kéo mỗi nhận xét vào nhóm phù hợp.
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.29,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (1.08,.12)--(1.08,-.12);
+\draw[thick] (2.15,.12)--(2.15,-.12);
+\draw[thick] (3.23,.12)--(3.23,-.12);
+\draw[thick] (4.31,.12)--(4.31,-.12);
+\draw[thick] (5.38,.12)--(5.38,-.12);
+\draw[thick] (6.46,.12)--(6.46,-.12);
+\draw[thick] (7.54,.12)--(7.54,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\fill (1.08,0) circle (2.2pt); \node[above] at (1.08,.12) {$m$};
+\fill (3.23,0) circle (2.2pt); \node[above] at (3.23,.12) {$n$};
+\fill (6.46,0) circle (2.2pt); \node[above] at (6.46,.12) {$p$};
+\end{tikzpicture}
+\nhom{Đúng}{$m<n$}{$p>n$}
+\nhom{Sai}{$m>p$ \sai{$m$ nằm bên trái $p$.}}{$n>p$ \sai{$n$ nằm bên trái $p$.}}
+\loigiai{Từ trái sang phải là $m$, $n$, $p$ nên $m<n<p$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 30, 45)
+Xét tia số nằm ngang. Chạm vào dòng viết sai.
+\dong{Điểm ${{a}}$ nằm bên trái điểm ${{a+2}}$.}
+\dongsai{Điểm ${{a-5}}$ nằm bên phải điểm ${{a}}$.}{Số nhỏ hơn nằm bên trái.}
+\dong{Điểm $0$ là gốc của tia số.}
+\loigiai{${{a-5}}<{{a}}$ nên điểm ${{a-5}}$ nằm bên trái điểm ${{a}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{So sánh hai số tự nhiên}
+\muctieu{So sánh hai số theo số chữ số rồi theo từng hàng; liệt kê các số thỏa mãn điều kiện cho trước.}
+\yccd{6.N3, 6.N1 · So sánh được hai số tự nhiên cho trước.}
+\kinang{k6-b3:2}
+
+\mannho{Khác số chữ số}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Số nào lớn hơn?
+\choice{\True ${{a}}\,002$}{$99{{a}}$ \sai{Đếm số chữ số của mỗi số trước.}}
+\loigiai{Số có nhiều chữ số hơn thì lớn hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Điền dấu thích hợp. $98{{a}}$ \dien{$<$} $1\,0{{a}}0$
+\thenhieu{$>$}{$=$}
+\loigiai{Số có ba chữ số nhỏ hơn số có bốn chữ số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 5, 6)
+Trong các số $9{{a}}$, $1{{a}}0$, $8{{a}}$, số nào lớn nhất?
+\shortans{{{100+10*a}}}
+\saithuong{{{90+a}}}{Số này chỉ có hai chữ số.}
+\loigiai{$1{{a}}0$ có ba chữ số, hai số kia chỉ có hai chữ số.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Lớn hơn $1\,000$}{$1\,0{{a}}0$}{$10\,000$}
+\nhom{Nhỏ hơn $1\,000$}{$99{{a}}$}{$9{{a}}$}
+\loigiai{Số tự nhiên có ba chữ số trở xuống thì nhỏ hơn $1\,000$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Số lớn nhất có ba chữ số là số nào?
+\choice{\True $999$}{$1\,000$ \sai{Số này có bốn chữ số.}}{$900$ \sai{Còn số có ba chữ số lớn hơn.}}
+\loigiai{Ba chữ số đều bằng $9$.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(1, 4, 7)
+Sắp xếp các số theo thứ tự tăng dần.
+\buoc{$9{{a}}$}
+\buoc{$8{{a}}0$}
+\buoc{$1\,{{a}}00$}
+\loigiai{Các số lần lượt có hai, ba, bốn chữ số.}
+\end{exsx}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 9)
+Chạm vào phép so sánh sai.
+\dong{$1{{a}}0>9{{a}}$}
+\dongsai{$8{{a}}9>1\,{{a}}00$}{Số có ba chữ số nhỏ hơn số có bốn chữ số.}
+\dong{$99<100$}
+\loigiai{$8{{a}}9<1\,{{a}}00$.}
+\end{exloi}
+
+\mannho{So sánh từng hàng}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 6, 8)
+Điền dấu thích hợp. $4\,52{{a}}$ \dien{$<$} $4\,57{{a}}$
+\thenhieu{$>$}{$=$}
+\loigiai{Hàng nghìn, hàng trăm giống nhau, đến hàng chục thì $2<7$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 5, 7)
+Hai số $6\,3{{a}}8$ và $6\,4{{a}}1$ khác nhau đầu tiên ở hàng nào, tính từ trái sang?
+\choice{\True Hàng trăm}{Hàng nghìn \sai{Hai số có cùng chữ số ở hàng này.}}{Hàng đơn vị \sai{Có một hàng khác nhau nằm bên trái hàng này.}}
+\loigiai{Chữ số hàng nghìn đều là $6$, chữ số hàng trăm là $3$ và $4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Số nào lớn hơn trong hai số $7{{a}}9$ và $7{{a+1}}0$?
+\shortans{{{710+10*a}}}
+\saithuong{{{709+10*a}}}{So sánh hàng chục trước hàng đơn vị.}
+\loigiai{Hàng chục có ${{a+1}}>{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 3, 6)
+Điền dấu thích hợp. $8\,0{{a}}5$ \dien{$<$} $8\,{{a}}05$
+\thenhieu{$>$}{$=$}
+\loigiai{Ở hàng trăm, $0<{{a}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Lớn hơn $4{{a}}2$}{$4{{a}}9$}{$4{{a+1}}0$}
+\nhom{Nhỏ hơn $4{{a}}2$}{$4{{a-1}}9$ \sai{So sánh hàng chục trước.}}{$39{{a}}$ \sai{So sánh hàng trăm trước.}}
+\loigiai{So sánh lần lượt từ hàng trăm đến hàng đơn vị.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 5, 7)
+Tìm chữ số $x$ nhỏ nhất để $\overline{5x3}>5{{a}}4$.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Khi đó hàng đơn vị $3<4$ nên chưa được.}
+\loigiai{Nếu $x={{a}}$ thì $5{{a}}3<5{{a}}4$, nên $x$ nhỏ nhất là ${{a+1}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 4, 8)
+Chạm vào phép so sánh sai.
+\dong{$3{{a}}7<3{{a}}9$}
+\dong{$6{{a}}0<7{{a}}0$}
+\dongsai{$2{{a}}9>3{{a}}0$}{So sánh hàng trăm trước.}
+\loigiai{Hàng trăm có $2<3$ nên $2{{a}}9<3{{a}}0$.}
+\end{exloi}
+
+\mannho{Sắp thứ tự}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Sắp xếp các số theo thứ tự tăng dần.
+\buoc{$3{{a}}8$}
+\buoc{$38{{a}}$}
+\buoc{$83{{a}}$}
+\loigiai{So sánh hàng trăm trước, rồi đến hàng chục.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(1, 3, 5)
+Sắp xếp các số theo thứ tự giảm dần.
+\buoc{$9{{a}}0$}
+\buoc{$90{{a}}$}
+\buoc{$89{{a}}$}
+\loigiai{"Giảm dần" là viết số lớn nhất trước.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 40, 71)
+Dãy số nào được viết theo thứ tự giảm dần?
+\choice{\True ${{a+9}};{{a+2}};{{a-1}}$}{${{a-1}};{{a+2}};{{a+9}}$ \sai{Dãy này tăng dần.}}{${{a+2}};{{a+9}};{{a-1}}$ \sai{Số thứ hai lớn hơn số thứ nhất.}}
+\loigiai{Trong dãy giảm dần, số sau nhỏ hơn số trước.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(16, 32, 60)
+Điền số để dãy tăng dần. ${{a}};$ \dien{${{a+5}}$} $;{{a+8}}$
+\thenhieu{${{a-5}}$}{${{a+10}}$}
+\loigiai{Số cần điền lớn hơn ${{a}}$ và nhỏ hơn ${{a+8}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 8)
+Trong ba số $6{{a}}1$, $61{{a}}$, $16{{a}}$, số nhỏ nhất là số nào?
+\shortans{{{160+a}}}
+\saithuong{{{610+a}}}{So sánh hàng trăm của ba số.}
+\loigiai{Hàng trăm của $16{{a}}$ là $1$, nhỏ hơn $6$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(141, 146, 150)
+Sắp xếp các bạn theo thứ tự từ thấp đến cao.
+\buoc{An cao ${{a-3}}$ cm}
+\buoc{Bình cao ${{a}}$ cm}
+\buoc{Chi cao ${{a+4}}$ cm}
+\loigiai{${{a-3}}<{{a}}<{{a+4}}$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 34, 56)
+Dãy số sau viết theo thứ tự tăng dần nhưng có một số đặt sai chỗ. Chạm vào số đó.
+\dong{${{a}}$}
+\dong{${{a+2}}$}
+\dongsai{${{a-3}}$}{Số này nhỏ hơn số đứng trước nó.}
+\dong{${{a+7}}$}
+\loigiai{${{a-3}}$ là số nhỏ nhất nên phải đứng đầu dãy.}
+\end{exloi}
+
+\mannho{Nhỏ hơn hoặc bằng, lớn hơn hoặc bằng}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi kí hiệu với cách đọc.
+\pair{$x\le7$}{$x$ nhỏ hơn hoặc bằng $7$}
+\pair{$x\ge7$}{$x$ lớn hơn hoặc bằng $7$}
+\pair{$x<7$}{$x$ nhỏ hơn $7$}
+\loigiai{Dấu có gạch ngang ở dưới nghĩa là có thể bằng.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(8, 14, 29)
+Tìm số tự nhiên $x$ lớn nhất trong mỗi trường hợp.
+\oso{$x\le{{a}}$}{{{a}}}
+\oso{$x<{{a}}$}{{{a-1}}}
+\loigiai{Dấu $\le$ cho phép lấy ${{a}}$, dấu $<$ thì không.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(5, 11, 18)
+Các số tự nhiên $x$ thỏa mãn ${{a}}\le x<{{a+3}}$ là ba số liên tiếp. Điền số nhỏ nhất và số lớn nhất.
+\oso{Số nhỏ nhất}{{{a}}}
+\oso{Số lớn nhất}{{{a+2}}}
+\loigiai{$x$ có thể bằng ${{a}}$ nhưng phải nhỏ hơn ${{a+3}}$.}
+\end{exfbs}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(6, 13, 22)
+Cho $A=\{x\in\mathbb{N}\mid x\le{{a}}\}$. Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $A$}{${{a}}$ \sai{Dấu $\le$ cho phép lấy số bằng.}}{$0$}
+\nhom{Không thuộc $A$}{${{a+1}}$}{${{a+5}}$}
+\loigiai{$A$ gồm các số tự nhiên từ $0$ đến ${{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 9, 15)
+Tập hợp $\{x\in\mathbb{N}\mid{{a}}<x\le{{a+2}}\}$ gồm những số nào?
+\choice{\True ${{a+1}};{{a+2}}$}{${{a}};{{a+1}};{{a+2}}$ \sai{Dấu $<$ không cho phép lấy số đầu.}}{${{a+1}}$ \sai{Dấu $\le$ cho phép lấy cả số cuối.}}
+\loigiai{$x$ lớn hơn ${{a}}$ và có thể bằng ${{a+2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Thang máy chở được nhiều nhất $10$ người. Số người $x$ trong thang máy thỏa mãn $x$ \dien{$\le$} $10$.
+\thenhieu{$\ge$}{$>$}
+\loigiai{"Nhiều nhất $10$" nghĩa là nhỏ hơn hoặc bằng $10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7, 10)
+Có bao nhiêu số tự nhiên $x$ thỏa mãn $x\le{{a}}$?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Đếm cả số $0$.}
+\loigiai{Các số đó là $0$, $1$, …, ${{a}}$ nên có ${{a+1}}$ số.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm số liền trước, liền sau}
+\muctieu{Viết số liền trước, số liền sau và các số nằm giữa hai số tự nhiên.}
+\yccd{6.N3 · Nhận biết được thứ tự trong tập hợp các số tự nhiên.}
+\kinang{k6-b3:3}
+
+\mannho{Số liền sau}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(38, 49, 70)
+Tìm số liền sau của ${{a}}$.
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Số liền sau lớn hơn số đã cho.}
+\loigiai{Cộng thêm $1$ được ${{a}}+1={{a+1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 5, 8)
+Tìm số liền sau của $1\,{{a}}99$.
+\shortans{{{1100+100*a}}}
+\saithuong{{{1098+100*a}}}{Số liền sau lớn hơn số đã cho.}
+\loigiai{$1\,{{a}}99+1=1\,{{a+1}}00$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 7)
+Số liền sau của $9{{a}}9$ là \dien{$9{{a+1}}0$}.
+\thenhieu{$9{{a}}8$}{$9{{a}}10$}
+\loigiai{Hàng đơn vị là $9$, thêm $1$ thì hàng chục tăng $1$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 25, 60)
+Nối mỗi số với số liền sau của nó.
+\pair{${{a}}$}{${{a+1}}$}
+\pair{${{a+3}}$}{${{a+4}}$}
+\pair{$99$}{$100$}
+\loigiai{Số liền sau lớn hơn số đã cho $1$ đơn vị.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Số liền sau của số tự nhiên $n$ là số nào?
+\choice{\True $n+1$}{$n-1$ \sai{Đây là số nhỏ hơn $n$.}}{$2n$ \sai{Số này gấp đôi $n$.}}
+\loigiai{Hai số tự nhiên liên tiếp hơn kém nhau $1$ đơn vị.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Chạm vào dòng viết sai.
+\dong{Số liền sau của ${{a}}0$ là ${{a}}1$.}
+\dongsai{Số liền sau của ${{a}}9$ là ${{a}}8$.}{Số liền sau phải lớn hơn số đã cho.}
+\dong{Số liền sau của $0$ là $1$.}
+\loigiai{Số liền sau của ${{a}}9$ là ${{a+1}}0$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9, 19, 24)
+Hôm nay là ngày ${{a}}$ tháng Năm. Ngày mai là ngày bao nhiêu của tháng Năm?
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Đây là ngày hôm qua.}
+\loigiai{Ngày mai ứng với số liền sau của ${{a}}$.}
+\end{exfb}
+
+\mannho{Số liền trước}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(31, 47, 86)
+Tìm số liền trước của ${{a}}$.
+\shortans{{{a-1}}}
+\saithuong{{{a+1}}}{Số liền trước nhỏ hơn số đã cho.}
+\loigiai{Bớt đi $1$ được ${{a}}-1={{a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 6)
+Tìm số liền trước của ${{a}}\,000$.
+\shortans{{{1000*a-1}}}
+\saithuong{{{1000*a+1}}}{Số liền trước nhỏ hơn số đã cho.}
+\saithuong{{{1000*a-100}}}{Chỉ bớt đi $1$ đơn vị.}
+\loigiai{${{a}}\,000-1={{a-1}}\,999$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Số nào trong tập hợp $\mathbb{N}$ không có số liền trước?
+\choice{\True $0$}{$1$ \sai{Số này đứng ngay sau số tự nhiên nhỏ nhất.}}{$10$ \sai{Số này đứng ngay sau số $9$.}}
+\loigiai{$0$ là số tự nhiên nhỏ nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 6, 8)
+Số liền trước của $5{{a}}0$ là \dien{$5{{a-1}}9$}.
+\thenhieu{$5{{a}}1$}{$4{{a}}0$}
+\loigiai{$5{{a}}0-1=5{{a-1}}9$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(20, 50, 90)
+So với số ${{a}}$, kéo mỗi số vào nhóm phù hợp.
+\nhom{Liền trước hoặc liền sau}{${{a-1}}$}{${{a+1}}$}
+\nhom{Không liền nhau}{${{a-10}}$ \sai{Hai số liền nhau chỉ hơn kém nhau $1$ đơn vị.}}{${{a+2}}$}
+\loigiai{Số liền trước là ${{a}}-1$, số liền sau là ${{a}}+1$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 28, 63)
+Số ${{a}}$ là số liền sau của số nào?
+\shortans{{{a-1}}}
+\saithuong{{{a+1}}}{Số cần tìm phải đứng trước số đã cho.}
+\loigiai{Số cần tìm là số liền trước của ${{a}}$, bằng ${{a-1}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Xét số tự nhiên ${{a}}00$.
+\choiceTF{\True Số liền trước là ${{a-1}}99$.}{Số liền trước là ${{a}}01$. \sai{Số này lớn hơn số đã cho.}}
+\loigiai{${{a}}00-1={{a-1}}99$.}
+\end{extf}
+
+\mannho{Số nằm giữa}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 26, 41)
+Có bao nhiêu số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+5}}$?
+\shortans{4}
+\saithuong{5}{Không đếm hai số ở hai đầu.}
+\saithuong{6}{Không đếm hai số ở hai đầu.}
+\loigiai{Các số là ${{a+1}}$, ${{a+2}}$, ${{a+3}}$, ${{a+4}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(39, 58, 99)
+Số tự nhiên duy nhất nằm giữa ${{a}}$ và ${{a+2}}$ là \dien{${{a+1}}$}.
+\thenhieu{${{a-1}}$}{${{a+3}}$}
+\loigiai{${{a}}<{{a+1}}<{{a+2}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7, 16, 29)
+Có số tự nhiên nào nằm giữa ${{a}}$ và ${{a+1}}$ không?
+\choice{\True Không có số nào}{Có một số \sai{Hai số này là hai số tự nhiên liên tiếp.}}
+\loigiai{Hai số tự nhiên liên tiếp không có số tự nhiên nào ở giữa.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(30, 45, 78)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Nằm giữa ${{a}}$ và ${{a+10}}$}{${{a+1}}$}{${{a+9}}$}
+\nhom{Không nằm giữa}{${{a+10}}$ \sai{Số này là một trong hai đầu.}}{${{a-1}}$}
+\loigiai{Số nằm giữa phải lớn hơn ${{a}}$ và nhỏ hơn ${{a+10}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 6, 8)
+Tìm số tròn chục nằm giữa ${{10*a+4}}$ và ${{10*a+12}}$.
+\shortans{{{10*a+10}}}
+\saithuong{{{10*a}}}{Số này nhỏ hơn cả hai số đã cho.}
+\loigiai{${{10*a+4}}<{{10*a+10}}<{{10*a+12}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(20, 33, 57)
+Nối mỗi cặp số với số các số tự nhiên nằm giữa hai số đó.
+\pair{${{a}}$ và ${{a+2}}$}{$1$ số}
+\pair{${{a}}$ và ${{a+3}}$}{$2$ số}
+\pair{${{a}}$ và ${{a+4}}$}{$3$ số}
+\loigiai{Không đếm hai số ở hai đầu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 8, 14)
+Trong rạp phim, An ngồi ghế số ${{a}}$, Bình ngồi ghế số ${{a+3}}$ cùng hàng, các ghế đánh số liên tiếp. Giữa hai bạn có mấy ghế?
+\shortans{2}
+\saithuong{3}{Không đếm ghế của hai bạn.}
+\loigiai{Hai ghế ở giữa mang số ${{a+1}}$ và ${{a+2}}$.}
+\end{exfb}
+
+\mannho{Ba số liên tiếp}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(48, 65, 80)
+Điền hai số để được ba số tự nhiên liên tiếp tăng dần, biết số ở giữa là ${{a}}$.
+\oso{Số thứ nhất}{{{a-1}}}
+\oso{Số thứ ba}{{{a+1}}}
+\loigiai{Ba số là ${{a-1}}$, ${{a}}$, ${{a+1}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(17, 28, 53)
+Dãy nào gồm ba số tự nhiên liên tiếp?
+\choice{\True ${{a}};{{a+1}};{{a+2}}$}{${{a}};{{a+2}};{{a+4}}$ \sai{Hai số cạnh nhau hơn kém nhau $2$ đơn vị.}}{${{a}};{{a+1}};{{a+3}}$ \sai{Hai số cuối hơn kém nhau $2$ đơn vị.}}
+\loigiai{Hai số liên tiếp hơn kém nhau $1$ đơn vị.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(9, 98, 199)
+Điền hai số để được ba số tự nhiên liên tiếp tăng dần, biết số thứ nhất là ${{a}}$.
+\oso{Số thứ hai}{{{a+1}}}
+\oso{Số thứ ba}{{{a+2}}}
+\loigiai{Mỗi số sau hơn số trước $1$ đơn vị.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+Ba số tự nhiên liên tiếp tăng dần là $n;$ \dien{$n+1$} $;$ \dien{$n+2$}.
+\thenhieu{$n-1$}{$2n$}
+\loigiai{Mỗi số sau hơn số trước $1$ đơn vị.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 20, 33)
+Ba số chẵn liên tiếp tăng dần có số ở giữa là ${{2*a}}$. Tìm số lớn nhất.
+\shortans{{{2*a+2}}}
+\saithuong{{{2*a+1}}}{Số này là số lẻ.}
+\loigiai{Hai số chẵn liên tiếp hơn kém nhau $2$ đơn vị.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Chạm vào dãy không gồm ba số tự nhiên liên tiếp.
+\dong{${{a}}8;{{a}}9;{{a+1}}0$}
+\dongsai{${{a}}9;{{a+1}}0;{{a+1}}2$}{Hai số cuối hơn kém nhau $2$ đơn vị.}
+\dong{${{a}}4;{{a}}5;{{a}}6$}
+\loigiai{Sau ${{a+1}}0$ phải là ${{a+1}}1$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(21, 40, 72)
+Ba số tự nhiên liên tiếp có số lớn nhất là ${{a}}$. Tìm số nhỏ nhất.
+\shortans{{{a-2}}}
+\saithuong{{{a-1}}}{Đây là số ở giữa.}
+\saithuong{{{a-3}}}{Số nhỏ nhất kém số lớn nhất $2$ đơn vị.}
+\loigiai{Ba số là ${{a-2}}$, ${{a-1}}$, ${{a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b3:2}
+%@ a = chon(3, 5, 8)
+Điền dấu thích hợp. $5\,{{a}}09$ \dien{$>$} $5\,{{a-1}}90$
+\thenhieu{$<$}{$=$}
+\loigiai{Ở hàng trăm, ${{a}}>{{a-1}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b3:1}
+Điểm $M$ trên tia số ứng với số nào?
+\begin{tikzpicture}
+\draw[->,thick] (0,0)--(8.30,0);
+\draw[thick] (0.00,.12)--(0.00,-.12);
+\draw[thick] (0.95,.12)--(0.95,-.12);
+\draw[thick] (1.91,.12)--(1.91,-.12);
+\draw[thick] (2.86,.12)--(2.86,-.12);
+\draw[thick] (3.82,.12)--(3.82,-.12);
+\draw[thick] (4.77,.12)--(4.77,-.12);
+\draw[thick] (5.73,.12)--(5.73,-.12);
+\draw[thick] (6.68,.12)--(6.68,-.12);
+\draw[thick] (7.64,.12)--(7.64,-.12);
+\node[below] at (0.00,-.12) {$0$};
+\node[below] at (3.82,-.12) {$20$};
+\fill (6.68,0) circle (2.2pt); \node[above] at (6.68,.12) {$M$};
+\end{tikzpicture}
+\shortans{35}
+\saithuong{27}{Mỗi vạch không phải là $1$ đơn vị.}
+\loigiai{Bốn vạch là $20$ đơn vị nên mỗi vạch là $5$ đơn vị. Điểm $M$ ở vạch thứ $7$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b3:3}
+Số liền sau của số lớn nhất có hai chữ số là số nào?
+\shortans{100}
+\saithuong{98}{Đây là số liền trước.}
+\saithuong{99}{Đây mới là số lớn nhất có hai chữ số.}
+\loigiai{Số lớn nhất có hai chữ số là $99$ và $99+1=100$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b3:2}
+%@ a = chon(2, 4, 5)
+Sắp xếp các món ăn theo giá từ rẻ đến đắt.
+\buoc{Bánh mì ${{a}}8$ nghìn đồng}
+\buoc{Bún ${{a+1}}2$ nghìn đồng}
+\buoc{Phở ${{a+1}}9$ nghìn đồng}
+\loigiai{So sánh hàng chục trước, rồi đến hàng đơn vị.}
+\end{exsx}
+
+\begin{expl}
+\muc{2}
+\kn{k6-b3:2}
+%@ a = chon(3, 5, 8)
+Trẻ em cao không quá $120$ cm được miễn vé. Kéo mỗi chiều cao vào nhóm phù hợp.
+\nhom{Được miễn vé}{$120$ cm \sai{"Không quá" thì được phép bằng.}}{$11{{a}}$ cm}
+\nhom{Phải mua vé}{$12{{a}}$ cm}{$131$ cm}
+\loigiai{Chiều cao $x$ phải thỏa mãn $x\le120$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b3:3}
+%@ a = chon(9, 14, 23)
+Nhà ở một bên đường được đánh số chẵn liên tiếp. Nhà ngay sau nhà số ${{2*a}}$ mang số nào?
+\shortans{{{2*a+2}}}
+\saithuong{{{2*a+1}}}{Bên này chỉ có số chẵn.}
+\loigiai{Hai số chẵn liên tiếp hơn kém nhau $2$ đơn vị.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b3:2}
+%@ a = chon(3, 5, 7)
+Tìm chữ số $x$, biết $5\,8{{a}}3<\overline{58x1}<5\,8{{a+2}}0$.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Khi đó hàng đơn vị $1<3$ nên chưa được.}
+\saithuong{{{a+2}}}{Khi đó hàng đơn vị $1>0$ nên chưa được.}
+\loigiai{$x={{a+1}}$ thì $5\,8{{a}}3<5\,8{{a+1}}1<5\,8{{a+2}}0$.}
+\end{exfb}
+
+\end{tram}

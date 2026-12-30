@@ -1,0 +1,746 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b2 · phan: dai-so
+% =====================================================================
+\chude{Cách ghi số tự nhiên}
+
+\begin{tram}{Đọc, viết số và tìm giá trị chữ số}
+\muctieu{Đọc, viết số có nhiều chữ số và tìm giá trị của một chữ số theo vị trí của nó.}
+\yccd{6.N2 · Biểu diễn được số tự nhiên trong hệ thập phân.}
+\kinang{k6-b2:1}
+
+\mannho{Đọc, viết số}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách đọc với số tương ứng.
+\pair{Ba trăm linh năm}{$305$}
+\pair{Ba trăm năm mươi}{$350$}
+\pair{Ba trăm mười lăm}{$315$}
+\loigiai{"Linh năm" nghĩa là chữ số hàng chục bằng $0$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Số "bốn nghìn không trăm hai mươi" viết thế nào?
+\choice{\True $4\,020$}{$4\,200$ \sai{Số này đọc là bốn nghìn hai trăm.}}{$420$ \sai{Số này chỉ có ba chữ số, không có hàng nghìn.}}
+\loigiai{Hàng nghìn là $4$, hàng trăm là $0$, hàng chục là $2$, hàng đơn vị là $0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 6, 8)
+%@ b = chon(4, 7)
+%@ c = chon(1, 2, 5)
+Viết số gồm ${{a}}$ trăm, ${{b}}$ chục và ${{c}}$ đơn vị.
+\shortans{{{100*a+10*b+c}}}
+\saithuong{{{100*c+10*b+a}}}{Hàng trăm đứng đầu, hàng đơn vị đứng cuối.}
+\loigiai{Viết lần lượt chữ số hàng trăm, hàng chục, hàng đơn vị.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 6)
+Số $5\,{{a}}00\,000$ đọc là năm \dien{triệu} ${{a}}$ trăm \dien{nghìn}.
+\thenhieu{tỉ}
+\loigiai{Tách từng lớp ba chữ số từ phải sang trái là lớp đơn vị, lớp nghìn, lớp triệu.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách đọc với số tương ứng.
+\pair{Hai nghìn}{$2\,000$}
+\pair{Hai triệu}{$2\,000\,000$}
+\pair{Hai tỉ}{$2\,000\,000\,000$}
+\loigiai{Nghìn có $3$ chữ số $0$, triệu có $6$ chữ số $0$, tỉ có $9$ chữ số $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 7)
+%@ b = chon(3, 6, 9)
+Viết số gồm ${{a}}$ nghìn và ${{b}}$ đơn vị.
+\shortans{{{1000*a+b}}}
+\saithuong{{{10*a+b}}}{Hàng trăm và hàng chục cũng cần có chữ số.}
+\saithuong{{{100*a+b}}}{Số cần viết có bốn chữ số.}
+\loigiai{Hàng trăm và hàng chục đều bằng $0$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 0, 9)
+Trong số $12\,{{a}}45\,678$, lớp nghìn gồm những chữ số nào?
+\choice{\True ${{a}},4,5$}{$6,7,8$ \sai{Đây là lớp đơn vị.}}{$1,2$ \sai{Đây là lớp triệu.}}
+\loigiai{Từ phải sang trái là lớp đơn vị, lớp nghìn, lớp triệu.}
+\end{ex}
+
+\mannho{Chữ số ở hàng nào}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Trong số $4\,{{a}}27$, chữ số ${{a}}$ ở hàng nào?
+\choice{\True Hàng trăm}{Hàng chục \sai{Đếm lại từ phải sang trái là đơn vị, chục, trăm, nghìn.}}{Hàng nghìn \sai{Hàng này là của chữ số đầu tiên.}}
+\loigiai{Từ phải sang trái, chữ số ${{a}}$ đứng thứ ba nên ở hàng trăm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 3, 9)
+Trong số $7\,{{a}}52$, nối mỗi chữ số với hàng của nó.
+\pair{$7$}{Hàng nghìn}
+\pair{${{a}}$}{Hàng trăm}
+\pair{$5$}{Hàng chục}
+\loigiai{Từ phải sang trái là hàng đơn vị, chục, trăm, nghìn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2, 4, 7)
+%@ c = chon(1, 3)
+Chữ số hàng chục của số $6{{b}}{{c}}$ là chữ số nào?
+\shortans{{{b}}}
+\saithuong{6}{Đây là chữ số hàng trăm.}
+\saithuong{{{c}}}{Đây là chữ số hàng đơn vị.}
+\loigiai{Số đó gồm $6$ trăm, ${{b}}$ chục, ${{c}}$ đơn vị.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Trong số ${{a}}8\,315$, chữ số ${{a}}$ ở hàng \dien{chục nghìn}.
+\thenhieu{nghìn}{trăm nghìn}
+\loigiai{Từ phải sang trái là đơn vị, chục, trăm, nghìn, chục nghìn.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(1, 3, 4)
+Xét số $96\,{{a}}52$. Kéo mỗi chữ số vào lớp của nó.
+\nhom{Lớp nghìn}{$9$}{$6$}
+\nhom{Lớp đơn vị}{${{a}}$ \sai{Ba chữ số cuối thuộc cùng một lớp.}}{$5$}{$2$}
+\loigiai{Lớp đơn vị gồm hàng trăm, hàng chục, hàng đơn vị.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3, 7, 8)
+Xét số $6\,0{{a}}5$. Chạm vào dòng viết sai.
+\dong{Chữ số hàng đơn vị là $5$.}
+\dongsai{Chữ số hàng trăm là ${{a}}$.}{Chữ số này đứng thứ hai từ phải sang.}
+\dong{Chữ số hàng nghìn là $6$.}
+\loigiai{Chữ số ${{a}}$ ở hàng chục, chữ số hàng trăm là $0$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 6, 9)
+Số nào có chữ số hàng trăm bằng $0$?
+\choice{\True $2\,0{{a}}1$}{$2\,{{a}}01$ \sai{Số $0$ này ở hàng chục.}}{$2\,{{a}}10$ \sai{Số $0$ này ở hàng đơn vị.}}
+\loigiai{Chữ số hàng trăm đứng thứ ba từ phải sang.}
+\end{ex}
+
+\mannho{Giá trị của chữ số}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 6)
+Chữ số ${{a}}$ trong số $2\,{{a}}14$ có giá trị bằng bao nhiêu?
+\shortans{{{100*a}}}
+\saithuong{{{a}}}{Hãy nhân chữ số với giá trị của hàng chứa nó.}
+\saithuong{{{10*a}}}{Chữ số này không ở hàng chục.}
+\loigiai{Chữ số ${{a}}$ ở hàng trăm nên có giá trị ${{a}}\cdot100={{100*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 4, 7)
+Xét số ${{a}}{{a}}{{a}}$. Nối mỗi chữ số với giá trị của nó.
+\pair{Chữ số đầu tiên}{${{100*a}}$}
+\pair{Chữ số ở giữa}{${{10*a}}$}
+\pair{Chữ số cuối cùng}{${{a}}$}
+\loigiai{Cùng một chữ số nhưng ở các hàng khác nhau thì có giá trị khác nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 7, 9)
+Chữ số ${{a}}$ trong số $5{{a}}8$ có giá trị bằng bao nhiêu?
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Chữ số này ở hàng chục, không ở hàng đơn vị.}
+\loigiai{Chữ số ${{a}}$ ở hàng chục nên có giá trị ${{a}}\cdot10={{10*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5, 8)
+Chữ số ${{a}}$ trong số ${{a}}\,196$ có giá trị bằng \dien{${{a}}\,000$}.
+\thenhieu{${{a}}00$}{${{a}}$}
+\loigiai{Chữ số ${{a}}$ ở hàng nghìn.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 5, 6)
+Chạm vào dòng viết sai về giá trị các chữ số của $4\,7{{a}}3$.
+\dong{Chữ số $4$ có giá trị $4\,000$.}
+\dong{Chữ số $7$ có giá trị $700$.}
+\dongsai{Chữ số ${{a}}$ có giá trị ${{a}}$.}{Chữ số này không ở hàng đơn vị.}
+\loigiai{Chữ số ${{a}}$ ở hàng chục nên có giá trị ${{10*a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 6, 9)
+Trong số nào chữ số ${{a}}$ có giá trị bằng ${{10*a}}$?
+\choice{\True $1{{a}}3$}{$13{{a}}$ \sai{Chữ số này ở hàng đơn vị.}}{${{a}}13$ \sai{Chữ số này ở hàng trăm.}}
+\loigiai{Chữ số ${{a}}$ phải ở hàng chục.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 8)
+Trong số ${{a}}{{a}}5$, giá trị của chữ số đầu gấp mấy lần giá trị của chữ số thứ hai?
+\shortans{10}
+\saithuong{1}{Hai chữ số giống nhau nhưng ở hai hàng khác nhau.}
+\saithuong{100}{So sánh hàng trăm với hàng chục, không phải hàng đơn vị.}
+\loigiai{${{100*a}}$ gấp $10$ lần ${{10*a}}$.}
+\end{exfb}
+
+\mannho{Số chục, số trăm}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 6, 8)
+%@ b = chon(2, 5, 7)
+Số ${{a}}{{b}}0$ gồm tất cả bao nhiêu chục?
+\shortans{{{10*a+b}}}
+\saithuong{{{b}}}{Đây mới là chữ số hàng chục, mỗi trăm còn có $10$ chục.}
+\loigiai{${{a}}{{b}}0={{10*a+b}}\cdot10$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 4, 7)
+Số ${{a}}\,500$ gồm tất cả \dien{${{a}}5$} trăm.
+\thenhieu{$5$}{${{a}}50$}
+\loigiai{${{a}}\,500={{a}}5\cdot100$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 6)
+Xét số $4\,{{a}}27$. Đâu là số chục của số này?
+\choice{\True $4{{a}}2$}{$2$ \sai{Đây là chữ số hàng chục, không phải số chục.}}{$4{{a}}$ \sai{Đây là số trăm.}}
+\loigiai{Che chữ số hàng đơn vị, phần còn lại $4{{a}}2$ là số chục.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5, 6, 9)
+Xét số $3\,{{a}}14$. Nối mỗi tên gọi với số tương ứng.
+\pair{Chữ số hàng trăm}{${{a}}$}
+\pair{Số trăm}{$3{{a}}$}
+\pair{Số chục}{$3{{a}}1$}
+\loigiai{Chữ số hàng trăm chỉ là một chữ số. Số trăm và số chục tính cả các hàng cao hơn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2, 3)
+%@ b = chon(4, 6, 9)
+Đổi ${{a}}{{b}}$ chục thành số đơn vị.
+\shortans{{{100*a+10*b}}}
+\saithuong{{{1000*a+100*b}}}{Mỗi chục là $10$ đơn vị, không phải $100$.}
+\loigiai{${{a}}{{b}}\cdot10={{100*a+10*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 4, 8)
+Xét số $1\,{{a}}60$. Chạm vào dòng viết sai.
+\dong{Chữ số hàng trăm là ${{a}}$.}
+\dong{Số trăm là $1{{a}}$.}
+\dongsai{Số chục là $6$.}{Đây mới là chữ số hàng chục.}
+\loigiai{Số chục là $1{{a}}6$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Có ${{a}}00$ nghìn đồng, đổi thành các tờ $10$ nghìn đồng thì được bao nhiêu tờ?
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Đây là số tờ khi đổi thành tờ $100$ nghìn đồng.}
+\loigiai{${{a}}00$ gồm ${{10*a}}$ chục nên đổi được ${{10*a}}$ tờ.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Viết số thành tổng theo hàng}
+\muctieu{Viết một số thành tổng giá trị các chữ số và làm ngược lại.}
+\yccd{6.N2 · Biểu diễn được số tự nhiên trong hệ thập phân.}
+\kinang{k6-b2:2}
+
+\mannho{Từ tổng thành số}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 5, 7)
+%@ b = chon(3, 6)
+%@ c = chon(1, 4, 8)
+Viết số bằng tổng ${{a}}\cdot100+{{b}}\cdot10+{{c}}$.
+\shortans{{{100*a+10*b+c}}}
+\saithuong{{{a+b+c}}}{Nhân mỗi chữ số với giá trị của hàng rồi mới cộng.}
+\loigiai{Số đó gồm ${{a}}$ trăm, ${{b}}$ chục, ${{c}}$ đơn vị.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 6, 8)
+%@ b = chon(4, 5, 7)
+Tổng ${{a}}\cdot1\,000+{{b}}\cdot10+2$ bằng số nào?
+\choice{\True ${{a}}\,0{{b}}2$}{${{a}}\,{{b}}02$ \sai{Đặt chữ số vào đúng hàng chục.}}{${{a}}{{b}}2$ \sai{Cần viết cả hàng trăm.}}
+\loigiai{Tổng không có số trăm nên chữ số hàng trăm bằng $0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 6, 9)
+Nối mỗi tổng với số tương ứng.
+\pair{${{a}}\cdot100+3\cdot10$}{${{a}}30$}
+\pair{${{a}}\cdot100+3$}{${{a}}03$}
+\pair{${{a}}\cdot10+3$}{${{a}}3$}
+\loigiai{Hàng nào không có trong tổng thì chữ số của hàng đó bằng $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 9)
+%@ b = chon(1, 2, 8)
+Viết số bằng tổng ${{100*a}}+{{10*b}}+7$.
+\shortans{{{100*a+10*b+7}}}
+\saithuong{{{100*b+10*a+7}}}{Chữ số của số tròn trăm phải đứng đầu.}
+\loigiai{${{100*a}}+{{10*b}}+7={{100*a+10*b+7}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 7, 8)
+%@ b = chon(1, 4, 6)
+Tổng ${{a}}\cdot100+{{b}}$ bằng số \dien{${{a}}0{{b}}$}.
+\thenhieu{${{a}}{{b}}$}{${{a}}{{b}}0$}
+\loigiai{Hàng chục không có trong tổng nên bằng $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2, 4)
+%@ b = chon(5, 6, 9)
+Viết số bằng tổng ${{a}}\cdot1\,000+{{b}}\cdot100$.
+\shortans{{{1000*a+100*b}}}
+\saithuong{{{10*a+b}}}{Hàng chục và hàng đơn vị cũng cần có chữ số.}
+\loigiai{Số đó gồm ${{a}}$ nghìn, ${{b}}$ trăm, $0$ chục, $0$ đơn vị.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 5, 6)
+Chạm vào phép tính sai.
+\dong{${{a}}\cdot100+4\cdot10={{a}}40$}
+\dongsai{${{a}}\cdot100+8={{a}}8$}{Hàng chục không có trong tổng thì vẫn phải viết chữ số $0$.}
+\dong{${{a}}\cdot10+9={{a}}9$}
+\loigiai{${{a}}\cdot100+8={{a}}08$.}
+\end{exloi}
+
+\mannho{Từ số thành tổng}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 8)
+Điền vào chỗ trống. ${{a}}05={{a}}\cdot$ \dien{$100$} $+5$
+\thenhieu{$10$}{$1\,000$}
+\loigiai{Chữ số ${{a}}$ ở hàng trăm.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 6, 7)
+%@ b = chon(3, 5, 9)
+Điền số thích hợp để ${{a}}{{b}}={{a}}\cdot x+y$, với $y$ là chữ số hàng đơn vị.
+\oso{$x=$}{10}
+\oso{$y=$}{{{b}}}
+\loigiai{${{a}}{{b}}={{a}}\cdot10+{{b}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 5, 8)
+%@ c = chon(1, 6, 9)
+Chọn cách viết đúng của số ${{a}}4{{c}}$.
+\choice{\True ${{a}}\cdot100+4\cdot10+{{c}}$}{${{a}}\cdot10+4\cdot10+{{c}}$ \sai{Chữ số đầu tiên ở hàng trăm.}}{${{a}}+4+{{c}}$ \sai{Đây chỉ là tổng các chữ số.}}
+\loigiai{Mỗi chữ số được nhân với giá trị của hàng chứa nó.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3, 6, 9)
+Nối mỗi số với tổng tương ứng.
+\pair{${{a}}\,200$}{${{a}}\cdot1\,000+2\cdot100$}
+\pair{${{a}}\,020$}{${{a}}\cdot1\,000+2\cdot10$}
+\pair{${{a}}\,002$}{${{a}}\cdot1\,000+2$}
+\loigiai{Xem chữ số $2$ ở hàng nào.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 8)
+Điền vào chỗ trống. $7\,{{a}}30=7\cdot1\,000+{{a}}\cdot$ \dien{$100$} $+3\cdot$ \dien{$10$}
+\thenhieu{$1\,000$}
+\loigiai{Chữ số ${{a}}$ ở hàng trăm, chữ số $3$ ở hàng chục.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 7, 9)
+%@ b = chon(2, 4, 5)
+Biết ${{a}}{{b}}6={{a}}\cdot100+x\cdot10+6$. Tìm chữ số $x$.
+\shortans{{{b}}}
+\saithuong{{{a}}}{Đây là chữ số hàng trăm.}
+\loigiai{$x$ là chữ số hàng chục nên $x={{b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 5, 7)
+Chạm vào cách viết sai.
+\dong{$2{{a}}=2\cdot10+{{a}}$}
+\dong{$2{{a}}0=2\cdot100+{{a}}\cdot10$}
+\dongsai{$20{{a}}=2\cdot100+{{a}}\cdot10$}{Chữ số cuối cùng ở hàng đơn vị.}
+\loigiai{$20{{a}}=2\cdot100+{{a}}$.}
+\end{exloi}
+
+\mannho{Số viết bằng chữ}
+
+\begin{ex}
+\muc{2}
+Số có hai chữ số $\overline{ab}$ bằng tổng nào?
+\choice{\True $a\cdot10+b$}{$a+b$ \sai{Đây chỉ là tổng hai chữ số.}}{$b\cdot10+a$ \sai{Chữ số hàng chục đứng trước.}}
+\loigiai{Chữ số $a$ ở hàng chục, chữ số $b$ ở hàng đơn vị.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi số với tổng tương ứng.
+\pair{$\overline{abc}$}{$a\cdot100+b\cdot10+c$}
+\pair{$\overline{ab}$}{$a\cdot10+b$}
+\pair{$\overline{a0b}$}{$a\cdot100+b$}
+\loigiai{Viết mỗi chữ số nhân với giá trị của hàng chứa nó.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 8)
+%@ b = chon(1, 6, 7)
+Tính số $\overline{ab}$ khi $a={{a}}$ và $b={{b}}$.
+\shortans{{{10*a+b}}}
+\saithuong{{{a+b}}}{$\overline{ab}$ là số có hai chữ số, không phải tổng.}
+\saithuong{{{a*b}}}{$\overline{ab}$ là số có hai chữ số, không phải tích.}
+\loigiai{Chữ số hàng chục là ${{a}}$, chữ số hàng đơn vị là ${{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 5, 9)
+Điền vào chỗ trống. $\overline{a{{k}}}=a\cdot$ \dien{$10$} $+{{k}}$
+\thenhieu{$100$}{${{k}}$}
+\loigiai{Chữ số $a$ ở hàng chục.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 5, 6)
+%@ b = chon(3, 7, 8)
+Biết $\overline{x{{b}}}={{10*a+b}}$. Tìm chữ số $x$.
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{$x$ là một chữ số, không phải giá trị của nó.}
+\loigiai{Hai số có cùng chữ số hàng đơn vị ${{b}}$ nên $x={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(5, 7, 9)
+Trong số $\overline{ab}$, chữ số $a$ không thể bằng bao nhiêu?
+\choice{\True $0$}{$1$ \sai{Số có hai chữ số nhỏ nhất bắt đầu bằng chữ số này.}}{${{k}}$ \sai{Chữ số này đứng đầu được, ví dụ ${{k}}0$.}}
+\loigiai{Chữ số đầu tiên của một số có hai chữ số phải khác $0$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(2, 3, 8)
+Chạm vào cách viết sai.
+\dong{$\overline{{{k}}a}={{10*k}}+a$}
+\dong{$\overline{a{{k}}}=a\cdot10+{{k}}$}
+\dongsai{$\overline{{{k}}ab}={{10*k}}+\overline{ab}$}{Chữ số đầu tiên của số có ba chữ số ở hàng trăm.}
+\loigiai{$\overline{{{k}}ab}={{100*k}}+\overline{ab}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Đọc, viết số La Mã}
+\muctieu{Đọc và viết các số La Mã từ 1 đến 30.}
+\yccd{6.N2 · Biểu diễn được các số tự nhiên từ 1 đến 30 bằng cách sử dụng các chữ số La Mã.}
+\kinang{k6-b2:3}
+
+\mannho{Đọc số La Mã}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi chữ số La Mã với giá trị của nó.
+\pair{$\mathrm{I}$}{$1$}
+\pair{$\mathrm{V}$}{$5$}
+\pair{$\mathrm{X}$}{$10$}
+\loigiai{Ba chữ số này đủ để viết các số từ $1$ đến $30$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Số La Mã $\mathrm{VII}$ có giá trị bằng bao nhiêu?
+\shortans{7}
+\saithuong{3}{Hai chữ số nhỏ hơn đứng sau thì cộng thêm.}
+\loigiai{$\mathrm{VII}$ là $5+1+1=7$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Số La Mã $\mathrm{IX}$ có giá trị bằng bao nhiêu?
+\choice{\True $9$}{$11$ \sai{Chữ số nhỏ hơn đứng trước thì trừ đi.}}{$4$ \sai{Đây là giá trị của $\mathrm{IV}$.}}
+\loigiai{$\mathrm{I}$ đứng trước $\mathrm{X}$ nên giá trị là $10-1=9$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Số La Mã $\mathrm{XIV}$ có giá trị bằng bao nhiêu?
+\shortans{14}
+\saithuong{16}{$\mathrm{IV}$ có giá trị là $5-1$.}
+\loigiai{$\mathrm{XIV}$ gồm $\mathrm{X}$ là $10$ và $\mathrm{IV}$ là $4$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số La Mã với giá trị của nó.
+\pair{$\mathrm{IV}$}{$4$}
+\pair{$\mathrm{VI}$}{$6$}
+\pair{$\mathrm{XI}$}{$11$}
+\loigiai{$\mathrm{I}$ đứng trước thì trừ $1$, đứng sau thì cộng $1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Số La Mã $\mathrm{XXIII}$ có giá trị bằng bao nhiêu?
+\shortans{23}
+\saithuong{13}{Đếm lại số chữ số $\mathrm{X}$.}
+\loigiai{$\mathrm{XX}$ là $20$, $\mathrm{III}$ là $3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Kim giờ chỉ số $\mathrm{VIII}$ trên mặt đồng hồ. Số đó là \dien{$8$}.
+\thenhieu{$7$}{$12$}
+\loigiai{$\mathrm{VIII}$ là $5+1+1+1=8$.}
+\end{exdien}
+
+\mannho{Viết số La Mã}
+
+\begin{exdien}
+\muc{2}
+Ghép các chữ số La Mã để được số $19$. $\mathrm{X}$ \dien{$\mathrm{I}$} \dien{$\mathrm{X}$}
+\thenhieu{$\mathrm{V}$}
+\loigiai{$19=10+9$, số $9$ viết là $\mathrm{IX}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Số $6$ viết bằng số La Mã thế nào?
+\choice{\True $\mathrm{VI}$}{$\mathrm{IV}$ \sai{Chữ số nhỏ hơn đứng trước thì trừ đi.}}{$\mathrm{IIIIII}$ \sai{Không viết quá ba chữ số giống nhau liền nhau.}}
+\loigiai{$6=5+1$ nên $\mathrm{I}$ đứng sau $\mathrm{V}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi số với cách viết bằng số La Mã.
+\pair{$15$}{$\mathrm{XV}$}
+\pair{$20$}{$\mathrm{XX}$}
+\pair{$13$}{$\mathrm{XIII}$}
+\loigiai{Viết hàng chục trước, hàng đơn vị sau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Số $24$ viết bằng số La Mã là $\mathrm{XX}$ \dien{$\mathrm{IV}$}.
+\thenhieu{$\mathrm{VI}$}{$\mathrm{IIII}$}
+\loigiai{$24=20+4$, số $4$ viết là $\mathrm{IV}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Số $29$ viết bằng số La Mã thế nào?
+\choice{\True $\mathrm{XXIX}$}{$\mathrm{XXXI}$ \sai{Đây là số $31$.}}{$\mathrm{XXVIIII}$ \sai{Không viết quá ba chữ số giống nhau liền nhau.}}
+\loigiai{$29=20+9$, số $9$ viết là $\mathrm{IX}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi thế kỉ với cách viết bằng số La Mã.
+\pair{Thế kỉ $21$}{$\mathrm{XXI}$}
+\pair{Thế kỉ $19$}{$\mathrm{XIX}$}
+\pair{Thế kỉ $18$}{$\mathrm{XVIII}$}
+\loigiai{Viết hàng chục trước, hàng đơn vị sau.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{2}
+Sắp xếp các số La Mã theo thứ tự tăng dần.
+\buoc{$\mathrm{IX}$}
+\buoc{$\mathrm{XII}$}
+\buoc{$\mathrm{XXV}$}
+\loigiai{Các số lần lượt là $9$, $12$, $25$.}
+\end{exsx}
+
+\mannho{Cách viết sai}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi cách viết số La Mã vào nhóm phù hợp.
+\nhom{Viết đúng}{$\mathrm{IV}$}{$\mathrm{XVI}$}
+\nhom{Viết sai}{$\mathrm{IIII}$ \sai{Không viết quá ba chữ số giống nhau liền nhau.}}{$\mathrm{VV}$ \sai{Chữ số $\mathrm{V}$ không được viết lặp lại.}}
+\loigiai{Số $4$ viết là $\mathrm{IV}$, số $10$ viết là $\mathrm{X}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng viết sai.
+\dong{$8$ viết là $\mathrm{VIII}$.}
+\dongsai{$9$ viết là $\mathrm{VIIII}$.}{Không viết quá ba chữ số giống nhau liền nhau.}
+\dong{$10$ viết là $\mathrm{X}$.}
+\loigiai{Số $9$ viết là $\mathrm{IX}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Số $14$ viết bằng số La Mã thế nào là đúng?
+\choice{\True $\mathrm{XIV}$}{$\mathrm{XIIII}$ \sai{Không viết quá ba chữ số giống nhau liền nhau.}}{$\mathrm{XVI}$ \sai{Đây là số $16$.}}
+\loigiai{$14=10+4$, số $4$ viết là $\mathrm{IV}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Bạn An viết $17$ là $\mathrm{XVIIII}$. Cách viết đúng là $\mathrm{XV}$ \dien{$\mathrm{II}$}.
+\thenhieu{$\mathrm{I}$}{$\mathrm{III}$}
+\loigiai{$17=10+5+2$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi cách viết số La Mã vào nhóm phù hợp.
+\nhom{Viết đúng}{$\mathrm{XXX}$}{$\mathrm{XXVI}$}
+\nhom{Viết sai}{$\mathrm{XVV}$ \sai{Chữ số $\mathrm{V}$ không được viết lặp lại.}}{$\mathrm{IIX}$ \sai{Chỉ viết một chữ số $\mathrm{I}$ đứng trước $\mathrm{X}$.}}
+\loigiai{Số $20$ viết là $\mathrm{XX}$, số $8$ viết là $\mathrm{VIII}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng viết sai.
+\dong{$\mathrm{XXII}$ là $22$.}
+\dong{$\mathrm{XVIII}$ là $18$.}
+\dongsai{$\mathrm{XXIV}$ là $26$.}{$\mathrm{I}$ đứng trước $\mathrm{V}$ thì trừ đi.}
+\loigiai{$\mathrm{XXIV}$ là $24$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Bạn Bình viết số $11$ là $\mathrm{IX}$. Bạn đã viết nhầm thành số nào?
+\shortans{9}
+\saithuong{12}{$\mathrm{I}$ đứng trước $\mathrm{X}$ thì trừ đi.}
+\loigiai{$\mathrm{IX}$ là $9$, còn số $11$ viết là $\mathrm{XI}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b2:1}
+%@ a = chon(2, 5, 7)
+Chữ số $8$ trong số $3\,8{{a}}1$ có giá trị bằng bao nhiêu?
+\shortans{800}
+\saithuong{80}{Chữ số này không ở hàng chục.}
+\saithuong{8}{Hãy nhân với giá trị của hàng chứa chữ số này.}
+\loigiai{Chữ số $8$ ở hàng trăm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b2:3}
+Nối mỗi số với cách viết bằng số La Mã.
+\pair{$16$}{$\mathrm{XVI}$}
+\pair{$14$}{$\mathrm{XIV}$}
+\pair{$26$}{$\mathrm{XXVI}$}
+\loigiai{Số $4$ viết là $\mathrm{IV}$, số $6$ viết là $\mathrm{VI}$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b2:2}
+%@ a = chon(3, 4, 7)
+Điền vào chỗ trống. $6\,0{{a}}0=6\cdot1\,000+{{a}}\cdot$ \dien{$10$}
+\thenhieu{$100$}{$1\,000$}
+\loigiai{Chữ số ${{a}}$ ở hàng chục.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b2:2}
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 6, 7)
+Có ${{a}}$ tờ $100$ nghìn đồng và ${{b}}$ tờ $10$ nghìn đồng. Có tất cả bao nhiêu nghìn đồng?
+\shortans{{{100*a+10*b}}}
+\saithuong{{{a+b}}}{Đây là số tờ tiền.}
+\loigiai{${{a}}\cdot100+{{b}}\cdot10={{100*a+10*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b2:1}
+%@ a = chon(2, 4, 6)
+Xét số $5\,{{a}}08$. Chạm vào dòng viết sai.
+\dong{Số trăm là $5{{a}}$.}
+\dong{Chữ số hàng chục là $0$.}
+\dongsai{Chữ số hàng nghìn là $5\,000$.}{Đây là giá trị của chữ số, không phải chữ số.}
+\loigiai{Chữ số hàng nghìn là $5$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b2:2}
+%@ a = chon(3, 4, 5)
+%@ b = chon(7, 8, 9)
+Viết số lớn nhất có ba chữ số khác nhau từ các chữ số ${{a}}$, $0$, ${{b}}$.
+\shortans{{{100*b+10*a}}}
+\saithuong{{{100*a+10*b}}}{Đặt chữ số lớn nhất ở hàng trăm.}
+\loigiai{Xếp các chữ số từ lớn đến bé từ hàng trăm đến hàng đơn vị.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b2:2}
+%@ a = chon(2, 3, 4)
+Tìm chữ số $x$, biết $\overline{x5}+\overline{x0}={{20*a+5}}$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Có hai số chứa $x$ chục.}
+\loigiai{Hai số có tổng là $2$ lần $x$ chục và $5$ đơn vị, nên $2\cdot x={{2*a}}$ và $x={{a}}$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,712 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b1 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp}
+
+\begin{tram}{Viết tập hợp bằng cách liệt kê}
+\muctieu{Nhận ra phần tử thuộc, không thuộc tập hợp; liệt kê đủ và không lặp các phần tử trong dấu ngoặc nhọn.}
+\yccd{6.N1 · Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp.}
+\kinang{k6-b1:1}
+
+\mannho{Thuộc hay không thuộc}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 7, 8)
+Cho $A=\{1;3;{{a}}\}$. Số ${{a}}$ có thuộc tập hợp $A$ không?
+\choice{\True ${{a}}\in A$}{${{a}}\notin A$ \sai{Tìm số này giữa hai dấu ngoặc nhọn.}}
+\loigiai{Số ${{a}}$ là một phần tử của $A$ nên ${{a}}\in A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(6, 8, 9)
+Cho $B=\{2;4;{{b}}\}$. Điền kí hiệu thích hợp. ${{b+1}}$ \dien{$\notin$} $B$.
+\thenhieu{$\in$}
+\loigiai{Trong $B$ không có số ${{b+1}}$ nên ${{b+1}}\notin B$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ c = chon(10, 15, 20)
+Cho $C=\{0;5;{{c}}\}$. Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $C$}{$0$ \sai{Số này có mặt trong dấu ngoặc nhọn.}}{${{c}}$}
+\nhom{Không thuộc $C$}{${{c+1}}$}{$50$ \sai{Tập hợp không có số này.}}
+\loigiai{$C$ chỉ có ba phần tử là $0$, $5$ và ${{c}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Quan sát hình vẽ và chọn cách viết đúng.
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.9 and 1.05);
+\node at (-1.95,.95) {$M$};
+\fill (-1.1,0.25) circle (1.5pt); \node at (-0.82,0.25) {$3$};
+\fill (0.55,0.35) circle (1.5pt); \node at (0.83,0.35) {$7$};
+\fill (-0.2,-0.45) circle (1.5pt); \node at (0.08,-0.45) {$9$};
+\fill (2.4,0.45) circle (1.5pt); \node at (2.68,0.45) {$5$};
+\end{tikzpicture}
+\choice{\True $5\notin M$}{$5\in M$ \sai{Xem điểm ứng với số này nằm trong hay ngoài vòng kín.}}{$7\notin M$ \sai{Điểm ứng với số này nằm trong vòng kín.}}
+\loigiai{Số $5$ nằm ngoài vòng kín nên $5\notin M$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Cho $D=\{m;n;p\}$. Điền kí hiệu thích hợp. $n$ \dien{$\in$} $D$.
+\thenhieu{$\notin$}
+\loigiai{Chữ cái $n$ là một phần tử của $D$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3, 6, 10)
+Cho $E=\{{{a}};{{a+2}}\}$. Nối mỗi số với kí hiệu để được câu đúng.
+\pair{${{a+2}}$}{$\in E$}
+\pair{${{a+1}}$}{$\notin E$}
+\loigiai{$E$ chỉ gồm hai số ${{a}}$ và ${{a+2}}$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+Quan sát hình vẽ rồi kéo mỗi chữ cái vào nhóm phù hợp.
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.9 and 1.05);
+\node at (-1.95,.95) {$P$};
+\fill (-1.1,0.25) circle (1.5pt); \node at (-0.82,0.25) {$a$};
+\fill (0.55,0.35) circle (1.5pt); \node at (0.83,0.35) {$b$};
+\fill (-0.2,-0.45) circle (1.5pt); \node at (0.08,-0.45) {$c$};
+\fill (2.4,0.45) circle (1.5pt); \node at (2.68,0.45) {$d$};
+\fill (2.4,-0.5) circle (1.5pt); \node at (2.68,-0.5) {$e$};
+\end{tikzpicture}
+\nhom{Thuộc $P$}{$a$}{$c$}
+\nhom{Không thuộc $P$}{$d$ \sai{Chữ cái này nằm ngoài vòng kín.}}{$e$}
+\loigiai{Phần tử nằm trong vòng kín thì thuộc $P$, nằm ngoài thì không thuộc $P$.}
+\end{expl}
+
+\mannho{Liệt kê đủ, không lặp}
+
+\begin{ex}
+\muc{1}
+Viết tập hợp $A$ trong hình bằng cách liệt kê các phần tử.
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.9 and 1.05);
+\node at (-1.95,.95) {$A$};
+\fill (-1.1,0.25) circle (1.5pt); \node at (-0.82,0.25) {$1$};
+\fill (0.55,0.35) circle (1.5pt); \node at (0.83,0.35) {$4$};
+\fill (-0.2,-0.45) circle (1.5pt); \node at (0.08,-0.45) {$6$};
+\fill (2.4,0.45) circle (1.5pt); \node at (2.68,0.45) {$8$};
+\end{tikzpicture}
+\choice{\True $A=\{1;4;6\}$}{$A=\{1;4;6;8\}$ \sai{Có một số nằm ngoài vòng kín.}}{$A=\{1;4\}$ \sai{Còn thiếu một số nằm trong vòng kín.}}
+\loigiai{Trong vòng kín có ba số $1$, $4$, $6$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xét tập hợp các chữ cái có trong từ "HOA". Kéo mỗi chữ cái vào nhóm phù hợp.
+\nhom{Thuộc tập hợp}{$H$}{$O$}{$A$}
+\nhom{Không thuộc tập hợp}{$E$}{$N$}
+\loigiai{Từ "HOA" gồm ba chữ cái $H$, $O$, $A$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Viết tập hợp các chữ cái trong từ "BAN".
+\choice{\True $\{B;A;N\}$}{$\{B;A;N;A\}$ \sai{Mỗi phần tử chỉ viết một lần.}}{$\{B;N\}$ \sai{Còn thiếu một chữ cái.}}
+\loigiai{Từ "BAN" gồm ba chữ cái khác nhau $B$, $A$, $N$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tập hợp các chữ cái trong từ "BABA" là $\{B;$ \dien{$A$} $\}$.
+\thenhieu{$B$}{$BA$}
+\loigiai{Từ "BABA" chỉ có hai chữ cái khác nhau là $B$ và $A$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Từ "THANH" có bao nhiêu chữ cái khác nhau?
+\shortans{4}
+\saithuong{5}{Chữ cái xuất hiện hai lần chỉ đếm một lần.}
+\loigiai{Các chữ cái khác nhau là $T$, $H$, $A$, $N$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi từ với tập hợp các chữ cái của từ đó.
+\pair{"MAI"}{$\{M;A;I\}$}
+\pair{"MAM"}{$\{M;A\}$}
+\pair{"LAM"}{$\{L;A;M\}$}
+\loigiai{Liệt kê mỗi chữ cái một lần, không quan tâm thứ tự.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Tập hợp các số lẻ nhỏ hơn $6$ là $\{1;3;$ \dien{$5$} $\}$.
+\thenhieu{$4$}{$7$}
+\loigiai{Các số lẻ nhỏ hơn $6$ là $1$, $3$, $5$.}
+\end{exdien}
+
+\mannho{Viết sai ở đâu}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Chạm vào cách viết tập hợp bị sai.
+\dong{$\{2;{{a}};9\}$}
+\dongsai{$\{2;{{a}};{{a}};9\}$}{Có một phần tử bị viết lặp lại.}
+\dong{$\{9;{{a}};2\}$}
+\loigiai{Trong một tập hợp, mỗi phần tử chỉ được liệt kê một lần, thứ tự tùy ý.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1, 2, 5)
+Chọn cách viết đúng tập hợp gồm hai số ${{a}}$ và ${{a+3}}$.
+\choice{\True $\{{{a}};{{a+3}}\}$}{$({{a}};{{a+3}})$ \sai{Các phần tử phải đặt trong dấu ngoặc nhọn.}}{$[{{a}};{{a+3}}]$ \sai{Dấu ngoặc vuông không dùng để viết tập hợp.}}
+\loigiai{Các phần tử được viết trong dấu ngoặc nhọn, ngăn cách bởi dấu chấm phẩy.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Kéo mỗi cách viết tập hợp vào nhóm phù hợp.
+\nhom{Viết đúng}{$\{{{a}};0\}$}{$\{0;1;{{a}}\}$}
+\nhom{Viết sai}{$\{0;0;{{a}}\}$ \sai{Có một phần tử bị viết hai lần.}}{$(1;{{a}})$ \sai{Chưa dùng dấu ngoặc nhọn.}}
+\loigiai{Dùng dấu ngoặc nhọn và viết mỗi phần tử đúng một lần.}
+\end{expl}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Cho $A=\{2;{{a}}\}$ và $B=\{{{a}};2\}$.
+\choiceTF{\True $A$ và $B$ có cùng các phần tử.}{${{a}}\notin B$ \sai{Tìm lại số này trong tập hợp $B$.}}
+\loigiai{Đổi thứ tự liệt kê không làm thay đổi tập hợp.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 7, 10)
+Cho $M=\{4;{{a}};{{a+1}}\}$. Chạm vào dòng viết sai.
+\dong{$4\in M$}
+\dong{${{a}}\in M$}
+\dongsai{${{a+2}}\in M$}{Số này không có trong dấu ngoặc nhọn.}
+\loigiai{$M$ chỉ gồm $4$, ${{a}}$ và ${{a+1}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 8, 9)
+Tập hợp $\{3;{{a}};3\}$ viết bị lặp. Phần tử cần bỏ bớt một lần là \dien{$3$}.
+\thenhieu{${{a}}$}
+\loigiai{Số $3$ được viết hai lần, chỉ giữ lại một lần.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 6)
+%@ b = chon(1, 2, 3)
+Tập hợp các chữ số của số ${{a}}{{b}}{{a}}$ viết thế nào?
+\choice{\True $\{{{a}};{{b}}\}$}{$\{{{a}};{{b}};{{a}}\}$ \sai{Mỗi chữ số chỉ liệt kê một lần.}}{$\{{{a}}\}$ \sai{Còn thiếu một chữ số.}}
+\loigiai{Số này có hai chữ số khác nhau là ${{a}}$ và ${{b}}$.}
+\end{ex}
+
+\mannho{Đếm số phần tử}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 10, 12)
+Tập hợp $\{{{a}};{{a+1}};{{a+4}};{{a+7}}\}$ có bao nhiêu phần tử?
+\shortans{4}
+\saithuong{3}{Đếm lại, đừng bỏ sót số cuối.}
+\loigiai{Trong dấu ngoặc nhọn có $4$ số khác nhau.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tập hợp $M$ trong hình có bao nhiêu phần tử?
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (1.9 and 1.05);
+\node at (-1.95,.95) {$M$};
+\fill (-1.3,0.3) circle (1.5pt); \node at (-1.02,0.3) {$a$};
+\fill (-0.2,0.55) circle (1.5pt); \node at (0.08,0.55) {$b$};
+\fill (0.8500000000000001,0.3) circle (1.5pt); \node at (1.13,0.3) {$c$};
+\fill (-0.75,-0.45) circle (1.5pt); \node at (-0.47,-0.45) {$d$};
+\fill (0.35000000000000003,-0.45) circle (1.5pt); \node at (0.63,-0.45) {$e$};
+\fill (2.4,0.45) circle (1.5pt); \node at (2.68,0.45) {$f$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{6}{Có một chữ cái nằm ngoài vòng kín, không thuộc $M$.}
+\loigiai{Trong vòng kín có $5$ chữ cái.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(10, 20, 30)
+Nối mỗi tập hợp với số phần tử của nó.
+\pair{$\{{{a}}\}$}{$1$ phần tử}
+\pair{$\{0;{{a}}\}$}{$2$ phần tử}
+\pair{$\{0;1;{{a}}\}$}{$3$ phần tử}
+\loigiai{Đếm các số viết trong dấu ngoặc nhọn. Số $0$ cũng là một phần tử.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(10, 15, 20)
+Tập hợp $\{0;1;2;\ldots;{{n}}\}$ có bao nhiêu phần tử?
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{Đếm cả số $0$.}
+\saithuong{4}{Dấu ba chấm thay cho các số còn lại, cần đếm cả các số đó.}
+\loigiai{Từ $1$ đến ${{n}}$ có ${{n}}$ số, thêm số $0$ là ${{n+1}}$ số.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tập hợp các chữ cái trong từ "HOC HANH" có \dien{$5$} phần tử.
+\thenhieu{$7$}{$6$}
+\loigiai{Các chữ cái khác nhau là $H$, $O$, $C$, $A$, $N$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Tập hợp nào có đúng $2$ phần tử?
+\choice{\True $\{{{a}};2\}$}{$\{2\}$ \sai{Tập hợp này chỉ liệt kê một số.}}{$\{0;2;{{a}}\}$ \sai{Số $0$ cũng là một phần tử.}}
+\loigiai{$\{{{a}};2\}$ gồm hai số ${{a}}$ và $2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(7, 8, 9)
+Tập hợp $\{2;4;6;\ldots;{{2*n}}\}$ gồm các số chẵn liên tiếp. Tập hợp có bao nhiêu phần tử?
+\shortans{{{n}}}
+\saithuong{{{2*n}}}{Chỉ đếm các số chẵn, không đếm số lẻ.}
+\loigiai{Các số đó là $2\cdot1$, $2\cdot2$, …, $2\cdot{{n}}$ nên có ${{n}}$ số.}
+\end{exfb}
+
+\mannho{Viết tập hợp từ lời}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(3, 5, 8)
+Tập hợp các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$ gồm ba số. Điền ba số đó theo thứ tự tăng dần.
+\oso{Số thứ nhất}{{{a+1}}}
+\oso{Số thứ hai}{{{a+2}}}
+\oso{Số thứ ba}{{{a+3}}}
+\loigiai{Không lấy ${{a}}$ và ${{a+4}}$. Tập hợp là $\{{{a+1}};{{a+2}};{{a+3}}\}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(1, 2, 5)
+Viết tập hợp các số chẵn lớn hơn ${{2*a}}$ và nhỏ hơn ${{2*a+6}}$.
+\choice{\True $\{{{2*a+2}};{{2*a+4}}\}$}{$\{{{2*a}};{{2*a+2}};{{2*a+4}}\}$ \sai{"Lớn hơn" thì không lấy số đầu.}}{$\{{{2*a+3}};{{2*a+5}}\}$ \sai{Đây là các số lẻ.}}
+\loigiai{Các số chẵn cần tìm là ${{2*a+2}}$ và ${{2*a+4}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(2, 3, 6)
+Tập hợp các số lẻ lớn hơn ${{2*a}}$ và nhỏ hơn ${{2*a+4}}$ gồm hai số. Điền hai số đó theo thứ tự tăng dần.
+\oso{Số thứ nhất}{{{2*a+1}}}
+\oso{Số thứ hai}{{{2*a+3}}}
+\loigiai{Hai số lẻ cần tìm là ${{2*a+1}}$ và ${{2*a+3}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+Tập hợp các số tự nhiên có một chữ số và lớn hơn $6$ là $\{7;$ \dien{$8$} $;$ \dien{$9$} $\}$.
+\thenhieu{$6$}{$10$}
+\loigiai{Các số có một chữ số và lớn hơn $6$ là $7$, $8$, $9$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Viết tập hợp bằng tính chất đặc trưng}
+\muctieu{Chuyển qua lại giữa cách liệt kê các phần tử và cách nêu dấu hiệu đặc trưng của các phần tử.}
+\yccd{6.N1 · Sử dụng được cách cho tập hợp.}
+\kinang{k6-b1:2}
+
+\mannho{Đọc tính chất ra phần tử}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 7, 9)
+Tập hợp các số tự nhiên nhỏ hơn ${{a}}$ gồm những số nào?
+\choice{\True $0;1;\ldots;{{a-1}}$}{$1;\ldots;{{a-1}}$ \sai{Còn thiếu số tự nhiên nhỏ nhất.}}{$0;1;\ldots;{{a}}$ \sai{"Nhỏ hơn" thì không lấy chính số đó.}}
+\loigiai{Bắt đầu từ $0$ và dừng ở ${{a-1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tập hợp $\{x\in\mathbb{N}\mid x<3\}$ viết bằng cách liệt kê là $\{$ \dien{$0$} $;1;2\}$.
+\thenhieu{$3$}
+\loigiai{Các số tự nhiên nhỏ hơn $3$ là $0$, $1$, $2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 8, 9)
+Tập hợp $\{x\in\mathbb{N}\mid x<{{a}}\}$ có số lớn nhất là số nào?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Dấu $<$ cho biết không lấy chính số này.}
+\loigiai{Số tự nhiên lớn nhất nhỏ hơn ${{a}}$ là ${{a-1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tập hợp với cách liệt kê các phần tử.
+\pair{$\{x\in\mathbb{N}\mid x<2\}$}{$\{0;1\}$}
+\pair{$\{x\in\mathbb{N}\mid 2<x<5\}$}{$\{3;4\}$}
+\pair{$\{x\in\mathbb{N}\mid 4<x<6\}$}{$\{5\}$}
+\loigiai{Dấu $<$ cho biết không lấy hai đầu.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 10)
+Tập hợp $\{x\in\mathbb{N}\mid {{a}}<x<{{a+3}}\}$ gồm những số nào?
+\choice{\True ${{a+1}};{{a+2}}$}{${{a}};{{a+1}};{{a+2}}$ \sai{Số đầu phải lớn hơn chứ không bằng.}}{${{a+1}};{{a+2}};{{a+3}}$ \sai{Số cuối phải nhỏ hơn chứ không bằng.}}
+\loigiai{Giữa ${{a}}$ và ${{a+3}}$ có hai số tự nhiên ${{a+1}}$ và ${{a+2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 6)
+Tập hợp $\{x\mid x$ là số tự nhiên chẵn, $x<{{a}}\}$ viết là $\{0;2;$ \dien{$4$} $\}$.
+\thenhieu{$3$}{${{a+1}}$}
+\loigiai{Sau $0$ và $2$, số chẵn tiếp theo nhỏ hơn ${{a}}$ là $4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 10)
+Tập hợp $\{x\in\mathbb{N}\mid x<{{a}}\}$ có bao nhiêu phần tử?
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Đếm cả số $0$.}
+\loigiai{Các phần tử là $0$, $1$, …, ${{a-1}}$ nên có ${{a}}$ phần tử.}
+\end{exfb}
+
+\mannho{Từ liệt kê ra tính chất}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tập hợp với dấu hiệu đặc trưng của các phần tử.
+\pair{$\{0;2;4;6\}$}{Số tự nhiên chẵn nhỏ hơn $8$}
+\pair{$\{1;3;5;7\}$}{Số tự nhiên lẻ nhỏ hơn $8$}
+\pair{$\{0;1;2;3\}$}{Số tự nhiên nhỏ hơn $4$}
+\loigiai{Nhìn xem các số là số chẵn, số lẻ hay các số liên tiếp, rồi xem số lớn nhất.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Chọn cách viết đúng của tập hợp $\{0;1;2;\ldots;{{a}}\}$.
+\choice{\True $\{x\in\mathbb{N}\mid x<{{a+1}}\}$}{$\{x\in\mathbb{N}\mid x<{{a}}\}$ \sai{Cách viết này thiếu số cuối cùng.}}
+\loigiai{Số lớn nhất là ${{a}}$, nhỏ hơn ${{a+1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Tập hợp $\{1;3;5;7;9\}$ gồm các số tự nhiên \dien{lẻ} nhỏ hơn \dien{$10$}.
+\thenhieu{chẵn}{$9$}
+\loigiai{Các số đều lẻ và số lớn nhất là $9$, nhỏ hơn $10$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tập hợp với dấu hiệu đặc trưng của các phần tử.
+\pair{$\{10;20;30;40\}$}{Số tròn chục nhỏ hơn $50$, khác $0$}
+\pair{$\{100;200;300;400\}$}{Số tròn trăm nhỏ hơn $500$, khác $0$}
+\loigiai{Số tròn chục có tận cùng là $0$, số tròn trăm có tận cùng là $00$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 8, 11)
+Biết $\{{{a+1}};{{a+2}};{{a+3}}\}=\{x\in\mathbb{N}\mid m<x<{{a+4}}\}$. Tìm số tự nhiên $m$.
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{$m$ phải nhỏ hơn số đầu tiên của tập hợp.}
+\loigiai{Số đầu tiên lớn hơn $m$ là ${{a+1}}$ nên $m={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1, 2, 3)
+Các phần tử của $\{{{10*a+1}};{{10*a+3}};{{10*a+5}}\}$ có đặc điểm chung nào?
+\choice{\True Là số lẻ}{Là số chẵn \sai{Xem lại chữ số tận cùng của mỗi số.}}{Là số có một chữ số \sai{Đếm lại số chữ số.}}
+\loigiai{Các số có tận cùng là $1$, $3$, $5$ nên đều là số lẻ.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền số để hai cách viết cùng một tập hợp. $\{0;1;2;3;4\}$ và $\{x\in\mathbb{N}\mid x<$ \dien{$5$} $\}$.
+\thenhieu{$4$}{$3$}
+\loigiai{Số $4$ là phần tử lớn nhất nên $x<5$.}
+\end{exdien}
+
+\mannho{Phần tử nào thỏa mãn}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(9, 10, 12)
+Cho $A=\{x\in\mathbb{N}\mid x<{{a}}\}$. Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $A$}{$0$ \sai{Số này là số tự nhiên và nhỏ hơn số đã cho.}}{${{a-1}}$}
+\nhom{Không thuộc $A$}{${{a}}$ \sai{Dấu $<$ cho biết không lấy số này.}}{${{a+3}}$}
+\loigiai{Phần tử của $A$ phải nhỏ hơn ${{a}}$.}
+\end{expl}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(5, 6, 8)
+Cho $B$ là tập hợp các số tự nhiên chẵn nhỏ hơn ${{2*a}}$.
+\choiceTF{\True ${{2*a-2}}\in B$}{${{2*a-1}}\in B$ \sai{Số này là số lẻ.}}
+\loigiai{Phần tử của $B$ phải là số chẵn và nhỏ hơn ${{2*a}}$.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(7, 10, 15)
+Cho $C=\{x\in\mathbb{N}\mid {{a}}<x<{{a+5}}\}$. Điền kí hiệu thích hợp. ${{a}}$ \dien{$\notin$} $C$.
+\thenhieu{$\in$}
+\loigiai{${{a}}$ không lớn hơn chính nó nên không thuộc $C$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Cho $D$ là tập hợp các số tự nhiên lẻ lớn hơn $5$. Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $D$}{${{2*a+1}}$}{${{2*a+11}}$}
+\nhom{Không thuộc $D$}{$5$ \sai{Số này không lớn hơn chính nó.}}{${{2*a}}$ \sai{Số này là số chẵn.}}
+\loigiai{Phần tử của $D$ phải vừa là số lẻ vừa lớn hơn $5$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(12, 20, 33)
+Cho $E=\{x\in\mathbb{N}\mid {{a}}<x<{{a+6}}\}$. Số nào thuộc $E$?
+\choice{\True ${{a+4}}$}{${{a+6}}$ \sai{Số này không nhỏ hơn chính nó.}}{${{a-1}}$ \sai{Số này còn nhỏ hơn số đầu.}}
+\loigiai{Số ${{a+4}}$ lớn hơn ${{a}}$ và nhỏ hơn ${{a+6}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 4, 6)
+Tìm số tròn chục thuộc tập hợp $\{x\in\mathbb{N}\mid {{10*a+3}}<x<{{10*a+17}}\}$.
+\shortans{{{10*a+10}}}
+\saithuong{{{10*a}}}{Số này nhỏ hơn số đầu.}
+\loigiai{Số tròn chục nằm giữa hai số đã cho là ${{10*a+10}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 7, 11)
+Cho $F=\{x\in\mathbb{N}\mid x<{{a}}\}$. Chạm vào dòng viết sai.
+\dong{$0\in F$}
+\dongsai{${{a}}\in F$}{Dấu $<$ cho biết không lấy số này.}
+\dong{${{a+1}}\notin F$}
+\loigiai{${{a}}$ không nhỏ hơn chính nó nên ${{a}}\notin F$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Dùng tập hợp ℕ và ℕ*}
+\muctieu{Phân biệt tập hợp các số tự nhiên và tập hợp các số tự nhiên khác 0.}
+\yccd{6.N1 · Nhận biết được tập hợp các số tự nhiên.}
+\kinang{k6-b1:3}
+
+\mannho{Số 0 ở đâu}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 8, 15)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $\mathbb{N}^*$}{${{a}}$}{$100$}
+\nhom{Không thuộc $\mathbb{N}^*$}{$0$ \sai{$\mathbb{N}^*$ gồm các số tự nhiên khác $0$.}}
+\loigiai{Mọi số tự nhiên khác $0$ đều thuộc $\mathbb{N}^*$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Điền kí hiệu thích hợp. $0$ \dien{$\in$} $\mathbb{N}$.
+\thenhieu{$\notin$}
+\loigiai{Số $0$ là số tự nhiên nhỏ nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 9, 12)
+Chọn cách viết đúng.
+\choice{\True $0\notin\mathbb{N}^*$}{$0\in\mathbb{N}^*$ \sai{Dấu sao cho biết đã bỏ số này.}}{${{a}}\notin\mathbb{N}^*$ \sai{Số này là số tự nhiên khác $0$.}}
+\loigiai{$\mathbb{N}^*=\{1;2;3;\ldots\}$ không có số $0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kí hiệu với tập hợp tương ứng.
+\pair{$\mathbb{N}$}{$\{0;1;2;3;\ldots\}$}
+\pair{$\mathbb{N}^*$}{$\{1;2;3;\ldots\}$}
+\loigiai{$\mathbb{N}$ có số $0$, còn $\mathbb{N}^*$ không có số $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Số nhỏ nhất của tập hợp $\mathbb{N}^*$ là số nào?
+\shortans{1}
+\saithuong{0}{$\mathbb{N}^*$ gồm các số tự nhiên khác số này.}
+\loigiai{$\mathbb{N}^*=\{1;2;3;\ldots\}$ nên số nhỏ nhất là $1$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 6, 7)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $\mathbb{N}$}{$0$ \sai{Số này là số tự nhiên nhỏ nhất.}}{${{a}}$}
+\nhom{Không thuộc $\mathbb{N}$}{$\dfrac{1}{2}$ \sai{Phân số này không phải số tự nhiên.}}
+\loigiai{Số tự nhiên là các số $0$, $1$, $2$, $3$, …}
+\end{expl}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(5, 11, 30)
+Xét số ${{a}}$.
+\choiceTF{\True ${{a}}\in\mathbb{N}$}{\True ${{a}}\in\mathbb{N}^*$}
+\loigiai{${{a}}$ là số tự nhiên khác $0$ nên thuộc cả hai tập hợp.}
+\end{extf}
+
+\mannho{Liệt kê với ℕ và ℕ*}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 6, 9)
+Tập hợp $\{x\in\mathbb{N}^*\mid x<{{a}}\}$ bắt đầu từ số nào?
+\choice{\True $1$}{$0$ \sai{Số này không thuộc $\mathbb{N}^*$.}}
+\loigiai{Số nhỏ nhất của $\mathbb{N}^*$ là $1$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(4, 8, 10)
+Tập hợp $\{x\in\mathbb{N}^*\mid x<{{a}}\}$ gồm các số tự nhiên liên tiếp. Điền số nhỏ nhất và số lớn nhất.
+\oso{Số nhỏ nhất}{1}
+\oso{Số lớn nhất}{{{a-1}}}
+\loigiai{Các phần tử là $1$, $2$, …, ${{a-1}}$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tập hợp với cách liệt kê các phần tử.
+\pair{$\{x\in\mathbb{N}\mid x<3\}$}{$\{0;1;2\}$}
+\pair{$\{x\in\mathbb{N}^*\mid x<3\}$}{$\{1;2\}$}
+\pair{$\{x\in\mathbb{N}^*\mid x<4\}$}{$\{1;2;3\}$}
+\loigiai{Với $\mathbb{N}$ thì lấy cả số $0$, với $\mathbb{N}^*$ thì không lấy số $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 8, 11)
+Tập hợp $\{x\in\mathbb{N}^*\mid x<{{a}}\}$ có bao nhiêu phần tử?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Số $0$ không thuộc $\mathbb{N}^*$.}
+\loigiai{Các phần tử là $1$, $2$, …, ${{a-1}}$ nên có ${{a-1}}$ phần tử.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Điền kí hiệu để hai cách viết cùng một tập hợp. $\{1;2;\ldots;{{a}}\}$ và $\{x\in$ \dien{$\mathbb{N}^*$} $\mid x<{{a+1}}\}$.
+\thenhieu{$\mathbb{N}$}
+\loigiai{Tập hợp bắt đầu từ $1$, không có số $0$, nên $x\in\mathbb{N}^*$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Tập hợp nào có số $0$?
+\choice{\True $\{x\in\mathbb{N}\mid x<{{a}}\}$}{$\{x\in\mathbb{N}^*\mid x<{{a}}\}$ \sai{$\mathbb{N}^*$ gồm các số tự nhiên khác $0$.}}
+\loigiai{$0\in\mathbb{N}$ và $0<{{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 5, 9)
+Cho $A=\{x\in\mathbb{N}^*\mid x<{{a}}\}$. Chạm vào dòng viết sai.
+\dong{$1\in A$}
+\dong{${{a-1}}\in A$}
+\dongsai{$0\in A$}{Số này không thuộc $\mathbb{N}^*$.}
+\loigiai{Phần tử của $A$ phải khác $0$ và nhỏ hơn ${{a}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b1:1}
+%@ a = chon(1, 5, 9)
+Cho $A=\{{{a}};{{a+3}};{{a+6}}\}$. Điền kí hiệu thích hợp. ${{a+4}}$ \dien{$\notin$} $A$.
+\thenhieu{$\in$}
+\loigiai{$A$ không có số ${{a+4}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+\kn{k6-b1:3}
+%@ a = chon(1, 10, 25)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Thuộc $\mathbb{N}^*$}{${{a}}$}{$100$}
+\nhom{Không thuộc $\mathbb{N}^*$}{$0$ \sai{Dấu sao cho biết đã bỏ số này.}}
+\loigiai{$\mathbb{N}^*$ gồm các số tự nhiên khác $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b1:1}
+Tập hợp các chữ cái trong từ "TOAN HOC" có bao nhiêu phần tử?
+\shortans{6}
+\saithuong{7}{Chữ cái $O$ xuất hiện hai lần nhưng chỉ đếm một lần.}
+\loigiai{Các chữ cái khác nhau là $T$, $O$, $A$, $N$, $H$, $C$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b1:2}
+Chọn cách viết đúng của tập hợp $\{0;1;2;3\}$.
+\choice{\True $\{x\in\mathbb{N}\mid x<4\}$}{$\{x\in\mathbb{N}^*\mid x<4\}$ \sai{Cách viết này không có số $0$.}}{$\{x\in\mathbb{N}\mid x<3\}$ \sai{Cách viết này thiếu số cuối cùng.}}
+\loigiai{Các số tự nhiên nhỏ hơn $4$ là $0$, $1$, $2$, $3$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+\kn{k6-b1:2}
+%@ a = chon(140, 145, 150)
+Bạn Nam cao hơn ${{a}}$ cm và thấp hơn ${{a+3}}$ cm. Số đo chiều cao của Nam theo xentimét là số tự nhiên. Điền hai số có thể.
+\oso{Số nhỏ hơn}{{{a+1}}}
+\oso{Số lớn hơn}{{{a+2}}}
+\loigiai{Giữa ${{a}}$ và ${{a+3}}$ có hai số tự nhiên ${{a+1}}$ và ${{a+2}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b1:3}
+%@ a = chon(3, 6, 8)
+Cho $B=\{x\in\mathbb{N}^*\mid x<{{a}}\}$. Chạm vào dòng viết sai.
+\dong{${{a-1}}\in B$}
+\dongsai{$B$ có ${{a}}$ phần tử.}{Số $0$ không thuộc $B$ nên đếm từ $1$.}
+\dong{$0\notin B$}
+\loigiai{$B$ gồm các số $1$, …, ${{a-1}}$ nên có ${{a-1}}$ phần tử.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b1:2}
+Tập hợp $\{x\in\mathbb{N}\mid 5<x<n\}$ có đúng $3$ phần tử. Tìm số tự nhiên $n$.
+\shortans{9}
+\saithuong{8}{Số này phải là phần tử cuối cùng, còn $n$ thì lớn hơn nó.}
+\loigiai{Ba phần tử là $6$, $7$, $8$ nên $n=9$.}
+\end{exfb}
+
+\end{tram}
