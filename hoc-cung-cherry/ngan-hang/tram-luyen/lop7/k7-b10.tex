@@ -1,0 +1,1714 @@
+% =====================================================================
+% Toán 7 · Chương III. Góc và đường thẳng song song · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b10 · phan: hinh-hoc
+% =====================================================================
+\chude{Bài 10. Tiên đề Euclid. Tính chất của hai đường thẳng song song}
+
+\begin{tram}{Dùng tính chất hai đường thẳng song song}
+\muctieu{Dùng tiên đề Euclid và suy ra các cặp góc bằng nhau khi hai đường thẳng song song.}
+\yccd{7.G3 · Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
+\kinang{k7-b10:1}
+
+\mannho{Tiên đề Euclid}
+
+\begin{ex}
+\muc{1}
+Điểm $M$ nằm ngoài đường thẳng $a$. Có bao nhiêu đường thẳng đi qua $M$ và song song với $a$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.9,0){a1}
+\tkzDefPoint(1.9,0){a2}
+\tkzDefPoint(0,1.2){M}
+\tkzDrawSegments(a1,a2)
+\tkzDrawPoints(M)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[right](a2){$a$}
+\end{tikzpicture}
+\choice{\True Chỉ một}{Hai \sai{Hai đường khác nhau qua $M$ thì có một đường cắt $a$.}}{Vô số \sai{Vô số đường đi qua $M$ nhưng chỉ một đường song song với $a$.}}
+\loigiai{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Qua một điểm ở \dien{ngoài} một đường thẳng, có \dien{chỉ một} đường thẳng song song với đường thẳng đó.
+\thenhieu{nằm trên}{vô số}
+\loigiai{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Biết $b\parallel a$ và $b$, $c$, $d$ cùng đi qua $M$. Đường nào chắc chắn cắt $a$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.9,0){a1}
+\tkzDefPoint(1.9,0){a2}
+\tkzDefPoint(0,1.2){M}
+\tkzDefShiftPoint[M](0:1.7){u0}
+\tkzDefShiftPoint[M](180:1.7){v0}
+\tkzDefShiftPoint[M](25:1.7){u1}
+\tkzDefShiftPoint[M](205:1.7){v1}
+\tkzDefShiftPoint[M](-25:1.7){u2}
+\tkzDefShiftPoint[M](155:1.7){v2}
+\tkzDrawSegments(a1,a2)
+\tkzDrawSegments(u0,v0)
+\tkzDrawSegments(u1,v1)
+\tkzDrawSegments(u2,v2)
+\tkzDrawPoints(M)
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](u0){$b$}
+\tkzLabelPoint[right](u1){$c$}
+\tkzLabelPoint[right](u2){$d$}
+\end{tikzpicture}
+\choice{\True $c$ và $d$}{Không đường nào \sai{Qua $M$ chỉ có một đường song song với $a$.}}
+\loigiai{Chỉ $b$ song song với $a$ nên $c$ và $d$ đều cắt $a$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng nói sai. Điểm $M$ nằm ngoài đường thẳng $a$.
+\dong{Qua $M$ vẽ được vô số đường thẳng.}
+\dongsai{Qua $M$ vẽ được hai đường thẳng khác nhau cùng song song với $a$.}{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}
+\dong{Qua $M$ vẽ được đường thẳng song song với $a$.}
+\loigiai{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Cho $a\parallel b$. Đường thẳng $c$ cắt $a$ tại $M$. Xếp mỗi kết luận vào đúng nhóm.
+\nhom{Đúng}{$c$ cắt $b$}{$M$ không thuộc $b$}
+\nhom{Sai}{$c\parallel b$ \sai{Qua $M$ đã có $a$ song song với $b$.}}{$c$ trùng với $a$ \sai{$c$ cắt $a$ nên khác $a$.}}
+\loigiai{Qua $M$ chỉ có $a$ song song với $b$ nên $c$ phải cắt $b$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Qua $M$ có hai đường thẳng $b$ và $c$ cùng song song với $a$. Khi đó $b$ trùng với $c$. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Qua $M$ có bao nhiêu đường song song với $a$?}}
+\loigiai{Theo tiên đề Euclid chỉ có một đường, nên $b$ và $c$ là một.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+Cho $a\parallel b$, đường thẳng $c$ khác $a$ và cắt $a$ tại $M$. Xếp các bước giải thích $c$ cắt $b$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(50:2.219){M}
+\tkzDefShiftPoint[M](50:.95){t}\tkzDefShiftPoint[N](50:-.95){s}
+\tkzDefPoint(-1.087,1.7){a1}
+\tkzDefPoint(2.813,1.7){a2}
+\tkzDefPoint(-1.087,0){b1}
+\tkzDefPoint(2.813,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\end{tikzpicture}
+\buoc{Qua $M$ chỉ có một đường thẳng song song với $b$.}
+\buoc{Đường đó là $a$ (vì $a\parallel b$).}
+\buoc{$c$ khác $a$ nên $c$ không song song với $b$, vậy $c$ cắt $b$.}
+\loigiai{Dùng tiên đề Euclid tại điểm $M$.}
+\end{exsx}
+
+\mannho{Suy ra góc bằng nhau}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(54,55,56)
+Cho $a\parallel b$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.205,1.7){a1}
+\tkzDefPoint(2.695,1.7){a2}
+\tkzDefPoint(-1.205,0){b1}
+\tkzDefPoint(2.695,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a2,A,t)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a2,A,t){${{a}}^\circ$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai góc trong hình ở vị trí đồng vị.}
+\loigiai{Hai đường thẳng song song thì hai góc đồng vị bằng nhau. Vậy $x={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(63,65,67)
+Cho $a\parallel b$. Số đo $x$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.404,1.7){a1}
+\tkzDefPoint(2.496,1.7){a2}
+\tkzDefPoint(-1.404,0){b1}
+\tkzDefPoint(2.496,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a1,A,B)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a1,A,B){$x$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){${{a}}^\circ$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{180-a}}^\circ$ \sai{Hai góc trong hình ở vị trí so le trong.}}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau. Vậy $x={{a}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(108,110,112)
+Cho $a\parallel b$, $\widehat{A_4}$ bằng ${{a}}^\circ$. Khi đó góc so le trong với nó là \dien{$\widehat{B_2}$} và bằng \dien{${{a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(70:1.809){A}
+\tkzDefShiftPoint[A](70:.95){t}\tkzDefShiftPoint[B](70:-.95){s}
+\tkzDefPoint(-1.491,1.7){a1}
+\tkzDefPoint(2.409,1.7){a2}
+\tkzDefPoint(-1.491,0){b1}
+\tkzDefPoint(2.409,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\thenhieu{$\widehat{B_4}$}{${{180-a}}^\circ$}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Cho $a\parallel b$. Nối mỗi góc với góc bằng nó.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(62:1.925){A}
+\tkzDefShiftPoint[A](62:.95){t}\tkzDefShiftPoint[B](62:-.95){s}
+\tkzDefPoint(-1.348,1.7){a1}
+\tkzDefPoint(2.552,1.7){a2}
+\tkzDefPoint(-1.348,0){b1}
+\tkzDefPoint(2.552,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\pair{$\widehat{A_3}$}{$\widehat{B_1}$}
+\pair{$\widehat{A_4}$}{$\widehat{B_2}$}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(46,48,50)
+Cho $Ax\parallel By$. Tính số đo $\widehat{ABy}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){y}
+\tkzDefPoint({{a}}:1.9){A}
+\tkzDefShiftPoint[A](180:2.2){x}
+\tkzDrawSegments(B,y A,B A,x)
+\tkzMarkAngle[size=0.4](y,B,A)
+\tkzMarkAngle[size=0.4](x,A,B)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](x){$x$}
+\tkzLabelAngle[pos=0.78](y,B,A){$?$}
+\tkzLabelAngle[pos=0.78](x,A,B){${{a}}^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{$\widehat{xAB}$ và $\widehat{ABy}$ ở vị trí so le trong.}
+\loigiai{$\widehat{ABy}=\widehat{xAB}={{a}}^\circ$ (hai góc so le trong).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(60,61,62)
+Cho $MN\parallel BC$, $\widehat{ABC}={{a}}^\circ$. Tính số đo $\widehat{AMN}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.3,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0.65,1.2){M}
+\tkzDefPoint(2.45,1.2){N}
+\tkzDrawSegments(A,B B,C C,A M,N)
+\tkzMarkAngle[size=0.35](C,B,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{$\widehat{AMN}$ và $\widehat{ABC}$ ở vị trí đồng vị.}
+\loigiai{$\widehat{AMN}=\widehat{ABC}={{a}}^\circ$ (hai góc đồng vị).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(57,58,59)
+Cho $a\parallel b$, $\widehat{A_1}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(58:2.005){A}
+\tkzDefShiftPoint[A](58:.95){t}\tkzDefShiftPoint[B](58:-.95){s}
+\tkzDefPoint(-1.269,1.7){a1}
+\tkzDefPoint(2.631,1.7){a2}
+\tkzDefPoint(-1.269,0){b1}
+\tkzDefPoint(2.631,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{B_1}$ bằng ${{a}}^\circ$ (đồng vị).}
+\dongsai{$\widehat{B_2}$ bằng ${{a}}^\circ$ (đồng vị).}{$\widehat{B_2}$ kề bù với $\widehat{B_1}$.}
+\dong{$\widehat{A_3}$ bằng ${{a}}^\circ$ (đối đỉnh).}
+\loigiai{$\widehat{B_2}$ bằng $180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\mannho{Tính chất hay dấu hiệu}
+
+\begin{expl}
+\muc{2}
+Mỗi lập luận dùng tính chất hay dấu hiệu nhận biết hai đường thẳng song song?
+\nhom{Tính chất}{$a\parallel b$ nên hai góc so le trong bằng nhau}{$a\parallel b$ nên hai góc đồng vị bằng nhau}
+\nhom{Dấu hiệu}{Hai góc so le trong bằng nhau nên $a\parallel b$ \sai{Kết luận là $a\parallel b$.}}{Hai góc đồng vị bằng nhau nên $a\parallel b$ \sai{Kết luận là $a\parallel b$.}}
+\loigiai{Biết song song rồi suy ra góc là tính chất; biết góc rồi suy ra song song là dấu hiệu.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Vì $a\parallel b$ nên hai góc so le trong \dien{bằng nhau}. Vì hai góc đồng vị bằng nhau nên $a$ \dien{song song với} $b$.
+\thenhieu{vuông góc với}{kề bù}
+\loigiai{Câu đầu dùng tính chất, câu sau dùng dấu hiệu.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Hai góc đồng vị thì luôn bằng nhau. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(60:1.963){A}
+\tkzDefShiftPoint[A](60:.95){t}\tkzDefShiftPoint[B](60:-.95){s}
+\tkzDefPoint(-1.309,1.7){a1}
+\tkzDefPoint(2.591,1.7){a2}
+\tkzDefPoint(-1.309,-0.184){b1}
+\tkzDefPoint(2.591,0.364){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Hai đường thẳng $a$ và $b$ có song song không?}}
+\loigiai{Hai góc đồng vị chỉ bằng nhau khi $a\parallel b$. Trong hình, $a$ và $b$ không song song.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Cho $a\parallel b$. Nối mỗi cặp góc với lí do chúng bằng nhau.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(75:1.76){A}
+\tkzDefShiftPoint[A](75:.95){t}\tkzDefShiftPoint[B](75:-.95){s}
+\tkzDefPoint(-1.572,1.7){a1}
+\tkzDefPoint(2.328,1.7){a2}
+\tkzDefPoint(-1.572,0){b1}
+\tkzDefPoint(2.328,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\pair{$\widehat{A_1}$ và $\widehat{B_1}$}{Đồng vị}
+\pair{$\widehat{A_3}$ và $\widehat{B_1}$}{So le trong}
+\pair{$\widehat{B_1}$ và $\widehat{B_3}$}{Đối đỉnh}
+\loigiai{Hai cặp đầu bằng nhau nhờ $a\parallel b$, cặp cuối luôn bằng nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hai góc so le trong bằng $70^\circ$ và $75^\circ$. Hai đường thẳng $a$, $b$ thế nào?
+\choice{\True Không song song}{Song song \sai{Nếu $a\parallel b$ thì hai góc so le trong phải bằng nhau.}}
+\loigiai{$70^\circ$ khác $75^\circ$ nên $a$ và $b$ không song song.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(15,20,25)
+Cho $a\parallel b$. Hai góc đồng vị là $3x$ và ${{3*a}}^\circ$. Tìm $x$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đây là giá trị của $3x$.}
+\loigiai{$3x={{3*a}}^\circ$ nên $x={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng lập luận sai.
+\dong{$a\parallel b$ nên hai góc đồng vị bằng nhau.}
+\dongsai{$a\parallel b$ nên hai góc so le trong có tổng $180^\circ$.}{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\dong{Hai góc so le trong bằng nhau nên $a\parallel b$.}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính góc khi có hai đường song song}
+\muctieu{Kết hợp tính chất hai đường thẳng song song với hai góc kề bù, đối đỉnh để tính góc.}
+\yccd{7.G3 · Mô tả được một số tính chất của hai đường thẳng song song. 7.G1 · Nhận biết được các góc ở vị trí đặc biệt.}
+\kinang{k7-b10:2}
+
+\mannho{Tính góc một bước}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(58,60,62)
+Cho $a\parallel b$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.309,1.7){a1}
+\tkzDefPoint(2.591,1.7){a2}
+\tkzDefPoint(-1.309,0){b1}
+\tkzDefPoint(2.591,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](B,A,a2)
+\tkzMarkAngle[size=0.33](A,B,b1)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](B,A,a2){${{180-a}}^\circ$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelAngle[pos=0.74](A,B,b1){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Nhìn kĩ góc đã cho là góc tù hay góc nhọn.}
+\loigiai{Hai góc so le trong bằng nhau nên $x={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(40,42,44)
+Cho $m\parallel n$. Số đo $y$ bằng \dien{${{a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-0.856,1.7){a1}
+\tkzDefPoint(3.044,1.7){a2}
+\tkzDefPoint(-0.856,0){b1}
+\tkzDefPoint(3.044,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a2,A,t)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$m$}
+\tkzLabelPoint[right](b2){$n$}
+\tkzLabelPoint[right](t){$d$}
+\tkzLabelAngle[pos=0.74](a2,A,t){$y$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){${{a}}^\circ$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}{${{90-a}}^\circ$}
+\loigiai{Hai đường thẳng song song thì hai góc đồng vị bằng nhau. Vậy $y={{a}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(33,35,37)
+Cho $AB\parallel CD$, $\widehat{BAC}={{a}}^\circ$. Số đo $\widehat{ACD}$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.6,1.7){A}
+\tkzDefPoint(3.4,1.7){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.4](A,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{180-a}}^\circ$ \sai{$\widehat{BAC}$ và $\widehat{ACD}$ ở vị trí so le trong.}}{${{90-a}}^\circ$ \sai{$\widehat{BAC}$ và $\widehat{ACD}$ ở vị trí so le trong.}}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(77,78,79)
+Hai thanh ray song song, một thanh gỗ bắc chéo tạo góc ${{a}}^\circ$ như hình. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.619,1.7){a1}
+\tkzDefPoint(2.281,1.7){a2}
+\tkzDefPoint(-1.619,0){b1}
+\tkzDefPoint(2.281,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a1,A,B)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$$}
+\tkzLabelPoint[right](b2){$$}
+\tkzLabelPoint[right](t){$$}
+\tkzLabelAngle[pos=0.74](a1,A,B){${{a}}^\circ$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai góc ở vị trí so le trong.}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau. Vậy $x={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Cho $MN\parallel BC$. Các góc bằng nhau là $\widehat{AMN}=$ \dien{$\widehat{ABC}$} và $\widehat{ANM}=$ \dien{$\widehat{ACB}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.3,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0.65,1.2){M}
+\tkzDefPoint(2.45,1.2){N}
+\tkzDrawSegments(A,B B,C C,A M,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\thenhieu{$\widehat{BAC}$}{$\widehat{BMN}$}
+\loigiai{Hai cặp góc đồng vị do $MN\parallel BC$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(82,84,86)
+Cho $Ax\parallel By$, $\widehat{xAB}={{a}}^\circ$. Tính số đo $\widehat{ABy}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){y}
+\tkzDefPoint({{a}}:1.9){A}
+\tkzDefShiftPoint[A](180:2.2){x}
+\tkzDrawSegments(B,y A,B A,x)
+\tkzMarkAngle[size=0.4](y,B,A)
+\tkzMarkAngle[size=0.4](x,A,B)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](x){$x$}
+\tkzLabelAngle[pos=0.78](y,B,A){$?$}
+\tkzLabelAngle[pos=0.78](x,A,B){${{a}}^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{$\widehat{xAB}$ và $\widehat{ABy}$ ở vị trí so le trong.}
+\loigiai{$\widehat{ABy}=\widehat{xAB}={{a}}^\circ$ (hai góc so le trong).}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(52,53,54)
+Cho $a\parallel b$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.159,1.7){a1}
+\tkzDefPoint(2.741,1.7){a2}
+\tkzDefPoint(-1.159,0){b1}
+\tkzDefPoint(2.741,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a1,A,B)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a1,A,B){${{a}}^\circ$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\dong{Góc $x$ và góc ${{a}}^\circ$ so le trong.}
+\dongsai{$x=180^\circ-{{a}}^\circ$.}{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\loigiai{$x={{a}}^\circ$.}
+\end{exloi}
+
+\mannho{Tính góc hai bước}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(61,62,63)
+Cho $a\parallel b$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.348,1.7){a1}
+\tkzDefPoint(2.552,1.7){a2}
+\tkzDefPoint(-1.348,0){b1}
+\tkzDefPoint(2.552,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a2,A,t)
+\tkzMarkAngle[size=0.33](A,B,b1)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a2,A,t){${{a}}^\circ$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](A,B,b1){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Góc $x$ kề bù với góc đồng vị của góc ${{a}}^\circ$.}
+\loigiai{Góc đồng vị với góc ${{a}}^\circ$ bằng ${{a}}^\circ$ và kề bù với $x$, nên $x={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Cho $a\parallel b$, $\widehat{A_1}$ bằng $70^\circ$. Xếp các bước tính $\widehat{B_4}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(70:1.809){A}
+\tkzDefShiftPoint[A](70:.95){t}\tkzDefShiftPoint[B](70:-.95){s}
+\tkzDefPoint(-1.491,1.7){a1}
+\tkzDefPoint(2.409,1.7){a2}
+\tkzDefPoint(-1.491,0){b1}
+\tkzDefPoint(2.409,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\buoc{$\widehat{B_1}$ bằng $70^\circ$ (đồng vị với $\widehat{A_1}$).}
+\buoc{$\widehat{B_4}$ kề bù với $\widehat{B_1}$.}
+\buoc{Vậy $\widehat{B_4}$ bằng $180^\circ-70^\circ=110^\circ$.}
+\loigiai{Dùng góc đồng vị trước, kề bù sau.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(59,61,63)
+Cho $MN\parallel BC$, $\widehat{ABC}={{a}}^\circ$. Khi đó $\widehat{BMN}=$ \dien{${{180-a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.3,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0.65,1.2){M}
+\tkzDefPoint(2.45,1.2){N}
+\tkzDrawSegments(A,B B,C C,A M,N)
+\tkzMarkAngle[size=0.35](C,B,A)
+\tkzMarkAngle[size=0.35](B,M,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{90-a}}^\circ$}
+\loigiai{$\widehat{AMN}={{a}}^\circ$ (đồng vị), $\widehat{BMN}=180^\circ-{{a}}^\circ={{180-a}}^\circ$ (kề bù).}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ a=chon(55,56,57)
+Cho $a\parallel b$, $\widehat{A_3}$ bằng ${{a}}^\circ$. Điền số đo hai góc (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(56:2.051){A}
+\tkzDefShiftPoint[A](56:.95){t}\tkzDefShiftPoint[B](56:-.95){s}
+\tkzDefPoint(-1.227,1.7){a1}
+\tkzDefPoint(2.673,1.7){a2}
+\tkzDefPoint(-1.227,0){b1}
+\tkzDefPoint(2.673,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\oso{$\widehat{B_1}=$}{{{a}}}
+\oso{$\widehat{B_2}=$}{{{180-a}}}
+\loigiai{$\widehat{B_1}$ so le trong với $\widehat{A_3}$; $\widehat{B_2}$ kề bù với $\widehat{B_1}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(71,72,73)
+Cho $a\parallel b$. Số đo $x$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.524,1.7){a1}
+\tkzDefPoint(2.376,1.7){a2}
+\tkzDefPoint(-1.524,0){b1}
+\tkzDefPoint(2.376,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a2,A,t)
+\tkzMarkAngle[size=0.33](b1,B,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a2,A,t){${{a}}^\circ$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b1,B,s){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{180-a}}^\circ$ \sai{Góc $x$ là góc nhọn hay góc tù?}}
+\loigiai{Góc đồng vị bằng ${{a}}^\circ$, góc $x$ đối đỉnh với góc đó.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(130,132,134)
+Cho $a\parallel b$. Góc trên bằng ${{a}}^\circ$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{180-a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{180-a}}:.95){t}\tkzDefShiftPoint[B]({{180-a}}:-.95){s}
+\tkzDefPoint(-1.035,1.7){a1}
+\tkzDefPoint(2.865,1.7){a2}
+\tkzDefPoint(-1.035,0){b1}
+\tkzDefPoint(2.865,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](B,A,a2)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](B,A,a2){${{a}}^\circ$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){$x$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Góc $x$ kề bù với góc so le trong của góc ${{a}}^\circ$.}
+\loigiai{Góc so le trong với góc ${{a}}^\circ$ kề bù với $x$, nên $x=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(112,113,114)
+Cho $a\parallel b$, $\widehat{A_4}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(67:1.847){A}
+\tkzDefShiftPoint[A](67:.95){t}\tkzDefShiftPoint[B](67:-.95){s}
+\tkzDefPoint(-1.439,1.7){a1}
+\tkzDefPoint(2.461,1.7){a2}
+\tkzDefPoint(-1.439,0){b1}
+\tkzDefPoint(2.461,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{B_2}$ bằng ${{a}}^\circ$ (so le trong).}
+\dongsai{$\widehat{B_1}$ bằng ${{a}}^\circ$ (đồng vị).}{$\widehat{B_1}$ đồng vị với $\widehat{A_1}$.}
+\dong{$\widehat{B_4}$ bằng ${{a}}^\circ$ (đồng vị).}
+\loigiai{$\widehat{B_1}$ kề bù với $\widehat{B_2}$ nên bằng $180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\mannho{Chọn lí do}
+
+\begin{expl}
+\muc{2}
+Cho $a\parallel b$. Vì sao mỗi cặp góc bằng nhau?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(58:2.005){A}
+\tkzDefShiftPoint[A](58:.95){t}\tkzDefShiftPoint[B](58:-.95){s}
+\tkzDefPoint(-1.269,1.7){a1}
+\tkzDefPoint(2.631,1.7){a2}
+\tkzDefPoint(-1.269,0){b1}
+\tkzDefPoint(2.631,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\nhom{So le trong}{$\widehat{A_4}$ và $\widehat{B_2}$}
+\nhom{Đồng vị}{$\widehat{A_2}$ và $\widehat{B_2}$}{$\widehat{A_4}$ và $\widehat{B_4}$}
+\nhom{Đối đỉnh}{$\widehat{B_2}$ và $\widehat{B_4}$}
+\loigiai{Hai góc so le trong nằm giữa hai đường thẳng và ở hai phía của đường cắt. Hai góc đồng vị nằm ở cùng một vị trí tại hai giao điểm.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Cho $MN\parallel BC$. Vì sao $\widehat{MNB}=\widehat{NBC}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.3,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0.65,1.2){M}
+\tkzDefPoint(2.45,1.2){N}
+\tkzDrawSegments(A,B B,C C,A M,N B,N)
+\tkzMarkAngle[size=0.35](M,N,B)
+\tkzMarkAngle[size=0.35](C,B,N)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[right](N){$N$}
+\end{tikzpicture}
+\choice{\True Hai góc so le trong}{Hai góc đồng vị \sai{Hai góc này nằm ở hai phía của $BN$.}}{Hai góc đối đỉnh \sai{Hai góc này không chung đỉnh.}}
+\loigiai{Hai đường thẳng song song thì hai góc so le trong bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Cho $a\parallel b$. Hai góc $\widehat{A_3}$ và $\widehat{B_3}$ bằng nhau vì \dien{đồng vị}. Hai góc $\widehat{B_3}$ và $\widehat{B_4}$ có tổng $180^\circ$ vì \dien{kề bù}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(66:1.861){A}
+\tkzDefShiftPoint[A](66:.95){t}\tkzDefShiftPoint[B](66:-.95){s}
+\tkzDefPoint(-1.422,1.7){a1}
+\tkzDefPoint(2.478,1.7){a2}
+\tkzDefPoint(-1.422,0){b1}
+\tkzDefPoint(2.478,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\thenhieu{so le trong}{đối đỉnh}
+\loigiai{Xác định vị trí hai góc trước khi nêu lí do.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a=chon(51,52,53)
+Cho $a\parallel b$ và $\widehat{A_1}$ bằng ${{a}}^\circ$. Nối mỗi kết quả với lí do.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(52:2.157){A}
+\tkzDefShiftPoint[A](52:.95){t}\tkzDefShiftPoint[B](52:-.95){s}
+\tkzDefPoint(-1.136,1.7){a1}
+\tkzDefPoint(2.764,1.7){a2}
+\tkzDefPoint(-1.136,0){b1}
+\tkzDefPoint(2.764,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\pair{$\widehat{B_1}$ bằng ${{a}}^\circ$}{Đồng vị với $\widehat{A_1}$}
+\pair{$\widehat{A_3}$ bằng ${{a}}^\circ$}{Đối đỉnh với $\widehat{A_1}$}
+\pair{$\widehat{A_2}$ bằng ${{180-a}}^\circ$}{Kề bù với $\widehat{A_1}$}
+\loigiai{Mỗi kết quả cần một lí do.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(60,61,62)
+Cho $a\parallel b$, $\widehat{A_3}$ bằng ${{a}}^\circ$. Chạm vào dòng nêu sai lí do.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(61:1.944){A}
+\tkzDefShiftPoint[A](61:.95){t}\tkzDefShiftPoint[B](61:-.95){s}
+\tkzDefPoint(-1.329,1.7){a1}
+\tkzDefPoint(2.571,1.7){a2}
+\tkzDefPoint(-1.329,0){b1}
+\tkzDefPoint(2.571,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{A_1}$ bằng ${{a}}^\circ$ vì đối đỉnh với $\widehat{A_3}$.}
+\dongsai{$\widehat{B_1}$ bằng ${{a}}^\circ$ vì đồng vị với $\widehat{A_3}$.}{Kết quả đúng, nhưng hai góc này so le trong.}
+\dong{$\widehat{A_4}$ bằng ${{180-a}}^\circ$ vì kề bù với $\widehat{A_3}$.}
+\loigiai{$\widehat{A_3}$ và $\widehat{B_1}$ là hai góc so le trong.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(42,43,44)
+Cho $AB\parallel CD$, $AC$ là tia phân giác của $\widehat{BAD}={{2*a}}^\circ$. Tính số đo $\widehat{ACD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.7,1.8){A}
+\tkzDefPoint(3.4,1.8){B}
+\tkzDefPoint(2.63,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegments(A,B C,D D,A A,C)
+\tkzMarkAngle[size=0.45](C,A,B)
+\tkzMarkAngle[size=0.37](D,A,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{So sánh $\widehat{ACD}$ với $\widehat{BAC}$.}
+\loigiai{$\widehat{BAC}={{2*a}}^\circ:2={{a}}^\circ$ và $\widehat{ACD}=\widehat{BAC}={{a}}^\circ$ (so le trong).}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Cho $a\parallel b$. Hai góc $\widehat{A_2}$ và $\widehat{B_4}$ bằng nhau vì so le trong. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(60:1.963){A}
+\tkzDefShiftPoint[A](60:.95){t}\tkzDefShiftPoint[B](60:-.95){s}
+\tkzDefPoint(-1.309,1.7){a1}
+\tkzDefPoint(2.591,1.7){a2}
+\tkzDefPoint(-1.309,0){b1}
+\tkzDefPoint(2.591,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Hai góc so le trong nằm giữa hai đường thẳng và ở hai phía của đường cắt.}}
+\loigiai{Hai góc này bằng nhau, nhưng chúng nằm ngoài hai đường thẳng nên không so le trong.}
+\end{ex}
+
+\mannho{Góc ở giữa hai đường song song}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(35,40)
+%@ b=chon(50,55)
+Cho $Ax\parallel By$, tia $Oz\parallel Ax$. Tính số đo $\widehat{AOB}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{180-a}}:1.5){A}
+\tkzDefPoint({{180+b}}:1.5){B}
+\tkzDefShiftPoint[A](0:2.4){x}
+\tkzDefShiftPoint[B](0:2.4){y}
+\tkzDefPoint(-2,0){z}
+\tkzDrawSegments(A,x B,y O,A O,B)
+\tkzDrawSegments[dashed](O,z)
+\tkzMarkAngle[size=0.35](O,A,x)
+\tkzMarkAngle[size=0.35](y,B,O)
+\tkzMarkAngle[size=0.35](A,O,B)
+\tkzLabelPoint[right=2pt](O){$O$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[left](z){$z$}
+\tkzLabelAngle[pos=0.9](O,A,x){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.73](y,B,O){${{b}}^\circ$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{180-a-b}}}{Cộng hai góc $\widehat{AOz}$ và $\widehat{zOB}$.}
+\loigiai{$\widehat{AOz}={{a}}^\circ$, $\widehat{zOB}={{b}}^\circ$ (so le trong) nên $\widehat{AOB}={{a}}^\circ+{{b}}^\circ={{a+b}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+Cho $Ax\parallel By$, $\widehat{xAO}=40^\circ$, $\widehat{yBO}=30^\circ$. Xếp các bước tính $\widehat{AOB}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(140:1.5){A}
+\tkzDefPoint(210:1.5){B}
+\tkzDefShiftPoint[A](0:2.4){x}
+\tkzDefShiftPoint[B](0:2.4){y}
+\tkzDefPoint(-2,0){z}
+\tkzDrawSegments(A,x B,y O,A O,B)
+\tkzDrawSegments[dashed](O,z)
+\tkzMarkAngle[size=0.35](O,A,x)
+\tkzMarkAngle[size=0.35](y,B,O)
+\tkzMarkAngle[size=0.35](A,O,B)
+\tkzLabelPoint[right=2pt](O){$O$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[left](z){$z$}
+\tkzLabelAngle[pos=0.9](O,A,x){$40^\circ$}
+\tkzLabelAngle[pos=0.9](y,B,O){$30^\circ$}
+\end{tikzpicture}
+\buoc{Kẻ $Oz\parallel Ax$, khi đó $Oz\parallel By$.}
+\buoc{$\widehat{AOz}=40^\circ$, $\widehat{zOB}=30^\circ$ (so le trong).}
+\buoc{Vậy $\widehat{AOB}=40^\circ+30^\circ=70^\circ$.}
+\loigiai{Kẻ thêm đường song song đi qua $O$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(45,50)
+%@ b=chon(42,44)
+Cho $Ax\parallel By$, $\widehat{AOB}={{a+b}}^\circ$, $\widehat{xAO}={{a}}^\circ$. Tính số đo $\widehat{yBO}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{180-a}}:1.5){A}
+\tkzDefPoint({{180+b}}:1.5){B}
+\tkzDefShiftPoint[A](0:2.4){x}
+\tkzDefShiftPoint[B](0:2.4){y}
+\tkzDefPoint(-2,0){z}
+\tkzDrawSegments(A,x B,y O,A O,B)
+\tkzDrawSegments[dashed](O,z)
+\tkzMarkAngle[size=0.35](O,A,x)
+\tkzMarkAngle[size=0.35](y,B,O)
+\tkzMarkAngle[size=0.35](A,O,B)
+\tkzLabelPoint[right=2pt](O){$O$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[left](z){$z$}
+\tkzLabelAngle[pos=0.73](O,A,x){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.9](y,B,O){$?$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{a+b}}}{$\widehat{AOB}$ bằng tổng hai góc $\widehat{xAO}$ và $\widehat{yBO}$.}
+\loigiai{$\widehat{AOB}=\widehat{xAO}+\widehat{yBO}$ nên $\widehat{yBO}={{a+b}}^\circ-{{a}}^\circ={{b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(33,35,37)
+Cho $Ax\parallel By$, $\widehat{xAO}={{a}}^\circ$, $\widehat{yBO}={{90-a}}^\circ$. Khi đó $OA$ \dien{vuông góc với} $OB$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{180-a}}:1.5){A}
+\tkzDefPoint({{180+90-a}}:1.5){B}
+\tkzDefShiftPoint[A](0:2.4){x}
+\tkzDefShiftPoint[B](0:2.4){y}
+\tkzDefPoint(-2,0){z}
+\tkzDrawSegments(A,x B,y O,A O,B)
+\tkzDrawSegments[dashed](O,z)
+\tkzMarkAngle[size=0.35](O,A,x)
+\tkzMarkAngle[size=0.35](y,B,O)
+\tkzMarkAngle[size=0.35](A,O,B)
+\tkzLabelPoint[right=2pt](O){$O$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[left](z){$z$}
+\tkzLabelAngle[pos=0.9](O,A,x){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.73](y,B,O){${{90-a}}^\circ$}
+\end{tikzpicture}
+\thenhieu{song song với}{trùng với}
+\loigiai{$\widehat{AOB}={{a}}^\circ+{{90-a}}^\circ=90^\circ$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Dùng quan hệ song song, vuông góc bắc cầu}
+\muctieu{Suy ra song song, vuông góc từ quan hệ với đường thẳng thứ ba.}
+\yccd{7.G3 · Mô tả được một số tính chất của hai đường thẳng song song.}
+\kinang{k7-b10:3}
+
+\mannho{Từ song song và vuông góc suy ra}
+
+\begin{ex}
+\muc{1}
+Ba đường thẳng phân biệt $a$, $b$, $c$ có $a\parallel c$ và $b\parallel c$. Hai đường thẳng $a$, $b$ thế nào?
+\choice{\True $a\parallel b$}{$a\perp b$ \sai{Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.}}{$a$ cắt $b$ \sai{Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.}}
+\loigiai{Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Cho $a\parallel b$ và $c\perp a$. Khi đó $c$ \dien{vuông góc với} $b$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.6,1.3){a1}
+\tkzDefPoint(1.8,1.3){a2}
+\tkzDefPoint(-1.6,0){b1}
+\tkzDefPoint(1.8,0){b2}
+\tkzDefPoint(0,-0.6){c1}
+\tkzDefPoint(0,2){c2}
+\tkzDefPoint(0,1.3){H}
+\tkzDefPoint(0,0){K}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\end{tikzpicture}
+\thenhieu{song song với}{trùng với}
+\loigiai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Các đường thẳng $a$, $b$, $c$ phân biệt. Mỗi dữ kiện cho kết luận nào về $a$ và $b$?
+\nhom{$a\parallel b$}{$a\parallel c$ và $b\parallel c$}{$a\perp c$ và $b\perp c$}
+\nhom{$a\perp b$}{$a\parallel c$ và $b\perp c$ \sai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}}{$a\perp c$ và $b\parallel c$ \sai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}}
+\loigiai{Cùng song song hoặc cùng vuông góc thì song song; một song song, một vuông góc thì vuông góc.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Cho $a\parallel b$, $c\perp a$. Khi đó $c\parallel b$. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}}
+\loigiai{$c\perp a$ và $a\parallel b$ nên $c\perp b$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Các đường thẳng đều phân biệt. Nối dữ kiện với kết luận.
+\pair{$m\parallel n$ và $n\parallel p$}{$m\parallel p$}
+\pair{$m\perp d$ và $q\perp d$}{$m\parallel q$}
+\pair{$m\parallel n$ và $d\perp m$}{$d\perp n$}
+\loigiai{Nhìn đường thẳng xuất hiện ở cả hai dữ kiện.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Các dòng kẻ ngang trong vở song song với nhau. Lề đỏ vuông góc với một dòng kẻ. Lề đỏ thế nào với các dòng kẻ khác?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){a}
+\tkzDefPoint(3,0){b}
+\tkzDefPoint(0,0.45){c}
+\tkzDefPoint(3,0.45){d}
+\tkzDefPoint(0,0.9){e}
+\tkzDefPoint(3,0.9){f}
+\tkzDefPoint(0,1.35){g}
+\tkzDefPoint(3,1.35){h}
+\tkzDefPoint(0.7,-0.3){m}
+\tkzDefPoint(0.7,1.65){n}
+\tkzDefPoint(0.7,0.9){k}
+\tkzDrawSegments(a,b c,d e,f g,h)
+\draw[red](m)--(n);
+\tkzMarkRightAngle[size=0.18](f,k,n)
+\end{tikzpicture}
+\choice{\True Vuông góc}{Song song \sai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}}
+\loigiai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Các đường thẳng $a$, $b$, $c$ phân biệt. Chạm vào dòng sai.
+\dong{$a\parallel b$ và $b\parallel c$ nên $a\parallel c$.}
+\dongsai{$a\perp b$ và $b\perp c$ nên $a\perp c$.}{Cùng vuông góc với $b$ thì hai đường thẳng song song.}
+\dong{$a\parallel b$ và $c\perp b$ nên $c\perp a$.}
+\loigiai{$a\perp b$ và $b\perp c$ nên $a\parallel c$.}
+\end{exloi}
+
+\mannho{Tính góc}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(58,60,62)
+Cho $a\perp c$, $b\perp c$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.1,1.4){a1}
+\tkzDefPoint(2.9,1.4){a2}
+\tkzDefPoint(-1.1,0){b1}
+\tkzDefPoint(2.9,0){b2}
+\tkzDefPoint(-0.5,-0.5){c1}
+\tkzDefPoint(-0.5,2){c2}
+\tkzDefPoint(-0.5,1.4){H}
+\tkzDefPoint(-0.5,0){K}
+\tkzDefPoint(0.9,0){N}
+\tkzDefShiftPoint[N]({{a}}:1){g}
+\tkzInterLL(N,g)(a1,a2)\tkzGetPoint{M}
+\tkzDefShiftPoint[M]({{a}}:.75){d1}
+\tkzDefShiftPoint[N]({{a+180}}:.6){d2}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzDrawSegments(d1,d2)
+\tkzMarkAngle[size=0.33](a2,M,d1)
+\tkzMarkAngle[size=0.33](b2,N,M)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\tkzLabelPoint[above](d1){$d$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelAngle[pos=0.74](a2,M,d1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.74](b2,N,M){$x$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{$a\parallel b$ và hai góc này đồng vị.}
+\loigiai{$a\parallel b$ (cùng vuông góc với $c$) nên $x={{a}}^\circ$ (đồng vị).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(66,68,70)
+Cho $a\perp c$, $b\perp c$. Khi đó $a$ \dien{song song với} $b$ và $x=$ \dien{${{a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.1,1.4){a1}
+\tkzDefPoint(2.9,1.4){a2}
+\tkzDefPoint(-1.1,0){b1}
+\tkzDefPoint(2.9,0){b2}
+\tkzDefPoint(-0.5,-0.5){c1}
+\tkzDefPoint(-0.5,2){c2}
+\tkzDefPoint(-0.5,1.4){H}
+\tkzDefPoint(-0.5,0){K}
+\tkzDefPoint(0.9,0){N}
+\tkzDefShiftPoint[N]({{a}}:1){g}
+\tkzInterLL(N,g)(a1,a2)\tkzGetPoint{M}
+\tkzDefShiftPoint[M]({{a}}:.75){d1}
+\tkzDefShiftPoint[N]({{a+180}}:.6){d2}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzDrawSegments(d1,d2)
+\tkzMarkAngle[size=0.33](a1,M,N)
+\tkzMarkAngle[size=0.33](b2,N,M)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\tkzLabelPoint[above](d1){$d$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelAngle[pos=0.74](a1,M,N){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.74](b2,N,M){$x$}
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}{vuông góc với}
+\loigiai{$a\parallel b$ nên hai góc so le trong bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Cho $a\parallel b$, $c\perp a$. Góc giữa $c$ và $b$ bằng bao nhiêu độ?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.6,1.3){a1}
+\tkzDefPoint(1.8,1.3){a2}
+\tkzDefPoint(-1.6,0){b1}
+\tkzDefPoint(1.8,0){b2}
+\tkzDefPoint(0,-0.6){c1}
+\tkzDefPoint(0,2){c2}
+\tkzDefPoint(0,1.3){H}
+\tkzDefPoint(0,0){K}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}
+\loigiai{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(54,55,56)
+Cho $a\perp c$, $b\perp c$. Số đo $x$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.1,1.4){a1}
+\tkzDefPoint(2.9,1.4){a2}
+\tkzDefPoint(-1.1,0){b1}
+\tkzDefPoint(2.9,0){b2}
+\tkzDefPoint(-0.5,-0.5){c1}
+\tkzDefPoint(-0.5,2){c2}
+\tkzDefPoint(-0.5,1.4){H}
+\tkzDefPoint(-0.5,0){K}
+\tkzDefPoint(0.9,0){N}
+\tkzDefShiftPoint[N]({{a}}:1){g}
+\tkzInterLL(N,g)(a1,a2)\tkzGetPoint{M}
+\tkzDefShiftPoint[M]({{a}}:.75){d1}
+\tkzDefShiftPoint[N]({{a+180}}:.6){d2}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzDrawSegments(d1,d2)
+\tkzMarkAngle[size=0.33](a2,M,d1)
+\tkzMarkAngle[size=0.33](M,N,b1)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\tkzLabelPoint[above](d1){$d$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelAngle[pos=0.74](a2,M,d1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.74](M,N,b1){$x$}
+\end{tikzpicture}
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{Góc $x$ kề bù với góc đồng vị của góc ${{a}}^\circ$.}}
+\loigiai{$a\parallel b$, góc đồng vị bằng ${{a}}^\circ$ nên $x=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a=chon(64,65,66)
+Cho $a\perp c$, $b\perp c$, $\widehat{M_1}={{a}}^\circ$. Xếp các bước tính góc $N_1$ đồng vị với góc $M_1$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.1,1.4){a1}
+\tkzDefPoint(2.9,1.4){a2}
+\tkzDefPoint(-1.1,0){b1}
+\tkzDefPoint(2.9,0){b2}
+\tkzDefPoint(-0.5,-0.5){c1}
+\tkzDefPoint(-0.5,2){c2}
+\tkzDefPoint(-0.5,1.4){H}
+\tkzDefPoint(-0.5,0){K}
+\tkzDefPoint(0.9,0){N}
+\tkzDefShiftPoint[N]({{a}}:1){g}
+\tkzInterLL(N,g)(a1,a2)\tkzGetPoint{M}
+\tkzDefShiftPoint[M]({{a}}:.75){d1}
+\tkzDefShiftPoint[N]({{a+180}}:.6){d2}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzDrawSegments(d1,d2)
+\tkzMarkAngle[size=0.33](a2,M,d1)
+\tkzMarkAngle[size=0.33](b2,N,M)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\tkzLabelPoint[above](d1){$d$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelAngle[pos=0.74](a2,M,d1){$1$}
+\tkzLabelAngle[pos=0.74](b2,N,M){$1$}
+\end{tikzpicture}
+\buoc{$a\perp c$ và $b\perp c$ nên $a\parallel b$.}
+\buoc{$\widehat{N_1}=\widehat{M_1}$ (hai góc đồng vị).}
+\buoc{Vậy $\widehat{N_1}={{a}}^\circ$.}
+\loigiai{Chứng tỏ song song trước rồi mới dùng góc đồng vị.}
+\end{exsx}
+
+\begin{exfbs}
+\muc{2}
+%@ a=chon(53,55,57)
+Tứ giác $ABCD$ có $AB\perp AD$, $CD\perp AD$, $\widehat{BCD}={{a}}^\circ$, $Bx$ là tia đối của tia $BA$. Điền số đo (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0,1.7){A}
+\tkzDefPoint(2.9,0){C}
+\tkzDefShiftPoint[C]({{180-a}}:1){g}
+\tkzDefPoint(3.4,1.7){w}
+\tkzInterLL(C,g)(A,w)\tkzGetPoint{B}
+\tkzDefPoint(3,1.7){x}
+\tkzDrawSegments(A,D D,C C,B A,x)
+\tkzMarkRightAngle[size=0.25](D,A,B)
+\tkzMarkRightAngle[size=0.25](C,D,A)
+\tkzMarkAngle[size=0.35](B,C,D)
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelAngle[pos=0.73](B,C,D){${{a}}^\circ$}
+\end{tikzpicture}
+\oso{$\widehat{CBx}=$}{{{a}}}
+\oso{$\widehat{ABC}=$}{{{180-a}}}
+\loigiai{$AB\parallel CD$ nên $\widehat{CBx}=\widehat{BCD}={{a}}^\circ$ (so le trong); $\widehat{ABC}=180^\circ-{{a}}^\circ={{180-a}}^\circ$ (kề bù).}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(74,75,76)
+Cho $a\perp c$, $b\perp c$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.1,1.4){a1}
+\tkzDefPoint(2.9,1.4){a2}
+\tkzDefPoint(-1.1,0){b1}
+\tkzDefPoint(2.9,0){b2}
+\tkzDefPoint(-0.5,-0.5){c1}
+\tkzDefPoint(-0.5,2){c2}
+\tkzDefPoint(-0.5,1.4){H}
+\tkzDefPoint(-0.5,0){K}
+\tkzDefPoint(0.9,0){N}
+\tkzDefShiftPoint[N]({{a}}:1){g}
+\tkzInterLL(N,g)(a1,a2)\tkzGetPoint{M}
+\tkzDefShiftPoint[M]({{a}}:.75){d1}
+\tkzDefShiftPoint[N]({{a+180}}:.6){d2}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzDrawSegments(d1,d2)
+\tkzMarkAngle[size=0.33](a1,M,N)
+\tkzMarkAngle[size=0.33](b2,N,M)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\tkzLabelPoint[above](d1){$d$}
+\tkzLabelPoint[below right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelAngle[pos=0.74](a1,M,N){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.74](b2,N,M){$x$}
+\end{tikzpicture}
+\dong{$a\parallel b$ vì cùng vuông góc với $c$.}
+\dongsai{$x=90^\circ-{{a}}^\circ$.}{Hai góc trong hình ở vị trí so le trong.}
+\loigiai{$x={{a}}^\circ$ (so le trong).}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b10:1}
+%@ a=chon(46,47,48)
+Cho $a\parallel b$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.007,1.7){a1}
+\tkzDefPoint(2.893,1.7){a2}
+\tkzDefPoint(-1.007,0){b1}
+\tkzDefPoint(2.893,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](a1,A,B)
+\tkzMarkAngle[size=0.33](b1,B,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.74](a1,A,B){$x$}
+\tkzLabelPoint[below right](A){$A$}
+\tkzLabelAngle[pos=0.74](b1,B,s){${{a}}^\circ$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai đường thẳng song song thì hai góc đồng vị bằng nhau.}
+\loigiai{Hai đường thẳng song song thì hai góc đồng vị bằng nhau. Vậy $x={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b10:3}
+Cho $a\parallel b$, $b\parallel c$, $d\perp a$. Khi đó $a$ \dien{song song với} $c$ và $d$ \dien{vuông góc với} $c$.
+\thenhieu{trùng với}
+\loigiai{$a\parallel c$ (cùng song song với $b$), $d\perp a$ nên $d\perp c$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b10:2}
+%@ a=chon(68,70,72)
+Mặt bàn song song với sàn nhà. Chân bàn chéo tạo với sàn góc ${{a}}^\circ$. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint({{a}}:1){cx}
+\tkzDefPoint(-3,1.7){u}
+\tkzDefPoint(3,1.7){v}
+\tkzInterLL(B,cx)(u,v)\tkzGetPoint{A}
+\tkzDefShiftPoint[A]({{a}}:.95){t}\tkzDefShiftPoint[B]({{a}}:-.95){s}
+\tkzDefPoint(-1.491,1.7){a1}
+\tkzDefPoint(2.409,1.7){a2}
+\tkzDefPoint(-1.491,0){b1}
+\tkzDefPoint(2.409,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzMarkAngle[size=0.33](B,A,a2)
+\tkzMarkAngle[size=0.33](b2,B,A)
+\tkzLabelPoint[right](a2){$$}
+\tkzLabelPoint[right](b2){$$}
+\tkzLabelPoint[right](t){$$}
+\tkzLabelAngle[pos=0.74](B,A,a2){$x$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelAngle[pos=0.74](b2,B,A){${{a}}^\circ$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Góc $x$ kề bù với góc so le trong của góc ${{a}}^\circ$.}
+\loigiai{Góc so le trong với góc ${{a}}^\circ$ kề bù với $x$, nên $x={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b10:2}
+%@ a=chon(63,64,65)
+Cho $a\parallel b$, $\widehat{A_3}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(64:1.891){A}
+\tkzDefShiftPoint[A](64:.95){t}\tkzDefShiftPoint[B](64:-.95){s}
+\tkzDefPoint(-1.385,1.7){a1}
+\tkzDefPoint(2.515,1.7){a2}
+\tkzDefPoint(-1.385,0){b1}
+\tkzDefPoint(2.515,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{B_1}$ bằng ${{a}}^\circ$ (so le trong).}
+\dong{$\widehat{B_3}$ bằng ${{a}}^\circ$ (đồng vị).}
+\dongsai{$\widehat{B_4}$ bằng ${{a}}^\circ$ (kề bù với $\widehat{B_1}$).}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{$\widehat{B_4}$ bằng $180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b10:1}
+Qua đỉnh $A$ của tam giác $ABC$ vẽ được bao nhiêu đường thẳng song song với $BC$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.2,1.8){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDrawSegments(A,B B,C C,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\choice{\True Chỉ một}{Hai \sai{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}}{Không có \sai{Qua một điểm ngoài đường thẳng luôn vẽ được đường song song.}}
+\loigiai{Qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b10:2}
+%@ a=chon(36,38,41)
+Cho $Ax\parallel By$, $\widehat{xAO}={{a}}^\circ$, $OA\perp OB$. Tính số đo $\widehat{yBO}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{180-a}}:1.5){A}
+\tkzDefPoint({{180+90-a}}:1.5){B}
+\tkzDefShiftPoint[A](0:2.4){x}
+\tkzDefShiftPoint[B](0:2.4){y}
+\tkzDrawSegments(A,x B,y O,A O,B)
+\tkzMarkAngle[size=0.35](O,A,x)
+\tkzMarkAngle[size=0.35](y,B,O)
+\tkzMarkAngle[size=0.35](A,O,B)
+\tkzLabelPoint[right=2pt](O){$O$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelAngle[pos=0.9](O,A,x){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.73](y,B,O){$?$}
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Kẻ $Oz\parallel Ax$, $\widehat{AOB}=90^\circ$ gồm hai góc nhỏ.}
+\loigiai{Kẻ $Oz\parallel Ax$ thì $\widehat{AOz}={{a}}^\circ$, $\widehat{yBO}=\widehat{zOB}=90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+\kn{k7-b10:3}
+Cho $a\perp c$, $b\perp c$, $b\parallel d$. Xếp các bước giải thích $a\parallel d$.
+\buoc{$a\perp c$ và $b\perp c$ nên $a\parallel b$.}
+\buoc{Lại có $b\parallel d$.}
+\buoc{Vậy $a\parallel d$ (cùng song song với $b$).}
+\loigiai{Dùng vuông góc trước, bắc cầu sau.}
+\end{exsx}
+
+\end{tram}

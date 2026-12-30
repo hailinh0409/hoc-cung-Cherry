@@ -1,0 +1,1560 @@
+% =====================================================================
+% Toán 7 · Chương III. Góc và đường thẳng song song · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b8 · phan: hinh-hoc
+% =====================================================================
+\chude{Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc}
+
+\begin{tram}{Tính góc nhờ hai góc kề bù}
+\muctieu{Nhận ra hai góc kề bù và dùng tổng $180^\circ$ để tính góc còn lại.}
+\yccd{7.G1 · Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh).}
+\kinang{k7-b8:1}
+
+\mannho{Nhận ra hai góc kề bù}
+
+\begin{ex}
+\muc{1}
+Hai góc nào trong hình là hai góc kề bù?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(60:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\choice{\True $\widehat{xOz}$ và $\widehat{zOy}$}{$\widehat{xOz}$ và $\widehat{xOy}$ \sai{Hai góc kề bù có một cạnh chung, hai cạnh còn lại là hai tia đối nhau.}}
+\loigiai{Cạnh chung là $Oz$, hai cạnh còn lại $Ox$, $Oy$ là hai tia đối nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Hai góc $\widehat{xOz}$ và $\widehat{zOy}$ trong hình là hai góc kề bù. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint(50:2.2){z}
+\tkzDefPoint(130:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Hai tia $Ox$ và $Oy$ có tạo thành một đường thẳng không?}}
+\loigiai{$Ox$ và $Oy$ không là hai tia đối nhau nên hai góc này chỉ kề nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Trong hình, góc kề bù với $\widehat{mAt}$ là \dien{$\widehat{tAn}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-2,0){m}
+\tkzDefPoint(2,0){n}
+\tkzDefPoint(115:1.9){t}
+\tkzDrawSegments(m,n A,t)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[above](m){$m$}
+\tkzLabelPoint[above](n){$n$}
+\tkzLabelPoint[left](t){$t$}
+\end{tikzpicture}
+\thenhieu{$\widehat{mAn}$}
+\loigiai{Cạnh chung là $At$; $Am$ và $An$ là hai tia đối nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Hai góc kề nhau có số đo như trên thẻ. Chúng có kề bù không?
+\nhom{Kề bù}{$110^\circ$ và $70^\circ$}{$45^\circ$ và $135^\circ$}{$90^\circ$ và $90^\circ$}
+\nhom{Không kề bù}{$60^\circ$ và $30^\circ$ \sai{Tổng chỉ bằng $90^\circ$.}}{$100^\circ$ và $90^\circ$ \sai{Tổng bằng $190^\circ$.}}
+\loigiai{Hai góc kề nhau là hai góc kề bù khi tổng số đo bằng $180^\circ$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Điểm $M$ nằm trên cạnh $BC$. Góc nào kề bù với $\widehat{AMB}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0.9,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(1.5,0){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $\widehat{AMC}$}{$\widehat{BAM}$ \sai{Hai góc kề bù phải có chung đỉnh.}}{$\widehat{ACM}$ \sai{Hai góc kề bù phải có chung đỉnh.}}
+\loigiai{Cạnh chung là $MA$; $MB$ và $MC$ là hai tia đối nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng nói sai về hai góc kề bù.
+\dong{Có một cạnh chung.}
+\dongsai{Tổng số đo bằng $90^\circ$.}{Hai tia đối nhau tạo thành góc bẹt nên tổng là $180^\circ$.}
+\dong{Hai cạnh còn lại là hai tia đối nhau.}
+\loigiai{Tổng số đo của hai góc kề bù bằng $180^\circ$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi góc với góc kề bù với nó.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){x}
+\tkzDefPoint(5,0){y}
+\tkzDefPoint(0.9,0){A}
+\tkzDefShiftPoint[A](60:1.3){t}
+\tkzDefPoint(2.5,0){B}
+\tkzDefShiftPoint[B](110:1.3){z}
+\tkzDefPoint(4,0){C}
+\tkzDefShiftPoint[C](75:1.3){v}
+\tkzDrawSegments(x,y)
+\tkzDrawSegments(A,t)
+\tkzDrawSegments(B,z)
+\tkzDrawSegments(C,v)
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[above](t){$t$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above](z){$z$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](v){$v$}
+\end{tikzpicture}
+\pair{$\widehat{xAt}$}{$\widehat{tAy}$}
+\pair{$\widehat{xBz}$}{$\widehat{zBy}$}
+\pair{$\widehat{xCv}$}{$\widehat{vCy}$}
+\loigiai{Hai góc kề bù có chung đỉnh và một cạnh chung.}
+\end{exmatch}
+
+\mannho{Tính góc còn lại}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(50,60,70)
+Tính số đo $\widehat{xOz}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint({{a}}:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.55](z,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelAngle[pos=0.78](y,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.93](z,O,x){$?$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Hai góc kề bù có tổng $180^\circ$, không nhất thiết bằng nhau.}
+\loigiai{$\widehat{xOz}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(100,105,115)
+Số đo $\widehat{nIt}$ bằng \dien{${{180-a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(-2,0){m}
+\tkzDefPoint(2,0){n}
+\tkzDefPoint({{180-a}}:1.9){t}
+\tkzDrawSegments(m,n I,t)
+\tkzMarkAngle[size=0.4](n,I,t)
+\tkzMarkAngle[size=0.55](t,I,m)
+\tkzLabelPoint[below](I){$I$}
+\tkzLabelPoint[above](m){$m$}
+\tkzLabelPoint[above](n){$n$}
+\tkzLabelPoint[right](t){$t$}
+\tkzLabelAngle[pos=0.78](n,I,t){$?$}
+\tkzLabelAngle[pos=0.93](t,I,m){${{a}}^\circ$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{a-90}}^\circ$}
+\loigiai{$\widehat{nIt}=180^\circ-{{a}}^\circ={{180-a}}^\circ$ (hai góc kề bù).}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a=chon(20,30,40)
+%@ b=chon(125,135,145)
+Nối số đo mỗi góc với số đo góc kề bù với nó.
+\pair{${{a}}^\circ$}{${{180-a}}^\circ$}
+\pair{$90^\circ$}{$90^\circ$}
+\pair{${{b}}^\circ$}{${{180-b}}^\circ$}
+\loigiai{Hai số đo ghép với nhau có tổng $180^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(104,106,108)
+Điểm $M$ nằm trên cạnh $BC$, $\widehat{AMB}={{a}}^\circ$. Tính số đo $\widehat{AMC}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(1.5,0){M}
+\tkzDefShiftPoint[M]({{180-a}}:2){A}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkAngle[size=0.35](A,M,B)
+\tkzMarkAngle[size=0.45](C,M,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.73](A,M,B){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.83](C,M,A){$?$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Hai góc này kề bù, tổng số đo bằng bao nhiêu?}
+\loigiai{$\widehat{AMC}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(35,45,55)
+Số đo $\widehat{xOz}$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.932,-0.518){x}
+\tkzDefPoint(1.932,0.518){y}
+\tkzDefPoint({{a+15}}:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.55](z,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[left](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelAngle[pos=0.95](y,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.93](z,O,x){$?$}
+\end{tikzpicture}
+\choice{\True ${{180-a}}^\circ$}{${{90-a}}^\circ$ \sai{Hai góc kề bù có tổng số đo bằng $180^\circ$, không phải $90^\circ$.}}
+\loigiai{$\widehat{xOz}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(62,64,66)
+Thanh chắn tàu nghiêng tạo với mặt đường góc ${{a}}^\circ$. Tính góc còn lại $\widehat{BAD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.9,0){D}
+\tkzDefPoint(2.3,0){C}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint({{a}}:2.3){B}
+\tkzDrawSegments(D,C)
+\draw[line width=2.4pt](A)--(B);
+\tkzMarkAngle[size=0.4](C,A,B)
+\tkzMarkAngle[size=0.5](B,A,D)
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelAngle[pos=0.78](C,A,B){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.88](B,A,D){$?$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{90-a}}}{Mặt đường là đường thẳng nên hai góc kề bù.}
+\loigiai{$\widehat{BAD}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(65,75,85)
+Biết hai góc $\widehat{xOz}$ và $\widehat{zOy}$ kề bù, $\widehat{xOz}={{a}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{xOz}+\widehat{zOy}=180^\circ$.}
+\dongsai{$\widehat{zOy}={{a}}^\circ+180^\circ$.}{Phải lấy tổng trừ đi góc đã biết.}
+\loigiai{$\widehat{zOy}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\mannho{Dùng tổng 180^\circ}
+
+\begin{exfb}
+\muc{2}
+Hai góc kề bù bằng nhau. Mỗi góc bằng bao nhiêu độ?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(90:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.55](z,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelAngle[pos=0.78](y,O,z){$?$}
+\tkzLabelAngle[pos=0.93](z,O,x){$?$}
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Đó là tổng của cả hai góc.}
+\loigiai{$180^\circ:2=90^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hai góc kề bù, góc lớn gấp đôi góc nhỏ. Góc nhỏ bằng bao nhiêu?
+\choice{\True $60^\circ$}{$90^\circ$ \sai{Chia $180^\circ$ thành mấy phần bằng nhau?}}{$30^\circ$ \sai{Tổng hai góc là $180^\circ$, không phải $90^\circ$.}}
+\loigiai{Tổng gồm $3$ phần nên góc nhỏ bằng $180^\circ:3=60^\circ$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a=chon(48,52,58)
+Hai góc $\widehat{xOz}$, $\widehat{zOy}$ kề bù, $\widehat{xOz}={{a}}^\circ$. Xếp các bước tính $\widehat{zOy}$.
+\buoc{Vì hai góc kề bù nên $\widehat{xOz}+\widehat{zOy}=180^\circ$.}
+\buoc{Thay số được ${{a}}^\circ+\widehat{zOy}=180^\circ$.}
+\buoc{Vậy $\widehat{zOy}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\loigiai{Viết tổng $180^\circ$, thay số rồi trừ.}
+\end{exsx}
+
+\begin{exfbs}
+\muc{2}
+Hai góc kề bù, góc lớn gấp $3$ lần góc nhỏ. Điền số đo hai góc (đơn vị: độ).
+\oso{Góc nhỏ}{45}
+\oso{Góc lớn}{135}
+\loigiai{Tổng gồm $4$ phần, góc nhỏ $180^\circ:4=45^\circ$, góc lớn $45^\circ\cdot3=135^\circ$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ k=chon(5,8,9)
+Hai góc kề bù, góc lớn gấp ${{k}}$ lần góc nhỏ. Góc nhỏ bằng \dien{${{180/(k+1)}}^\circ$}.
+\thenhieu{${{360/(k+1)}}^\circ$}
+\loigiai{Tổng gồm ${{k+1}}$ phần, mỗi phần $180^\circ:{{k+1}}={{180/(k+1)}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d=chon(20,40,60)
+Hai góc kề bù hơn kém nhau ${{d}}^\circ$. Tính số đo góc lớn (đơn vị: độ).
+\shortans{{{90+d/2}}}
+\saithuong{{{90-d/2}}}{Đây là góc nhỏ.}
+\loigiai{Góc lớn bằng $(180^\circ+{{d}}^\circ):2={{90+d/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Một góc nhọn thì góc kề bù với nó là góc gì?
+\choice{\True Góc tù}{Góc nhọn \sai{Tổng hai góc nhọn nhỏ hơn $180^\circ$.}}{Góc vuông \sai{Góc vuông kề bù với góc vuông.}}
+\loigiai{$180^\circ$ trừ một số nhỏ hơn $90^\circ$ được số lớn hơn $90^\circ$.}
+\end{ex}
+
+\mannho{Ba góc trên một đường thẳng}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(40,45)
+%@ b=chon(65,70)
+Ba tia chung gốc $O$ nằm như hình. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.1,0){x}
+\tkzDefPoint(2.1,0){y}
+\tkzDefPoint({{a}}:1.9){z}
+\tkzDefPoint({{180-b}}:1.9){t}
+\tkzDrawSegments(x,y O,z O,t)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.52](z,O,t)
+\tkzMarkAngle[size=0.4](t,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above right](z){$z$}
+\tkzLabelPoint[above left](t){$t$}
+\tkzLabelAngle[pos=0.95](y,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.9](z,O,t){$x$}
+\tkzLabelAngle[pos=0.78](t,O,x){${{b}}^\circ$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{180-a}}}{Còn một góc nữa chưa trừ.}
+\loigiai{$x=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(25,35,40)
+Góc vuông nằm giữa hai góc nhọn như hình. Số đo $y$ bằng \dien{${{90-a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.1,0){x}
+\tkzDefPoint(2.1,0){y}
+\tkzDefPoint({{a}}:1.9){z}
+\tkzDefPoint({{90+a}}:1.9){t}
+\tkzDrawSegments(x,y O,z O,t)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.4](t,O,x)
+\tkzMarkRightAngle[size=0.25](z,O,t)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above right](z){$z$}
+\tkzLabelPoint[above left](t){$t$}
+\tkzLabelAngle[pos=0.95](y,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](t,O,x){$y$}
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}{$90^\circ$}
+\loigiai{$y=180^\circ-90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(60,70,80)
+Hai góc đánh dấu $x$ bằng nhau. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.1,0){x}
+\tkzDefPoint(2.1,0){y}
+\tkzDefPoint({{90-a/2}}:1.9){z}
+\tkzDefPoint({{90+a/2}}:1.9){t}
+\tkzDrawSegments(x,y O,z O,t)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.52](z,O,t)
+\tkzMarkAngle[size=0.4](t,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above right](z){$z$}
+\tkzLabelPoint[above left](t){$t$}
+\tkzLabelAngle[pos=0.78](y,O,z){$x$}
+\tkzLabelAngle[pos=0.9](z,O,t){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](t,O,x){$x$}
+\end{tikzpicture}
+\shortans{{{(180-a)/2}}}
+\saithuong{{{180-a}}}{Đây là tổng của cả hai góc $x$.}
+\loigiai{$2x=180^\circ-{{a}}^\circ={{180-a}}^\circ$ nên $x={{(180-a)/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Ba góc $\widehat{yOz}$, $\widehat{zOt}$, $\widehat{tOx}$ trong hình bằng nhau. Mỗi góc bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.1,0){x}
+\tkzDefPoint(2.1,0){y}
+\tkzDefPoint(60:1.9){z}
+\tkzDefPoint(120:1.9){t}
+\tkzDrawSegments(x,y O,z O,t)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.52](z,O,t)
+\tkzMarkAngle[size=0.4](t,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above right](z){$z$}
+\tkzLabelPoint[above left](t){$t$}
+\tkzLabelAngle[pos=0.78](y,O,z){$$}
+\tkzLabelAngle[pos=0.9](z,O,t){$$}
+\tkzLabelAngle[pos=0.78](t,O,x){$$}
+\end{tikzpicture}
+\choice{\True $60^\circ$}{$90^\circ$ \sai{Ba góc này có tổng $180^\circ$.}}{$45^\circ$ \sai{Chia $180^\circ$ cho $3$, không phải cho $4$.}}
+\loigiai{$180^\circ:3=60^\circ$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Dùng hai góc đối đỉnh}
+\muctieu{Nhận ra hai góc đối đỉnh và dùng tính chất hai góc đối đỉnh bằng nhau.}
+\yccd{7.G1 · Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh).}
+\kinang{k7-b8:2}
+
+\mannho{Nhận ra hai góc đối đỉnh}
+
+\begin{ex}
+\muc{1}
+Góc nào đối đỉnh với $\widehat{O_1}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(30:1.7){P1}
+\tkzDefPoint(150:1.7){P2}
+\tkzDefPoint(210:1.7){P3}
+\tkzDefPoint(-30:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\choice{\True $\widehat{O_3}$}{$\widehat{O_2}$ \sai{$\widehat{O_2}$ kề bù với $\widehat{O_1}$.}}{$\widehat{O_4}$ \sai{$\widehat{O_4}$ kề bù với $\widehat{O_1}$.}}
+\loigiai{Các cạnh của $\widehat{O_3}$ là tia đối của các cạnh của $\widehat{O_1}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Góc $1$ và góc $2$ trong hình là hai góc đối đỉnh. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(25:1.8){a}
+\tkzDefPoint(-25:1.8){b}
+\tkzDefPoint(205:1.8){c}
+\tkzDefPoint(130:1.8){d}
+\tkzDrawSegments(a,c O,b O,d)
+\tkzMarkAngle[size=0.4](b,O,a)
+\tkzMarkAngle[size=0.4](d,O,c)
+\tkzLabelAngle[pos=0.78](b,O,a){$1$}
+\tkzLabelAngle[pos=0.78](d,O,c){$2$}
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Hai góc đối đỉnh thì mỗi cạnh của góc này là tia đối của một cạnh của góc kia.}}
+\loigiai{Chỉ có một cặp cạnh là hai tia đối nhau nên hai góc không đối đỉnh.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Hai đường thẳng $AB$ và $CD$ cắt nhau tại $O$. Nối mỗi góc với góc đối đỉnh của nó.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(35:1.7){A}
+\tkzDefPoint(145:1.7){D}
+\tkzDefPoint(215:1.7){B}
+\tkzDefPoint(-35:1.7){C}
+\tkzDrawSegments(A,B D,C)
+\tkzLabelPoint[above right](A){$A$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below=1pt](O){$O$}
+\end{tikzpicture}
+\pair{$\widehat{AOC}$}{$\widehat{BOD}$}
+\pair{$\widehat{AOD}$}{$\widehat{BOC}$}
+\loigiai{$OA$ và $OB$, $OC$ và $OD$ là các cặp tia đối nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai đường thẳng $mn$ và $pq$ cắt nhau tại $I$. Góc đối đỉnh với $\widehat{mIp}$ là \dien{$\widehat{nIq}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(40:1.7){m}
+\tkzDefPoint(140:1.7){q}
+\tkzDefPoint(220:1.7){n}
+\tkzDefPoint(-40:1.7){p}
+\tkzDrawSegments(m,n q,p)
+\tkzLabelPoint[above right](m){$m$}
+\tkzLabelPoint[above left](q){$q$}
+\tkzLabelPoint[below left](n){$n$}
+\tkzLabelPoint[below right](p){$p$}
+\tkzLabelPoint[below=1pt](I){$I$}
+\end{tikzpicture}
+\thenhieu{$\widehat{pIn}$}{$\widehat{mIq}$}
+\loigiai{Tia đối của $Im$ là $In$, tia đối của $Ip$ là $Iq$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi cặp góc vào đúng nhóm.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(25:1.7){P1}
+\tkzDefPoint(155:1.7){P2}
+\tkzDefPoint(205:1.7){P3}
+\tkzDefPoint(-25:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\nhom{Đối đỉnh}{$\widehat{O_1}$ và $\widehat{O_3}$}{$\widehat{O_2}$ và $\widehat{O_4}$}
+\nhom{Kề bù}{$\widehat{O_1}$ và $\widehat{O_2}$ \sai{Hai góc này có chung một cạnh.}}{$\widehat{O_3}$ và $\widehat{O_4}$ \sai{Hai góc này có chung một cạnh.}}
+\loigiai{Hai góc đối đỉnh không có cạnh chung; hai góc kề bù có một cạnh chung.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Ba đường thẳng cùng đi qua $O$. Góc nào đối đỉnh với góc $1$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0:1.8){p0}
+\tkzDefPoint(180:1.8){q0}
+\tkzDefPoint(55:1.8){p1}
+\tkzDefPoint(235:1.8){q1}
+\tkzDefPoint(115:1.8){p2}
+\tkzDefPoint(295:1.8){q2}
+\tkzDrawSegments(p0,q0)
+\tkzDrawSegments(p1,q1)
+\tkzDrawSegments(p2,q2)
+\tkzLabelAngle[pos=0.5](p0,O,p1){$1$}
+\tkzLabelAngle[pos=0.5](p1,O,p2){$2$}
+\tkzLabelAngle[pos=0.5](p2,O,q0){$3$}
+\tkzLabelAngle[pos=0.5](q0,O,q1){$4$}
+\tkzLabelAngle[pos=0.5](q1,O,q2){$5$}
+\tkzLabelAngle[pos=0.5](q2,O,p0){$6$}
+\end{tikzpicture}
+\choice{\True Góc $4$}{Góc $3$ \sai{Kéo dài hai cạnh của góc $1$ về phía bên kia.}}{Góc $2$ \sai{Góc $2$ kề với góc $1$.}}
+\loigiai{Kéo dài hai cạnh của góc $1$ qua $O$ được góc $4$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng nói sai về hai góc đối đỉnh.
+\dong{Hai góc có chung đỉnh.}
+\dongsai{Hai góc có một cạnh chung.}{Hai góc có một cạnh chung là hai góc kề nhau.}
+\dong{Hai góc có số đo bằng nhau.}
+\loigiai{Hai góc đối đỉnh thì mỗi cạnh của góc này là tia đối của một cạnh của góc kia.}
+\end{exloi}
+
+\mannho{Tính góc đối đỉnh}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(45,50,55)
+Tính số đo $\widehat{O_3}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P4,O,P1)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=1.12](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Đây là góc kề bù với $\widehat{O_1}$.}
+\loigiai{$\widehat{O_3}=\widehat{O_1}={{a}}^\circ$ (hai góc đối đỉnh).}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(36,38,40)
+Hai lưỡi kéo mở một góc ${{a}}^\circ$. Hai cán kéo tạo thành góc \dien{${{a}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.35](P4,O,P1)
+\tkzMarkAngle[size=0.35](P2,O,P3)
+\draw[line width=1.2pt](P2)++(155:.32) circle(.32) (P3)++(205:.32) circle(.32);
+\tkzLabelPoint[below=5pt](O){$O$}
+\tkzLabelAngle[pos=0.8](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.8](P2,O,P3){$?$}
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}{${{2*a}}^\circ$}
+\loigiai{Hai góc đối đỉnh thì bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a=chon(62,65,68)
+Biết $\widehat{O_1}={{a}}^\circ$. Nối mỗi góc với số đo của nó.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P4,O,P1)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=1.12](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\pair{$\widehat{O_3}$}{${{a}}^\circ$}
+\pair{$\widehat{O_2}$}{${{180-a}}^\circ$}
+\loigiai{$\widehat{O_3}$ đối đỉnh, $\widehat{O_2}$ kề bù với $\widehat{O_1}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(70,75,80)
+Số đo $\widehat{O_4}$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P1,O,P2)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=1.12](P1,O,P2){${{180-a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{$\widehat{O_4}$ và $\widehat{O_2}$ đối đỉnh nên bằng nhau.}}
+\loigiai{$\widehat{O_4}=\widehat{O_2}={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(72,76,78)
+Hai đường thẳng $AB$ và $CD$ cắt nhau tại $O$, $\widehat{AOC}+\widehat{BOD}={{2*a}}^\circ$. Tính $\widehat{AOC}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(38:1.7){A}
+\tkzDefPoint(142:1.7){D}
+\tkzDefPoint(218:1.7){B}
+\tkzDefPoint(-38:1.7){C}
+\tkzDrawSegments(A,B D,C)
+\tkzLabelPoint[above right](A){$A$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below=1pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đây là tổng của hai góc.}
+\loigiai{Hai góc đối đỉnh bằng nhau nên $\widehat{AOC}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(54,56,58)
+Biết $\widehat{O_1}={{a}}^\circ$. Chạm vào dòng sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P4,O,P1)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=1.12](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\dong{$\widehat{O_3}={{a}}^\circ$ (đối đỉnh).}
+\dongsai{$\widehat{O_2}={{a}}^\circ$ (đối đỉnh).}{$\widehat{O_2}$ kề bù với $\widehat{O_1}$, không đối đỉnh.}
+\dong{$\widehat{O_1}+\widehat{O_4}=180^\circ$ (kề bù).}
+\loigiai{$\widehat{O_2}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(24,26,28)
+Hai đường thẳng cắt nhau tạo thành góc ${{a}}^\circ$. Góc kề bù với góc đó bằng bao nhiêu độ?
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{$180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Đối đỉnh và bằng nhau}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hai góc đối đỉnh thì bằng nhau}
+\cokhi{Hai góc bằng nhau thì đối đỉnh \sai{Hai góc bằng nhau có thể không chung đỉnh.}}
+\khong{Hai góc đối đỉnh có tổng $400^\circ$ \sai{Mỗi góc đối đỉnh nhỏ hơn $180^\circ$ nên tổng nhỏ hơn $360^\circ$.}}
+\loigiai{Đối đỉnh thì bằng nhau, nhưng bằng nhau chưa chắc đối đỉnh.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(35,40,45)
+Hai góc ${{a}}^\circ$ trong hình là hai góc đối đỉnh. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.1,0){x}
+\tkzDefPoint({{a}}:2.1){y}
+\tkzDefPoint(100:2.1){z}
+\tkzDefPoint({{100+a}}:2.1){t}
+\tkzDrawSegments(O,x O,y O,z O,t)
+\tkzMarkAngle[size=0.45](x,O,y)
+\tkzMarkAngle[size=0.45](z,O,t)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above right](y){$y$}
+\tkzLabelPoint[above](z){$z$}
+\tkzLabelPoint[above left](t){$t$}
+\tkzLabelAngle[pos=1](x,O,y){${{a}}^\circ$}
+\tkzLabelAngle[pos=1](z,O,t){${{a}}^\circ$}
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Hai góc đối đỉnh thì mỗi cạnh của góc này là tia đối của một cạnh của góc kia.}}
+\loigiai{Hai góc bằng nhau nhưng các cạnh không là những cặp tia đối nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a=chon(55,60,65)
+Hai đường thẳng $AB$, $CD$ cắt nhau tại $O$, $\widehat{AOC}={{a}}^\circ$. Xếp mỗi góc vào nhóm có số đo đúng.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){A}
+\tkzDefPoint({{-(a)/2+180}}:1.7){D}
+\tkzDefPoint({{(a)/2+180}}:1.7){B}
+\tkzDefPoint({{-(a)/2}}:1.7){C}
+\tkzDrawSegments(A,B D,C)
+\tkzMarkAngle[size=0.35](C,O,A)
+\tkzLabelPoint[above right](A){$A$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\tkzLabelAngle[pos=0.8](C,O,A){${{a}}^\circ$}
+\end{tikzpicture}
+\nhom{${{a}}^\circ$}{$\widehat{AOC}$}{$\widehat{BOD}$}
+\nhom{${{180-a}}^\circ$}{$\widehat{AOD}$ \sai{Góc này kề bù với $\widehat{AOC}$.}}{$\widehat{BOC}$ \sai{Góc này kề bù với $\widehat{AOC}$.}}
+\loigiai{$\widehat{BOD}=\widehat{AOC}$; hai góc còn lại kề bù với $\widehat{AOC}$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Hai đường thẳng cắt nhau tạo thành một góc $90^\circ$. Ba góc còn lại thế nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(45:1.7){P1}
+\tkzDefPoint(135:1.7){P2}
+\tkzDefPoint(225:1.7){P3}
+\tkzDefPoint(-45:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\choice{\True Đều bằng $90^\circ$}{Một góc $90^\circ$, hai góc nhọn \sai{Góc kề bù với góc $90^\circ$ bằng bao nhiêu?}}
+\loigiai{Góc đối đỉnh bằng $90^\circ$, hai góc kề bù cũng bằng $180^\circ-90^\circ=90^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hai góc đối đỉnh thì \dien{bằng nhau}, hai góc kề bù thì có \dien{tổng $180^\circ$}.
+\thenhieu{tổng $90^\circ$}
+\loigiai{Đó là tính chất của hai góc đối đỉnh và hai góc kề bù.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ s=chon(100,120,140)
+Biết $\widehat{O_1}+\widehat{O_3}={{s}}^\circ$. Tính số đo $\widehat{O_2}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(30:1.7){P1}
+\tkzDefPoint(150:1.7){P2}
+\tkzDefPoint(210:1.7){P3}
+\tkzDefPoint(-30:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\shortans{{{180-s/2}}}
+\saithuong{{{s/2}}}{Đây là số đo $\widehat{O_1}$.}
+\loigiai{$\widehat{O_1}={{s}}^\circ:2={{s/2}}^\circ$ nên $\widehat{O_2}=180^\circ-{{s/2}}^\circ={{180-s/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hai góc cùng bằng $90^\circ$ thì đối đỉnh. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Hai góc của một tờ giấy hình chữ nhật có đối đỉnh không?}}
+\loigiai{Hai góc vuông của tờ giấy hình chữ nhật bằng nhau nhưng không đối đỉnh.}
+\end{ex}
+
+\mannho{Đối đỉnh và kề bù}
+
+\begin{exfbs}
+\muc{3}
+%@ a=chon(71,72,73)
+Điền số đo hai góc (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P4,O,P1)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=1.12](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\oso{$\widehat{O_2}=$}{{{180-a}}}
+\oso{$\widehat{O_3}=$}{{{a}}}
+\loigiai{$\widehat{O_2}=180^\circ-{{a}}^\circ$ (kề bù), $\widehat{O_3}={{a}}^\circ$ (đối đỉnh).}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(50,55)
+%@ b=chon(65,70)
+Ba đường thẳng cùng đi qua một điểm. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0:1.9){p0}
+\tkzDefPoint({{0+180}}:1.9){q0}
+\tkzDefPoint({{a}}:1.9){p1}
+\tkzDefPoint({{a+180}}:1.9){q1}
+\tkzDefPoint({{a+b}}:1.9){p2}
+\tkzDefPoint({{a+b+180}}:1.9){q2}
+\tkzDrawSegments(p0,q0)
+\tkzDrawSegments(p1,q1)
+\tkzDrawSegments(p2,q2)
+\tkzMarkAngle[size=0.45](p0,O,p1)
+\tkzMarkAngle[size=0.45](p1,O,p2)
+\tkzMarkAngle[size=0.45](q2,O,p0)
+\tkzLabelAngle[pos=0.95](p0,O,p1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.95](p1,O,p2){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.95](q2,O,p0){$x$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Ba góc liên tiếp ở một phía của đường thẳng có tổng $180^\circ$.}
+\loigiai{Góc đối đỉnh với góc $x$ cùng hai góc đã biết tạo thành góc bẹt nên $x=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+Xếp các bước giải thích $\widehat{O_1}=\widehat{O_3}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(32:1.7){P1}
+\tkzDefPoint(148:1.7){P2}
+\tkzDefPoint(212:1.7){P3}
+\tkzDefPoint(-32:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\buoc{$\widehat{O_1}+\widehat{O_2}=180^\circ$ (kề bù).}
+\buoc{$\widehat{O_2}+\widehat{O_3}=180^\circ$ (kề bù).}
+\buoc{Do đó $\widehat{O_1}+\widehat{O_2}=\widehat{O_2}+\widehat{O_3}$, suy ra $\widehat{O_1}=\widehat{O_3}$.}
+\loigiai{Hai góc cùng cộng với $\widehat{O_2}$ được $180^\circ$ thì bằng nhau.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ d=chon(40,60,80)
+Biết $\widehat{O_2}=\widehat{O_1}+{{d}}^\circ$. Tính số đo $\widehat{O_3}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(33:1.7){P1}
+\tkzDefPoint(147:1.7){P2}
+\tkzDefPoint(213:1.7){P3}
+\tkzDefPoint(-33:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\shortans{{{90-d/2}}}
+\saithuong{{{90+d/2}}}{Đây là số đo $\widehat{O_2}$.}
+\loigiai{$\widehat{O_1}=(180^\circ-{{d}}^\circ):2={{90-d/2}}^\circ$ và $\widehat{O_3}=\widehat{O_1}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhận ra và vẽ tia phân giác}
+\muctieu{Kiểm tra một tia có là tia phân giác không, tính góc và nhớ các bước vẽ.}
+\yccd{7.G1 · Nhận biết được tia phân giác của một góc. Nhận biết được cách vẽ tia phân giác của một góc bằng dụng cụ học tập.}
+\kinang{k7-b8:3}
+
+\mannho{Có là tia phân giác không}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(30,35,40)
+Tia $Oz$ là tia phân giác của $\widehat{xOy}$. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint({{a}}:2.2){z}
+\tkzDefPoint({{2*a}}:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.62](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelAngle[pos=1.05](x,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=1.17](z,O,y){${{a}}^\circ$}
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Tia phân giác nằm giữa hai cạnh của góc và tạo với hai cạnh ấy hai góc bằng nhau.}}
+\loigiai{$Oz$ nằm giữa $Ox$, $Oy$ và $\widehat{xOz}=\widehat{zOy}={{a}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Vì sao tia $Oz$ không là tia phân giác của $\widehat{xOy}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint(30:2.2){z}
+\tkzDefPoint(80:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.62](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelAngle[pos=1.05](x,O,z){$30^\circ$}
+\tkzLabelAngle[pos=1](z,O,y){$50^\circ$}
+\end{tikzpicture}
+\choice{\True Vì hai góc không bằng nhau}{Vì $Oz$ không nằm giữa $Ox$ và $Oy$ \sai{Nhìn lại vị trí của tia $Oz$.}}
+\loigiai{$30^\circ$ khác $50^\circ$ nên $Oz$ không là tia phân giác.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tia phân giác của một góc nằm \dien{giữa hai cạnh} và tạo với hai cạnh hai góc \dien{bằng nhau}.
+\thenhieu{kề bù}
+\loigiai{Tia phân giác nằm giữa hai cạnh của góc và tạo với hai cạnh ấy hai góc bằng nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$. Trường hợp nào $Oz$ là tia phân giác của $\widehat{xOy}$?
+\nhom{Là tia phân giác}{$\widehat{xOz}=\widehat{zOy}$}{$\widehat{xOy}=80^\circ$, $\widehat{xOz}=40^\circ$}
+\nhom{Không là tia phân giác}{$\widehat{xOy}=80^\circ$, $\widehat{xOz}=30^\circ$ \sai{Khi đó $\widehat{zOy}=50^\circ$.}}{$\widehat{xOz}=50^\circ$, $\widehat{zOy}=60^\circ$ \sai{Hai góc không bằng nhau.}}
+\loigiai{Tia phân giác nằm giữa hai cạnh của góc và tạo với hai cạnh ấy hai góc bằng nhau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hai góc $\widehat{xOy}$ và $\widehat{xOz}$ trong hình cùng bằng $40^\circ$. Tia nào là tia phân giác của $\widehat{yOz}$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(40:2.1){y}
+\tkzDefPoint(-40:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,y)
+\tkzMarkAngle[size=0.5](z,O,x)
+\tkzLabelPoint[left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelAngle[pos=1.05](x,O,y){$40^\circ$}
+\tkzLabelAngle[pos=1.05](z,O,x){$40^\circ$}
+\end{tikzpicture}
+\choice{\True Tia $Ox$}{Tia $Oy$ \sai{$Oy$ là một cạnh của góc $yOz$.}}{Tia $Oz$ \sai{$Oz$ là một cạnh của góc $yOz$.}}
+\loigiai{$Ox$ nằm giữa $Oy$, $Oz$ và $\widehat{xOy}=\widehat{xOz}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(25,35,45)
+Cho $\widehat{xOy}={{2*a}}^\circ$, tia $Oz$ là tia phân giác. Chạm vào dòng sai.
+\dong{$Oz$ nằm giữa hai tia $Ox$ và $Oy$.}
+\dong{$\widehat{xOz}=\widehat{zOy}$.}
+\dongsai{$\widehat{xOz}={{2*a}}^\circ$.}{Tia phân giác chia góc thành hai phần bằng nhau.}
+\loigiai{$\widehat{xOz}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Biết $\widehat{xOz}=\widehat{zOy}$ thì $Oz$ luôn là tia phân giác của $\widehat{xOy}$. Đúng hay sai?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(30:1.8){x}
+\tkzDefPoint(150:1.8){y}
+\tkzDefPoint(-90:1.6){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.4](z,O,x)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[left](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Trong hình, $Oz$ có nằm trong góc $xOy$ (góc nhỏ hơn $180^\circ$) không?}}
+\loigiai{Tia $Oz$ còn phải nằm giữa hai tia $Ox$ và $Oy$.}
+\end{ex}
+
+\mannho{Tính góc nhỏ}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(56,60,64)
+$Oz$ là tia phân giác của $\widehat{xOy}={{a}}^\circ$. Tính số đo $\widehat{xOz}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint({{a/2}}:2.2){z}
+\tkzDefPoint({{a}}:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{2*a}}}{Góc nhỏ bằng một nửa góc lớn.}
+\loigiai{$\widehat{xOz}={{a}}^\circ:2={{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(110,120,130)
+$Ot$ là tia phân giác của $\widehat{mOn}={{a}}^\circ$. Số đo $\widehat{mOt}$ là \dien{${{a/2}}^\circ$}.
+\thenhieu{${{180-a}}^\circ$}{${{a}}^\circ$}
+\loigiai{$\widehat{mOt}={{a}}^\circ:2={{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a=chon(36,44,48)
+Nối số đo của góc với số đo mỗi góc nhỏ do tia phân giác tạo thành.
+\pair{$90^\circ$}{$45^\circ$}
+\pair{${{a}}^\circ$}{${{a/2}}^\circ$}
+\pair{$140^\circ$}{$70^\circ$}
+\loigiai{Lấy số đo góc chia cho $2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(80,82,84)
+$AD$ là tia phân giác của $\widehat{BAC}={{a}}^\circ$. Số đo $\widehat{BAD}$ bằng bao nhiêu?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.5,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint(1.63,0){D}
+\tkzDrawSegments(A,B B,C C,A A,D)
+\tkzMarkAngle[size=0.4](B,A,D)
+\tkzMarkAngle[size=0.48](D,A,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{a/2}}^\circ$}{${{a}}^\circ$ \sai{Tia phân giác chia đôi góc $BAC$.}}
+\loigiai{$\widehat{BAD}={{a}}^\circ:2={{a/2}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Tia phân giác của góc bẹt $xOy$ tạo với tia $Ox$ góc bao nhiêu độ?
+\shortans{90}
+\saithuong{180}{Góc bẹt bằng $180^\circ$, tia phân giác chia đôi góc này.}
+\saithuong{45}{Một nửa của $180^\circ$ là bao nhiêu?}
+\loigiai{$180^\circ:2=90^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(68,72,76)
+$Oz$ là tia phân giác của $\widehat{xOy}={{a}}^\circ$. Chạm vào dòng tính sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint({{a/2}}:2.2){z}
+\tkzDefPoint({{a}}:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\end{tikzpicture}
+\dong{$\widehat{xOz}=\widehat{zOy}$.}
+\dongsai{$\widehat{xOz}={{a}}^\circ\cdot2={{2*a}}^\circ$.}{Góc nhỏ bằng một nửa góc lớn, phải chia cho $2$.}
+\loigiai{$\widehat{xOz}={{a}}^\circ:2={{a/2}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Kim đồng hồ chỉ $3$ giờ, hai kim tạo thành góc $90^\circ$. Tia phân giác chia góc này thành hai góc, mỗi góc bao nhiêu độ?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\draw (O) circle (1.3);\foreach \i in {0,30,...,330} \draw (\i:1.18)--(\i:1.3);\draw[line width=1.6pt](0,0)--(.75,0);\draw[line width=1pt](0,0)--(0,1.05);\draw[dashed](0,0)--(45:1.1);
+\end{tikzpicture}
+\shortans{45}
+\saithuong{30}{Lấy $90^\circ$ chia cho $2$.}
+\loigiai{$90^\circ:2=45^\circ$.}
+\end{exfb}
+
+\mannho{Tính góc lớn}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(31,32,33)
+$Oz$ là tia phân giác của $\widehat{xOy}$. Tính số đo $\widehat{xOy}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint({{2*a/2}}:2.2){z}
+\tkzDefPoint({{2*a}}:2.2){y}
+\tkzDrawSegments(O,x O,z O,y)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.62](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelAngle[pos=1.05](x,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=1.17](z,O,y){$$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Góc lớn gấp đôi góc nhỏ.}
+\loigiai{$\widehat{xOy}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(50,54,58)
+$Ot$ là tia phân giác của $\widehat{mOn}$, $\widehat{mOt}={{a}}^\circ$. Số đo $\widehat{mOn}$ bằng bao nhiêu?
+\choice{\True ${{2*a}}^\circ$}{${{a/2}}^\circ$ \sai{Góc cần tìm là góc lớn, gấp đôi góc nhỏ.}}
+\loigiai{$\widehat{mOn}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(20,25,40)
+$AD$ là tia phân giác của $\widehat{BAC}$, $\widehat{CAD}={{a}}^\circ$. Khi đó $\widehat{BAD}=$ \dien{${{a}}^\circ$} và $\widehat{BAC}=$ \dien{${{2*a}}^\circ$}.
+\thenhieu{${{90-a}}^\circ$}
+\loigiai{$\widehat{BAD}=\widehat{CAD}={{a}}^\circ$, $\widehat{BAC}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tia phân giác $Oz$ tạo với cạnh $Ox$ góc $45^\circ$. Góc $xOy$ bằng bao nhiêu độ?
+\shortans{90}
+\saithuong{45}{Đây mới là một nửa góc $xOy$.}
+\loigiai{$2\cdot45^\circ=90^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Biết số đo góc nhỏ do tia phân giác tạo thành. Góc lớn là góc nhọn hay góc tù?
+\nhom{Góc nhọn}{$20^\circ$}{$40^\circ$}
+\nhom{Góc tù}{$50^\circ$ \sai{Góc lớn bằng $100^\circ$.}}{$65^\circ$ \sai{Góc lớn bằng $130^\circ$.}}
+\loigiai{Gấp đôi số đo rồi so với $90^\circ$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(35,37,39)
+Hai góc $\widehat{xOz}$, $\widehat{zOy}$ kề bù. $Ot$ là tia phân giác của $\widehat{zOy}$, $\widehat{zOt}={{a}}^\circ$. Tính $\widehat{zOy}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.9,0){x}
+\tkzDefPoint(2.1,0){y}
+\tkzDefPoint({{2*a}}:1.9){z}
+\tkzDefPoint({{a}}:2.1){t}
+\tkzDrawSegments(x,y O,z O,t)
+\tkzMarkAngle[size=0.5](t,O,z)
+\tkzMarkAngle[size=0.42](y,O,t)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[right](t){$t$}
+\tkzLabelAngle[pos=1.05](t,O,z){${{a}}^\circ$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{180-a}}}{$Ot$ là tia phân giác của góc nào?}
+\loigiai{$\widehat{zOy}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(28,34,38)
+$Oz$ là tia phân giác của $\widehat{xOy}$, $\widehat{xOz}={{a}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{zOy}={{a}}^\circ$.}
+\dongsai{$\widehat{xOy}={{a}}^\circ+90^\circ$.}{Phải cộng hai góc bằng nhau $\widehat{xOz}$ và $\widehat{zOy}$.}
+\loigiai{$\widehat{xOy}={{a}}^\circ+{{a}}^\circ={{2*a}}^\circ$.}
+\end{exloi}
+
+\mannho{Các bước vẽ}
+
+\begin{exsx}
+\muc{2}
+%@ a=chon(29,33,36)
+Xếp các bước vẽ tia phân giác của $\widehat{xOy}={{2*a}}^\circ$ bằng thước đo góc.
+\buoc{Tính ${{2*a}}^\circ:2={{a}}^\circ$.}
+\buoc{Đặt thước đo góc, đánh dấu điểm ứng với vạch ${{a}}^\circ$.}
+\buoc{Kẻ tia $Oz$ đi qua điểm vừa đánh dấu.}
+\loigiai{Tính nửa góc, đánh dấu rồi kẻ tia.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(74,78,94)
+Vẽ tia phân giác của góc ${{a}}^\circ$ bằng thước đo góc. Cần đánh dấu ở vạch bao nhiêu độ?
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Tia phân giác chia đôi góc.}
+\loigiai{${{a}}^\circ:2={{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Vẽ góc trên giấy rồi cắt ra. Xếp các bước tìm tia phân giác bằng cách gấp giấy.
+\buoc{Gấp giấy sao cho hai cạnh của góc trùng nhau.}
+\buoc{Miết theo nếp gấp rồi mở giấy ra.}
+\buoc{Kẻ tia từ đỉnh góc theo nếp gấp.}
+\loigiai{Nếp gấp chia góc thành hai phần chồng khít.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Gấp giấy cho hai cạnh của góc trùng nhau. Nếp gấp cho ta tia nào?
+\choice{\True Tia phân giác}{Tia đối của một cạnh \sai{Nếp gấp nằm bên trong góc.}}
+\loigiai{Hai phần chồng khít nên hai góc bằng nhau.}
+\end{ex}
+
+\begin{exuoc}
+\muc{2}
+Kéo thanh tới số đo góc $xOz$, biết $\widehat{xOy}=80^\circ$ và $Oz$ là tia phân giác của $\widehat{xOy}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.3,0){x}
+\tkzDefPoint(80:2.2){y}
+\tkzDefPoint(40:2.2){z}
+\tkzDrawSegments(O,x O,y)
+\tkzDrawSegments[dashed](O,z)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thanh{0}{90}{5}{40}{5}
+\donvi{°}
+\loigiai{$\widehat{xOy}=80^\circ$ nên $\widehat{xOz}=80^\circ:2=40^\circ$.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{2}
+Tia phân giác của góc nằm \dien{giữa hai cạnh} của góc. Đường thẳng chứa tia phân giác gọi là \dien{đường phân giác} của góc.
+\thenhieu{ngoài góc}
+\loigiai{Tia phân giác là tia, đường phân giác là đường thẳng chứa tia đó.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Bạn Nam vẽ tia phân giác của góc $100^\circ$ và đánh dấu ở vạch $60^\circ$. Nam cần sửa thành vạch nào?
+\choice{\True $50^\circ$}{$40^\circ$ \sai{Hai góc nhỏ phải bằng nhau.}}{$80^\circ$ \sai{Vạch cần tìm chia đôi góc $100^\circ$.}}
+\loigiai{$100^\circ:2=50^\circ$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b8:1}
+%@ a=chon(67,68,69)
+Tính số đo $\widehat{xOz}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint({{a}}:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzMarkAngle[size=0.4](y,O,z)
+\tkzMarkAngle[size=0.55](z,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelAngle[pos=0.78](y,O,z){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.93](z,O,x){$?$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Hai góc kề bù có tổng bao nhiêu độ?}
+\loigiai{$\widehat{xOz}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b8:3}
+%@ a=chon(92,96,98)
+$Oz$ là tia phân giác của $\widehat{xOy}={{a}}^\circ$. Khi đó $\widehat{zOy}=$ \dien{${{a/2}}^\circ$}.
+\thenhieu{${{2*a}}^\circ$}
+\loigiai{$\widehat{zOy}={{a}}^\circ:2={{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+\kn{k7-b8:2}
+%@ a=chon(81,82,83)
+Hai con đường thẳng cắt nhau ở ngã tư, một góc bằng ${{a}}^\circ$. Điền số đo hai góc (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.62](P4,O,P1)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=1.12](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\oso{$\widehat{O_3}=$}{{{a}}}
+\oso{$\widehat{O_4}=$}{{{180-a}}}
+\loigiai{$\widehat{O_3}$ đối đỉnh, $\widehat{O_4}$ kề bù với $\widehat{O_1}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b8:1,k7-b8:3}
+$OC$ là tia phân giác của góc vuông $AOB$. $OD$ là tia đối của tia $OA$. Tính số đo $\widehat{COD}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(-2,0){D}
+\tkzDefPoint(0,1.9){B}
+\tkzDefPoint(45:2){C}
+\tkzDrawSegments(A,D O,B O,C)
+\tkzMarkRightAngle[size=0.25](A,O,B)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\end{tikzpicture}
+\shortans{135}
+\saithuong{45}{Đây là số đo góc $AOC$.}
+\loigiai{$\widehat{AOC}=45^\circ$ nên $\widehat{COD}=180^\circ-45^\circ=135^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k7-b8:2}
+%@ a=chon(68,70,74)
+Xếp các bước tính $x$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint({{(a)/2}}:1.7){P1}
+\tkzDefPoint({{-(a)/2+180}}:1.7){P2}
+\tkzDefPoint({{(a)/2+180}}:1.7){P3}
+\tkzDefPoint({{-(a)/2}}:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzMarkAngle[size=0.35](P4,O,P1)
+\tkzMarkAngle[size=0.35](P2,O,P3)
+\tkzLabelPoint[below=5pt](O){$O$}
+\tkzLabelAngle[pos=0.8](P4,O,P1){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.8](P2,O,P3){$2x$}
+\end{tikzpicture}
+\buoc{Hai góc ${{a}}^\circ$ và $2x$ đối đỉnh.}
+\buoc{Suy ra $2x={{a}}^\circ$.}
+\buoc{Vậy $x={{a/2}}^\circ$.}
+\loigiai{Hai góc đối đỉnh bằng nhau nên $2x={{a}}^\circ$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b8:1,k7-b8:3}
+Hai góc $\widehat{xOz}$, $\widehat{zOy}$ kề bù. $Om$, $On$ là hai tia phân giác của hai góc đó. Tính số đo $\widehat{mOn}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(70:2){z}
+\tkzDefPoint(35:2.1){n}
+\tkzDefPoint(125:2.1){m}
+\tkzDrawSegments(x,y O,z)
+\tkzDrawSegments[dashed](O,m O,n)
+\tkzMarkAngle[size=0.5](y,O,n)
+\tkzMarkAngle[size=0.5](n,O,z)
+\tkzMarkAngle[size=0.4,arc=ll](z,O,m)
+\tkzMarkAngle[size=0.4,arc=ll](m,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above](z){$z$}
+\tkzLabelPoint[right](n){$n$}
+\tkzLabelPoint[above left](m){$m$}
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Góc $mOn$ bằng một nửa tổng hai góc kề bù.}
+\loigiai{$\widehat{mOn}=\dfrac{\widehat{xOz}+\widehat{zOy}}{2}=\dfrac{180^\circ}{2}=90^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+\kn{k7-b8:2,k7-b8:3}
+%@ a=chon(40,60,80)
+Hai đường thẳng $AB$, $CD$ cắt nhau tại $O$, $\widehat{AOC}={{a}}^\circ$, $OE$ là tia phân giác của $\widehat{AOD}$. Chạm vào dòng sai.
+\dong{$\widehat{AOD}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\dongsai{$\widehat{AOE}={{a/2}}^\circ$.}{$OE$ là tia phân giác của $\widehat{AOD}$, không phải của $\widehat{AOC}$.}
+\dong{$\widehat{BOD}={{a}}^\circ$.}
+\loigiai{$\widehat{AOE}={{180-a}}^\circ:2={{90-a/2}}^\circ$.}
+\end{exloi}
+
+\end{tram}

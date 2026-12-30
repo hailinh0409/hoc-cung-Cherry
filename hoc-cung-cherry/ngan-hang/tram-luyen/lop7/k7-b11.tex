@@ -1,0 +1,996 @@
+% =====================================================================
+% Toán 7 · Chương III. Góc và đường thẳng song song · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b11 · phan: hinh-hoc
+% =====================================================================
+\chude{Bài 11. Định lí và chứng minh định lí}
+
+\begin{tram}{Viết giả thiết, kết luận}
+\muctieu{Tách giả thiết, kết luận của định lí và viết định lí dạng "Nếu … thì …".}
+\yccd{7.G4 · Nhận biết được thế nào là một định lí, chứng minh một định lí.}
+\kinang{k7-b11:1}
+
+\mannho{Tách giả thiết, kết luận}
+
+\begin{ex}
+\muc{1}
+"Nếu hai góc đối đỉnh thì hai góc đó bằng nhau." Phần nào là giả thiết?
+\choice{\True Hai góc đối đỉnh}{Hai góc đó bằng nhau \sai{Phần đứng sau "thì" là kết luận.}}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+"Nếu $a\parallel b$ và $b\parallel c$ thì $a\parallel c$." Xếp mỗi phần vào đúng nhóm.
+\nhom{Giả thiết}{$a\parallel b$}{$b\parallel c$}
+\nhom{Kết luận}{$a\parallel c$ \sai{Phần này đứng sau từ "thì".}}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+"Nếu hai góc kề bù thì tổng số đo bằng $180^\circ$." Giả thiết là \dien{hai góc kề bù}, kết luận là \dien{tổng số đo bằng $180^\circ$}.
+\thenhieu{hai góc bằng nhau}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+"Nếu $a\parallel b$ và $c\perp a$ thì $c\perp b$." Phần nào là kết luận?
+\choice{\True $c\perp b$}{$c\perp a$ \sai{$c\perp a$ là điều đã cho.}}{$a\parallel b$ \sai{$a\parallel b$ là điều đã cho.}}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Xét định lí "Nếu $Oz$ là tia phân giác của $\widehat{xOy}$ thì $\widehat{xOz}=\widehat{zOy}$." Nối cho đúng.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(70:2.1){y}
+\tkzDefPoint(35:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.42](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\pair{Giả thiết}{$Oz$ là tia phân giác của $\widehat{xOy}$}
+\pair{Kết luận}{$\widehat{xOz}=\widehat{zOy}$}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trong định lí, giả thiết là điều đã cho, kết luận là điều cần suy ra. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Nhớ lại phần sau từ "thì" là gì.}}
+\loigiai{Giả thiết là điều đã biết, kết luận là điều được suy ra.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+"Nếu $a\perp c$ và $b\perp c$ thì $a\parallel b$" ($a$, $b$ phân biệt). Chạm vào dòng ghi sai.
+\dong{Giả thiết gồm $a\perp c$.}
+\dong{Giả thiết gồm $b\perp c$.}
+\dongsai{Giả thiết gồm $a\parallel b$.}{$a\parallel b$ đứng sau "thì" nên là kết luận.}
+\loigiai{Trong định lí dạng "Nếu … thì …", phần giữa "Nếu" và "thì" là giả thiết, phần sau "thì" là kết luận.}
+\end{exloi}
+
+\mannho{Viết dạng Nếu … thì …}
+
+\begin{exdien}
+\muc{1}
+Viết lại định lí "Hai góc đối đỉnh thì bằng nhau". Nếu \dien{hai góc đối đỉnh} thì \dien{hai góc đó bằng nhau}.
+\thenhieu{hai góc kề bù}
+\loigiai{Điều đã cho đứng sau "Nếu", điều suy ra đứng sau "thì".}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Câu nào viết lại đúng định lí "Hai góc kề bù có tổng số đo bằng $180^\circ$"?
+\choice{\True Nếu hai góc kề bù thì tổng số đo của chúng bằng $180^\circ$}{Nếu hai góc có tổng $180^\circ$ thì chúng kề bù \sai{Câu này đảo giả thiết với kết luận và không đúng.}}
+\loigiai{Giả thiết là hai góc kề bù.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+Xếp các mảnh thành một định lí.
+\buoc{Nếu một đường thẳng cắt hai đường thẳng song song}
+\buoc{thì hai góc đồng vị}
+\buoc{bằng nhau.}
+\loigiai{Giả thiết đứng trước, kết luận đứng sau.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{1}
+Ghép giả thiết với kết luận để được định lí.
+\pair{Nếu hai góc đối đỉnh}{thì hai góc đó bằng nhau}
+\pair{Nếu hai góc kề bù}{thì tổng số đo bằng $180^\circ$}
+\pair{Nếu $a\perp c$, $b\perp c$, $a$ khác $b$}{thì $a\parallel b$}
+\loigiai{Mỗi cặp là một định lí đã học.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Nếu $a\parallel b$ và $a\parallel c$ ($b$ khác $c$) thì \dien{$b\parallel c$}.
+\thenhieu{$b\perp c$}{$b$ cắt $c$}
+\loigiai{Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Định lí "Hai góc so le trong tạo bởi một đường thẳng cắt hai đường thẳng song song thì bằng nhau" có giả thiết nào?
+\choice{\True Hai đường thẳng song song bị một đường thẳng cắt}{Hai góc so le trong bằng nhau \sai{Đây là điều được suy ra.}}
+\loigiai{Điều đã cho là hai đường thẳng song song và đường thẳng cắt chúng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Viết lại định lí "Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau". Chạm vào dòng sai.
+\dong{Giả thiết gồm $a\parallel c$.}
+\dong{Giả thiết gồm $b\parallel c$.}
+\dongsai{Kết luận là $a\perp b$.}{Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.}
+\loigiai{Kết luận là $a\parallel b$.}
+\end{exloi}
+
+\mannho{Ghi giả thiết, kết luận theo hình}
+
+\begin{ex}
+\muc{1}
+Định lí "Hai góc đối đỉnh thì bằng nhau". Với hình vẽ, kết luận ghi thế nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(31:1.7){P1}
+\tkzDefPoint(149:1.7){P2}
+\tkzDefPoint(211:1.7){P3}
+\tkzDefPoint(-31:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\choice{\True $\widehat{O_1}=\widehat{O_3}$}{$\widehat{O_1}=\widehat{O_2}$ \sai{$\widehat{O_1}$ và $\widehat{O_2}$ kề bù.}}{$\widehat{O_1}+\widehat{O_3}=180^\circ$ \sai{Hai góc đối đỉnh thì bằng nhau.}}
+\loigiai{$\widehat{O_1}$ và $\widehat{O_3}$ đối đỉnh nên kết luận là chúng bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Định lí "Hai góc kề bù có tổng số đo bằng $180^\circ$". Kết luận ghi theo hình là $\widehat{xOz}+$ \dien{$\widehat{zOy}$} $=180^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(65:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thenhieu{$\widehat{xOy}$}
+\loigiai{Hai góc kề bù trong hình là $\widehat{xOz}$ và $\widehat{zOy}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Định lí "Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng kia". Xếp theo hình.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.6,1.3){a1}
+\tkzDefPoint(1.8,1.3){a2}
+\tkzDefPoint(-1.6,0){b1}
+\tkzDefPoint(1.8,0){b2}
+\tkzDefPoint(0,-0.6){c1}
+\tkzDefPoint(0,2){c2}
+\tkzDefPoint(0,1.3){H}
+\tkzDefPoint(0,0){K}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\end{tikzpicture}
+\nhom{Giả thiết}{$a\parallel b$}{$c\perp a$}
+\nhom{Kết luận}{$c\perp b$ \sai{Đây là điều được suy ra.}}
+\loigiai{Điều đã cho là $a\parallel b$ và $c\perp a$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Định lí "Hai đường thẳng song song thì hai góc so le trong bằng nhau". Theo hình, kết luận là gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(60:1.963){A}
+\tkzDefShiftPoint[A](60:.95){t}\tkzDefShiftPoint[B](60:-.95){s}
+\tkzDefPoint(-1.309,1.7){a1}
+\tkzDefPoint(2.591,1.7){a2}
+\tkzDefPoint(-1.309,0){b1}
+\tkzDefPoint(2.591,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\choice{\True $\widehat{A_3}=\widehat{B_1}$}{$\widehat{A_1}=\widehat{B_1}$ \sai{Hai góc đồng vị nằm ở cùng một vị trí tại hai giao điểm.}}{$a\parallel b$ \sai{$a\parallel b$ là giả thiết.}}
+\loigiai{$\widehat{A_3}$ và $\widehat{B_1}$ là hai góc so le trong.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Hình có $\widehat{xAB}=\widehat{ABy}$ và $Ax\parallel By$. Xét định lí "hai góc so le trong bằng nhau thì hai đường thẳng song song". Nối cho đúng.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){y}
+\tkzDefPoint(56:1.9){A}
+\tkzDefShiftPoint[A](180:2.2){x}
+\tkzDrawSegments(B,y A,B A,x)
+\tkzMarkAngle[size=0.4](y,B,A)
+\tkzMarkAngle[size=0.4](x,A,B)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](x){$x$}
+\tkzLabelAngle[pos=0.78](y,B,A){$$}
+\tkzLabelAngle[pos=0.78](x,A,B){$$}
+\end{tikzpicture}
+\pair{Giả thiết}{$\widehat{xAB}=\widehat{ABy}$}
+\pair{Kết luận}{$Ax\parallel By$}
+\loigiai{Dấu hiệu nhận biết: từ góc bằng nhau suy ra song song.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Hai góc $\widehat{xOz}$, $\widehat{zOy}$ kề bù, $Om$ và $On$ là hai tia phân giác của chúng, chứng minh $\widehat{mOn}=90^\circ$. Chạm vào dòng ghi sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(70:2){z}
+\tkzDefPoint(35:2.1){n}
+\tkzDefPoint(125:2.1){m}
+\tkzDrawSegments(x,y O,z)
+\tkzDrawSegments[dashed](O,m O,n)
+\tkzMarkAngle[size=0.5](y,O,n)
+\tkzMarkAngle[size=0.5](n,O,z)
+\tkzMarkAngle[size=0.4,arc=ll](z,O,m)
+\tkzMarkAngle[size=0.4,arc=ll](m,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above](z){$z$}
+\tkzLabelPoint[right](n){$n$}
+\tkzLabelPoint[above left](m){$m$}
+\end{tikzpicture}
+\dong{Giả thiết có $\widehat{xOz}$ và $\widehat{zOy}$ kề bù.}
+\dong{Giả thiết có $Om$ là tia phân giác của $\widehat{xOz}$.}
+\dongsai{Giả thiết có $\widehat{mOn}=90^\circ$.}{Đây là điều phải chứng minh nên là kết luận.}
+\loigiai{$\widehat{mOn}=90^\circ$ là kết luận.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Cho định lí "Nếu $Oz$ là tia phân giác của $\widehat{xOy}$ thì $\widehat{xOz}=\dfrac{1}{2}\widehat{xOy}$". Giả thiết là \dien{$Oz$ là tia phân giác của $\widehat{xOy}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(70:2.1){y}
+\tkzDefPoint(35:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.42](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thenhieu{$\widehat{xOz}=\dfrac{1}{2}\widehat{xOy}$}
+\loigiai{Phần sau "Nếu" là giả thiết.}
+\end{exdien}
+
+\mannho{Có là định lí không}
+
+\begin{ex}
+\muc{2}
+Khẳng định "Hai góc bằng nhau thì đối đỉnh" là một định lí. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Định lí phải luôn đúng.}}
+\loigiai{Hai góc bằng nhau có thể không chung đỉnh, khẳng định này sai nên không là định lí.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Khẳng định nào luôn đúng nên có thể là định lí?
+\nhom{Luôn đúng}{Hai góc đối đỉnh thì bằng nhau}{Hai góc kề bù có tổng $180^\circ$}
+\nhom{Không luôn đúng}{Hai góc đồng vị thì bằng nhau \sai{Chỉ đúng khi hai đường thẳng song song.}}{Hai góc có tổng $180^\circ$ thì kề bù \sai{Hai góc đó có thể không chung đỉnh.}}
+\loigiai{Định lí là khẳng định được suy ra từ những khẳng định đúng đã biết.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Định lí là một khẳng định được \dien{suy ra} từ những khẳng định \dien{đúng} đã biết.
+\thenhieu{đo được}{chưa chắc đúng}
+\loigiai{Đo đạc chỉ cho kết quả gần đúng, định lí cần được suy luận.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Để chỉ ra "Hai góc có tổng $180^\circ$ thì kề bù" là sai, cần làm gì?
+\choice{\True Đưa ra một trường hợp không đúng}{Đo thật nhiều cặp góc kề bù \sai{Đo những trường hợp đúng không cho thấy khẳng định sai.}}
+\loigiai{Chỉ cần hai góc $100^\circ$ và $80^\circ$ ở hai đỉnh khác nhau.}
+\end{ex}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hai đường thẳng song song tạo ra hai góc đồng vị bằng nhau}
+\cokhi{Hai góc bằng nhau là hai góc đối đỉnh \sai{Có khi đối đỉnh, có khi không.}}
+\khong{Hai góc kề bù cùng là góc nhọn \sai{Tổng hai góc nhọn nhỏ hơn $180^\circ$.}}
+\loigiai{Chỉ phát biểu luôn đúng mới có thể là định lí.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+Chứng minh định lí là làm gì?
+\choice{\True Dùng lập luận để suy ra kết luận từ giả thiết}{Đo hình để kiểm tra kết luận \sai{Đo chỉ kiểm tra được một hình cụ thể.}}
+\loigiai{Mỗi bước lập luận phải có căn cứ.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào khẳng định sai.
+\dong{Nếu $\widehat{O_1}$, $\widehat{O_3}$ đối đỉnh thì $\widehat{O_1}=\widehat{O_3}$.}
+\dongsai{Nếu $\widehat{O_1}=\widehat{O_3}$ thì hai góc đối đỉnh.}{Hai góc bằng nhau chưa chắc đối đỉnh.}
+\loigiai{Đảo giả thiết với kết luận có thể được một khẳng định sai.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Sắp xếp các bước chứng minh}
+\muctieu{Xếp các bước lập luận có căn cứ thành một bài chứng minh.}
+\yccd{7.G4 · Nhận biết được thế nào là một định lí, chứng minh một định lí. 7.T9 · Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản.}
+\kinang{k7-b11:2}
+
+\mannho{Xếp các bước lập luận}
+
+\begin{exsx}
+\muc{1}
+%@ a=chon(109,110,111)
+Biết $\widehat{xOz}={{a}}^\circ$. Xếp các bước chứng minh $\widehat{zOy}={{180-a}}^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(70:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\buoc{$\widehat{xOz}$ và $\widehat{zOy}$ kề bù (giả thiết).}
+\buoc{Do đó $\widehat{xOz}+\widehat{zOy}=180^\circ$.}
+\buoc{Suy ra $\widehat{zOy}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\loigiai{Giả thiết, tính chất, kết luận.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a=chon(34,35,36)
+$Oz$ là tia phân giác của $\widehat{xOy}={{2*a}}^\circ$. Xếp các bước chứng minh $\widehat{xOz}={{a}}^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(70:2.1){y}
+\tkzDefPoint(35:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.42](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\buoc{$Oz$ là tia phân giác của $\widehat{xOy}$ (giả thiết).}
+\buoc{Do đó $\widehat{xOz}=\dfrac{1}{2}\widehat{xOy}$.}
+\buoc{Suy ra $\widehat{xOz}={{a}}^\circ$.}
+\loigiai{Dùng tính chất tia phân giác.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+Cho $a\parallel b$. Ta có $\widehat{A_1}$$=$$\widehat{B_1}$ (đồng vị). Mà $\widehat{B_1}$$=$$\widehat{B_3}$ (đối đỉnh). Do đó $\widehat{A_1}$$=$ \dien{$\widehat{B_3}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(60:1.963){A}
+\tkzDefShiftPoint[A](60:.95){t}\tkzDefShiftPoint[B](60:-.95){s}
+\tkzDefPoint(-1.309,1.7){a1}
+\tkzDefPoint(2.591,1.7){a2}
+\tkzDefPoint(-1.309,0){b1}
+\tkzDefPoint(2.591,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\thenhieu{$\widehat{B_2}$}
+\loigiai{Cả $\widehat{A_1}$ và $\widehat{B_3}$ cùng bằng $\widehat{B_1}$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+Cho $a\parallel b$. Xếp các bước chứng minh $\widehat{A_4}$ và $\widehat{B_1}$ có tổng $180^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(65:1.876){A}
+\tkzDefShiftPoint[A](65:.95){t}\tkzDefShiftPoint[B](65:-.95){s}
+\tkzDefPoint(-1.404,1.7){a1}
+\tkzDefPoint(2.496,1.7){a2}
+\tkzDefPoint(-1.404,0){b1}
+\tkzDefPoint(2.496,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\buoc{$\widehat{A_4}$ và $\widehat{B_2}$ bằng nhau (so le trong).}
+\buoc{$\widehat{B_2}$ và $\widehat{B_1}$ có tổng $180^\circ$ (kề bù).}
+\buoc{Vậy $\widehat{A_4}$ và $\widehat{B_1}$ có tổng $180^\circ$.}
+\loigiai{Thay $\widehat{B_2}$ bằng $\widehat{A_4}$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Đã có $\widehat{A}=\widehat{B}$ và $\widehat{B}=\widehat{C}$. Bước tiếp theo là gì?
+\choice{\True Suy ra $\widehat{A}=\widehat{C}$}{Suy ra $\widehat{A}+\widehat{C}=180^\circ$ \sai{Hai góc cùng bằng góc thứ ba thì thế nào?}}
+\loigiai{Hai góc cùng bằng một góc thì bằng nhau.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+Cho $a\parallel b$, $c\perp a$. Xếp các bước chứng minh $c\perp b$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.6,1.3){a1}
+\tkzDefPoint(1.8,1.3){a2}
+\tkzDefPoint(-1.6,0){b1}
+\tkzDefPoint(1.8,0){b2}
+\tkzDefPoint(0,-0.6){c1}
+\tkzDefPoint(0,2){c2}
+\tkzDefPoint(0,1.3){H}
+\tkzDefPoint(0,0){K}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\end{tikzpicture}
+\buoc{$c\perp a$ nên góc giữa $c$ và $a$ bằng $90^\circ$.}
+\buoc{$a\parallel b$ nên góc đồng vị tại $b$ cũng bằng $90^\circ$.}
+\buoc{Vậy $c\perp b$.}
+\loigiai{Dùng tính chất hai góc đồng vị.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+$\widehat{xOz}$ và $\widehat{zOy}$ kề bù nên $\widehat{xOz}+\widehat{zOy}=$ \dien{$180^\circ$}. Mà $\widehat{xOz}=90^\circ$ nên $\widehat{zOy}=$ \dien{$90^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(90:1.9){z}
+\tkzDrawSegments(x,y O,z)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thenhieu{$45^\circ$}
+\loigiai{$\widehat{zOy}=180^\circ-90^\circ=90^\circ$.}
+\end{exdien}
+
+\mannho{Căn cứ của mỗi bước}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi bước với căn cứ.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(31:1.7){P1}
+\tkzDefPoint(149:1.7){P2}
+\tkzDefPoint(211:1.7){P3}
+\tkzDefPoint(-31:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\pair{$\widehat{O_1}+\widehat{O_2}=180^\circ$}{Hai góc kề bù}
+\pair{$\widehat{O_1}=\widehat{O_3}$}{Hai góc đối đỉnh}
+\loigiai{Nhìn vị trí hai góc trên hình.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Cho $a\parallel b$. Vì sao $\widehat{A_2}$ và $\widehat{B_2}$ bằng nhau?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(63:1.908){A}
+\tkzDefShiftPoint[A](63:.95){t}\tkzDefShiftPoint[B](63:-.95){s}
+\tkzDefPoint(-1.367,1.7){a1}
+\tkzDefPoint(2.533,1.7){a2}
+\tkzDefPoint(-1.367,0){b1}
+\tkzDefPoint(2.533,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\choice{\True Hai góc đồng vị}{Hai góc so le trong \sai{Hai góc so le trong nằm giữa hai đường thẳng và ở hai phía của đường cắt.}}{Hai góc đối đỉnh \sai{Hai góc này không chung đỉnh.}}
+\loigiai{Hai đường thẳng song song thì hai góc đồng vị bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+$\widehat{xOz}=\widehat{zOy}$ vì $Oz$ là \dien{tia phân giác} của $\widehat{xOy}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(70:2.1){y}
+\tkzDefPoint(35:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.42](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\thenhieu{tia đối}{cạnh}
+\loigiai{Tia phân giác chia góc thành hai góc bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Cho $a\parallel b$. Nối mỗi bước với căn cứ.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(118:1.925){A}
+\tkzDefShiftPoint[A](118:.95){t}\tkzDefShiftPoint[B](118:-.95){s}
+\tkzDefPoint(-2.252,1.7){a1}
+\tkzDefPoint(1.648,1.7){a2}
+\tkzDefPoint(-2.252,0){b1}
+\tkzDefPoint(1.648,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[left](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,.22)$) {$B$};
+\end{tikzpicture}
+\pair{$\widehat{A_4}$ và $\widehat{B_2}$ bằng nhau}{So le trong}
+\pair{$\widehat{B_2}$ và $\widehat{B_3}$ có tổng $180^\circ$}{Kề bù}
+\pair{$\widehat{A_4}$ và $\widehat{A_2}$ bằng nhau}{Đối đỉnh}
+\loigiai{Mỗi bước dùng một tính chất đã học.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+"$a\perp c$, $b\perp c$ nên $a\parallel b$." Căn cứ của bước này là gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(-1.6,1.3){a1}
+\tkzDefPoint(1.8,1.3){a2}
+\tkzDefPoint(-1.6,0){b1}
+\tkzDefPoint(1.8,0){b2}
+\tkzDefPoint(0,-0.6){c1}
+\tkzDefPoint(0,2){c2}
+\tkzDefPoint(0,1.3){H}
+\tkzDefPoint(0,0){K}
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkRightAngle[size=0.25](a2,H,c2)
+\tkzMarkRightAngle[size=0.25](b2,K,H)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[above](c2){$c$}
+\end{tikzpicture}
+\choice{\True Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba}{Tiên đề Euclid \sai{Tiên đề Euclid nói về số đường thẳng song song qua một điểm.}}{Hai góc đối đỉnh \sai{Hai góc vuông này ở hai đỉnh khác nhau.}}
+\loigiai{Cùng vuông góc với $c$ thì song song.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Mỗi bước dựa vào giả thiết hay tính chất đã học? Cho $a\parallel b$, $\widehat{A_1}$ bằng $50^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(50:2.219){A}
+\tkzDefShiftPoint[A](50:.95){t}\tkzDefShiftPoint[B](50:-.95){s}
+\tkzDefPoint(-1.087,1.7){a1}
+\tkzDefPoint(2.813,1.7){a2}
+\tkzDefPoint(-1.087,0){b1}
+\tkzDefPoint(2.813,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\nhom{Giả thiết}{$a\parallel b$}{$\widehat{A_1}$ bằng $50^\circ$}
+\nhom{Tính chất đã học}{$\widehat{B_1}$ bằng $50^\circ$ (đồng vị) \sai{Phải suy ra từ $a\parallel b$.}}{$\widehat{A_2}$ bằng $130^\circ$ (kề bù) \sai{Phải suy ra từ $\widehat{A_1}$.}}
+\loigiai{Giả thiết là điều đề bài cho sẵn.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Cho $a\parallel b$. Chạm vào bước có căn cứ sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(70:1.809){A}
+\tkzDefShiftPoint[A](70:.95){t}\tkzDefShiftPoint[B](70:-.95){s}
+\tkzDefPoint(-1.491,1.7){a1}
+\tkzDefPoint(2.409,1.7){a2}
+\tkzDefPoint(-1.491,0){b1}
+\tkzDefPoint(2.409,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{A_1}$ và $\widehat{A_3}$ bằng nhau (đối đỉnh).}
+\dongsai{$\widehat{A_3}$ và $\widehat{B_1}$ bằng nhau (kề bù).}{Hai góc này so le trong, không kề bù.}
+\dong{$\widehat{B_1}$ và $\widehat{B_2}$ có tổng $180^\circ$ (kề bù).}
+\loigiai{$\widehat{A_3}$ và $\widehat{B_1}$ bằng nhau vì so le trong.}
+\end{exloi}
+
+\mannho{Tìm bước sai}
+
+\begin{exloi}
+\muc{2}
+Chứng minh $\widehat{O_2}=\widehat{O_4}$. Chạm vào bước sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(31:1.7){P1}
+\tkzDefPoint(149:1.7){P2}
+\tkzDefPoint(211:1.7){P3}
+\tkzDefPoint(-31:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\dong{$\widehat{O_1}+\widehat{O_2}=180^\circ$ (kề bù).}
+\dongsai{$\widehat{O_1}+\widehat{O_4}=90^\circ$ (kề bù).}{Hai góc kề bù có tổng $180^\circ$.}
+\dong{Suy ra $\widehat{O_2}=\widehat{O_4}$.}
+\loigiai{Bước 2 phải là $180^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Cho $a\parallel b$, $c$ cắt $a$, $b$. Chạm vào bước sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(66:1.861){A}
+\tkzDefShiftPoint[A](66:.95){t}\tkzDefShiftPoint[B](66:-.95){s}
+\tkzDefPoint(-1.422,1.7){a1}
+\tkzDefPoint(2.478,1.7){a2}
+\tkzDefPoint(-1.422,0){b1}
+\tkzDefPoint(2.478,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\dong{$\widehat{A_4}$ và $\widehat{B_2}$ bằng nhau (so le trong).}
+\dong{$\widehat{B_2}$ và $\widehat{B_1}$ có tổng $180^\circ$ (kề bù).}
+\dongsai{Vậy $\widehat{A_4}$ và $\widehat{B_1}$ bằng nhau.}{Thay $\widehat{B_2}$ bằng $\widehat{A_4}$ vào bước 2.}
+\loigiai{Phải suy ra tổng hai góc bằng $180^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Bạn Minh đo được $\widehat{O_1}=\widehat{O_3}=62^\circ$ rồi nói đã chứng minh xong định lí về hai góc đối đỉnh. Nhận xét nào đúng?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(31:1.7){P1}
+\tkzDefPoint(149:1.7){P2}
+\tkzDefPoint(211:1.7){P3}
+\tkzDefPoint(-31:1.7){P4}
+\tkzDrawSegments(P1,P3 P2,P4)
+\tkzLabelPoint[below=1pt](O){$O$}
+\tkzLabelAngle[pos=0.42](P4,O,P1){$1$}
+\tkzLabelAngle[pos=0.42](P1,O,P2){$2$}
+\tkzLabelAngle[pos=0.42](P2,O,P3){$3$}
+\tkzLabelAngle[pos=0.72](P3,O,P4){$4$}
+\end{tikzpicture}
+\choice{\True Chưa phải là chứng minh}{Đã chứng minh xong \sai{Đo chỉ cho biết một hình cụ thể.}}
+\loigiai{Chứng minh phải dùng lập luận, đúng cho mọi hình.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(34,35,36)
+$Oz$ là tia phân giác của $\widehat{xOy}={{2*a}}^\circ$. Chạm vào bước sai.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){x}
+\tkzDefPoint(70:2.1){y}
+\tkzDefPoint(35:2.1){z}
+\tkzDrawSegments(O,x O,y O,z)
+\tkzMarkAngle[size=0.5](x,O,z)
+\tkzMarkAngle[size=0.42](z,O,y)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[right](z){$z$}
+\end{tikzpicture}
+\dong{$\widehat{xOz}=\widehat{zOy}$ (tia phân giác).}
+\dong{$\widehat{xOz}+\widehat{zOy}={{2*a}}^\circ$.}
+\dongsai{$\widehat{xOz}={{2*a}}^\circ$.}{Tổng hai góc bằng nhau là ${{2*a}}^\circ$ nên mỗi góc là một nửa.}
+\loigiai{$\widehat{xOz}={{a}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Bạn Lan viết "$\widehat{A_1}$ và $\widehat{B_1}$ bằng nhau vì $a\parallel b$ (so le trong)". Cần sửa căn cứ thành \dien{đồng vị}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(57:2.027){A}
+\tkzDefShiftPoint[A](57:.95){t}\tkzDefShiftPoint[B](57:-.95){s}
+\tkzDefPoint(-1.248,1.7){a1}
+\tkzDefPoint(2.652,1.7){a2}
+\tkzDefPoint(-1.248,0){b1}
+\tkzDefPoint(2.652,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\thenhieu{đối đỉnh}{kề bù}
+\loigiai{Hai góc này ở cùng vị trí tại $A$ và $B$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Các đường thẳng phân biệt có $a\parallel c$, $b\perp c$. Chạm vào bước sai.
+\dong{$a\parallel c$ (giả thiết).}
+\dong{$b\perp c$ (giả thiết).}
+\dongsai{Vậy $b\parallel a$.}{Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.}
+\loigiai{Phải kết luận $b\perp a$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Trong bài chứng minh, mỗi bước lập luận cần có gì?
+\choice{\True Căn cứ (giả thiết, định nghĩa, tính chất đã biết)}{Số đo bằng thước đo góc \sai{Số đo trên hình không phải là căn cứ.}}
+\loigiai{Mỗi khẳng định phải được suy ra từ điều đã biết.}
+\end{ex}
+
+\mannho{Xếp bài chứng minh}
+
+\begin{exsx}
+\muc{3}
+Xếp bài chứng minh $\widehat{mOn}=90^\circ$ ($Om$, $On$ là hai tia phân giác của hai góc kề bù).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2,0){x}
+\tkzDefPoint(2,0){y}
+\tkzDefPoint(70:2){z}
+\tkzDefPoint(35:2.1){n}
+\tkzDefPoint(125:2.1){m}
+\tkzDrawSegments(x,y O,z)
+\tkzDrawSegments[dashed](O,m O,n)
+\tkzMarkAngle[size=0.5](y,O,n)
+\tkzMarkAngle[size=0.5](n,O,z)
+\tkzMarkAngle[size=0.4,arc=ll](z,O,m)
+\tkzMarkAngle[size=0.4,arc=ll](m,O,x)
+\tkzLabelPoint[below](O){$O$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\tkzLabelPoint[above](z){$z$}
+\tkzLabelPoint[right](n){$n$}
+\tkzLabelPoint[above left](m){$m$}
+\end{tikzpicture}
+\buoc{$\widehat{mOz}=\dfrac{1}{2}\widehat{xOz}$, $\widehat{zOn}=\dfrac{1}{2}\widehat{zOy}$ (tia phân giác).}
+\buoc{$\widehat{mOn}=\dfrac{1}{2}(\widehat{xOz}+\widehat{zOy})$.}
+\buoc{$\widehat{xOz}+\widehat{zOy}=180^\circ$ nên $\widehat{mOn}=90^\circ$.}
+\loigiai{Cộng hai nửa góc được một nửa của $180^\circ$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+Cho $\widehat{A_2}=125^\circ$, $\widehat{B_1}=55^\circ$. Xếp bài chứng minh $a\parallel b$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(55:2.075){A}
+\tkzDefShiftPoint[A](55:.95){t}\tkzDefShiftPoint[B](55:-.95){s}
+\tkzDefPoint(-1.205,1.7){a1}
+\tkzDefPoint(2.695,1.7){a2}
+\tkzDefPoint(-1.205,0){b1}
+\tkzDefPoint(2.695,0){b2}
+\tkzDrawSegments(a1,a2 b1,b2 t,s)
+\tkzLabelPoint[right](a2){$a$}
+\tkzLabelPoint[right](b2){$b$}
+\tkzLabelPoint[right](t){$c$}
+\tkzLabelAngle[pos=0.36](a2,A,t){$1$}
+\tkzLabelAngle[pos=0.36](t,A,a1){$2$}
+\tkzLabelAngle[pos=0.36](a1,A,B){$3$}
+\tkzLabelAngle[pos=0.36](B,A,a2){$4$}
+\node at ($(A)+(.78,-.22)$) {$A$};
+\tkzLabelAngle[pos=0.36](b2,B,A){$1$}
+\tkzLabelAngle[pos=0.36](A,B,b1){$2$}
+\tkzLabelAngle[pos=0.36](b1,B,s){$3$}
+\tkzLabelAngle[pos=0.36](s,B,b2){$4$}
+\node at ($(B)+(.78,-.22)$) {$B$};
+\end{tikzpicture}
+\buoc{$\widehat{A_3}$ bằng $180^\circ-125^\circ=55^\circ$ (kề bù với $\widehat{A_2}$).}
+\buoc{$\widehat{A_3}$ và $\widehat{B_1}$ cùng bằng $55^\circ$, so le trong.}
+\buoc{Vậy $a\parallel b$ (dấu hiệu nhận biết).}
+\loigiai{Tính góc so le trong rồi so sánh.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+$Oz$ là tia phân giác của $\widehat{xOy}$, $Ot$ là tia đối của $Oz$. Ta có $\widehat{xOt}=180^\circ-\widehat{xOz}$ và $\widehat{yOt}=180^\circ-$ \dien{$\widehat{zOy}$}. Mà $\widehat{xOz}=\widehat{zOy}$ nên $\widehat{xOt}=$ \dien{$\widehat{yOt}$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){z}
+\tkzDefPoint(-1.7,0){t}
+\tkzDefPoint(35:2){x}
+\tkzDefPoint(-35:2){y}
+\tkzDrawSegments(t,z O,x O,y)
+\tkzMarkAngle[size=0.5](z,O,x)
+\tkzMarkAngle[size=0.42](y,O,z)
+\tkzLabelPoint[above](O){$O$}
+\tkzLabelPoint[right](z){$z$}
+\tkzLabelPoint[left](t){$t$}
+\tkzLabelPoint[right](x){$x$}
+\tkzLabelPoint[right](y){$y$}
+\end{tikzpicture}
+\thenhieu{$\widehat{xOy}$}
+\loigiai{Hai góc kề bù với hai góc bằng nhau thì bằng nhau.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+Cho $Ax\parallel By$, hai tia $Am$, $Bn$ là tia phân giác của $\widehat{xAB}$, $\widehat{ABy}$. Xếp các bước chứng minh $Am\parallel Bn$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){y}
+\tkzDefPoint(60:1.9){A}
+\tkzDefShiftPoint[A](180:2.2){x}
+\tkzDrawSegments(B,y A,B A,x)
+\tkzMarkAngle[size=0.4](y,B,A)
+\tkzMarkAngle[size=0.4](x,A,B)
+\tkzDefShiftPoint[A](210:1.7){m}\tkzDefShiftPoint[B](30:1.7){n}\draw[dashed](A)--(m) (B)--(n);\tkzLabelPoint[below left](m){$m$}\tkzLabelPoint[above right](n){$n$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](y){$y$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[left](x){$x$}
+\end{tikzpicture}
+\buoc{$\widehat{xAB}=\widehat{ABy}$ (so le trong).}
+\buoc{Suy ra $\widehat{mAB}=\widehat{ABn}$ (nửa của hai góc bằng nhau).}
+\buoc{Hai góc này so le trong nên $Am\parallel Bn$.}
+\loigiai{Từ song song suy ra góc bằng nhau, rồi từ góc bằng nhau suy ra song song.}
+\end{exsx}
+
+\end{tram}
