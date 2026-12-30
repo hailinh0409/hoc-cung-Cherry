@@ -17,12 +17,18 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 - Bài cuối chương (19, 23) không có rương bài.
 
 ## Việc tiếp theo
-Soạn và soát đủ 7 bài, dịch thử hình, rồi nạp lên app một lượt trên máy thầy.
+Nạp cả 7 bài lên app trên máy thầy, chờ hình Bài 18, 19 dịch xong rồi giao.
 
 ## Còn lại
 - [x] Bài 17–23 đã soạn, máy kiểm đạt
-- [ ] Soát từng câu, dịch thử hình
-- [ ] Nạp lên app
+- [x] Soát từng câu (giải lại), dịch thử 105 hình, xem thử 16 câu trên khung điện thoại, `npm test` đạt 486/486
+- [ ] Nạp lên app một lượt (slug ở dưới)
+- [ ] Giao cho học sinh (thầy chốt 30/12: bài mới giao luôn, khi hình đã hiện đủ; Bài 18, 19 có hình)
+
+## Slug khi nạp (chỉ dùng khi app chưa có chủ đề mang mã bài đó)
+- k7-b17 `lop7-b17-thu-thap-va-phan-loai-du-lieu`, k7-b18 `lop7-b18-bieu-do-hinh-quat-tron`, k7-b19 `lop7-b19-bieu-do-doan-thang` (phan `thong-ke`)
+- k7-b20 `lop7-b20-ti-le-thuc`, k7-b21 `lop7-b21-tinh-chat-cua-day-ti-so-bang-nhau`, k7-b22 `lop7-b22-dai-luong-ti-le-thuan`, k7-b23 `lop7-b23-dai-luong-ti-le-nghich` (phan `dai-so`)
+- sort = số bài × 10
 
 ## File liên quan
 - `docs/ban-do-tram/man-nho/README.md`, `docs/ban-do-tram/khung-tram/k7.md`
