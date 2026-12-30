@@ -2,10 +2,10 @@
 
 - Nhánh: `claude/project-thread-76omxj` · PR: #342
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
-Toàn bộ 37 bài đã được bấm thử tự động ở cỡ 360×640. Lỗi tìm thấy đã sửa trong `client/` và các file `.tex`; còn chạy lại và nạp lên app.
+Toàn bộ 37 bài đã được bấm thử tự động ở cỡ 360×640. Lỗi tìm thấy đã sửa trong `client/` và các file `.tex`; 6 bài đã nạp lên app.
 
 ## Mục tiêu
 Thầy chọn "Chơi thử và sửa lỗi": "tìm câu khó đọc, hình nhỏ, sao cũ bị lệch, rồi sửa và báo thầy".
@@ -18,13 +18,13 @@ Thầy chọn "Chơi thử và sửa lỗi": "tìm câu khó đọc, hình nhỏ
 - [x] Bài 9: câu xếp bước nhắc góc không có trên hình, đổi thành góc x có vẽ. Bài 18: chữ `\%` hiện thô. Bài 15: bỏ dấu bằng nhau dễ hiểu nhầm. Bài 34, 35: góc bằng nhau vẽ bằng cung 1, 2, 3 nét; dời nhãn I, G khỏi đường kẻ. Bài 37: dời nhãn C, D khỏi nét đứt.
 - [x] Lời giải: phân số ở hai dòng liền nhau không còn chạm nhau (`client/app2.css`, `.mrow>svg`).
 - [x] Bấm lại cả 37 bài sau khi sửa, làm đúng và làm sai: 0 lỗi.
+- [x] Đã nạp Bài 9, 15, 18, 34, 35, 37 và 16 hình lên app (30/12). Bản cũ ở ban_truoc và máy thầy D:/cherry-ban-cu/2026-12-30-toan7-choi-thu.
 - [x] Giả lập em đã học bản cũ Bài 11–17: app hiện đúng, không khoá nhầm.
 
 ## Việc tiếp theo
-Nạp hình mới rồi mới ghi đè 6 bài: 9, 15, 18, 34, 35, 37 (hình trước, bài sau).
+Gộp PR để phần sửa giao diện lên app.
 
 ## Còn lại
-- [ ] Nạp 6 bài lên app
 - [ ] Chờ thầy chọn cách xử lý sao cũ
 
 ## File liên quan
