@@ -95,7 +95,7 @@ function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q)
     if(!K&&d.startsWith('<div class="pad">'))return `<div class="q2kho">${d.slice(0,-6)}<button class="go" id="q2chk" ${on}>Kiểm tra</button></div></div>`;
     return `<div class="q2kho">${d}${K?'':`<button class="btn" id="q2chk" ${on}>Kiểm tra</button>`}</div>`}
   if(q.type==='exsx'){const used=new Set(S.place.filter(x=>x!=null));
-    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm dòng đã điền để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
+    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm dòng đã điền để gỡ khối.</p><h3>Kho khối${S.blocks.some(b=>b.k==='x')?' · có khối sai lẫn vào':''}</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
   const grp=(arr,k,title)=>arr.length?`<h3>${title}${kind===k?'<span class="need">ô đang sáng cần</span>':''}</h3><div class="blks${kind!==k?' off':''}">${arr.map(b=>`<button class="blk${k==='c'?' cc':''}${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`:'';
   return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm ô đã điền để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${K?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
@@ -201,7 +201,9 @@ const LOI={don:'ý',dung:'Lời giải có dòng sai:',
   right:q=>loiRight(q)+(q.opts?`<div class="va y">Lí do: ${tex(q.opts.find(o=>o.ok).t)}</div>`:'')};
 
 // Điền thẻ: đề có chỗ trống [[k]] (lib/latex.js đổi \dien{…} thành [[k]]); thẻ cùng chữ đổi chỗ được cho nhau
-const dnHTML=(q,o)=>q.stem.split(/\[\[(\d+)\]\]/).map((x,j)=>j%2?o(+x):tex(x)).join('');
+// dấu câu ngay sau chỗ trống đi liền ô, không rớt một mình xuống dòng dưới
+const dnHTML=(q,o)=>{const a=q.stem.split(/\[\[(\d+)\]\]/);return a.map((x,j)=>{if(!(j%2))return tex(x);const d=/^[.,;:?!)]+/.exec(a[j+1]);if(!d)return o(+x);
+  a[j+1]=a[j+1].slice(d[0].length);return `<span style="white-space:nowrap">${o(+x)}${d[0]}</span>`}).join('')};
 const dnRight=q=>`<div class="dn-de">${dnHTML(q,k=>`<span class="dn-o full">${tex(q.steps[k].t)}</span>`)}</div>`;
 const DN={don:'ô',dung:'Điền đúng:',
   init:q=>{let id=0;const seen=new Set(q.steps.map(s=>s.t));const bl=[...q.steps.map(s=>({t:s.t})),...(q.bad||[]).filter(b=>!seen.has(b.t)).map(b=>({t:b.t,x:1}))];

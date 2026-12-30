@@ -11,7 +11,7 @@ Toàn bộ 37 bài đã được bấm thử tự động ở cỡ 360×640. L�
 Thầy chọn "Chơi thử và sửa lỗi": "tìm câu khó đọc, hình nhỏ, sao cũ bị lệch, rồi sửa và báo thầy".
 
 ## Quyết định đã chốt với thầy
-- Không đổi tiến độ hay sao của học sinh khi chưa hỏi thầy (đã gửi thẻ hỏi về Bài 11–17).
+- Giữ nguyên sao cũ Bài 11–17 (thầy chọn 30/12).
 
 ## Đã xong (đã commit)
 - [x] Màn thấp: hình trong đề không nhỏ hơn 1,1 lần cỡ gốc; ô đáp số luôn nằm trên bàn phím; phím và bóng chat thấp hơn; câu xếp bước, câu nhiều ô tự cuộn tới dòng đang điền. File `client/app.js` (qFit), `client/tram.css`, `client/q2.js` (q2Draw).
@@ -25,7 +25,7 @@ Thầy chọn "Chơi thử và sửa lỗi": "tìm câu khó đọc, hình nhỏ
 Gộp PR để phần sửa giao diện lên app.
 
 ## Còn lại
-- [ ] Chờ thầy chọn cách xử lý sao cũ
+- [ ] Thầy gộp PR #342
 
 ## File liên quan
 - `hoc-cung-cherry/client/app.js`, `client/tram.css`, `client/q2.js`
