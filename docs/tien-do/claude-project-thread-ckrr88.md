@@ -15,12 +15,13 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - Luật màn nhỏ: `docs/ban-do-tram/man-nho/README.md`.
 
 ## Đã xong (đã commit)
-- [x] Bài 1
+- [x] Bài 1–7: file `k7-b1.tex` đến `k7-b7.tex`
+- [x] Soát tự động mọi bộ tham số (đáp số, bẫy, thẻ nhiễu, hệ thức trong lời giải), dịch thử 36 bản hình trục số
 
 ## Còn lại
-- [ ] Bài 2–7
-- [ ] Dịch thử hình
 - [ ] Nạp lên app (chạy trên máy thầy)
 
 ## Lưu ý cho người tiếp quản
 Cảnh báo "câu Đúng/Sai nên có đúng 4 ý" là cố ý: luật màn nhỏ cho tối đa 2 ý.
+Bài 4 và Bài 7 là bài cuối chương nên không có rương.
+Màn nhỏ Chương II theo bản nháp ở project files `man-nho/k7-nhap-chuong2-10.md`; chưa chép vào `man-nho/k7.md` để tránh xung đột với các luồng soạn chương khác.

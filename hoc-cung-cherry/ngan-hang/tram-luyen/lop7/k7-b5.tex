@@ -1,0 +1,779 @@
+% =====================================================================
+% Toán 7 · Chương II. Số thực · trạm luyện chia màn nhỏ (Claude soạn, 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b5 · phan: dai-so
+% =====================================================================
+\chude{Làm quen với số thập phân vô hạn tuần hoàn}
+
+\begin{tram}{Viết phân số thành số thập phân}
+\muctieu{Chia tử cho mẫu và nhận ra số thập phân hữu hạn hay vô hạn tuần hoàn.}
+\yccd{7.R1 · Nhận biết được số thập phân hữu hạn và số thập phân vô hạn tuần hoàn.}
+\kinang{k7-b5:1}
+
+\mannho{Chia tử số cho mẫu số}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,3,7,9)
+Viết $\dfrac{{{a}}}{5}$ dưới dạng số thập phân.
+\shortans{{{a/5}}}
+\saithuong{{{a}},5}{Lấy tử số chia cho mẫu số.}
+\saithuong{{{a/10}}}{Mẫu số là $5$, chưa phải $10$.}
+\loigiai{$\dfrac{{{a}}}{5}=\dfrac{{{2*a}}}{10}={{a/5}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phân số với số thập phân bằng nó.
+\pair{$\dfrac{1}{4}$}{$0{,}25$}
+\pair{$\dfrac{1}{8}$}{$0{,}125$}
+\pair{$\dfrac{1}{20}$}{$0{,}05$}
+\loigiai{Lấy $1$ chia cho mẫu số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1,3)
+Viết $-\dfrac{{{a}}}{4}$ dưới dạng số thập phân.
+\choice{\True ${{-a/4}}$}{${{a/4}}$ \sai{Phân số đã cho là số âm.}}{$-{{a}}{,}4$ \sai{Lấy tử số chia cho mẫu số.}}
+\loigiai{${{a}}:4={{a/4}}$, thêm dấu trừ được ${{-a/4}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7,11,13)
+Viết $\dfrac{{{a}}}{20}$ dưới dạng số thập phân.
+\shortans{{{a/20}}}
+\saithuong{{{a/100}}}{Nhân cả tử và mẫu với $5$ để có mẫu $100$.}
+\loigiai{$\dfrac{{{a}}}{20}=\dfrac{{{5*a}}}{100}={{a/20}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2,4)
+Kéo kết quả thích hợp. $\dfrac{{{a}}}{9}=$ \dien{$0{,}{{a}}{{a}}{{a}}\ldots$}
+\thenhieu{$0{,}{{a}}$}{$0{,}{{a}}9$}
+\loigiai{Chia ${{a}}$ cho $9$, chữ số ${{a}}$ lặp lại mãi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,7,9)
+Viết $\dfrac{{{a}}}{2}$ dưới dạng số thập phân.
+\shortans{{{a/2}}}
+\saithuong{{{a/10}}}{Lấy ${{a}}$ chia cho $2$.}
+\loigiai{${{a}}:2={{a/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Kéo kết quả thích hợp. $\dfrac{1}{3}=$ \dien{$0{,}333\ldots$}
+\thenhieu{$0{,}3$}{$0{,}13$}
+\loigiai{Phép chia $1:3$ không bao giờ kết thúc.}
+\end{exdien}
+
+\mannho{Hữu hạn hay vô hạn tuần hoàn}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi phân số vào nhóm phù hợp.
+\nhom{Số thập phân hữu hạn}{$\dfrac{1}{2}$ \sai{$1:2=0{,}5$.}}{$\dfrac{7}{10}$ \sai{$7:10=0{,}7$.}}
+\nhom{Số thập phân vô hạn tuần hoàn}{$\dfrac{1}{3}$ \sai{$1:3=0{,}333\ldots$}}{$\dfrac{5}{9}$ \sai{$5:9=0{,}555\ldots$}}
+\loigiai{Phép chia kết thúc thì được số thập phân hữu hạn.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Số $0{,}{{a}}{{a}}{{a}}\ldots$ là số gì?
+\choice{\True Số thập phân vô hạn tuần hoàn}{Số thập phân hữu hạn \sai{Dấu ba chấm cho biết các chữ số còn tiếp tục.}}
+\loigiai{Chữ số ${{a}}$ lặp lại mãi.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,7,9)
+$\dfrac{{{a}}}{10}$ viết được thành số thập phân \dien{hữu hạn}.
+\thenhieu{vô hạn tuần hoàn}
+\loigiai{$\dfrac{{{a}}}{10}=0{,}{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,7,8)
+Phân số nào viết được thành số thập phân vô hạn tuần hoàn?
+\choice{\True $\dfrac{{{a}}}{3}$}{$\dfrac{{{a}}}{5}$ \sai{Phép chia này kết thúc, nhân cả tử và mẫu với $2$ để thử.}}
+\loigiai{${{a}}$ không chia hết cho $3$ nên phép chia ${{a}}:3$ không kết thúc.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép chia với loại kết quả.
+\pair{$6:3$}{Số nguyên}
+\pair{$7:2$}{Số thập phân hữu hạn}
+\pair{$7:3$}{Số thập phân vô hạn tuần hoàn}
+\loigiai{$6:3=2$, $7:2=3{,}5$, $7:3=2{,}333\ldots$}
+\end{exmatch}
+
+\begin{exld}
+\muc{1}
+Cho $a$ là số tự nhiên khác $0$. Kéo mỗi câu vào nhóm phù hợp.
+\luon{$\dfrac{a}{10}$ viết được thành số thập phân hữu hạn. \sai{Mẫu là $10$ thì chỉ cần dời dấu phẩy.}}
+\cokhi{$\dfrac{a}{3}$ viết được thành số thập phân hữu hạn hoặc số nguyên. \sai{$\dfrac{3}{3}=1$ còn $\dfrac{1}{3}=0{,}333\ldots$}}
+\khong{$\dfrac{a}{10}$ là số thập phân vô hạn tuần hoàn. \sai{Mẫu là $10$ thì phép chia luôn kết thúc.}}
+\loigiai{Kết quả của $\dfrac{a}{3}$ còn phụ thuộc $a$ có chia hết cho $3$ hay không.}
+\end{exld}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2,4)
+$\dfrac{{{a}}}{3}$ viết được thành số thập phân \dien{vô hạn tuần hoàn}.
+\thenhieu{hữu hạn}
+\loigiai{${{a}}$ không chia hết cho $3$ nên phép chia không kết thúc.}
+\end{exdien}
+
+\mannho{Nhìn mẫu số để đoán}
+
+\begin{exdien}
+\muc{2}
+Phân số tối giản có mẫu dương chỉ chứa thừa số nguyên tố \dien{$2$ và $5$} thì viết được thành số thập phân hữu hạn.
+\thenhieu{$2$ và $3$}{$3$ và $5$}
+\loigiai{Khi đó nhân thêm $2$ hoặc $5$ để có mẫu là $10$, $100$, …}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ b = chon(7,11,13)
+Mẫu số nào của phân số tối giản cho số thập phân hữu hạn?
+\nhom{Hữu hạn}{$20$ \sai{$20=2^2\cdot 5$.}}{$8$ \sai{$8=2^3$.}}
+\nhom{Vô hạn tuần hoàn}{${{b}}$ \sai{Mẫu có thừa số nguyên tố khác $2$ và $5$.}}
+\loigiai{Phân tích mẫu ra thừa số nguyên tố rồi xem có thừa số khác $2$ và $5$ hay không.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1,7,11)
+Phân số tối giản $\dfrac{{{a}}}{12}$ viết được thành số thập phân nào?
+\choice{\True Vô hạn tuần hoàn}{Hữu hạn \sai{$12=2^2\cdot 3$.}}
+\loigiai{Mẫu $12$ có thừa số nguyên tố $3$.}
+\end{ex}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3,7,9)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $\dfrac{{{a}}}{25}$ viết được thành số thập phân hữu hạn.}{$\dfrac{{{a}}}{11}$ viết được thành số thập phân hữu hạn. \sai{$11$ là thừa số nguyên tố khác $2$ và $5$.}}
+\loigiai{$25=5^2$ nên cho số thập phân hữu hạn.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+Muốn biết $\dfrac{6}{15}$ là hữu hạn hay vô hạn tuần hoàn, trước hết phải \dien{rút gọn phân số}.
+\thenhieu{xem ngay mẫu $15$}{đổi chỗ tử và mẫu}
+\loigiai{$\dfrac{6}{15}=\dfrac{2}{5}=0{,}4$ là số thập phân hữu hạn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,7,9)
+Muốn viết $\dfrac{{{a}}}{25}$ với mẫu $100$, ta nhân cả tử và mẫu với số nào?
+\shortans{4}
+\saithuong{75}{Nhân, không cộng thêm.}
+\loigiai{$25\cdot 4=100$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,9)
+$\dfrac{{{a}}}{6}$ viết được thành số thập phân nào?
+\choice{\True Hữu hạn}{Vô hạn tuần hoàn \sai{Hãy rút gọn phân số trước khi xem mẫu số.}}
+\loigiai{$\dfrac{{{a}}}{6}=\dfrac{{{a/3}}}{2}={{a/6}}$.}
+\end{ex}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(0,1)
+%@ r = chon(1,2)
+%@ a = 3*k+r
+Viết $\dfrac{{{a}}}{3}$ dưới dạng số thập phân. Chạm vào dòng sai.
+\dong{Lấy ${{a}}$ chia cho $3$.}
+\dongsai{$\dfrac{{{a}}}{3}={{k}}{,}{{3*r}}$}{Phép chia không kết thúc, chữ số thập phân lặp lại mãi.}
+\loigiai{$\dfrac{{{a}}}{3}={{k}}{,}{{3*r}}{{3*r}}{{3*r}}\ldots$}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1,3,7)
+Bạn Lan viết $\dfrac{{{a}}}{8}={{a}}{,}8$. Kết quả đúng là
+\choice{\True ${{a/8}}$}{${{a/10}}$ \sai{Lấy ${{a}}$ chia cho $8$, không chia cho $10$.}}
+\loigiai{${{a}}:8={{a/8}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1,5,7)
+Xét phân số $\dfrac{{{a}}}{6}$. Chạm vào dòng sai.
+\dong{Phân số đã tối giản.}
+\dong{$6=2\cdot 3$}
+\dongsai{Mẫu có thừa số $2$ nên số thập phân hữu hạn.}{Mẫu còn có thừa số $3$.}
+\loigiai{Mẫu có thừa số nguyên tố $3$ nên số thập phân vô hạn tuần hoàn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Kéo dấu thích hợp. $\dfrac{1}{3}$ \dien{$>$} $0{,}3$
+\thenhieu{$=$}{$<$}
+\loigiai{$\dfrac{1}{3}=0{,}333\ldots>0{,}3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,7,9)
+Bạn Minh viết $\dfrac{{{a}}}{40}={{a/10}}:4={{a/20}}$. Tính lại $\dfrac{{{a}}}{40}$.
+\shortans{{{a/40}}}
+\saithuong{{{a/20}}}{Bạn mới chia cho $2$.}
+\saithuong{{{a/10}}}{Còn chia cho $4$.}
+\loigiai{${{a/10}}:4={{a/40}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi cách viết vào nhóm phù hợp.
+\nhom{Đúng}{$\dfrac{1}{9}=0{,}111\ldots$ \sai{Phép chia $1:9$ lặp mãi chữ số $1$.}}{$\dfrac{3}{5}=0{,}6$ \sai{$3:5=0{,}6$.}}
+\nhom{Sai}{$\dfrac{2}{3}=0{,}6$ \sai{$2:3=0{,}666\ldots$}}
+\loigiai{Số thập phân vô hạn không bằng số viết cụt.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,14)
+Bạn An nói mẫu $35$ có thừa số $7$ nên $\dfrac{{{a}}}{35}$ là số thập phân vô hạn tuần hoàn. Bạn nói đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Phân số chưa tối giản, hãy rút gọn trước.}}
+\loigiai{$\dfrac{{{a}}}{35}=\dfrac{{{a/7}}}{5}={{a/35}}$ là số thập phân hữu hạn.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Nhận ra chu kì}
+\muctieu{Tìm chu kì và viết gọn số thập phân vô hạn tuần hoàn.}
+\yccd{7.R1 · Nhận biết được số thập phân vô hạn tuần hoàn.}
+\kinang{k7-b5:2}
+
+\mannho{Tìm chu kì}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,7)
+Tìm chu kì của $0{,}{{a}}{{a}}{{a}}\ldots$
+\shortans{{{a}}}
+\saithuong{{{11*a}}}{Lấy nhóm chữ số ngắn nhất được lặp lại.}
+\loigiai{Chữ số ${{a}}$ lặp lại mãi nên chu kì là ${{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chu kì của $0{,}{{a}}7{{a}}7{{a}}7\ldots$ là
+\choice{\True ${{a}}7$}{$7$ \sai{Cả hai chữ số cùng lặp lại.}}{${{a}}7{{a}}7$ \sai{Lấy nhóm chữ số ngắn nhất.}}
+\loigiai{Nhóm ${{a}}7$ lặp lại mãi.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,6,8)
+Tìm chu kì của $1{,}2{{a}}{{a}}{{a}}\ldots$
+\shortans{{{a}}}
+\saithuong{2{{a}}}{Chữ số $2$ chỉ xuất hiện một lần.}
+\saithuong{{{11*a}}}{Lấy nhóm chữ số ngắn nhất được lặp lại.}
+\loigiai{Sau chữ số $2$, chữ số ${{a}}$ lặp lại mãi.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với chu kì của nó.
+\pair{$0{,}353535\ldots$}{$35$}
+\pair{$0{,}3555\ldots$}{$5$}
+\pair{$0{,}533333\ldots$}{$3$}
+\loigiai{Chu kì là nhóm chữ số ngắn nhất lặp lại liền nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(12,15,18)
+Tìm chu kì của $4{,}{{a}}{{a}}{{a}}\ldots$
+\shortans{{{a}}}
+\saithuong{4}{Phần nguyên không thuộc chu kì.}
+\loigiai{Nhóm ${{a}}$ lặp lại mãi.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Chu kì có một chữ số}{$0{,}1666\ldots$ \sai{Chỉ chữ số $6$ lặp lại.}}{$2{,}777\ldots$ \sai{Chỉ chữ số $7$ lặp lại.}}
+\nhom{Chu kì có hai chữ số}{$0{,}090909\ldots$ \sai{Nhóm $09$ lặp lại.}}
+\loigiai{Đếm số chữ số của nhóm lặp lại ngắn nhất.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4,6)
+Chu kì của $0{,}0{{a}}0{{a}}0{{a}}\ldots$ là \dien{$0{{a}}$}.
+\thenhieu{${{a}}$}{${{a}}0{{a}}$}
+\loigiai{Nhóm $0{{a}}$ lặp lại, không bỏ chữ số $0$.}
+\end{exdien}
+
+\mannho{Viết gọn bằng dấu ngoặc}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,8)
+Viết gọn. $1{,}{{a}}{{a}}{{a}}\ldots=$ \dien{$1{,}({{a}})$}
+\thenhieu{$(1{,}{{a}})$}{$1{,}{{a}}$}
+\loigiai{Chu kì ${{a}}$ đặt trong dấu ngoặc.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Viết gọn số $0{,}{{a}}9{{a}}9{{a}}9\ldots$
+\choice{\True $0{,}({{a}}9)$}{$0{,}{{a}}(9)$ \sai{Chữ số ${{a}}$ cũng lặp lại.}}{$0{,}({{a}}9{{a}}9)$ \sai{Trong ngoặc là nhóm chữ số ngắn nhất.}}
+\loigiai{Chu kì là ${{a}}9$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,6,8)
+Viết gọn. $0{,}1{{a}}{{a}}{{a}}\ldots=$ \dien{$0{,}1({{a}})$}
+\thenhieu{$0{,}(1{{a}})$}{$0{,}({{a}})$}
+\loigiai{Chỉ chữ số ${{a}}$ lặp lại.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với cách viết gọn.
+\pair{$0{,}2444\ldots$}{$0{,}2(4)$}
+\pair{$0{,}242424\ldots$}{$0{,}(24)$}
+\pair{$2{,}444\ldots$}{$2{,}(4)$}
+\loigiai{Chỉ đặt trong ngoặc nhóm chữ số lặp lại.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2,5,7)
+Viết gọn. $\dfrac{{{a}}}{9}=$ \dien{$0{,}({{a}})$}
+\thenhieu{$0{,}{{a}}(9)$}{$0{,}(9)$}
+\loigiai{${{a}}:9=0{,}{{a}}{{a}}{{a}}\ldots$}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Viết gọn $0{,}151515\ldots$ thành $0{,}(\,?\,)$. Điền số trong ngoặc.
+\shortans{15}
+\saithuong{5}{Chữ số $1$ cũng lặp lại.}
+\loigiai{Chu kì là $15$ nên viết $0{,}(15)$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,7,9)
+Viết gọn số $-3{,}0{{a}}{{a}}{{a}}\ldots$
+\choice{\True $-3{,}0({{a}})$}{$-3{,}(0{{a}})$ \sai{Chữ số $0$ chỉ xuất hiện một lần.}}
+\loigiai{Chỉ chữ số ${{a}}$ lặp lại.}
+\end{ex}
+
+\mannho{Đọc số viết gọn}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách viết gọn với số đầy đủ.
+\pair{$0{,}(6)$}{$0{,}666\ldots$}
+\pair{$0{,}1(6)$}{$0{,}1666\ldots$}
+\pair{$0{,}(16)$}{$0{,}161616\ldots$}
+\loigiai{Nhóm chữ số trong ngoặc được viết lặp lại mãi.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,8)
+Chữ số thứ hai sau dấu phẩy của $0{,}({{a}})$ là chữ số nào?
+\shortans{{{a}}}
+\saithuong{0}{Chữ số trong ngoặc lặp lại mãi.}
+\loigiai{$0{,}({{a}})=0{,}{{a}}{{a}}{{a}}\ldots$}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1,3,5)
+Số $2{,}({{a}}8)$ viết đầy đủ hơn là
+\choice{\True $2{,}{{a}}8{{a}}8\ldots$}{$2{,}{{a}}888\ldots$ \sai{Cả nhóm trong ngoặc đều lặp lại.}}
+\loigiai{Nhóm ${{a}}8$ lặp lại mãi.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,5)
+Điền dấu thích hợp. $0{,}({{a}})$ \dien{$>$} $0{,}{{a}}$
+\thenhieu{$<$}{$=$}
+\loigiai{$0{,}({{a}})=0{,}{{a}}{{a}}{{a}}\ldots$ lớn hơn $0{,}{{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2,6)
+Chữ số thứ năm sau dấu phẩy của $0{,}({{a}}7)$ là chữ số nào?
+\shortans{{{a}}}
+\saithuong{7}{Chữ số $7$ đứng ở vị trí thứ hai, thứ tư, thứ sáu.}
+\loigiai{Các chữ số lần lượt là ${{a}}$, $7$, ${{a}}$, $7$, ${{a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$0{,}{{a}}$}
+\buoc{$0{,}({{a}})$}
+\buoc{$0{,}{{a+1}}$}
+\loigiai{$0{,}{{a}}<0{,}{{a}}{{a}}{{a}}\ldots<0{,}{{a+1}}$.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5,7)
+Số nào bằng $0{,}1({{a}})$?
+\choice{\True $0{,}1{{a}}{{a}}{{a}}\ldots$}{$0{,}1{{a}}1{{a}}\ldots$ \sai{Chữ số $1$ nằm ngoài dấu ngoặc nên không lặp lại.}}
+\loigiai{Chỉ chữ số ${{a}}$ trong ngoặc lặp lại.}
+\end{ex}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+Viết gọn $0{,}1222\ldots$ Chạm vào dòng sai.
+\dong{Chữ số $2$ lặp lại.}
+\dongsai{$0{,}1222\ldots=0{,}(12)$}{Chữ số $1$ không lặp lại nên nằm ngoài ngoặc.}
+\loigiai{$0{,}1222\ldots=0{,}1(2)$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,6)
+Bạn Vy viết $\dfrac{{{a}}5}{99}=0{,}{{a}}(5)$, trong khi $\dfrac{{{a}}5}{99}=0{,}{{a}}5{{a}}5\ldots$ Sửa lại cho đúng.
+\choice{\True $0{,}({{a}}5)$}{$0{,}({{a}})5$ \sai{Chữ số $5$ cũng thuộc nhóm lặp lại.}}
+\loigiai{Chu kì là ${{a}}5$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Xét số $5{,}({{a}}1)$. Chạm vào dòng sai.
+\dong{Chu kì là ${{a}}1$.}
+\dongsai{Số này là số thập phân hữu hạn.}{Nhóm trong ngoặc lặp lại mãi.}
+\dong{$5{,}({{a}}1)=5{,}{{a}}1{{a}}1\ldots$}
+\loigiai{Đây là số thập phân vô hạn tuần hoàn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,6,8)
+Bạn Huy viết $0{,}00{{a}}{{a}}{{a}}\ldots=0{,}(00{{a}})$. Kéo cách viết đúng. \dien{$0{,}00({{a}})$}
+\thenhieu{$0{,}0(0{{a}})$}{$0{,}({{a}})$}
+\loigiai{Hai chữ số $0$ chỉ xuất hiện một lần.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3,5,7)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $0{,}({{a}})=0{,}{{a}}({{a}})$}{$0{,}({{a}})=0{,}{{a}}$ \sai{Vế trái có vô hạn chữ số ${{a}}$.}}
+\loigiai{Cả $0{,}({{a}})$ và $0{,}{{a}}({{a}})$ đều là $0{,}{{a}}{{a}}{{a}}\ldots$}
+\end{extf}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi cách viết vào nhóm phù hợp.
+\nhom{Đúng}{$\dfrac{1}{6}=0{,}1(6)$ \sai{$1:6=0{,}1666\ldots$}}
+\nhom{Sai}{$\dfrac{1}{6}=0{,}(16)$ \sai{Chữ số $1$ chỉ xuất hiện một lần.}}{$\dfrac{1}{3}=0{,}3(0)$ \sai{$1:3=0{,}333\ldots$}}
+\loigiai{$1:6=0{,}1666\ldots=0{,}1(6)$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6,8)
+Bạn Tâm ghi chu kì của $7{,}{{a}}1{{a}}1\ldots$ là $7{{a}}1$. Chu kì đúng là bao nhiêu?
+\shortans{{{10*a+1}}}
+\saithuong{1}{Chữ số ${{a}}$ cũng lặp lại.}
+\loigiai{Phần nguyên $7$ không thuộc chu kì. Chu kì là ${{a}}1$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Làm tròn số thập phân vô hạn}
+\muctieu{Làm tròn số thập phân vô hạn đến hàng cho trước.}
+\yccd{7.R4 · Thực hiện được ước lượng và làm tròn số.}
+\kinang{k7-b5:3}
+
+\mannho{Làm tròn đến hàng phần mười}
+
+\begin{exdien}
+\muc{1}
+Làm tròn $2{,}718\ldots$ đến hàng phần mười thì xét chữ số ở \dien{hàng phần trăm}.
+\thenhieu{hàng phần mười}{hàng phần nghìn}
+\loigiai{Xét chữ số ngay sau hàng làm tròn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,3,4)
+Làm tròn $0{,}({{a}})$ đến hàng phần mười.
+\shortans{{{a/10}}}
+\saithuong{{{(a+1)/10}}}{Chữ số bỏ đi đầu tiên nhỏ hơn $5$.}
+\loigiai{$0{,}({{a}})=0{,}{{a}}{{a}}{{a}}\ldots$, chữ số bỏ đi đầu tiên là ${{a}}<5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7,8)
+Làm tròn $0{,}({{a}})$ đến hàng phần mười.
+\shortans{{{(a+1)/10}}}
+\saithuong{{{a/10}}}{Chữ số bỏ đi đầu tiên lớn hơn $5$ thì tăng thêm một đơn vị ở hàng làm tròn.}
+\loigiai{$0{,}({{a}})=0{,}{{a}}{{a}}{{a}}\ldots$, chữ số bỏ đi đầu tiên là ${{a}}>5$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Làm tròn $5{,}{{a}}7171\ldots$ đến hàng phần mười.
+\choice{\True $5{,}{{a+1}}$}{$5{,}{{a}}$ \sai{Chữ số bỏ đi đầu tiên là $7$.}}{$5{,}{{a}}7$ \sai{Đây là làm tròn đến hàng phần trăm.}}
+\loigiai{Chữ số bỏ đi đầu tiên là $7>5$ nên ${{a}}$ tăng thành ${{a+1}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với kết quả làm tròn đến hàng phần mười.
+\pair{$1{,}(2)$}{$1{,}2$}
+\pair{$1{,}(27)$}{$1{,}3$}
+\pair{$1{,}(38)$}{$1{,}4$}
+\loigiai{Nhìn chữ số hàng phần trăm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Làm tròn $-{{a}}{,}(6)$ đến hàng phần mười.
+\shortans{{{-a-0.7}}}
+\saithuong{{{-a-0.6}}}{Chữ số bỏ đi đầu tiên là $6$.}
+\saithuong{{{a+0.7}}}{Giữ nguyên dấu trừ.}
+\loigiai{${{a}}{,}(6)\approx{{a+0.7}}$ nên kết quả là ${{-a-0.7}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,4,7)
+Làm tròn $3{,}{{a}}444\ldots$ đến hàng phần mười. Chạm vào dòng sai.
+\dong{Chữ số bỏ đi đầu tiên là $4$.}
+\dongsai{Kết quả là $3{,}{{a+1}}$.}{$4<5$ nên giữ nguyên chữ số hàng phần mười.}
+\loigiai{Kết quả là $3{,}{{a}}$.}
+\end{exloi}
+
+\mannho{Làm tròn đến hàng phần trăm}
+
+\begin{exdien}
+\muc{1}
+Làm tròn $0{,}8571\ldots$ đến hàng phần trăm thì chữ số bỏ đi đầu tiên là \dien{$7$}.
+\thenhieu{$5$}{$1$}
+\loigiai{Hàng phần trăm là chữ số $5$, chữ số ngay sau là $7$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Làm tròn ${{a}}{,}(36)$ đến hàng phần trăm.
+\choice{\True ${{a}}{,}36$}{${{a}}{,}37$ \sai{Chữ số bỏ đi đầu tiên là $3$.}}{${{a}}{,}4$ \sai{Đây là làm tròn đến hàng phần mười.}}
+\loigiai{${{a}}{,}(36)={{a}}{,}3636\ldots$, chữ số bỏ đi đầu tiên là $3<5$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2,4)
+Làm tròn ${{a}}{,}(63)$ đến hàng phần trăm.
+\shortans{{{a+0.64}}}
+\saithuong{{{a+0.63}}}{Chữ số bỏ đi đầu tiên là $6$.}
+\saithuong{{{a+0.6}}}{Đây là làm tròn đến hàng phần mười.}
+\loigiai{${{a}}{,}(63)={{a}}{,}6363\ldots$, chữ số bỏ đi đầu tiên là $6>5$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với kết quả làm tròn đến hàng phần trăm.
+\pair{$0{,}(1)$}{$0{,}11$}
+\pair{$0{,}(15)$}{$0{,}15$}
+\pair{$0{,}1(6)$}{$0{,}17$}
+\loigiai{Nhìn chữ số hàng phần nghìn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,3,4)
+Làm tròn $0{,}{{a}}(8)$ đến hàng phần trăm.
+\shortans{{{(a*10+9)/100}}}
+\saithuong{{{(a*10+8)/100}}}{Chữ số bỏ đi đầu tiên là $8$.}
+\loigiai{$0{,}{{a}}(8)=0{,}{{a}}888\ldots\approx{{(a*10+9)/100}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(0,1)
+%@ r = chon(1,2)
+%@ a = 3*k+r
+Làm tròn $\dfrac{{{a}}}{3}$ đến hàng phần trăm.
+\choice{\True ${{tron(a/3,2)}}$}{${{tron(a/3,1)}}$ \sai{Đây là làm tròn đến hàng phần mười.}}
+\loigiai{$\dfrac{{{a}}}{3}={{k}}{,}({{3*r}})\approx{{tron(a/3,2)}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,5,6)
+Làm tròn $0{,}{{a}}2929\ldots$ đến hàng phần trăm. Chạm vào dòng sai.
+\dong{Chữ số bỏ đi đầu tiên là $9$.}
+\dongsai{Kết quả là $0{,}{{a}}2$.}{$9>5$ nên chữ số hàng phần trăm tăng thêm $1$.}
+\loigiai{Kết quả là $0{,}{{a}}3$.}
+\end{exloi}
+
+\mannho{Giữ nguyên hay tăng thêm 1}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(1,2,3)
+Làm tròn đến hàng phần mười, chữ số hàng phần mười thay đổi thế nào?
+\nhom{Giữ nguyên}{$4{,}{{a}}(3)$ \sai{Chữ số bỏ đi đầu tiên là $3$.}}
+\nhom{Tăng thêm $1$}{$4{,}{{a}}(5)$ \sai{Chữ số bỏ đi đầu tiên là $5$.}}{$4{,}{{a}}(8)$ \sai{Chữ số bỏ đi đầu tiên là $8$.}}
+\loigiai{Nhỏ hơn $5$ thì giữ nguyên, từ $5$ trở lên thì tăng thêm $1$.}
+\end{expl}
+
+\begin{extf}
+\muc{2}
+Làm tròn $1{,}2(7)$ đến hàng phần mười. Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $1{,}2(7)\approx 1{,}3$}{$1{,}2(7)\approx 1{,}28$ \sai{Đây là làm tròn đến hàng phần trăm.}}
+\loigiai{Chữ số bỏ đi đầu tiên là $7>5$.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,6)
+Làm tròn ${{a}}{,}(4)$ đến hàng phần mười. Chạm vào dòng sai.
+\dong{${{a}}{,}(4)={{a}}{,}444\ldots$}
+\dongsai{${{a}}{,}(4)\approx{{a}}{,}5$}{Chữ số bỏ đi đầu tiên là $4<5$.}
+\loigiai{${{a}}{,}(4)\approx{{a}}{,}4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,6,7)
+Làm tròn ${{a}}{,}96$ đến hàng phần mười.
+\shortans{{{a+1}}}
+\saithuong{{{a+0.9}}}{Chữ số bỏ đi đầu tiên là $6$.}
+\loigiai{Chữ số bỏ đi đầu tiên là $6>5$, hàng phần mười là $9$ tăng thêm $1$ nên được ${{a+1}}{,}0={{a+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,4,5)
+Làm tròn $0{,}{{a}}5$ đến hàng phần mười.
+\choice{\True $0{,}{{a+1}}$}{$0{,}{{a}}$ \sai{Chữ số bỏ đi bằng $5$ thì tăng thêm $1$.}}
+\loigiai{Từ $5$ trở lên thì tăng thêm $1$ ở hàng làm tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,5,6)
+Làm tròn ${{a}}{,}(54)$ đến hàng đơn vị được \dien{${{a+1}}$}.
+\thenhieu{${{a}}$}{${{a}}{,}5$}
+\loigiai{${{a}}{,}(54)={{a}}{,}5454\ldots$, chữ số bỏ đi đầu tiên là $5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12,14,16)
+Một bạn chạy $3$ vòng sân hết ${{a+0.8}}$ phút. Trung bình mỗi vòng hết bao nhiêu phút? Làm tròn đến hàng phần mười.
+\shortans{{{tron((a+0.8)/3,1)}}}
+\saithuong{{{a+0.8}}}{Còn chia cho $3$ vòng.}
+\loigiai{${{a+0.8}}:3\approx{{tron((a+0.8)/3,1)}}$ (phút).}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b5:1}
+%@ a = chon(1,3,7)
+Viết $\dfrac{{{a}}}{8}$ dưới dạng số thập phân.
+\shortans{{{a/8}}}
+\saithuong{{{a}},8}{Lấy ${{a}}$ chia cho $8$.}
+\loigiai{${{a}}:8={{a/8}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b5:2}
+%@ a = chon(2,4,7)
+Viết gọn. $6{,}0{{a}}0{{a}}\ldots=$ \dien{$6{,}(0{{a}})$}
+\thenhieu{$6{,}0({{a}})$}{$(6{,}0{{a}})$}
+\loigiai{Nhóm $0{{a}}$ lặp lại mãi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b5:3}
+%@ a = chon(1,4,5)
+Làm tròn ${{a}}{,}(83)$ đến hàng phần mười.
+\shortans{{{a+0.8}}}
+\saithuong{{{a+0.9}}}{Chữ số bỏ đi đầu tiên là $3$.}
+\loigiai{${{a}}{,}(83)={{a}}{,}8383\ldots\approx{{a+0.8}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+\kn{k7-b5:1}
+%@ a = chon(7,11,13)
+Kéo mỗi phân số vào nhóm phù hợp.
+\nhom{Số thập phân hữu hạn}{$\dfrac{{{a}}}{50}$ \sai{$50=2\cdot 5^2$.}}{$\dfrac{3}{15}$ \sai{$\dfrac{3}{15}=\dfrac{1}{5}$.}}
+\nhom{Số thập phân vô hạn tuần hoàn}{$\dfrac{{{a}}}{30}$ \sai{$30=2\cdot 3\cdot 5$ có thừa số $3$.}}
+\loigiai{Rút gọn rồi phân tích mẫu ra thừa số nguyên tố.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b5:3}
+%@ a = chon(4,5,7)
+Chia đều ${{a}}$ kg gạo vào $3$ túi. Mỗi túi nặng bao nhiêu ki-lô-gam? Làm tròn đến hàng phần mười.
+\shortans{{{tron(a/3,1)}}}
+\saithuong{{{tron(a/3,2)}}}{Hàng phần mười là một chữ số sau dấu phẩy.}
+\loigiai{${{a}}:3\approx{{tron(a/3,1)}}$ (kg).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b5:2}
+%@ a = chon(1,2,4)
+Xét phân số $\dfrac{{{a}}}{9}$. Chạm vào dòng sai.
+\dong{$\dfrac{{{a}}}{9}=0{,}{{a}}{{a}}{{a}}\ldots$}
+\dong{$\dfrac{{{a}}}{9}=0{,}({{a}})$}
+\dongsai{$\dfrac{{{a}}}{9}=0{,}{{a}}$}{Phép chia ${{a}}:9$ không kết thúc.}
+\loigiai{$0{,}{{a}}$ chỉ bằng $\dfrac{{{a}}}{10}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b5:2}
+%@ a = chon(2,3,5)
+Biết $0{,}(1)=\dfrac{1}{9}$. Khi đó $0{,}({{a}})$ bằng phân số nào?
+\choice{\True $\dfrac{{{a}}}{9}$}{$\dfrac{{{a}}}{10}$ \sai{Đây là số $0{,}{{a}}$, không có chu kì.}}{$\dfrac{1}{{{9*a}}}$ \sai{$0{,}({{a}})$ gấp ${{a}}$ lần $0{,}(1)$.}}
+\loigiai{$0{,}({{a}})={{a}}\cdot 0{,}(1)={{a}}\cdot\dfrac{1}{9}=\dfrac{{{a}}}{9}$.}
+\end{ex}
+
+\end{tram}

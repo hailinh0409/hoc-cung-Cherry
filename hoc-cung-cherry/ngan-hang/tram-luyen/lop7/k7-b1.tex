@@ -142,11 +142,11 @@ Kéo mỗi câu vào nhóm phù hợp.
 %@ n = chon(2,3,4,5)
 Trên trục số, mỗi đoạn thẳng đơn vị được chia thành mấy phần bằng nhau?
 \begin{tikzpicture}
-\draw[->] (-0.4,0)--(6.5,0);
-\foreach \i in {0,...,{{2*n}}} \draw ({0+\i*{{3/n}}},.08)--({0+\i*{{3/n}}},-.08);
+\draw[->] (-0.4,0)--(5,0);
+\foreach \i in {0,...,{{2*n}}} \draw ({0+\i*{{2.25/n}}},.08)--({0+\i*{{2.25/n}}},-.08);
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (3,.14)--(3,-.14) node[below] {$1$};
-\draw (6,.14)--(6,-.14) node[below] {$2$};
+\draw (2.25,.14)--(2.25,-.14) node[below] {$1$};
+\draw (4.5,.14)--(4.5,-.14) node[below] {$2$};
 \end{tikzpicture}
 \shortans{{{n}}}
 \saithuong{{{n+1}}}{Đếm số khoảng, không đếm số vạch.}
@@ -159,15 +159,15 @@ Trên trục số, mỗi đoạn thẳng đơn vị được chia thành mấy p
 %@ k = chon(-3,-1,1,3)
 Mỗi đoạn thẳng đơn vị được chia thành $2$ phần bằng nhau. Điểm $A$ biểu diễn số nào?
 \begin{tikzpicture}
-\draw[->] (-4,0)--(4.1,0);
-\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
-\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
-\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw[->] (-3.1,0)--(3.2,0);
+\foreach \i in {0,...,8} \draw ({-2.7+\i*0.675},.08)--({-2.7+\i*0.675},-.08);
+\draw (-2.7,.14)--(-2.7,-.14) node[below] {$-2$};
+\draw (-1.35,.14)--(-1.35,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
-\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
-\tkzDefPoint({{1.8*(k/2)}},0){A}
-\tkzDrawPoint(A)
+\draw (1.35,.14)--(1.35,-.14) node[below] {$1$};
+\draw (2.7,.14)--(2.7,-.14) node[below] {$2$};
+\tkzDefPoint({{1.35*(k/2)}},0){A}
+\tkzDrawPoint[size=5](A)
 \tkzLabelPoint[above=2pt](A){$A$}
 \end{tikzpicture}
 \choice{\True ${{ps(k,2)}}$}{${{ps(-k,2)}}$ \sai{Xem lại điểm $A$ nằm bên trái hay bên phải điểm $0$.}}
@@ -179,13 +179,13 @@ Mỗi đoạn thẳng đơn vị được chia thành $2$ phần bằng nhau. Đ
 %@ k = chon(2,4,5)
 Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Điểm $B$ biểu diễn phân số nào?
 \begin{tikzpicture}
-\draw[->] (-0.4,0)--(6.5,0);
-\foreach \i in {0,...,6} \draw ({0+\i*1},.08)--({0+\i*1},-.08);
+\draw[->] (-0.4,0)--(5,0);
+\foreach \i in {0,...,6} \draw ({0+\i*0.75},.08)--({0+\i*0.75},-.08);
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (3,.14)--(3,-.14) node[below] {$1$};
-\draw (6,.14)--(6,-.14) node[below] {$2$};
-\tkzDefPoint({{3*(k/3)}},0){B}
-\tkzDrawPoint(B)
+\draw (2.25,.14)--(2.25,-.14) node[below] {$1$};
+\draw (4.5,.14)--(4.5,-.14) node[below] {$2$};
+\tkzDefPoint({{2.25*(k/3)}},0){B}
+\tkzDrawPoint[size=5](B)
 \tkzLabelPoint[above=2pt](B){$B$}
 \end{tikzpicture}
 \shortans{{{ps(k,3)}}}
@@ -198,20 +198,20 @@ Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Đ
 \muc{2}
 Mỗi đoạn thẳng đơn vị được chia thành $4$ phần bằng nhau. Nối mỗi điểm với số mà nó biểu diễn.
 \begin{tikzpicture}
-\draw[->] (-3,0)--(5.7,0);
-\foreach \i in {0,...,12} \draw ({-2.6+\i*0.65},.08)--({-2.6+\i*0.65},-.08);
-\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw[->] (-2.35,0)--(4.4,0);
+\foreach \i in {0,...,12} \draw ({-1.95+\i*0.4875},.08)--({-1.95+\i*0.4875},-.08);
+\draw (-1.95,.14)--(-1.95,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
-\draw (5.2,.14)--(5.2,-.14) node[below] {$2$};
-\tkzDefPoint(-1.95,0){A}
-\tkzDrawPoint(A)
+\draw (1.95,.14)--(1.95,-.14) node[below] {$1$};
+\draw (3.9,.14)--(3.9,-.14) node[below] {$2$};
+\tkzDefPoint(-1.4625,0){A}
+\tkzDrawPoint[size=5](A)
 \tkzLabelPoint[above=2pt](A){$A$}
-\tkzDefPoint(0.65,0){B}
-\tkzDrawPoint(B)
+\tkzDefPoint(0.4875,0){B}
+\tkzDrawPoint[size=5](B)
 \tkzLabelPoint[above=2pt](B){$B$}
-\tkzDefPoint(3.25,0){C}
-\tkzDrawPoint(C)
+\tkzDefPoint(2.4375,0){C}
+\tkzDrawPoint[size=5](C)
 \tkzLabelPoint[above=2pt](C){$C$}
 \end{tikzpicture}
 \pair{$A$}{$-\dfrac{3}{4}$}
@@ -225,14 +225,14 @@ Mỗi đoạn thẳng đơn vị được chia thành $4$ phần bằng nhau. N�
 %@ k = chon(2,4,5)
 Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Điểm $M$ biểu diễn số \dien{$-\dfrac{{{k}}}{3}$}.
 \begin{tikzpicture}
-\draw[->] (-5.6,0)--(3.1,0);
-\foreach \i in {0,...,9} \draw ({-5.2+\i*0.866667},.08)--({-5.2+\i*0.866667},-.08);
-\draw (-5.2,.14)--(-5.2,-.14) node[below] {$-2$};
-\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw[->] (-4.3,0)--(2.45,0);
+\foreach \i in {0,...,9} \draw ({-3.9+\i*0.65},.08)--({-3.9+\i*0.65},-.08);
+\draw (-3.9,.14)--(-3.9,-.14) node[below] {$-2$};
+\draw (-1.95,.14)--(-1.95,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
-\tkzDefPoint({{2.6*(-k/3)}},0){M}
-\tkzDrawPoint(M)
+\draw (1.95,.14)--(1.95,-.14) node[below] {$1$};
+\tkzDefPoint({{1.95*(-k/3)}},0){M}
+\tkzDrawPoint[size=5](M)
 \tkzLabelPoint[above=2pt](M){$M$}
 \end{tikzpicture}
 \thenhieu{$\dfrac{{{k}}}{3}$}{$-\dfrac{{{k}}}{4}$}
@@ -244,13 +244,13 @@ Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Đ
 %@ k = chon(3,5,7)
 Chạm vào dòng sai khi đọc điểm $N$.
 \begin{tikzpicture}
-\draw[->] (-0.4,0)--(6.5,0);
-\foreach \i in {0,...,8} \draw ({0+\i*0.75},.08)--({0+\i*0.75},-.08);
+\draw[->] (-0.4,0)--(5,0);
+\foreach \i in {0,...,8} \draw ({0+\i*0.5625},.08)--({0+\i*0.5625},-.08);
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (3,.14)--(3,-.14) node[below] {$1$};
-\draw (6,.14)--(6,-.14) node[below] {$2$};
-\tkzDefPoint({{3*(k/4)}},0){N}
-\tkzDrawPoint(N)
+\draw (2.25,.14)--(2.25,-.14) node[below] {$1$};
+\draw (4.5,.14)--(4.5,-.14) node[below] {$2$};
+\tkzDefPoint({{2.25*(k/4)}},0){N}
+\tkzDrawPoint[size=5](N)
 \tkzLabelPoint[above=2pt](N){$N$}
 \end{tikzpicture}
 \dong{Mỗi đoạn thẳng đơn vị được chia thành $4$ phần bằng nhau.}
@@ -264,13 +264,13 @@ Chạm vào dòng sai khi đọc điểm $N$.
 %@ k = chon(-7,-4,-3,6,8)
 Mỗi đoạn thẳng đơn vị được chia thành $10$ phần bằng nhau. Điểm $C$ biểu diễn số thập phân nào?
 \begin{tikzpicture}
-\draw[->] (-4,0)--(4.1,0);
-\foreach \i in {0,...,20} \draw ({-3.6+\i*0.36},.08)--({-3.6+\i*0.36},-.08);
-\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-1$};
+\draw[->] (-3.1,0)--(3.2,0);
+\foreach \i in {0,...,20} \draw ({-2.7+\i*0.27},.08)--({-2.7+\i*0.27},-.08);
+\draw (-2.7,.14)--(-2.7,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (3.6,.14)--(3.6,-.14) node[below] {$1$};
-\tkzDefPoint({{3.6*(k/10)}},0){C}
-\tkzDrawPoint(C)
+\draw (2.7,.14)--(2.7,-.14) node[below] {$1$};
+\tkzDefPoint({{2.7*(k/10)}},0){C}
+\tkzDrawPoint[size=5](C)
 \tkzLabelPoint[above=2pt](C){$C$}
 \end{tikzpicture}
 \shortans{{{k/10}}}
@@ -415,21 +415,21 @@ Tìm số đối của $1{,}{{a}}$.
 \muc{1}
 Điểm nào biểu diễn số đối của số mà điểm $A$ biểu diễn?
 \begin{tikzpicture}
-\draw[->] (-4,0)--(4.1,0);
-\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
-\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
-\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw[->] (-3.1,0)--(3.2,0);
+\foreach \i in {0,...,8} \draw ({-2.7+\i*0.675},.08)--({-2.7+\i*0.675},-.08);
+\draw (-2.7,.14)--(-2.7,-.14) node[below] {$-2$};
+\draw (-1.35,.14)--(-1.35,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
-\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
-\tkzDefPoint(2.7,0){A}
-\tkzDrawPoint(A)
+\draw (1.35,.14)--(1.35,-.14) node[below] {$1$};
+\draw (2.7,.14)--(2.7,-.14) node[below] {$2$};
+\tkzDefPoint(2.025,0){A}
+\tkzDrawPoint[size=5](A)
 \tkzLabelPoint[above=2pt](A){$A$}
-\tkzDefPoint(-2.7,0){B}
-\tkzDrawPoint(B)
+\tkzDefPoint(-2.025,0){B}
+\tkzDrawPoint[size=5](B)
 \tkzLabelPoint[above=2pt](B){$B$}
-\tkzDefPoint(-0.9,0){C}
-\tkzDrawPoint(C)
+\tkzDefPoint(-0.675,0){C}
+\tkzDrawPoint[size=5](C)
 \tkzLabelPoint[above=2pt](C){$C$}
 \end{tikzpicture}
 \choice{\True Điểm $B$}{Điểm $C$ \sai{Hai điểm phải cách đều điểm $0$.}}
@@ -441,14 +441,14 @@ Tìm số đối của $1{,}{{a}}$.
 %@ k = chon(1,2,4,5)
 Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Tìm số đối của số mà điểm $D$ biểu diễn.
 \begin{tikzpicture}
-\draw[->] (-5.6,0)--(3.1,0);
-\foreach \i in {0,...,9} \draw ({-5.2+\i*0.866667},.08)--({-5.2+\i*0.866667},-.08);
-\draw (-5.2,.14)--(-5.2,-.14) node[below] {$-2$};
-\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw[->] (-4.3,0)--(2.45,0);
+\foreach \i in {0,...,9} \draw ({-3.9+\i*0.65},.08)--({-3.9+\i*0.65},-.08);
+\draw (-3.9,.14)--(-3.9,-.14) node[below] {$-2$};
+\draw (-1.95,.14)--(-1.95,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
-\tkzDefPoint({{2.6*(-k/3)}},0){D}
-\tkzDrawPoint(D)
+\draw (1.95,.14)--(1.95,-.14) node[below] {$1$};
+\tkzDefPoint({{1.95*(-k/3)}},0){D}
+\tkzDrawPoint[size=5](D)
 \tkzLabelPoint[above=2pt](D){$D$}
 \end{tikzpicture}
 \shortans{{{ps(k,3)}}}
@@ -484,21 +484,21 @@ Trên trục số, hai điểm biểu diễn $\dfrac{2}{3}$ và $-\dfrac{2}{3}$ 
 \muc{1}
 Nối mỗi điểm với số đối của số mà điểm đó biểu diễn.
 \begin{tikzpicture}
-\draw[->] (-4,0)--(4.1,0);
-\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
-\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
-\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw[->] (-3.1,0)--(3.2,0);
+\foreach \i in {0,...,8} \draw ({-2.7+\i*0.675},.08)--({-2.7+\i*0.675},-.08);
+\draw (-2.7,.14)--(-2.7,-.14) node[below] {$-2$};
+\draw (-1.35,.14)--(-1.35,-.14) node[below] {$-1$};
 \draw (0,.14)--(0,-.14) node[below] {$0$};
-\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
-\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
-\tkzDefPoint(-2.7,0){A}
-\tkzDrawPoint(A)
+\draw (1.35,.14)--(1.35,-.14) node[below] {$1$};
+\draw (2.7,.14)--(2.7,-.14) node[below] {$2$};
+\tkzDefPoint(-2.025,0){A}
+\tkzDrawPoint[size=5](A)
 \tkzLabelPoint[above=2pt](A){$A$}
-\tkzDefPoint(0.9,0){B}
-\tkzDrawPoint(B)
+\tkzDefPoint(0.675,0){B}
+\tkzDrawPoint[size=5](B)
 \tkzLabelPoint[above=2pt](B){$B$}
-\tkzDefPoint(1.8,0){C}
-\tkzDrawPoint(C)
+\tkzDefPoint(1.35,0){C}
+\tkzDrawPoint[size=5](C)
 \tkzLabelPoint[above=2pt](C){$C$}
 \end{tikzpicture}
 \pair{$A$}{$\dfrac{3}{2}$}

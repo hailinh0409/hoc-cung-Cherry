@@ -1,0 +1,894 @@
+% =====================================================================
+% Toán 7 · Chương II. Số thực · trạm luyện chia màn nhỏ (Claude soạn, 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b7 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp các số thực}
+
+\begin{tram}{Phân loại số thực}
+\muctieu{Xếp số vào tập hợp số tự nhiên, số nguyên, số hữu tỉ, số vô tỉ, số thực.}
+\yccd{7.R2 · Nhận biết được số vô tỉ, số thực, tập hợp các số thực.}
+\kinang{k7-b7:1}
+
+\mannho{Số hữu tỉ và số vô tỉ}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,4,7)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Số hữu tỉ}{$-{{a}}$ \sai{Số nguyên là số hữu tỉ.}}{$\dfrac{1}{{{a}}}$ \sai{Phân số là số hữu tỉ.}}
+\nhom{Số vô tỉ}{$\sqrt{5}$ \sai{$5$ không là bình phương của số tự nhiên nào.}}
+\loigiai{$\sqrt{5}=2{,}23606\ldots$ là số thập phân vô hạn không tuần hoàn.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Số hữu tỉ và số vô tỉ được gọi chung là \dien{số thực}.
+\thenhieu{số nguyên}{số tự nhiên}
+\loigiai{Tập hợp các số thực được kí hiệu là $\mathbb{R}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,5,7)
+Số $\sqrt{{{a}}}$ thuộc loại số nào?
+\choice{\True Số vô tỉ}{Số hữu tỉ \sai{${{a}}$ không là bình phương của số tự nhiên nào.}}
+\loigiai{$\sqrt{{{a}}}$ là số thập phân vô hạn không tuần hoàn.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kí hiệu với tập hợp số.
+\pair{$\mathbb{R}$}{Số thực}
+\pair{$\mathbb{Q}$}{Số hữu tỉ}
+\pair{$\mathbb{Z}$}{Số nguyên}
+\loigiai{Số hữu tỉ và số vô tỉ hợp thành tập hợp các số thực.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6,7,9)
+Số $\sqrt{{{a*a}}}$ thuộc loại số nào?
+\choice{\True Số hữu tỉ}{Số vô tỉ \sai{Tính căn bậc hai số học trước rồi mới kết luận.}}
+\loigiai{$\sqrt{{{a*a}}}={{a}}$ là số nguyên.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,5,6)
+Trong các số $-{{a}}$; $\sqrt{{{a}}}$; $\pi$; $0{,}{{a}}$; $\sqrt{49}$ có bao nhiêu số hữu tỉ?
+\shortans{3}
+\saithuong{2}{$\sqrt{49}$ bằng một số nguyên.}
+\saithuong{5}{$\pi$ là số vô tỉ.}
+\loigiai{Các số hữu tỉ là $-{{a}}$; $0{,}{{a}}$; $\sqrt{49}=7$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,4,8)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Số hữu tỉ}{$0{,}({{a}})$ \sai{Số thập phân vô hạn tuần hoàn là số hữu tỉ.}}
+\nhom{Số vô tỉ}{$\pi$ \sai{$\pi=3{,}14159\ldots$ không có chu kì.}}{$-\sqrt{3}$ \sai{Số đối của số vô tỉ cũng là số vô tỉ.}}
+\loigiai{Số có chu kì là số hữu tỉ.}
+\end{expl}
+
+\mannho{Kí hiệu thuộc và không thuộc}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,7)
+Điền kí hiệu thích hợp. $\sqrt{{{a}}}$ \dien{$\notin$} $\mathbb{Q}$
+\thenhieu{$\in$}
+\loigiai{$\sqrt{{{a}}}$ là số vô tỉ.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,9)
+Điền kí hiệu thích hợp. $-\dfrac{{{a}}}{4}$ \dien{$\in$} $\mathbb{R}$
+\thenhieu{$\notin$}
+\loigiai{Mọi số hữu tỉ đều là số thực.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,6)
+Cách viết nào đúng?
+\choice{\True $-{{a}}\in\mathbb{Z}$}{$-{{a}}\in\mathbb{N}$ \sai{Số tự nhiên không có số âm.}}{$-{{a}}\notin\mathbb{R}$ \sai{Mọi số nguyên đều là số thực.}}
+\loigiai{$-{{a}}$ là số nguyên âm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,5,7)
+Nối mỗi số với tập hợp nhỏ nhất chứa nó.
+\pair{$-{{a}}$}{$\mathbb{Z}$}
+\pair{$\dfrac{{{a}}}{8}$}{$\mathbb{Q}$}
+\pair{$\sqrt{8}$}{$\mathbb{R}$}
+\loigiai{$-{{a}}$ là số nguyên, $\dfrac{{{a}}}{8}$ là số hữu tỉ, $\sqrt{8}$ là số vô tỉ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5,6,8)
+Chạm vào dòng viết sai.
+\dong{$\sqrt{{{a*a}}}\in\mathbb{N}$}
+\dongsai{$-\sqrt{{{a*a}}}\in\mathbb{N}$}{$-\sqrt{{{a*a}}}$ là số âm.}
+\dong{$\sqrt{{{a*a}}}\in\mathbb{R}$}
+\loigiai{$\sqrt{{{a*a}}}={{a}}$ và $-\sqrt{{{a*a}}}=-{{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1,3,7)
+Số nào thuộc $\mathbb{R}$ nhưng không thuộc $\mathbb{Q}$?
+\choice{\True $\pi$}{$2{,}({{a}})$ \sai{Số này có chu kì nên thuộc $\mathbb{Q}$.}}{$-{{a}}$ \sai{Số nguyên thuộc $\mathbb{Q}$.}}
+\loigiai{$\pi$ là số vô tỉ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền kí hiệu thích hợp. $0{,}1(6)$ \dien{$\in$} $\mathbb{Q}$
+\thenhieu{$\notin$}
+\loigiai{$0{,}1(6)=\dfrac{1}{6}$.}
+\end{exdien}
+
+\mannho{Đúng hay sai}
+
+\begin{extf}
+\muc{1}
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True Mọi số nguyên đều là số thực.}{Mọi số thực đều là số hữu tỉ. \sai{$\sqrt{2}$ là số thực nhưng không là số hữu tỉ.}}
+\loigiai{Số thực gồm số hữu tỉ và số vô tỉ.}
+\end{extf}
+
+\begin{exld}
+\muc{1}
+Kéo mỗi câu vào nhóm phù hợp.
+\luon{Số tự nhiên là số thực. \sai{Số tự nhiên là số hữu tỉ nên là số thực.}}
+\cokhi{Số thực là số vô tỉ. \sai{$\pi$ thì đúng, $1$ thì sai.}}
+\khong{Số vô tỉ là số nguyên. \sai{Số nguyên là số hữu tỉ.}}
+\loigiai{Mỗi số thực hoặc là số hữu tỉ, hoặc là số vô tỉ.}
+\end{exld}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,5)
+Số đối của $\sqrt{{{a}}}$ là số nào?
+\choice{\True $-\sqrt{{{a}}}$}{$\sqrt{-{{a}}}$ \sai{Số âm không có căn bậc hai số học.}}{${{a}}$ \sai{Hai số đối nhau có tổng bằng $0$.}}
+\loigiai{$\sqrt{{{a}}}+\left(-\sqrt{{{a}}}\right)=0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Tìm số đối của $-\sqrt{{{a*a}}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Đây là giá trị của số đã cho.}
+\loigiai{$-\sqrt{{{a*a}}}=-{{a}}$, số đối là ${{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,6,7)
+Chạm vào dòng sai.
+\dong{$\sqrt{{{a}}}$ là số thực.}
+\dongsai{$\sqrt{{{a}}}$ là số thập phân hữu hạn.}{$\sqrt{{{a}}}$ là số vô tỉ.}
+\dong{$\sqrt{{{a}}}$ không là số nguyên.}
+\loigiai{$\sqrt{{{a}}}$ là số thập phân vô hạn không tuần hoàn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Mỗi điểm trên trục số biểu diễn một \dien{số thực}.
+\thenhieu{số nguyên}{số tự nhiên}
+\loigiai{Có điểm biểu diễn số vô tỉ như $\sqrt{2}$, vì vậy trục số gọi là trục số thực.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,5,6)
+Kéo mỗi khẳng định vào nhóm phù hợp.
+\nhom{Đúng}{$-\sqrt{{{a}}}$ là số thực âm. \sai{$\sqrt{{{a}}}>0$.}}
+\nhom{Sai}{$\sqrt{{{a}}}$ là số hữu tỉ. \sai{${{a}}$ không là bình phương của số tự nhiên nào.}}{$0$ không là số thực. \sai{Số $0$ là số nguyên nên là số thực.}}
+\loigiai{Số thực gồm số thực dương, số thực âm và số $0$.}
+\end{expl}
+
+\end{tram}
+
+\begin{tram}{So sánh và sắp xếp số thực}
+\muctieu{So sánh hai số thực, so sánh số hữu tỉ với căn bậc hai số học và sắp thứ tự.}
+\yccd{7.R3 · Nhận biết được thứ tự trong tập hợp các số thực.}
+\kinang{k7-b7:2}
+
+\mannho{So sánh hai căn bậc hai số học}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(11,14,17)
+%@ d = chon(2,3)
+Điền dấu thích hợp. $\sqrt{{{a}}}$ \dien{$<$} $\sqrt{{{a+d}}}$
+\thenhieu{$>$}{$=$}
+\loigiai{${{a}}<{{a+d}}$ nên $\sqrt{{{a}}}<\sqrt{{{a+d}}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,7,10)
+Số nào lớn hơn?
+\choice{\True $\sqrt{{{a+1}}}$}{$\sqrt{{{a}}}$ \sai{So sánh hai số dưới dấu căn.}}
+\loigiai{${{a+1}}>{{a}}$ nên $\sqrt{{{a+1}}}>\sqrt{{{a}}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,5,6)
+Điền dấu thích hợp. $-\sqrt{{{a}}}$ \dien{$>$} $-\sqrt{{{a+1}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{$\sqrt{{{a}}}<\sqrt{{{a+1}}}$, thêm dấu trừ thì thứ tự đổi chiều.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(3,6,11)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-\sqrt{{{a}}}$}
+\buoc{$\sqrt{{{a-1}}}$}
+\buoc{$\sqrt{{{a+2}}}$}
+\loigiai{Số âm đứng trước, sau đó so sánh hai số dưới dấu căn.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,8,12)
+Tìm số tự nhiên $n$ biết $\sqrt{{{a}}}<\sqrt{n}<\sqrt{{{a+2}}}$.
+\shortans{{{a+1}}}
+\saithuong{{{(a+1)^2}}}{So sánh các số dưới dấu căn.}
+\loigiai{${{a}}<n<{{a+2}}$ nên $n={{a+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,7)
+Số nào nhỏ hơn?
+\choice{\True $-\sqrt{{{a+3}}}$}{$-\sqrt{{{a}}}$ \sai{Với hai số âm, số nào gần $0$ hơn thì lớn hơn.}}
+\loigiai{$\sqrt{{{a+3}}}>\sqrt{{{a}}}$ nên $-\sqrt{{{a+3}}}<-\sqrt{{{a}}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10,13,15)
+Điền dấu thích hợp. $\sqrt{{{a}}}$ \dien{$>$} $-\sqrt{{{a+5}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{Số dương lớn hơn số âm.}
+\end{exdien}
+
+\mannho{So sánh số hữu tỉ với căn bậc hai}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3,4,5)
+Điền dấu thích hợp. ${{k}}$ \dien{$>$} $\sqrt{{{k*k-1}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{${{k}}=\sqrt{{{k*k}}}>\sqrt{{{k*k-1}}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(6,7,8)
+Viết ${{k}}$ dưới dạng $\sqrt{n}$ thì $n$ bằng bao nhiêu?
+\shortans{{{k*k}}}
+\saithuong{{{2*k}}}{Lấy ${{k}}$ nhân với chính nó.}
+\loigiai{${{k}}=\sqrt{{{k}}^2}=\sqrt{{{k*k}}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(2,3,4)
+Số nào lớn hơn, $\sqrt{{{k*k+3}}}$ hay ${{k}}$?
+\choice{\True $\sqrt{{{k*k+3}}}$}{${{k}}$ \sai{Viết ${{k}}=\sqrt{{{k*k}}}$ rồi so sánh.}}
+\loigiai{$\sqrt{{{k*k+3}}}>\sqrt{{{k*k}}}={{k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền dấu thích hợp. $\sqrt{2}$ \dien{$<$} $1{,}5$
+\thenhieu{$>$}{$=$}
+\loigiai{$1{,}5^2=2{,}25>2$ nên $\sqrt{2}<1{,}5$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(5,6)
+Nối mỗi cặp số với kết quả so sánh.
+\pair{${{k}}$ và $\sqrt{{{k*k-2}}}$}{${{k}}>\sqrt{{{k*k-2}}}$}
+\pair{${{k}}$ và $\sqrt{{{k*k}}}$}{${{k}}=\sqrt{{{k*k}}}$}
+\pair{${{k}}$ và $\sqrt{{{k*k+2}}}$}{${{k}}<\sqrt{{{k*k+2}}}$}
+\loigiai{Viết ${{k}}=\sqrt{{{k*k}}}$ rồi so sánh các số dưới dấu căn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Số nào lớn hơn, $\pi$ hay $3{,}1{{a-2}}$?
+\choice{\True $\pi$}{$3{,}1{{a-2}}$ \sai{So sánh từng hàng với $3{,}1415\ldots$}}
+\loigiai{$\pi=3{,}1415\ldots>3{,}1{{a-2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2,3,5)
+Điền dấu thích hợp. $-{{k}}$ \dien{$>$} $-\sqrt{{{k*k+2}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{${{k}}<\sqrt{{{k*k+2}}}$, thêm dấu trừ thì thứ tự đổi chiều.}
+\end{exdien}
+
+\mannho{Xếp thứ tự}
+
+\begin{exsx}
+\muc{2}
+Xếp các số theo thứ tự tăng dần.
+\buoc{$2$}
+\buoc{$\sqrt{5}$}
+\buoc{$2{,}3$}
+\loigiai{$\sqrt{5}\approx 2{,}24$ nên $2<\sqrt{5}<2{,}3$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3,4,6)
+Số nào lớn nhất?
+\choice{\True $\sqrt{{{k*k+1}}}$}{${{k}}$ \sai{Viết ${{k}}=\sqrt{{{k*k}}}$.}}{$\sqrt{{{k*k-1}}}$ \sai{So sánh các số dưới dấu căn.}}
+\loigiai{${{k*k-1}}<{{k*k}}<{{k*k+1}}$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2,3,5)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-{{a}}$}
+\buoc{$-\sqrt{{{a}}}$}
+\buoc{$0{,}{{a}}$}
+\loigiai{$\sqrt{{{a}}}<{{a}}$ nên $-{{a}}<-\sqrt{{{a}}}<0<0{,}{{a}}$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6,7)
+Kéo số nguyên thích hợp. $2<\sqrt{{{a}}}<$ \dien{$3$}
+\thenhieu{$1$}{$2$}
+\loigiai{${{a}}<9$ nên $\sqrt{{{a}}}<3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4,5,7)
+Tìm số nguyên $x$ biết $\sqrt{{{k*k-1}}}<x<\sqrt{{{k*k+1}}}$.
+\shortans{{{k}}}
+\saithuong{{{k*k}}}{Đây là số dưới dấu căn, còn phải tính căn bậc hai số học.}
+\loigiai{${{k}}=\sqrt{{{k*k}}}$ nằm giữa hai số đã cho.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(3,4)
+Xếp các số theo thứ tự giảm dần.
+\buoc{$\sqrt{{{a+3}}}$}
+\buoc{$\sqrt{{{a}}}$}
+\buoc{$-\sqrt{{{a+3}}}$}
+\loigiai{Số dương lớn hơn số âm.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Số nào nằm giữa $1$ và $\sqrt{3}$?
+\choice{\True $1{,}5$}{$1{,}8$ \sai{$1{,}8^2=3{,}24$, lớn hơn $3$.}}{$0{,}9$ \sai{Số này nhỏ hơn $1$.}}
+\loigiai{$1{,}5^2=2{,}25<3$ nên $1<1{,}5<\sqrt{3}$.}
+\end{ex}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,5,7)
+So sánh $-\sqrt{{{a+1}}}$ và $-\sqrt{{{a}}}$. Chạm vào dòng sai.
+\dong{$\sqrt{{{a+1}}}>\sqrt{{{a}}}$}
+\dongsai{$-\sqrt{{{a+1}}}>-\sqrt{{{a}}}$}{Thêm dấu trừ vào hai số dương thì thứ tự đổi chiều.}
+\loigiai{$-\sqrt{{{a+1}}}<-\sqrt{{{a}}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4,5,6)
+Bạn Khoa nói ${{k}}<\sqrt{{{k+3}}}$ vì ${{k}}<{{k+3}}$. Bạn nói đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Phải viết ${{k}}$ dưới dạng căn bậc hai số học trước.}}
+\loigiai{${{k}}=\sqrt{{{k*k}}}>\sqrt{{{k+3}}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+So sánh $\sqrt{10}$ và $3{,}2$. Chạm vào dòng sai.
+\dong{$3{,}2^2=10{,}24$}
+\dongsai{$10<10{,}24$ nên $\sqrt{10}>3{,}2$}{Số có bình phương bé hơn thì bé hơn, với hai số dương.}
+\loigiai{$\sqrt{10}<3{,}2$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3,6)
+Kéo mỗi khẳng định vào nhóm phù hợp.
+\nhom{Đúng}{$\sqrt{{{a}}}<{{a}}$ \sai{${{a}}=\sqrt{{{a*a}}}$.}}{$-{{a}}<\sqrt{{{a}}}$ \sai{Số âm nhỏ hơn số dương.}}
+\nhom{Sai}{$-\sqrt{{{a}}}>\sqrt{{{a}}}$ \sai{Số âm nhỏ hơn số dương.}}
+\loigiai{${{a}}<{{a*a}}$ nên $\sqrt{{{a}}}<{{a}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3,4,6)
+Bạn Ly viết ${{k}}=\sqrt{{{2*k}}}$. Số dưới dấu căn đúng là bao nhiêu?
+\shortans{{{k*k}}}
+\saithuong{{{k}}}{Lấy ${{k}}$ nhân với chính nó.}
+\loigiai{${{k}}=\sqrt{{{k*k}}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(2,3,5)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $-\sqrt{{{a}}}<0$}{$-\sqrt{{{a}}}<-{{a}}$ \sai{$\sqrt{{{a}}}<{{a}}$ nên thứ tự của hai số đối bị đổi chiều.}}
+\loigiai{$-{{a}}<-\sqrt{{{a}}}<0$.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3,5,6)
+Sửa lại cho đúng. ${{k}}=\sqrt{{{k*k}}}$ \dien{$>$} $\sqrt{{{k*k-2}}}$
+\thenhieu{$<$}{$=$}
+\loigiai{${{k*k}}>{{k*k-2}}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tìm giá trị tuyệt đối}
+\muctieu{Tính giá trị tuyệt đối và tìm x khi biết giá trị tuyệt đối của x.}
+\yccd{7.R3 · Nhận biết được giá trị tuyệt đối của một số thực.}
+\kinang{k7-b7:3}
+
+\mannho{Tính giá trị tuyệt đối}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Tính $|-2{,}{{a}}|$.
+\shortans{{{2+a/10}}}
+\saithuong{{{-2-a/10}}}{Giá trị tuyệt đối của một số không bao giờ âm.}
+\loigiai{$|-2{,}{{a}}|=-(-2{,}{{a}})=2{,}{{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3,4)
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$\left|-\dfrac{1}{{{a}}}\right|$}{$\dfrac{1}{{{a}}}$}
+\pair{$|-{{a}}|$}{${{a}}$}
+\pair{$|0|$}{$0$}
+\loigiai{Giá trị tuyệt đối của số âm là số đối của nó, của $0$ là $0$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trên trục số, giá trị tuyệt đối của một số là khoảng cách từ điểm biểu diễn số đó đến điểm nào?
+\choice{\True Điểm $0$}{Điểm $1$ \sai{Điểm gốc của trục số biểu diễn số $0$.}}
+\loigiai{$|a|$ là khoảng cách từ điểm biểu diễn số $a$ đến điểm $0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(-5,-3,-1)
+Điểm $A$ cách điểm $0$ bao nhiêu đơn vị?
+\begin{tikzpicture}
+\draw[->] (-4.9,0)--(2,0);
+\foreach \i in {0,...,8} \draw ({-4.5+\i*0.75},.08)--({-4.5+\i*0.75},-.08);
+\draw (-4.5,.14)--(-4.5,-.14) node[below] {$-3$};
+\draw (-3,.14)--(-3,-.14) node[below] {$-2$};
+\draw (-1.5,.14)--(-1.5,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.5,.14)--(1.5,-.14) node[below] {$1$};
+\tkzDefPoint({{1.5*(k/2)}},0){A}
+\tkzDrawPoint[size=5](A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\end{tikzpicture}
+\shortans{{{-k/2}}}
+\saithuong{{{k/2}}}{Đây là số mà điểm $A$ biểu diễn, khoảng cách không âm.}
+\loigiai{$A$ biểu diễn số ${{k/2}}$ và $|{{k/2}}|={{-k/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,5)
+Kéo số thích hợp. $\left|-\sqrt{{{a}}}\right|=$ \dien{$\sqrt{{{a}}}$}
+\thenhieu{$-\sqrt{{{a}}}$}{${{a}}$}
+\loigiai{$-\sqrt{{{a}}}<0$ nên giá trị tuyệt đối là số đối của nó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Tính $\left|-\dfrac{{{a}}}{3}\right|$.
+\choice{\True $\dfrac{{{a}}}{3}$}{$-\dfrac{{{a}}}{3}$ \sai{Giá trị tuyệt đối của số âm là số dương.}}{$\dfrac{3}{{{a}}}$ \sai{Không lấy số nghịch đảo.}}
+\loigiai{$-\dfrac{{{a}}}{3}<0$ nên lấy số đối của nó.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,6,8)
+Tính $|-{{a}}|+|3|$.
+\shortans{{{a+3}}}
+\saithuong{{{3-a}}}{Tính từng giá trị tuyệt đối trước rồi cộng.}
+\loigiai{$|-{{a}}|+|3|={{a}}+3={{a+3}}$.}
+\end{exfb}
+
+\mannho{Dấu trừ trong và ngoài}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,5)
+Kéo mỗi biểu thức vào nhóm phù hợp.
+\nhom{Giá trị dương}{$|-{{a}}|$ \sai{Bằng ${{a}}$.}}{$-(-{{a}})$ \sai{Bằng ${{a}}$.}}
+\nhom{Giá trị âm}{$-|{{a}}|$ \sai{Dấu trừ nằm ngoài, bằng $-{{a}}$.}}
+\loigiai{Dấu trừ ở ngoài dấu giá trị tuyệt đối thì vẫn giữ lại.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,7)
+Tính $-|-{{a}}|$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Dấu trừ ở ngoài vẫn còn.}
+\loigiai{$|-{{a}}|={{a}}$ nên $-|-{{a}}|=-{{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5,6)
+Tính $|2-{{a}}|$. Chạm vào dòng sai.
+\dong{$2-{{a}}={{2-a}}$}
+\dongsai{$|{{2-a}}|={{2-a}}$}{Giá trị tuyệt đối của số âm là số dương.}
+\loigiai{$|{{2-a}}|={{a-2}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,8)
+Điền dấu thích hợp. $|-{{a}}|$ \dien{$=$} $|{{a}}|$
+\thenhieu{$<$}{$>$}
+\loigiai{Hai số đối nhau có giá trị tuyệt đối bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,6)
+Số nào lớn hơn?
+\choice{\True $|-{{a}}|$}{$-|{{a}}|$ \sai{Số này bằng $-{{a}}$.}}
+\loigiai{$|-{{a}}|={{a}}>-{{a}}=-|{{a}}|$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7,8)
+Tính $|{{a}}-10|$.
+\shortans{{{10-a}}}
+\saithuong{{{a-10}}}{Giá trị tuyệt đối không bao giờ âm.}
+\loigiai{${{a}}-10={{a-10}}$ và $|{{a-10}}|={{10-a}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(1,3,5)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $|-0{,}{{a}}|=0{,}{{a}}$}{$-|0{,}{{a}}|=0{,}{{a}}$ \sai{Dấu trừ nằm ngoài dấu giá trị tuyệt đối.}}
+\loigiai{$-|0{,}{{a}}|=-0{,}{{a}}$.}
+\end{extf}
+
+\mannho{Tìm x khi biết giá trị tuyệt đối}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,7)
+Biết $|x|={{a}}$. Tìm $x$.
+\choice{\True $x={{a}}$ hoặc $x=-{{a}}$}{$x={{a}}$ \sai{Số $-{{a}}$ cũng có giá trị tuyệt đối bằng ${{a}}$.}}{$x=-{{a}}$ \sai{Số ${{a}}$ cũng có giá trị tuyệt đối bằng ${{a}}$.}}
+\loigiai{Có hai điểm cách điểm $0$ một khoảng ${{a}}$ đơn vị.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,5,6)
+Biết $|x|={{a}}$ và $x<0$. Tìm $x$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đề cho $x$ là số âm.}
+\loigiai{$x={{a}}$ hoặc $x=-{{a}}$, mà $x<0$ nên $x=-{{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Nối mỗi điều kiện với các giá trị của $x$.
+\pair{$|x|={{a}}$}{$x={{a}}$ hoặc $x=-{{a}}$}
+\pair{$|x|=0$}{$x=0$}
+\pair{$|x|=-{{a}}$}{Không có $x$}
+\loigiai{Giá trị tuyệt đối của một số luôn lớn hơn hoặc bằng $0$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(4,5,7)
+Biết $|x|=0{,}{{a}}$. Điền hai giá trị của $x$.
+\oso{Giá trị âm}{{{-a/10}}}
+\oso{Giá trị dương}{{{a/10}}}
+\loigiai{$x=0{,}{{a}}$ hoặc $x=-0{,}{{a}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Tìm $x$ biết $|x|=-{{a}}$. Chạm vào dòng sai.
+\dong{$|x|\ge 0$ với mọi $x$.}
+\dongsai{Vậy $x={{a}}$ hoặc $x=-{{a}}$.}{Khi đó $|x|={{a}}$, khác $-{{a}}$.}
+\loigiai{Không có số $x$ nào thoả mãn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,3,5)
+Có bao nhiêu số $x$ thoả mãn $|x|=\dfrac{{{a}}}{8}$?
+\shortans{2}
+\saithuong{1}{Đừng quên số đối của số vừa tìm.}
+\loigiai{$x=\dfrac{{{a}}}{8}$ hoặc $x=-\dfrac{{{a}}}{8}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,5,6)
+Biết $|x|=\sqrt{{{a}}}$ và $x>0$ thì $x=$ \dien{$\sqrt{{{a}}}$}.
+\thenhieu{$-\sqrt{{{a}}}$}{${{a}}$}
+\loigiai{Trong hai giá trị $\sqrt{{{a}}}$ và $-\sqrt{{{a}}}$, chọn giá trị dương.}
+\end{exdien}
+
+\mannho{Tìm x hai bước}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(4,6,7)
+Biết $|x|+1={{a}}$. Điền hai giá trị của $x$.
+\oso{Giá trị âm}{{{1-a}}}
+\oso{Giá trị dương}{{{a-1}}}
+\loigiai{$|x|={{a}}-1={{a-1}}$ nên $x={{a-1}}$ hoặc $x=-{{a-1}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4,6)
+Biết $2\cdot|x|={{2*a}}$ và $x<0$. Tìm $x$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đề cho $x$ là số âm.}
+\saithuong{{{-2*a}}}{Còn chia hai vế cho $2$.}
+\loigiai{$|x|={{a}}$ và $x<0$ nên $x=-{{a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(3,5,7)
+Xếp các bước tìm $x$ biết $|x|-2={{a}}$.
+\buoc{$|x|={{a}}+2$}
+\buoc{$|x|={{a+2}}$}
+\buoc{$x={{a+2}}$ hoặc $x=-{{a+2}}$}
+\loigiai{Chuyển vế, tính rồi tìm hai giá trị đối nhau.}
+\end{exsx}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(2,3,4)
+Có bao nhiêu số $x$ thoả mãn $|x|+{{a+3}}={{a}}$?
+\choice{\True Không có số nào}{Hai số \sai{Tính $|x|$ rồi xem dấu của kết quả.}}
+\loigiai{$|x|={{a}}-{{a+3}}=-3<0$ nên không có $x$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Làm tròn theo độ chính xác}
+\muctieu{Chọn hàng làm tròn phù hợp với độ chính xác rồi làm tròn số thực.}
+\yccd{7.R4 · Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.}
+\kinang{k7-b7:4}
+
+\mannho{Độ chính xác và hàng làm tròn}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi độ chính xác với hàng cần làm tròn.
+\pair{$0{,}5$}{Hàng đơn vị}
+\pair{$0{,}05$}{Hàng phần mười}
+\pair{$0{,}005$}{Hàng phần trăm}
+\loigiai{Độ chính xác bằng nửa đơn vị của hàng làm tròn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,6)
+Làm tròn ${{a}}{,}274$ với độ chính xác $0{,}05$ thì làm tròn đến hàng nào?
+\choice{\True Hàng phần mười}{Hàng phần trăm \sai{Nửa đơn vị của hàng này là $0{,}005$.}}
+\loigiai{Đơn vị của hàng phần mười là $0{,}1$, một nửa là $0{,}05$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,7)
+Làm tròn ${{a}}\,268$ với độ chính xác $50$ thì làm tròn đến \dien{hàng trăm}.
+\thenhieu{hàng chục}{hàng đơn vị}
+\loigiai{Đơn vị của hàng trăm là $100$, một nửa là $50$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi độ chính xác vào nhóm phù hợp.
+\nhom{Làm tròn phần nguyên}{$5$ \sai{Làm tròn đến hàng chục.}}{$500$ \sai{Làm tròn đến hàng nghìn.}}
+\nhom{Làm tròn phần thập phân}{$0{,}005$ \sai{Làm tròn đến hàng phần trăm.}}
+\loigiai{Nhân đôi độ chính xác được đơn vị của hàng làm tròn.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,7)
+Làm tròn ${{a}}73$ đến hàng chục thì độ chính xác là bao nhiêu?
+\shortans{5}
+\saithuong{10}{Độ chính xác bằng nửa đơn vị của hàng làm tròn.}
+\saithuong{50}{Đây là độ chính xác khi làm tròn đến hàng trăm.}
+\loigiai{Đơn vị của hàng chục là $10$, một nửa là $5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,6,8)
+Muốn làm tròn ${{a}}{,}419$ với độ chính xác $0{,}5$ thì làm tròn đến \dien{hàng đơn vị}.
+\thenhieu{hàng phần mười}{hàng chục}
+\loigiai{Một nửa của $1$ là $0{,}5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Làm tròn một số đến hàng phần mười thì độ chính xác là bao nhiêu?
+\shortans{0,05}
+\saithuong{0,1}{Độ chính xác bằng nửa đơn vị của hàng làm tròn.}
+\saithuong{0,5}{Đây là độ chính xác khi làm tròn đến hàng đơn vị.}
+\loigiai{$0{,}1:2=0{,}05$.}
+\end{exfb}
+
+\mannho{Làm tròn với độ chính xác cho trước}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,3,4)
+Làm tròn $6{,}{{a}}72$ với độ chính xác $0{,}05$.
+\shortans{{{6+(a+1)/10}}}
+\saithuong{{{6+a/10}}}{Chữ số bỏ đi đầu tiên là $7$.}
+\saithuong{{{6+(a*10+7)/100}}}{Độ chính xác $0{,}05$ ứng với hàng phần mười.}
+\loigiai{Làm tròn đến hàng phần mười, chữ số bỏ đi đầu tiên là $7>5$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,6)
+Làm tròn ${{a}}{,}318$ với độ chính xác $0{,}5$.
+\choice{\True ${{a}}$}{${{a}}{,}3$ \sai{Độ chính xác $0{,}5$ ứng với hàng đơn vị.}}{${{a+1}}$ \sai{Chữ số bỏ đi đầu tiên là $3$.}}
+\loigiai{Làm tròn đến hàng đơn vị, chữ số bỏ đi đầu tiên là $3<5$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi độ chính xác với kết quả làm tròn $\sqrt{3}=1{,}7320\ldots$
+\pair{Độ chính xác $0{,}5$}{$2$}
+\pair{Độ chính xác $0{,}05$}{$1{,}7$}
+\pair{Độ chính xác $0{,}005$}{$1{,}73$}
+\loigiai{Lần lượt làm tròn đến hàng đơn vị, hàng phần mười, hàng phần trăm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,6)
+Làm tròn ${{a}}46$ với độ chính xác $5$.
+\shortans{{{100*a+50}}}
+\saithuong{{{100*a+40}}}{Chữ số bỏ đi là $6$.}
+\saithuong{{{100*a}}}{Độ chính xác $5$ ứng với hàng chục.}
+\loigiai{Làm tròn đến hàng chục, chữ số bỏ đi là $6>5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2,5)
+Kéo kết quả thích hợp. Làm tròn $0{,}{{a}}84$ với độ chính xác $0{,}005$ được \dien{$0{,}{{a}}8$}.
+\thenhieu{$0{,}{{a}}9$}{$0{,}{{a+1}}$}
+\loigiai{Làm tròn đến hàng phần trăm, chữ số bỏ đi là $4<5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Làm tròn ${{a}}\,482$ với độ chính xác $50$.
+\shortans{{{1000*a+500}}}
+\saithuong{{{1000*a+480}}}{Độ chính xác $50$ ứng với hàng trăm.}
+\saithuong{{{1000*a+400}}}{Chữ số bỏ đi đầu tiên là $8$.}
+\loigiai{Làm tròn đến hàng trăm, chữ số bỏ đi đầu tiên là $8>5$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Quãng đường dài ${{a}}{,}76$ km. Làm tròn với độ chính xác $0{,}05$ được kết quả nào?
+\choice{\True ${{a}}{,}8$ km}{${{a}}{,}7$ km \sai{Chữ số bỏ đi là $6$.}}{${{a+1}}$ km \sai{Đây là làm tròn đến hàng đơn vị.}}
+\loigiai{Làm tròn đến hàng phần mười, chữ số bỏ đi là $6>5$.}
+\end{ex}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,5,8)
+Làm tròn ${{a}}{,}149$ với độ chính xác $0{,}05$. Chạm vào dòng sai.
+\dong{Làm tròn đến hàng phần mười.}
+\dongsai{Kết quả là ${{a}}{,}15$.}{Đây là làm tròn đến hàng phần trăm.}
+\loigiai{Chữ số bỏ đi đầu tiên là $4<5$ nên kết quả là ${{a}}{,}1$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,6,7)
+Làm tròn ${{a}}{,}287$ với độ chính xác $0{,}005$. Chạm vào dòng sai.
+\dongsai{Làm tròn đến hàng phần nghìn.}{Nửa đơn vị của hàng phần nghìn là $0{,}0005$.}
+\dong{Chữ số bỏ đi là $7$.}
+\dong{Kết quả là ${{a}}{,}29$.}
+\loigiai{Làm tròn đến hàng phần trăm được ${{a}}{,}29$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,7)
+Bạn Tú làm tròn $1{{a}}6$ với độ chính xác $5$ được $100$. Kết quả đúng là
+\choice{\True $1{{a+1}}0$}{$1{{a}}0$ \sai{Chữ số bỏ đi là $6$.}}
+\loigiai{Làm tròn đến hàng chục, chữ số bỏ đi là $6>5$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,3,6)
+Bạn Lan làm tròn $5{,}{{a}}38$ với độ chính xác $0{,}05$ được $5{,}{{a}}4$. Tìm kết quả đúng.
+\shortans{{{5+a/10}}}
+\saithuong{{{5+(a+1)/10}}}{Chữ số bỏ đi đầu tiên là $3$.}
+\loigiai{Làm tròn đến hàng phần mười, chữ số bỏ đi đầu tiên là $3<5$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,4,5)
+Kéo mỗi kết quả vào nhóm phù hợp.
+\nhom{Đúng}{${{a}}{,}63\approx{{a}}{,}6$ với độ chính xác $0{,}05$ \sai{Làm tròn đến hàng phần mười.}}
+\nhom{Sai}{${{a}}{,}63\approx{{a}}$ với độ chính xác $0{,}5$ \sai{Chữ số bỏ đi đầu tiên là $6$ nên được ${{a+1}}$.}}{${{a}}{,}63\approx{{a}}{,}7$ với độ chính xác $0{,}05$ \sai{Chữ số bỏ đi là $3$.}}
+\loigiai{Chọn đúng hàng làm tròn rồi nhìn chữ số bỏ đi đầu tiên.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,5)
+Bạn Nam làm tròn ${{a}}{,}51$ với độ chính xác $0{,}5$ được ${{a}}{,}5$. Kéo kết quả đúng. \dien{${{a+1}}$}
+\thenhieu{${{a}}$}{${{a}}{,}6$}
+\loigiai{Làm tròn đến hàng đơn vị, chữ số bỏ đi đầu tiên là $5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Máy tính cho $\sqrt{11}=3{,}3166\ldots$ Làm tròn với độ chính xác $0{,}005$.
+\shortans{3,32}
+\saithuong{3,3}{Độ chính xác $0{,}005$ ứng với hàng phần trăm.}
+\saithuong{3,31}{Chữ số bỏ đi đầu tiên là $6$.}
+\loigiai{Làm tròn đến hàng phần trăm, chữ số bỏ đi đầu tiên là $6>5$.}
+\end{exfb}
+
+\end{tram}

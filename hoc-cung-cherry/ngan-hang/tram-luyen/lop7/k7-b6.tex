@@ -1,0 +1,801 @@
+% =====================================================================
+% Toán 7 · Chương II. Số thực · trạm luyện chia màn nhỏ (Claude soạn, 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b6 · phan: dai-so
+% =====================================================================
+\chude{Số vô tỉ. Căn bậc hai số học}
+
+\begin{tram}{Nhận ra số vô tỉ}
+\muctieu{Phân biệt số thập phân vô hạn tuần hoàn và không tuần hoàn.}
+\yccd{7.R2 · Nhận biết được số vô tỉ.}
+\kinang{k7-b6:1}
+
+\mannho{Tuần hoàn hay không tuần hoàn}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Vô hạn tuần hoàn}{$0{,}(3)$ \sai{Chữ số $3$ lặp lại mãi.}}{$1{,}2(5)$ \sai{Chữ số $5$ lặp lại mãi.}}
+\nhom{Vô hạn không tuần hoàn}{$\pi=3{,}14159\ldots$ \sai{Không có nhóm chữ số nào lặp lại mãi.}}
+\loigiai{Dấu ngoặc cho biết có chu kì, số $\pi$ không có chu kì.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Số $0{,}{{a}}{{a}}{{a}}\ldots$ (chữ số ${{a}}$ lặp lại mãi) là số gì?
+\choice{\True Số thập phân vô hạn tuần hoàn}{Số thập phân vô hạn không tuần hoàn \sai{Chữ số ${{a}}$ lặp lại mãi nên có chu kì.}}
+\loigiai{Chu kì là ${{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,5)
+Số $0{,}{{a}}0{{a}}00{{a}}000{{a}}\ldots$ (số chữ số $0$ tăng dần) là số thập phân vô hạn \dien{không tuần hoàn}.
+\thenhieu{tuần hoàn}
+\loigiai{Số chữ số $0$ mỗi lúc một nhiều nên không có nhóm nào lặp lại mãi.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,6,7)
+Nối mỗi số với loại số thập phân của nó.
+\pair{$2{,}{{a}}$}{Hữu hạn}
+\pair{$2{,}({{a}})$}{Vô hạn tuần hoàn}
+\pair{$\sqrt{2}=1{,}41421\ldots$}{Vô hạn không tuần hoàn}
+\loigiai{Xem số có kết thúc hay không, rồi xem có chu kì hay không.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Số thập phân vô hạn không tuần hoàn được gọi là số gì?
+\choice{\True Số vô tỉ}{Số hữu tỉ \sai{Số hữu tỉ viết được thành số thập phân hữu hạn hoặc vô hạn tuần hoàn.}}
+\loigiai{Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,7,9)
+Số $\dfrac{{{a}}}{11}$ viết được thành số thập phân \dien{vô hạn tuần hoàn}.
+\thenhieu{vô hạn không tuần hoàn}
+\loigiai{Mọi phân số đều viết được thành số thập phân hữu hạn hoặc vô hạn tuần hoàn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,6)
+Trong ba số $0{,}({{a}})$; $\pi$; $-{{a}}{,}5$ có bao nhiêu số vô tỉ?
+\shortans{1}
+\saithuong{2}{Số có chu kì là số hữu tỉ.}
+\saithuong{0}{Số $\pi$ là số thập phân vô hạn không tuần hoàn.}
+\loigiai{Chỉ có $\pi$ là số vô tỉ.}
+\end{exfb}
+
+\mannho{Số vô tỉ hay số hữu tỉ}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,5,7)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Số hữu tỉ}{$-\dfrac{{{a}}}{8}$ \sai{Phân số là số hữu tỉ.}}{$1{,}({{a}})$ \sai{Số thập phân vô hạn tuần hoàn là số hữu tỉ.}}
+\nhom{Số vô tỉ}{$\sqrt{3}=1{,}73205\ldots$ \sai{Số thập phân này vô hạn không tuần hoàn.}}
+\loigiai{Số có chu kì hoặc hữu hạn thì là số hữu tỉ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Biết $\sqrt{{{a*a}}}={{a}}$. Số $\sqrt{{{a*a}}}$ là số gì?
+\choice{\True Số hữu tỉ}{Số vô tỉ \sai{Số này bằng một số nguyên.}}
+\loigiai{$\sqrt{{{a*a}}}={{a}}$ là số nguyên nên là số hữu tỉ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền kí hiệu thích hợp. $\pi$ \dien{$\notin$} $\mathbb{Q}$
+\thenhieu{$\in$}
+\loigiai{$\pi$ là số vô tỉ nên không thuộc tập hợp các số hữu tỉ.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với cách gọi tên.
+\pair{$5$}{Số nguyên}
+\pair{$0{,}5$}{Số hữu tỉ không nguyên}
+\pair{$\sqrt{5}=2{,}23606\ldots$}{Số vô tỉ}
+\loigiai{$\sqrt{5}$ là số thập phân vô hạn không tuần hoàn.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,7,9)
+Cho ba số $-\dfrac{{{a}}}{2}$; $2{,}{{a}}$; $\sqrt{2}$. Chạm vào dòng sai.
+\dong{$-\dfrac{{{a}}}{2}$ là số hữu tỉ.}
+\dongsai{$2{,}{{a}}$ là số vô tỉ.}{Số thập phân hữu hạn là số hữu tỉ.}
+\dong{$\sqrt{2}$ là số vô tỉ.}
+\loigiai{$2{,}{{a}}=\dfrac{{{20+a}}}{10}$ là số hữu tỉ.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1,2,4)
+Số nào là số hữu tỉ?
+\choice{\True $-0{,}({{a}})$}{$0{,}1010010001\ldots$ \sai{Số chữ số $0$ tăng dần nên không có chu kì.}}
+\loigiai{$-0{,}({{a}})=-\dfrac{{{a}}}{9}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,5,8)
+Trong bốn số $\dfrac{{{a}}}{7}$; $\pi$; $0{,}({{a}})$; $\sqrt{2}$ có bao nhiêu số hữu tỉ?
+\shortans{2}
+\saithuong{1}{Số thập phân vô hạn tuần hoàn cũng là số hữu tỉ.}
+\saithuong{3}{$\sqrt{2}=1{,}41421\ldots$ không có chu kì.}
+\loigiai{$\dfrac{{{a}}}{7}$ và $0{,}({{a}})$ là số hữu tỉ, $\pi$ và $\sqrt{2}$ là số vô tỉ.}
+\end{exfb}
+
+\mannho{Đúng hay sai}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(3,5,7)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $\dfrac{{{a}}}{11}$ là số hữu tỉ.}{Mọi số thập phân vô hạn đều là số vô tỉ. \sai{Số $0{,}(3)$ là số thập phân vô hạn nhưng là số hữu tỉ.}}
+\loigiai{Chỉ số thập phân vô hạn không tuần hoàn mới là số vô tỉ.}
+\end{extf}
+
+\begin{exld}
+\muc{1}
+Kéo mỗi câu vào nhóm phù hợp.
+\luon{Số vô tỉ viết được thành số thập phân vô hạn. \sai{Số vô tỉ là số thập phân vô hạn không tuần hoàn.}}
+\cokhi{Số thập phân vô hạn là số vô tỉ. \sai{$\pi$ thì đúng, $0{,}(3)$ thì sai.}}
+\khong{Số vô tỉ là số hữu tỉ. \sai{Một số không thể vừa có chu kì vừa không có chu kì.}}
+\loigiai{Muốn kết luận phải xem số thập phân vô hạn có tuần hoàn hay không.}
+\end{exld}
+
+\begin{ex}
+\muc{1}
+Bạn An nói mọi số nguyên đều là số vô tỉ. Bạn nói đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Số nguyên $a$ bằng $\dfrac{a}{1}$.}}
+\loigiai{Số nguyên là số hữu tỉ.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,4,5)
+Xét số $0{,}({{a}})$. Chạm vào dòng sai.
+\dong{Số này là số thập phân vô hạn.}
+\dongsai{Số này là số vô tỉ.}{Số này có chu kì nên là số hữu tỉ.}
+\dong{Chu kì của số này là ${{a}}$.}
+\loigiai{$0{,}({{a}})=\dfrac{{{a}}}{9}$ là số hữu tỉ.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,7)
+Số $3{,}1{{a}}$ là số hữu tỉ vì là số thập phân \dien{hữu hạn}.
+\thenhieu{vô hạn tuần hoàn}{vô hạn không tuần hoàn}
+\loigiai{$3{,}1{{a}}$ có hai chữ số sau dấu phẩy.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7,8)
+Khẳng định nào đúng?
+\choice{\True $0{,}{{a}}$ không là số vô tỉ.}{$0{,}({{a}})$ là số vô tỉ. \sai{Số này có chu kì ${{a}}$.}}
+\loigiai{Số thập phân hữu hạn là số hữu tỉ, không là số vô tỉ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi khẳng định vào nhóm phù hợp.
+\nhom{Đúng}{$-{{a}}$ là số hữu tỉ. \sai{$-{{a}}=\dfrac{-{{a}}}{1}$.}}{$\pi$ là số vô tỉ. \sai{$\pi$ là số thập phân vô hạn không tuần hoàn.}}
+\nhom{Sai}{$3{,}14$ là số vô tỉ. \sai{$3{,}14$ là số thập phân hữu hạn.}}
+\loigiai{$3{,}14$ chỉ là giá trị gần đúng của $\pi$.}
+\end{expl}
+
+\end{tram}
+
+\begin{tram}{Tìm căn bậc hai số học}
+\muctieu{Tìm căn bậc hai số học của số nguyên, phân số, số thập phân và làm tròn kết quả máy tính.}
+\yccd{7.R2 · Nhận biết được khái niệm căn bậc hai số học của một số không âm; tính được giá trị đúng hoặc gần đúng bằng máy tính cầm tay.}
+\kinang{k7-b6:2}
+
+\mannho{Căn bậc hai số học của số nguyên}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi căn bậc hai số học với giá trị của nó.
+\pair{$\sqrt{16}$}{$4$}
+\pair{$\sqrt{36}$}{$6$}
+\pair{$\sqrt{64}$}{$8$}
+\loigiai{$4^2=16$, $6^2=36$, $8^2=64$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,7,9,10)
+Tính $\sqrt{{{a*a}}}$.
+\shortans{{{a}}}
+\saithuong{{{a*a/2}}}{Tìm số không âm có bình phương bằng ${{a*a}}$, không chia cho $2$.}
+\saithuong{{{-a}}}{Căn bậc hai số học là số không âm.}
+\loigiai{${{a}}\ge 0$ và ${{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,6)
+Vì ${{a}}\ge 0$ và ${{a}}^2={{a*a}}$ nên $\sqrt{{{a*a}}}=$ \dien{${{a}}$}.
+\thenhieu{$-{{a}}$}{${{a*a}}$}
+\loigiai{Căn bậc hai số học của ${{a*a}}$ là số không âm có bình phương bằng ${{a*a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,11)
+Căn bậc hai số học của ${{a*a}}$ là số nào?
+\choice{\True ${{a}}$}{${{(a*a)^2}}$ \sai{Đây là bình phương của ${{a*a}}$.}}{$-{{a}}$ \sai{Căn bậc hai số học là số không âm.}}
+\loigiai{$\sqrt{{{a*a}}}={{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,8,12)
+Biết $\sqrt{x}={{a}}$. Tìm $x$.
+\shortans{{{a*a}}}
+\saithuong{{{2*a}}}{Lấy ${{a}}$ nhân với chính nó.}
+\loigiai{$x={{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Có căn bậc hai số học}{$0$ \sai{$\sqrt{0}=0$.}}{$7$ \sai{Mọi số dương đều có căn bậc hai số học.}}
+\nhom{Không có căn bậc hai số học}{$-9$ \sai{Bình phương của mọi số đều không âm.}}
+\loigiai{Chỉ số không âm mới có căn bậc hai số học.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,6)
+Hình vuông có diện tích ${{a*a}}$ cm². Cạnh dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{a*a/4}}}{Diện tích là bình phương của cạnh, không phải chu vi.}
+\loigiai{Cạnh bằng $\sqrt{{{a*a}}}={{a}}$ (cm).}
+\end{exfb}
+
+\mannho{Phân số và số thập phân}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi căn bậc hai số học với giá trị của nó.
+\pair{$\sqrt{\dfrac{1}{4}}$}{$\dfrac{1}{2}$}
+\pair{$\sqrt{\dfrac{1}{9}}$}{$\dfrac{1}{3}$}
+\pair{$\sqrt{\dfrac{4}{9}}$}{$\dfrac{2}{3}$}
+\loigiai{$\left(\dfrac{1}{2}\right)^2=\dfrac{1}{4}$, $\left(\dfrac{1}{3}\right)^2=\dfrac{1}{9}$, $\left(\dfrac{2}{3}\right)^2=\dfrac{4}{9}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4,6)
+Tính $\sqrt{\dfrac{{{a*a}}}{25}}$.
+\shortans{{{ps(a,5)}}}
+\saithuong{{{ps(a,25)}}}{Cả tử và mẫu đều là bình phương.}
+\saithuong{{{ps(a*a,5)}}}{Cả tử và mẫu đều là bình phương.}
+\loigiai{$\left(\dfrac{{{a}}}{5}\right)^2=\dfrac{{{a*a}}}{25}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5,6)
+Tính $\sqrt{0{,}{{a*a}}}$.
+\choice{\True $0{,}{{a}}$}{$0{,}0{{a}}$ \sai{Bình phương số này được $0{,}00{{a*a}}$.}}{${{a}}$ \sai{Bình phương số này được ${{a*a}}$.}}
+\loigiai{$0{,}{{a}}\cdot 0{,}{{a}}=0{,}{{a*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Tính $\sqrt{0{,}0{{a*a}}}$.
+\shortans{{{a/10}}}
+\saithuong{{{a/100}}}{Bình phương số này có bốn chữ số sau dấu phẩy.}
+\loigiai{$0{,}{{a}}^2=0{,}0{{a*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,7)
+Kéo số thích hợp. $\sqrt{\dfrac{{{a*a}}}{64}}=$ \dien{$\dfrac{{{a}}}{8}$}
+\thenhieu{$\dfrac{{{a}}}{32}$}{$\dfrac{{{a*a}}}{8}$}
+\loigiai{$\left(\dfrac{{{a}}}{8}\right)^2=\dfrac{{{a*a}}}{64}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8,9)
+Tính $\sqrt{0{,}{{a*a}}}$. Chạm vào dòng sai.
+\dong{$0{,}{{a}}^2=0{,}{{a*a}}$}
+\dongsai{$\sqrt{0{,}{{a*a}}}={{a}}$}{Dòng trên cho biết số cần tìm là số thập phân.}
+\loigiai{$\sqrt{0{,}{{a*a}}}=0{,}{{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,7,10)
+Tính $\sqrt{\dfrac{1}{{{a*a}}}}$.
+\shortans{{{ps(1,a)}}}
+\saithuong{{{ps(1,a*a)}}}{Bình phương của số này nhỏ hơn số đã cho.}
+\loigiai{$\left(\dfrac{1}{{{a}}}\right)^2=\dfrac{1}{{{a*a}}}$.}
+\end{exfb}
+
+\mannho{Căn bậc hai số học và dấu trừ}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,6,9)
+Tính $\sqrt{{{a*a}}}$. Chạm vào dòng sai.
+\dong{$(-{{a}})^2={{a*a}}$}
+\dongsai{$\sqrt{{{a*a}}}=-{{a}}$}{Căn bậc hai số học là số không âm.}
+\loigiai{$\sqrt{{{a*a}}}={{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5,7)
+Tính $-\sqrt{{{a*a}}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Dấu trừ nằm ngoài dấu căn nên vẫn giữ lại.}
+\loigiai{$-\sqrt{{{a*a}}}=-{{a}}$.}
+\end{exfb}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3,4,8)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $\sqrt{(-{{a}})^2}={{a}}$}{$\sqrt{(-{{a}})^2}=-{{a}}$ \sai{Căn bậc hai số học là số không âm.}}
+\loigiai{$\sqrt{(-{{a}})^2}=\sqrt{{{a*a}}}={{a}}$.}
+\end{extf}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$-\sqrt{4}$}{$-2$}
+\pair{$\sqrt{(-2)^2}$}{$2$}
+\pair{$\sqrt{2^4}$}{$4$}
+\loigiai{$-\sqrt{4}=-2$, $\sqrt{(-2)^2}=\sqrt{4}=2$, $\sqrt{2^4}=\sqrt{16}=4$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6,8)
+Tính $\sqrt{{{a*a}}}-10$.
+\shortans{{{a-10}}}
+\saithuong{{{-a-10}}}{Căn bậc hai số học là số không âm.}
+\loigiai{${{a}}-10={{a-10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,5,7)
+Kéo số thích hợp. $\left(\sqrt{{{a}}}\right)^2=$ \dien{${{a}}$}
+\thenhieu{${{a*a}}$}{$-{{a}}$}
+\loigiai{$\sqrt{{{a}}}$ là số không âm có bình phương bằng ${{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,5)
+Số nào không có căn bậc hai số học?
+\choice{\True $-{{a*a}}$}{$(-{{a}})^2$ \sai{Số này bằng ${{a*a}}$, là số dương.}}{$0$ \sai{$\sqrt{0}=0$.}}
+\loigiai{Số âm không có căn bậc hai số học.}
+\end{ex}
+
+\mannho{Làm tròn kết quả máy tính}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,14)
+%@ s = tron(sqrt(a)-0.00005,4)
+Máy tính cho $\sqrt{{{a}}}={{s}}\ldots$ Làm tròn đến hàng phần trăm.
+\choice{\True ${{tron(s,2)}}$}{${{tron(s+0.01,2)}}$ \sai{Chữ số bỏ đi đầu tiên nhỏ hơn $5$.}}{${{tron(s,1)}}$ \sai{Đây là làm tròn đến hàng phần mười.}}
+\loigiai{Chữ số bỏ đi đầu tiên nhỏ hơn $5$ nên giữ nguyên chữ số hàng phần trăm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,7,8)
+%@ s = tron(sqrt(a)-0.00005,4)
+Máy tính cho $\sqrt{{{a}}}={{s}}\ldots$ Làm tròn đến hàng phần mười.
+\shortans{{{tron(s,1)}}}
+\saithuong{{{tron(s+0.1,1)}}}{Chữ số bỏ đi đầu tiên nhỏ hơn $5$.}
+\saithuong{{{tron(s,2)}}}{Đây là làm tròn đến hàng phần trăm.}
+\loigiai{Chữ số bỏ đi đầu tiên nhỏ hơn $5$ nên giữ nguyên chữ số hàng phần mười.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi số với kết quả làm tròn đến hàng phần trăm.
+\pair{$\sqrt{5}=2{,}2360\ldots$}{$2{,}24$}
+\pair{$\sqrt{6}=2{,}4494\ldots$}{$2{,}45$}
+\pair{$\sqrt{7}=2{,}6457\ldots$}{$2{,}65$}
+\loigiai{Nhìn chữ số hàng phần nghìn, từ $5$ trở lên thì tăng thêm $1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10,12,22)
+%@ s = tron(sqrt(a)-0.00005,4)
+Máy tính cho $\sqrt{{{a}}}={{s}}\ldots$ Làm tròn đến hàng phần mười.
+\shortans{{{tron(s,1)}}}
+\saithuong{{{tron(s-0.1,1)}}}{Chữ số bỏ đi đầu tiên lớn hơn $5$.}
+\saithuong{{{tron(s,2)}}}{Đây là làm tròn đến hàng phần trăm.}
+\loigiai{Chữ số bỏ đi đầu tiên lớn hơn $5$ nên chữ số hàng phần mười tăng thêm $1$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Máy tính cho $\sqrt{15}=3{,}8729\ldots$ Chạm vào dòng sai.
+\dong{Làm tròn đến hàng phần mười được $3{,}9$.}
+\dongsai{Làm tròn đến hàng phần trăm được $3{,}88$.}{Chữ số bỏ đi đầu tiên là $2$.}
+\dong{Làm tròn đến hàng đơn vị được $4$.}
+\loigiai{Làm tròn đến hàng phần trăm được $3{,}87$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Dùng $\sqrt{2}\approx 1{,}4$ để tính gần đúng ${{a}}\cdot\sqrt{2}$.
+\shortans{{{1.4*a}}}
+\saithuong{{{1.4+a}}}{Giữa hai thừa số là phép nhân.}
+\loigiai{${{a}}\cdot 1{,}4={{1.4*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Mảnh sân hình vuông rộng $20$ m², cạnh dài $\sqrt{20}=4{,}4721\ldots$ m. Làm tròn đến hàng phần mười, cạnh dài khoảng \dien{$4{,}5$ m}.
+\thenhieu{$4{,}4$ m}{$5$ m}
+\loigiai{Chữ số bỏ đi đầu tiên là $7>5$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Ước lượng căn bậc hai}
+\muctieu{Kẹp căn bậc hai số học giữa hai số nguyên liên tiếp và so sánh với số nguyên.}
+\yccd{7.R4 · Thực hiện được ước lượng.}
+\kinang{k7-b6:3}
+
+\mannho{Kẹp giữa hai số nguyên}
+
+\begin{exfbs}
+\muc{1}
+%@ k = chon(2,4,5)
+%@ d = chon(1,3)
+%@ a = k*k+d
+Điền hai số nguyên liên tiếp sao cho $\sqrt{{{a}}}$ nằm giữa.
+\oso{Số bé hơn}{{{k}}}
+\oso{Số lớn hơn}{{{k+1}}}
+\loigiai{${{k*k}}<{{a}}<{{(k+1)^2}}$ nên ${{k}}<\sqrt{{{a}}}<{{k+1}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3,5,6)
+Kéo số thích hợp. Vì ${{k*k}}<{{k*k+4}}<{{(k+1)^2}}$ nên $\sqrt{{{k*k+4}}}$ nằm giữa hai số nguyên liên tiếp ${{k}}$ và \dien{${{k+1}}$}.
+\thenhieu{${{(k+1)^2}}$}{${{k+4}}$}
+\loigiai{$\sqrt{{{(k+1)^2}}}={{k+1}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(4,6,7)
+$\sqrt{{{k*k+5}}}$ nằm giữa hai số nguyên nào?
+\choice{\True ${{k}}$ và ${{k+1}}$}{${{k-1}}$ và ${{k}}$ \sai{Bình phương của ${{k}}$ là ${{k*k}}$, nhỏ hơn ${{k*k+5}}$.}}{${{k+1}}$ và ${{k+2}}$ \sai{Bình phương của ${{k+1}}$ là ${{(k+1)^2}}$, lớn hơn ${{k*k+5}}$.}}
+\loigiai{${{k*k}}<{{k*k+5}}<{{(k+1)^2}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(4,5,8)
+Tìm số nguyên lớn nhất nhỏ hơn $\sqrt{{{k*k+2}}}$.
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Bình phương của số này lớn hơn ${{k*k+2}}$.}
+\loigiai{${{k}}^2={{k*k}}<{{k*k+2}}<{{(k+1)^2}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với hai số nguyên liên tiếp mà nó nằm giữa.
+\pair{$\sqrt{7}$}{$2$ và $3$}
+\pair{$\sqrt{12}$}{$3$ và $4$}
+\pair{$\sqrt{20}$}{$4$ và $5$}
+\loigiai{$4<7<9$, $9<12<16$, $16<20<25$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(5,6,7)
+Ước lượng $\sqrt{{{k*k+3}}}$. Chạm vào dòng sai.
+\dong{${{k*k}}<{{k*k+3}}<{{(k+1)^2}}$}
+\dongsai{$\sqrt{{{k*k+3}}}$ nằm giữa ${{k*k}}$ và ${{(k+1)^2}}$.}{Đó là khoảng của số dưới dấu căn.}
+\loigiai{$\sqrt{{{k*k+3}}}$ nằm giữa ${{k}}$ và ${{k+1}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3,6,9)
+Tìm số nguyên nhỏ nhất lớn hơn $\sqrt{{{k*k+1}}}$.
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Bình phương của số này nhỏ hơn ${{k*k+1}}$.}
+\loigiai{${{k*k}}<{{k*k+1}}<{{(k+1)^2}}$.}
+\end{exfb}
+
+\mannho{Gần số nguyên nào hơn}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3,4,5)
+$\sqrt{{{k*k+1}}}$ gần số nào hơn?
+\choice{\True ${{k}}$}{${{k+1}}$ \sai{So khoảng cách từ ${{k*k+1}}$ đến ${{k*k}}$ và đến ${{(k+1)^2}}$.}}
+\loigiai{${{k*k+1}}$ rất gần ${{k*k}}={{k}}^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4,5,6)
+$\sqrt{{{k*k-1}}}$ gần số nguyên \dien{${{k}}$} nhất.
+\thenhieu{${{k-1}}$}{${{k*k}}$}
+\loigiai{${{k*k-1}}$ rất gần ${{k*k}}={{k}}^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(5,7,9)
+$\sqrt{{{k*k+2}}}$ gần số nguyên nào nhất?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{${{k*k+2}}$ gần ${{k*k}}$ hơn ${{(k+1)^2}}$.}
+\saithuong{{{k*k}}}{Tìm số có bình phương gần ${{k*k+2}}$.}
+\loigiai{${{k*k+2}}$ rất gần ${{k*k}}={{k}}^2$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Gần $3$ hơn}{$\sqrt{10}$ \sai{$10$ rất gần $9$.}}{$\sqrt{8}$ \sai{$8$ rất gần $9$.}}
+\nhom{Gần $4$ hơn}{$\sqrt{15}$ \sai{$15$ rất gần $16$.}}
+\loigiai{$3^2=9$ và $4^2=16$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Biết $2{,}2^2=4{,}84$ và $2{,}3^2=5{,}29$. Số $\sqrt{5}$ gần số nào hơn?
+\choice{\True $2{,}2$}{$2{,}3$ \sai{So khoảng cách từ $5$ đến $4{,}84$ và đến $5{,}29$.}}
+\loigiai{$5-4{,}84=0{,}16$ còn $5{,}29-5=0{,}29$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4,6,8)
+$\sqrt{{{k*k-2}}}$ làm tròn đến hàng đơn vị được số nào?
+\shortans{{{k}}}
+\saithuong{{{k-1}}}{${{k*k-2}}$ gần ${{k*k}}$ hơn ${{(k-1)^2}}$.}
+\loigiai{${{k*k-2}}$ rất gần ${{k*k}}={{k}}^2$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ k = chon(3,5,6)
+Xếp các số theo thứ tự tăng dần.
+\buoc{${{k}}$}
+\buoc{$\sqrt{{{k*k+1}}}$}
+\buoc{${{k+1}}$}
+\loigiai{${{k*k}}<{{k*k+1}}<{{(k+1)^2}}$.}
+\end{exsx}
+
+\mannho{Đặt trên trục số}
+
+\begin{exuoc}
+\muc{2}
+Kéo thanh đến vị trí gần đúng của $\sqrt{10}$.
+\thanh{0}{5}{0,1}{3,2}{0,2}
+\loigiai{$9<10<16$ và $10$ gần $9$ nên $\sqrt{10}$ lớn hơn $3$ một chút, $\sqrt{10}\approx 3{,}2$.}
+\end{exuoc}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6,7)
+Điểm nào biểu diễn gần đúng số $\sqrt{{{a}}}$?
+\begin{tikzpicture}
+\draw[->] (-0.4,0)--(6.5,0);
+\foreach \i in {0,...,4} \draw ({0+\i*1.5},.08)--({0+\i*1.5},-.08);
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.5,.14)--(1.5,-.14) node[below] {$1$};
+\draw (3,.14)--(3,-.14) node[below] {$2$};
+\draw (4.5,.14)--(4.5,-.14) node[below] {$3$};
+\draw (6,.14)--(6,-.14) node[below] {$4$};
+\tkzDefPoint(2.1,0){A}
+\tkzDrawPoint[size=5](A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\tkzDefPoint({{1.5*(sqrt(a))}},0){B}
+\tkzDrawPoint[size=5](B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\tkzDefPoint(5.25,0){C}
+\tkzDrawPoint[size=5](C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\choice{\True Điểm $B$}{Điểm $A$ \sai{$\sqrt{{{a}}}$ lớn hơn $2$.}}{Điểm $C$ \sai{$\sqrt{{{a}}}$ nhỏ hơn $3$.}}
+\loigiai{$4<{{a}}<9$ nên $2<\sqrt{{{a}}}<3$.}
+\end{ex}
+
+\begin{exuoc}
+\muc{2}
+%@ a = chon(3,8,15)
+Kéo thanh đến vị trí gần đúng của $\sqrt{{{a}}}$.
+\thanh{0}{5}{0,1}{{{tron(sqrt(a),1)}}}{0,3}
+\loigiai{$\sqrt{{{a}}}\approx{{tron(sqrt(a),1)}}$.}
+\end{exuoc}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi điểm với số mà nó biểu diễn gần đúng.
+\begin{tikzpicture}
+\draw[->] (-0.4,0)--(6.5,0);
+\foreach \i in {0,...,4} \draw ({0+\i*1.5},.08)--({0+\i*1.5},-.08);
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.5,.14)--(1.5,-.14) node[below] {$1$};
+\draw (3,.14)--(3,-.14) node[below] {$2$};
+\draw (4.5,.14)--(4.5,-.14) node[below] {$3$};
+\draw (6,.14)--(6,-.14) node[below] {$4$};
+\tkzDefPoint(2.595,0){A}
+\tkzDrawPoint[size=5](A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\tkzDefPoint(3.975,0){B}
+\tkzDrawPoint[size=5](B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\tkzDefPoint(5.4,0){C}
+\tkzDrawPoint[size=5](C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\pair{$A$}{$\sqrt{3}$}
+\pair{$B$}{$\sqrt{7}$}
+\pair{$C$}{$\sqrt{13}$}
+\loigiai{$1<\sqrt{3}<2$, $2<\sqrt{7}<3$, $3<\sqrt{13}<4$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Trên trục số, điểm biểu diễn $\sqrt{{{a}}}$ nằm giữa hai điểm biểu diễn hai số nguyên liên tiếp $1$ và \dien{$2$}.
+\thenhieu{$0$}{$3$}
+\loigiai{$1<{{a}}<4$ nên $1<\sqrt{{{a}}}<2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4,5,6)
+Trên trục số, có bao nhiêu điểm biểu diễn số nguyên nằm giữa điểm $0$ và điểm $\sqrt{{{k*k+1}}}$?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Điểm $0$ không nằm giữa hai điểm đã cho.}
+\loigiai{${{k}}<\sqrt{{{k*k+1}}}<{{k+1}}$ nên các số nguyên đó là $1$, $2$, …, ${{k}}$.}
+\end{exfb}
+
+\begin{exuoc}
+\muc{2}
+%@ a = chon(17,18,24)
+Kéo thanh đến vị trí gần đúng của $\sqrt{{{a}}}$.
+\thanh{0}{6}{0,1}{{{tron(sqrt(a),1)}}}{0,3}
+\loigiai{$16<{{a}}<25$ nên $4<\sqrt{{{a}}}<5$, $\sqrt{{{a}}}\approx{{tron(sqrt(a),1)}}$.}
+\end{exuoc}
+
+\mannho{So sánh với số nguyên}
+
+\begin{ex}
+\muc{3}
+%@ k = chon(4,5,6)
+Số nào lớn hơn, $\sqrt{{{k*k-3}}}$ hay ${{k}}$?
+\choice{\True ${{k}}$}{$\sqrt{{{k*k-3}}}$ \sai{Viết ${{k}}=\sqrt{{{k*k}}}$ rồi so sánh.}}
+\loigiai{${{k}}=\sqrt{{{k*k}}}>\sqrt{{{k*k-3}}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(5,7,8)
+Điền dấu thích hợp. $\sqrt{{{k*k+3}}}$ \dien{$>$} ${{k}}$
+\thenhieu{$<$}{$=$}
+\loigiai{${{k}}=\sqrt{{{k*k}}}<\sqrt{{{k*k+3}}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(3,4,5)
+Có bao nhiêu số nguyên dương nhỏ hơn $\sqrt{{{k*k+3}}}$?
+\shortans{{{k}}}
+\saithuong{{{k*k+2}}}{So sánh với $\sqrt{{{k*k+3}}}$, không phải với ${{k*k+3}}$.}
+\saithuong{{{k+1}}}{${{k+1}}^2$ lớn hơn ${{k*k+3}}$.}
+\loigiai{${{k}}<\sqrt{{{k*k+3}}}<{{k+1}}$ nên có ${{k}}$ số.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ k = chon(3,4,5)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$\sqrt{{{k*k-1}}}$}
+\buoc{${{k}}$}
+\buoc{$\sqrt{{{k*k+2}}}$}
+\loigiai{${{k}}=\sqrt{{{k*k}}}$ và ${{k*k-1}}<{{k*k}}<{{k*k+2}}$.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b6:2}
+%@ a = chon(4,6,7)
+Tính $\sqrt{{{a*a}}}+1$.
+\shortans{{{a+1}}}
+\saithuong{{{a*a/2+1}}}{Tìm số không âm có bình phương bằng ${{a*a}}$.}
+\loigiai{${{a}}+1={{a+1}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+\kn{k7-b6:1}
+%@ a = chon(2,5,7)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Số hữu tỉ}{$\sqrt{25}$ \sai{$\sqrt{25}=5$.}}{$0{,}({{a}})$ \sai{Số này có chu kì.}}
+\nhom{Số vô tỉ}{$\sqrt{{{a}}}$ \sai{${{a}}$ không là bình phương của số tự nhiên nào.}}
+\loigiai{$\sqrt{25}=5$ là số nguyên.}
+\end{expl}
+
+\begin{exfbs}
+\muc{1}
+\kn{k7-b6:3}
+%@ k = chon(5,6,8)
+Điền hai số nguyên liên tiếp sao cho $\sqrt{{{k*k+7}}}$ nằm giữa.
+\oso{Số bé hơn}{{{k}}}
+\oso{Số lớn hơn}{{{k+1}}}
+\loigiai{${{k*k}}<{{k*k+7}}<{{(k+1)^2}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b6:2}
+%@ a = chon(3,4,7)
+Căn phòng hình vuông lát kín bằng ${{a*a*100}}$ viên gạch vuông như nhau. Mỗi cạnh phòng có \dien{${{10*a}}$ viên}.
+\thenhieu{${{a*a*50}}$ viên}{${{a*a*25}}$ viên}
+\loigiai{$\sqrt{{{a*a*100}}}={{10*a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b6:1}
+%@ a = chon(2,3,6)
+Chạm vào dòng sai.
+\dong{$\sqrt{{{a}}}$ là số vô tỉ.}
+\dongsai{$\sqrt{{{a}}}\approx{{tron(sqrt(a),1)}}$ nên $\sqrt{{{a}}}$ là số hữu tỉ.}{Giá trị gần đúng không phải là chính số đó.}
+\loigiai{$\sqrt{{{a}}}$ là số thập phân vô hạn không tuần hoàn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b6:2}
+%@ a = chon(2,4,5)
+Tính $\sqrt{{{a*a}}}-\sqrt{9}$.
+\shortans{{{a-3}}}
+\saithuong{{{a+3}}}{Giữa hai căn bậc hai số học là phép trừ.}
+\loigiai{${{a}}-3={{a-3}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b6:3}
+%@ k = chon(5,6,7)
+Mảnh vườn hình vuông rộng ${{k*k+1}}$ m². Cạnh vườn dài hơn hay ngắn hơn ${{k}}$ m?
+\choice{\True Dài hơn}{Ngắn hơn \sai{Hình vuông cạnh ${{k}}$ m rộng ${{k*k}}$ m².}}
+\loigiai{$\sqrt{{{k*k+1}}}>\sqrt{{{k*k}}}={{k}}$.}
+\end{ex}
+
+\end{tram}
