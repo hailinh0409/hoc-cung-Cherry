@@ -1,0 +1,913 @@
+% =====================================================================
+% Toán 7 · Chương I. Số hữu tỉ · trạm luyện chia màn nhỏ (Claude soạn, 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b1 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp các số hữu tỉ}
+
+\begin{tram}{Biểu diễn số hữu tỉ trên trục số}
+\muctieu{Viết số hữu tỉ dưới dạng phân số, đọc và đặt điểm biểu diễn số hữu tỉ trên trục số.}
+\yccd{7.Q1 · Nhận biết được số hữu tỉ, tập hợp các số hữu tỉ; biểu diễn được số hữu tỉ trên trục số.}
+\kinang{k7-b1:1}
+
+\mannho{Viết dưới dạng phân số}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với phân số bằng nó.
+\pair{$0{,}5$}{$\dfrac{1}{2}$}
+\pair{$-3$}{$\dfrac{-3}{1}$}
+\pair{$0{,}7$}{$\dfrac{7}{10}$}
+\loigiai{Số nào viết được dưới dạng $\dfrac{a}{b}$ với $a$, $b$ là số nguyên, $b\ne 0$ thì số đó là số hữu tỉ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4,5)
+Viết $-{{a}}$ thành phân số có mẫu là $2$. Tử số bằng bao nhiêu?
+\shortans{{{-2*a}}}
+\saithuong{{{2*a}}}{Số đã cho là số âm nên tử số cũng mang dấu âm.}
+\saithuong{{{-a}}}{Phân số có tử số này và mẫu $2$ chưa bằng số đã cho.}
+\loigiai{$-{{a}}=\dfrac{{{-2*a}}}{2}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,7,9)
+Phân số nào bằng $0{,}{{a}}$?
+\choice{\True $\dfrac{{{a}}}{10}$}{$\dfrac{{{a}}}{100}$ \sai{Sau dấu phẩy chỉ có một chữ số.}}{$\dfrac{10}{{{a}}}$ \sai{Tử số và mẫu số đang đổi chỗ cho nhau.}}
+\loigiai{$0{,}{{a}}$ có một chữ số sau dấu phẩy nên bằng $\dfrac{{{a}}}{10}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,3,5)
+Viết hỗn số thành phân số. ${{a}}\dfrac{1}{2}=$ \dien{$\dfrac{{{2*a+1}}}{2}$}
+\thenhieu{$\dfrac{{{a}}}{2}$}{$\dfrac{{{a+1}}}{2}$}
+\loigiai{${{a}}\dfrac{1}{2}=\dfrac{{{a}}\cdot 2+1}{2}=\dfrac{{{2*a+1}}}{2}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi cách viết vào nhóm phù hợp.
+\nhom{Là số hữu tỉ}{$-\dfrac{5}{3}$ \sai{Tử và mẫu là số nguyên, mẫu khác $0$.}}{$1{,}2$ \sai{$1{,}2=\dfrac{12}{10}$.}}
+\nhom{Không là số hữu tỉ}{$\dfrac{4}{0}$ \sai{Mẫu số phải khác $0$.}}
+\loigiai{$-\dfrac{5}{3}$ và $1{,}2=\dfrac{12}{10}$ là số hữu tỉ. Cách viết $\dfrac{4}{0}$ có mẫu bằng $0$ nên không là số hữu tỉ.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,6,8)
+Viết $0{,}{{a}}$ thành phân số có mẫu là $5$. Tử số bằng bao nhiêu?
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Đó là tử số khi mẫu số là $10$.}
+\loigiai{$0{,}{{a}}=\dfrac{{{a}}}{10}=\dfrac{{{a/2}}}{5}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1,3,4)
+Viết $-{{a+0.5}}$ thành phân số. Chạm vào dòng sai.
+\dong{$-{{a+0.5}}=-\dfrac{{{10*a+5}}}{10}$}
+\dongsai{$-\dfrac{{{10*a+5}}}{10}=\dfrac{{{2*a+1}}}{2}$}{Rút gọn phân số thì dấu trừ vẫn còn.}
+\loigiai{$-{{a+0.5}}=-\dfrac{{{10*a+5}}}{10}=-\dfrac{{{2*a+1}}}{2}$.}
+\end{exloi}
+
+\mannho{Các tập hợp số}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kí hiệu với tên tập hợp.
+\pair{$\mathbb{N}$}{Tập hợp các số tự nhiên}
+\pair{$\mathbb{Z}$}{Tập hợp các số nguyên}
+\pair{$\mathbb{Q}$}{Tập hợp các số hữu tỉ}
+\loigiai{Tập hợp các số hữu tỉ được kí hiệu là $\mathbb{Q}$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,5)
+Điền kí hiệu thích hợp. $-\dfrac{{{a}}}{7}$ \dien{$\in$} $\mathbb{Q}$
+\thenhieu{$\notin$}
+\loigiai{$-\dfrac{{{a}}}{7}$ là phân số nên là số hữu tỉ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,5,7,9)
+Số nào không là số nguyên?
+\choice{\True $\dfrac{{{a}}}{2}$}{$-{{a}}$ \sai{Số nguyên gồm cả các số nguyên âm.}}{$\dfrac{{{2*a}}}{2}$ \sai{Rút gọn phân số này rồi xem lại.}}
+\loigiai{${{a}}$ không chia hết cho $2$ nên $\dfrac{{{a}}}{2}$ không là số nguyên.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,6)
+Điền kí hiệu thích hợp. $-{{a}}$ \dien{$\notin$} $\mathbb{N}$
+\thenhieu{$\in$}
+\loigiai{Số tự nhiên không có số âm.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+%@ b = chon(5,7,9)
+Kéo mỗi số vào tập hợp nhỏ nhất chứa nó.
+\nhom{$\mathbb{N}$}{${{b}}$ \sai{Đây là số tự nhiên.}}
+\nhom{$\mathbb{Z}$}{$-{{a}}$ \sai{Đây là số nguyên âm.}}
+\nhom{$\mathbb{Q}$}{$\dfrac{1}{{{b}}}$ \sai{Phân số này không là số nguyên.}}
+\loigiai{${{b}}$ là số tự nhiên, $-{{a}}$ là số nguyên, $\dfrac{1}{{{b}}}$ là số hữu tỉ.}
+\end{expl}
+
+\begin{extf}
+\muc{1}
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True Số $0$ là số hữu tỉ.}{Mọi số hữu tỉ đều là số nguyên. \sai{Thử với $\dfrac{1}{2}$.}}
+\loigiai{$0=\dfrac{0}{1}$ là số hữu tỉ. Số $\dfrac{1}{2}$ là số hữu tỉ nhưng không là số nguyên.}
+\end{extf}
+
+\begin{exld}
+\muc{1}
+Kéo mỗi câu vào nhóm phù hợp.
+\luon{Số nguyên là số hữu tỉ. \sai{Số nguyên $a$ viết được thành $\dfrac{a}{1}$.}}
+\cokhi{Số hữu tỉ là số nguyên. \sai{Số $2$ thì đúng, số $\dfrac{1}{2}$ thì sai.}}
+\khong{Số tự nhiên là số âm. \sai{Số tự nhiên lớn hơn hoặc bằng $0$.}}
+\loigiai{Mỗi số nguyên $a$ đều bằng $\dfrac{a}{1}$ nên là số hữu tỉ. Chiều ngược lại chỉ có khi đúng.}
+\end{exld}
+
+\mannho{Đọc điểm trên trục số}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3,4,5)
+Trên trục số, mỗi đoạn thẳng đơn vị được chia thành mấy phần bằng nhau?
+\begin{tikzpicture}
+\draw[->] (-0.4,0)--(6.5,0);
+\foreach \i in {0,...,{{2*n}}} \draw ({0+\i*{{3/n}}},.08)--({0+\i*{{3/n}}},-.08);
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (3,.14)--(3,-.14) node[below] {$1$};
+\draw (6,.14)--(6,-.14) node[below] {$2$};
+\end{tikzpicture}
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Đếm số khoảng, không đếm số vạch.}
+\saithuong{{{n-1}}}{Đếm số khoảng, không đếm số vạch ở giữa.}
+\loigiai{Từ $0$ đến $1$ có ${{n}}$ khoảng bằng nhau.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(-3,-1,1,3)
+Mỗi đoạn thẳng đơn vị được chia thành $2$ phần bằng nhau. Điểm $A$ biểu diễn số nào?
+\begin{tikzpicture}
+\draw[->] (-4,0)--(4.1,0);
+\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
+\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
+\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
+\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
+\tkzDefPoint({{1.8*(k/2)}},0){A}
+\tkzDrawPoint(A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\end{tikzpicture}
+\choice{\True ${{ps(k,2)}}$}{${{ps(-k,2)}}$ \sai{Xem lại điểm $A$ nằm bên trái hay bên phải điểm $0$.}}
+\loigiai{Mỗi phần bằng $\dfrac{1}{2}$ đơn vị nên $A$ biểu diễn số ${{ps(k,2)}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2,4,5)
+Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Điểm $B$ biểu diễn phân số nào?
+\begin{tikzpicture}
+\draw[->] (-0.4,0)--(6.5,0);
+\foreach \i in {0,...,6} \draw ({0+\i*1},.08)--({0+\i*1},-.08);
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (3,.14)--(3,-.14) node[below] {$1$};
+\draw (6,.14)--(6,-.14) node[below] {$2$};
+\tkzDefPoint({{3*(k/3)}},0){B}
+\tkzDrawPoint(B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\end{tikzpicture}
+\shortans{{{ps(k,3)}}}
+\saithuong{{{k}}}{Mỗi phần chỉ bằng $\dfrac{1}{3}$ đơn vị.}
+\saithuong{{{k/4}}}{Đếm số khoảng trong một đơn vị, không đếm số vạch.}
+\loigiai{Từ $0$ đến $B$ có ${{k}}$ phần, mỗi phần bằng $\dfrac{1}{3}$ đơn vị.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Mỗi đoạn thẳng đơn vị được chia thành $4$ phần bằng nhau. Nối mỗi điểm với số mà nó biểu diễn.
+\begin{tikzpicture}
+\draw[->] (-3,0)--(5.7,0);
+\foreach \i in {0,...,12} \draw ({-2.6+\i*0.65},.08)--({-2.6+\i*0.65},-.08);
+\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
+\draw (5.2,.14)--(5.2,-.14) node[below] {$2$};
+\tkzDefPoint(-1.95,0){A}
+\tkzDrawPoint(A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\tkzDefPoint(0.65,0){B}
+\tkzDrawPoint(B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\tkzDefPoint(3.25,0){C}
+\tkzDrawPoint(C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\pair{$A$}{$-\dfrac{3}{4}$}
+\pair{$B$}{$\dfrac{1}{4}$}
+\pair{$C$}{$\dfrac{5}{4}$}
+\loigiai{Đếm từ điểm $0$, mỗi phần bằng $\dfrac{1}{4}$ đơn vị. Điểm ở bên trái điểm $0$ biểu diễn số âm.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2,4,5)
+Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Điểm $M$ biểu diễn số \dien{$-\dfrac{{{k}}}{3}$}.
+\begin{tikzpicture}
+\draw[->] (-5.6,0)--(3.1,0);
+\foreach \i in {0,...,9} \draw ({-5.2+\i*0.866667},.08)--({-5.2+\i*0.866667},-.08);
+\draw (-5.2,.14)--(-5.2,-.14) node[below] {$-2$};
+\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
+\tkzDefPoint({{2.6*(-k/3)}},0){M}
+\tkzDrawPoint(M)
+\tkzLabelPoint[above=2pt](M){$M$}
+\end{tikzpicture}
+\thenhieu{$\dfrac{{{k}}}{3}$}{$-\dfrac{{{k}}}{4}$}
+\loigiai{$M$ nằm bên trái điểm $0$ và cách điểm $0$ ${{k}}$ phần, mỗi phần bằng $\dfrac{1}{3}$ đơn vị.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3,5,7)
+Chạm vào dòng sai khi đọc điểm $N$.
+\begin{tikzpicture}
+\draw[->] (-0.4,0)--(6.5,0);
+\foreach \i in {0,...,8} \draw ({0+\i*0.75},.08)--({0+\i*0.75},-.08);
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (3,.14)--(3,-.14) node[below] {$1$};
+\draw (6,.14)--(6,-.14) node[below] {$2$};
+\tkzDefPoint({{3*(k/4)}},0){N}
+\tkzDrawPoint(N)
+\tkzLabelPoint[above=2pt](N){$N$}
+\end{tikzpicture}
+\dong{Mỗi đoạn thẳng đơn vị được chia thành $4$ phần bằng nhau.}
+\dongsai{Mỗi phần bằng $4$ đơn vị.}{Mỗi phần chỉ bằng $\dfrac{1}{4}$ đơn vị.}
+\dong{Điểm $N$ biểu diễn số $\dfrac{{{k}}}{4}$.}
+\loigiai{Mỗi phần bằng $\dfrac{1}{4}$ đơn vị, từ $0$ đến $N$ có ${{k}}$ phần.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(-7,-4,-3,6,8)
+Mỗi đoạn thẳng đơn vị được chia thành $10$ phần bằng nhau. Điểm $C$ biểu diễn số thập phân nào?
+\begin{tikzpicture}
+\draw[->] (-4,0)--(4.1,0);
+\foreach \i in {0,...,20} \draw ({-3.6+\i*0.36},.08)--({-3.6+\i*0.36},-.08);
+\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (3.6,.14)--(3.6,-.14) node[below] {$1$};
+\tkzDefPoint({{3.6*(k/10)}},0){C}
+\tkzDrawPoint(C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\shortans{{{k/10}}}
+\saithuong{{{-k/10}}}{Xem lại điểm $C$ nằm bên nào của điểm $0$.}
+\loigiai{Mỗi phần bằng $0{,}1$ đơn vị nên $C$ biểu diễn số ${{k/10}}$.}
+\end{exfb}
+
+\mannho{Đặt điểm trên trục số}
+
+\begin{exuoc}
+\muc{2}
+%@ k = chon(-3,-1,3,5)
+Kéo thanh đến vị trí của số ${{ps(k,2)}}$.
+\thanh{-3}{3}{0,5}{{{k/2}}}{0}
+\loigiai{${{ps(k,2)}}={{k/2}}$.}
+\end{exuoc}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,5,7)
+Muốn đặt điểm biểu diễn số $\dfrac{{{a}}}{4}$, ta chia mỗi đoạn thẳng đơn vị thành mấy phần bằng nhau?
+\choice{\True $4$ phần}{${{a}}$ phần \sai{Tử số cho biết lấy bao nhiêu phần.}}
+\loigiai{Mẫu số bằng $4$ nên chia mỗi đoạn thẳng đơn vị thành $4$ phần bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Trên trục số nằm ngang, điểm biểu diễn số $-\dfrac{{{a}}}{5}$ nằm ở \dien{bên trái} điểm $0$.
+\thenhieu{bên phải}
+\loigiai{Số hữu tỉ âm được biểu diễn bởi điểm nằm bên trái điểm $0$.}
+\end{exdien}
+
+\begin{exuoc}
+\muc{2}
+%@ k = chon(-5,-1,3,7)
+Kéo thanh đến vị trí của số ${{ps(k,4)}}$.
+\thanh{-2}{2}{0,25}{{{k/4}}}{0}
+\loigiai{${{ps(k,4)}}={{k/4}}$.}
+\end{exuoc}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2,4,5)
+Xếp các bước đặt điểm biểu diễn số $\dfrac{{{a}}}{3}$ trên trục số.
+\buoc{Chia đoạn thẳng đơn vị thành $3$ phần bằng nhau.}
+\buoc{Lấy một phần làm đơn vị mới.}
+\buoc{Từ điểm $0$ đếm sang phải ${{a}}$ đơn vị mới.}
+\loigiai{Mẫu số cho biết số phần cần chia, tử số cho biết số phần cần đếm.}
+\end{exsx}
+
+\begin{exfbs}
+\muc{2}
+%@ b = chon(1,2)
+%@ c = chon(1,3)
+%@ a = 4*b+c
+Số $\dfrac{{{a}}}{4}$ nằm giữa hai số nguyên liên tiếp nào?
+\oso{Số bé hơn}{{{b}}}
+\oso{Số lớn hơn}{{{b+1}}}
+\loigiai{$\dfrac{{{a}}}{4}={{a/4}}$.}
+\end{exfbs}
+
+\begin{exuoc}
+\muc{2}
+%@ k = chon(-7,-3,4,8)
+Kéo thanh đến vị trí của số ${{ps(k,5)}}$.
+\thanh{-2}{2}{0,2}{{{k/5}}}{0}
+\loigiai{${{ps(k,5)}}={{k/5}}$.}
+\end{exuoc}
+
+\end{tram}
+
+\begin{tram}{Tìm số đối của số hữu tỉ}
+\muctieu{Viết số đối của phân số, số thập phân, kể cả số âm.}
+\yccd{7.Q1 · Nhận biết được số đối của một số hữu tỉ.}
+\kinang{k7-b1:2}
+
+\mannho{Số đối của một số}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với số đối của nó.
+\pair{$\dfrac{2}{5}$}{$-\dfrac{2}{5}$}
+\pair{$-\dfrac{3}{4}$}{$\dfrac{3}{4}$}
+\pair{$0{,}6$}{$-0{,}6$}
+\loigiai{Hai số đối nhau chỉ khác nhau về dấu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7,9)
+Tìm số đối của $-0{,}{{a}}$.
+\shortans{{{a/10}}}
+\saithuong{{{-a/10}}}{Đây là chính số đã cho.}
+\loigiai{Số đối của $-0{,}{{a}}$ là $0{,}{{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,5)
+Số đối của $\dfrac{{{a}}}{7}$ là số nào?
+\choice{\True $-\dfrac{{{a}}}{7}$}{$\dfrac{7}{{{a}}}$ \sai{Đây là số nghịch đảo, không phải số đối.}}
+\loigiai{Số đối của $\dfrac{{{a}}}{7}$ là $-\dfrac{{{a}}}{7}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4,6)
+Tìm số đối của $-\dfrac{{{a}}}{11}$.
+\shortans{{{ps(a,11)}}}
+\saithuong{{{ps(-a,11)}}}{Đây là chính số đã cho.}
+\loigiai{Số đối của $-\dfrac{{{a}}}{11}$ là $\dfrac{{{a}}}{11}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Số đối của số $0$ là \dien{$0$}.
+\thenhieu{$1$}{$-1$}
+\loigiai{$0+0=0$ nên số đối của $0$ là chính nó.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi cặp số vào nhóm phù hợp.
+\nhom{Đối nhau}{$\dfrac{3}{4}$ và $-\dfrac{3}{4}$ \sai{Hai số này chỉ khác nhau về dấu.}}{$-0{,}5$ và $\dfrac{1}{2}$ \sai{$\dfrac{1}{2}=0{,}5$.}}
+\nhom{Không đối nhau}{$\dfrac{2}{3}$ và $\dfrac{3}{2}$ \sai{Hai số này đều dương.}}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4,6)
+Tìm số đối của $1{,}{{a}}$.
+\shortans{{{-1-a/10}}}
+\saithuong{{{1+a/10}}}{Đây là chính số đã cho.}
+\loigiai{Số đối của $1{,}{{a}}$ là $-1{,}{{a}}$.}
+\end{exfb}
+
+\mannho{Hai điểm biểu diễn hai số đối nhau}
+
+\begin{ex}
+\muc{1}
+Điểm nào biểu diễn số đối của số mà điểm $A$ biểu diễn?
+\begin{tikzpicture}
+\draw[->] (-4,0)--(4.1,0);
+\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
+\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
+\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
+\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
+\tkzDefPoint(2.7,0){A}
+\tkzDrawPoint(A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\tkzDefPoint(-2.7,0){B}
+\tkzDrawPoint(B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\tkzDefPoint(-0.9,0){C}
+\tkzDrawPoint(C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\choice{\True Điểm $B$}{Điểm $C$ \sai{Hai điểm phải cách đều điểm $0$.}}
+\loigiai{$A$ và $B$ nằm khác phía và cách đều điểm $0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(1,2,4,5)
+Mỗi đoạn thẳng đơn vị được chia thành $3$ phần bằng nhau. Tìm số đối của số mà điểm $D$ biểu diễn.
+\begin{tikzpicture}
+\draw[->] (-5.6,0)--(3.1,0);
+\foreach \i in {0,...,9} \draw ({-5.2+\i*0.866667},.08)--({-5.2+\i*0.866667},-.08);
+\draw (-5.2,.14)--(-5.2,-.14) node[below] {$-2$};
+\draw (-2.6,.14)--(-2.6,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (2.6,.14)--(2.6,-.14) node[below] {$1$};
+\tkzDefPoint({{2.6*(-k/3)}},0){D}
+\tkzDrawPoint(D)
+\tkzLabelPoint[above=2pt](D){$D$}
+\end{tikzpicture}
+\shortans{{{ps(k,3)}}}
+\saithuong{{{ps(-k,3)}}}{Đây là số mà điểm $D$ biểu diễn, chưa phải số đối.}
+\loigiai{$D$ biểu diễn số $-\dfrac{{{k}}}{3}$, số đối là $\dfrac{{{k}}}{3}$.}
+\end{exfb}
+
+\begin{exuoc}
+\muc{1}
+%@ k = chon(-5,-3,1,3)
+Điểm $M$ biểu diễn số ${{k/2}}$. Kéo thanh đến số đối của số đó.
+\thanh{-3}{3}{0,5}{{{-k/2}}}{0}
+\loigiai{Số đối của ${{k/2}}$ là ${{-k/2}}$.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{1}
+Trên trục số, hai điểm biểu diễn $\dfrac{2}{3}$ và $-\dfrac{2}{3}$ nằm \dien{khác phía} đối với điểm $0$ và \dien{cách đều} điểm $0$.
+\thenhieu{cùng phía}{trùng với}
+\loigiai{Hai số đối nhau được biểu diễn bởi hai điểm nằm khác phía và cách đều điểm $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Điểm $E$ nằm bên trái điểm $0$ và cách điểm $0$ một khoảng $\dfrac{{{a}}}{8}$ đơn vị. Điểm $E$ biểu diễn số nào?
+\shortans{{{ps(-a,8)}}}
+\saithuong{{{ps(a,8)}}}{Điểm $E$ nằm bên trái điểm $0$.}
+\loigiai{Điểm bên trái điểm $0$ biểu diễn số âm nên $E$ biểu diễn số $-\dfrac{{{a}}}{8}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm với số đối của số mà điểm đó biểu diễn.
+\begin{tikzpicture}
+\draw[->] (-4,0)--(4.1,0);
+\foreach \i in {0,...,8} \draw ({-3.6+\i*0.9},.08)--({-3.6+\i*0.9},-.08);
+\draw (-3.6,.14)--(-3.6,-.14) node[below] {$-2$};
+\draw (-1.8,.14)--(-1.8,-.14) node[below] {$-1$};
+\draw (0,.14)--(0,-.14) node[below] {$0$};
+\draw (1.8,.14)--(1.8,-.14) node[below] {$1$};
+\draw (3.6,.14)--(3.6,-.14) node[below] {$2$};
+\tkzDefPoint(-2.7,0){A}
+\tkzDrawPoint(A)
+\tkzLabelPoint[above=2pt](A){$A$}
+\tkzDefPoint(0.9,0){B}
+\tkzDrawPoint(B)
+\tkzLabelPoint[above=2pt](B){$B$}
+\tkzDefPoint(1.8,0){C}
+\tkzDrawPoint(C)
+\tkzLabelPoint[above=2pt](C){$C$}
+\end{tikzpicture}
+\pair{$A$}{$\dfrac{3}{2}$}
+\pair{$B$}{$-\dfrac{1}{2}$}
+\pair{$C$}{$-1$}
+\loigiai{$A$, $B$, $C$ lần lượt biểu diễn $-\dfrac{3}{2}$, $\dfrac{1}{2}$, $1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,6)
+Hai điểm $P$, $Q$ lần lượt biểu diễn số $-0{,}{{a}}$ và số đối của nó. Đoạn thẳng $PQ$ dài bao nhiêu đơn vị?
+\shortans{{{2*a/10}}}
+\saithuong{{{a/10}}}{Đây mới là khoảng cách từ mỗi điểm đến điểm $0$.}
+\saithuong{0}{Hai điểm này không trùng nhau.}
+\loigiai{Hai điểm nằm khác phía và cùng cách điểm $0$ một khoảng $0{,}{{a}}$ nên $PQ={{2*a/10}}$.}
+\end{exfb}
+
+\mannho{Số đối của số đối}
+
+\begin{extf}
+\muc{2}
+%@ a = chon(3,6,7,8)
+Chọn đúng hoặc sai cho mỗi ý.
+\choiceTF{\True $-(-0{,}{{a}})=0{,}{{a}}$}{$-(-0{,}{{a}})=-0{,}{{a}}$ \sai{Số đối của số âm là số dương.}}
+\loigiai{Số đối của $-0{,}{{a}}$ là $0{,}{{a}}$.}
+\end{extf}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,4,5,7)
+Tính $-\left(-\dfrac{{{a}}}{3}\right)$.
+\shortans{{{ps(a,3)}}}
+\saithuong{{{ps(-a,3)}}}{Đây là số trong ngoặc, còn phải lấy số đối.}
+\loigiai{Số đối của $-\dfrac{{{a}}}{3}$ là $\dfrac{{{a}}}{3}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4,5)
+Tính $-(-(-{{a}}))$. Chạm vào dòng sai.
+\dong{$-(-{{a}})={{a}}$}
+\dongsai{Vậy $-(-(-{{a}}))={{a}}$}{Còn một dấu trừ ở ngoài cùng.}
+\loigiai{$-(-(-{{a}}))=-({{a}})=-{{a}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,4,6)
+Nối mỗi cách viết với kết quả.
+\pair{$-(-1{,}{{a}})$}{$1{,}{{a}}$}
+\pair{$-(+1{,}{{a}})$}{$-1{,}{{a}}$}
+\pair{$-0$}{$0$}
+\loigiai{Dấu trừ đứng trước một số chỉ số đối của số đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Biết $x=-\dfrac{{{a}}}{9}$. Số $-x$ bằng bao nhiêu?
+\choice{\True $\dfrac{{{a}}}{9}$}{$-\dfrac{{{a}}}{9}$ \sai{Đây là $x$, chưa phải số đối của $x$.}}
+\loigiai{$-x=-\left(-\dfrac{{{a}}}{9}\right)=\dfrac{{{a}}}{9}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,4,6,8)
+Biết $-x=0{,}{{a}}$. Tìm $x$.
+\shortans{{{-a/10}}}
+\saithuong{{{a/10}}}{Đây là số đối của $x$.}
+\loigiai{$x$ là số đối của $0{,}{{a}}$ nên $x=-0{,}{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Nếu $x$ là số hữu tỉ âm thì $-x$ là \dien{số hữu tỉ dương}.
+\thenhieu{số hữu tỉ âm}{số $0$}
+\loigiai{Ví dụ $x=-2$ thì $-x=2$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{So sánh hai số hữu tỉ}
+\muctieu{Đưa hai số về cùng dạng rồi so sánh, xếp thứ tự các số hữu tỉ.}
+\yccd{7.Q1 · Nhận biết được thứ tự trong tập hợp các số hữu tỉ; so sánh được hai số hữu tỉ.}
+\kinang{k7-b1:3}
+
+\mannho{Số âm, số 0, số dương}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,5)
+%@ b = chon(7,9)
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Nhỏ hơn $0$}{$-\dfrac{{{a}}}{{{b}}}$ \sai{Số có dấu trừ đứng trước phân số dương là số âm.}}{$\dfrac{{{a}}}{-{{b}}}$ \sai{Tử và mẫu khác dấu.}}
+\nhom{Lớn hơn $0$}{$\dfrac{-{{a}}}{-{{b}}}$ \sai{Tử và mẫu cùng dấu.}}
+\loigiai{Tử và mẫu cùng dấu thì phân số dương, khác dấu thì phân số âm.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,5)
+Điền dấu thích hợp. $-\dfrac{{{a}}}{9}$ \dien{$<$} $0$
+\thenhieu{$>$}{$=$}
+\loigiai{Số hữu tỉ âm nhỏ hơn $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Số nào lớn hơn $0$?
+\choice{\True $\dfrac{-{{a}}}{-5}$}{$\dfrac{-{{a}}}{5}$ \sai{Tử và mẫu khác dấu.}}{$\dfrac{{{a}}}{-5}$ \sai{Tử và mẫu khác dấu.}}
+\loigiai{$\dfrac{-{{a}}}{-5}=\dfrac{{{a}}}{5}>0$.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-0{,}{{a}}$}
+\buoc{$0$}
+\buoc{$\dfrac{1}{{{a}}}$}
+\loigiai{Số âm nhỏ hơn $0$, số $0$ nhỏ hơn số dương.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,7)
+Điền dấu thích hợp. $\dfrac{1}{{{a}}}$ \dien{$>$} $-0{,}{{a}}$
+\thenhieu{$<$}{$=$}
+\loigiai{Số dương lớn hơn số âm.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi số vào nhóm phù hợp.
+\nhom{Số hữu tỉ dương}{$0{,}3$ \sai{$0{,}3>0$.}}
+\nhom{Số hữu tỉ âm}{$-\dfrac{1}{2}$ \sai{$-\dfrac{1}{2}<0$.}}
+\nhom{Không âm, không dương}{$0$ \sai{Số $0$ đứng riêng.}}
+\loigiai{Số $0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Biết $a$ và $b$ là hai số nguyên âm. Phân số $\dfrac{a}{b}$ là số hữu tỉ gì?
+\choice{\True Số hữu tỉ dương}{Số hữu tỉ âm \sai{Thử với $a=-1$, $b=-2$.}}
+\loigiai{Tử và mẫu cùng dấu nên $\dfrac{a}{b}>0$.}
+\end{ex}
+
+\mannho{Hai phân số cùng mẫu dương}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền dấu thích hợp. $\dfrac{-{{a}}}{7}$ \dien{$>$} $\dfrac{-{{a+2}}}{7}$
+\thenhieu{$<$}{$=$}
+\loigiai{$-{{a}}>-{{a+2}}$ nên $\dfrac{-{{a}}}{7}>\dfrac{-{{a+2}}}{7}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,6)
+Tìm số nguyên $x$ biết $\dfrac{-{{a+1}}}{11}<\dfrac{x}{11}<\dfrac{-{{a-1}}}{11}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Số cần tìm nằm giữa hai số âm.}
+\loigiai{$-{{a+1}}<x<-{{a-1}}$ nên $x=-{{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Số nào lớn hơn?
+\choice{\True $-\dfrac{{{a}}}{13}$}{$-\dfrac{{{a+3}}}{13}$ \sai{Với hai số âm, số nào gần $0$ hơn thì lớn hơn.}}
+\loigiai{$-{{a}}>-{{a+3}}$ nên $-\dfrac{{{a}}}{13}>-\dfrac{{{a+3}}}{13}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5,7)
+Viết phân số có mẫu dương. $\dfrac{{{a}}}{-8}=$ \dien{$\dfrac{-{{a}}}{8}$}
+\thenhieu{$\dfrac{{{a}}}{8}$}{$\dfrac{-{{a}}}{-8}$}
+\loigiai{Nhân cả tử và mẫu với $-1$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,4,6)
+So sánh $-\dfrac{{{a}}}{5}$ và $-\dfrac{{{a+1}}}{5}$. Chạm vào dòng sai.
+\dong{$-{{a}}>-{{a+1}}$}
+\dongsai{$-\dfrac{{{a}}}{5}<-\dfrac{{{a+1}}}{5}$}{Cùng mẫu dương, tử lớn hơn thì phân số lớn hơn.}
+\loigiai{$-{{a}}>-{{a+1}}$ nên $-\dfrac{{{a}}}{5}>-\dfrac{{{a+1}}}{5}$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(3,4,5)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-\dfrac{{{a+2}}}{17}$}
+\buoc{$-\dfrac{{{a}}}{17}$}
+\buoc{$\dfrac{1}{17}$}
+\loigiai{$-{{a+2}}<-{{a}}<1$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,5)
+Điền dấu thích hợp. $\dfrac{-{{a+3}}}{9}$ \dien{$<$} $\dfrac{{{a}}}{-9}$
+\thenhieu{$>$}{$=$}
+\loigiai{$\dfrac{{{a}}}{-9}=\dfrac{-{{a}}}{9}$ và $-{{a}}>-{{a+3}}$.}
+\end{exdien}
+
+\mannho{Đưa về cùng một dạng}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,3)
+Viết $-\dfrac{{{a}}}{4}$ dưới dạng số thập phân.
+\shortans{{{-a/4}}}
+\saithuong{{{a/4}}}{Số đã cho là số âm.}
+\saithuong{-{{a}},4}{Lấy tử số chia cho mẫu số.}
+\loigiai{${{a}}:4={{a/4}}$ nên $-\dfrac{{{a}}}{4}={{-a/4}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6,7)
+Điền dấu thích hợp. $-0{,}{{a}}$ \dien{$>$} $-\dfrac{4}{5}$
+\thenhieu{$<$}{$=$}
+\loigiai{$-\dfrac{4}{5}=-0{,}8$ và $-0{,}{{a}}>-0{,}8$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Số nào lớn hơn?
+\choice{\True $-0{,}{{a}}$}{$-\dfrac{3}{4}$ \sai{Đổi $-\dfrac{3}{4}$ ra số thập phân rồi so sánh.}}
+\loigiai{$-\dfrac{3}{4}=-0{,}75$ và $-0{,}{{a}}>-0{,}75$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+Quy đồng $-\dfrac{1}{2}$ và $-\dfrac{1}{3}$ với mẫu chung $6$. Điền hai tử số.
+\oso{Tử số của $-\dfrac{1}{2}$}{-3}
+\oso{Tử số của $-\dfrac{1}{3}$}{-2}
+\loigiai{$-\dfrac{1}{2}=\dfrac{-3}{6}$ và $-\dfrac{1}{3}=\dfrac{-2}{6}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(2,3,4,5)
+Số nào nhỏ hơn?
+\choice{\True $-\dfrac{1}{{{b}}}$}{$-\dfrac{1}{{{b+1}}}$ \sai{Với hai số âm, số nào gần $0$ hơn thì lớn hơn.}}
+\loigiai{$\dfrac{1}{{{b}}}>\dfrac{1}{{{b+1}}}$ nên $-\dfrac{1}{{{b}}}<-\dfrac{1}{{{b+1}}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền dấu thích hợp. $-\dfrac{1}{2}$ \dien{$=$} $-0{,}5$
+\thenhieu{$<$}{$>$}
+\loigiai{$\dfrac{1}{2}=0{,}5$ nên hai số bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+So sánh $-0{,}{{a}}$ và $-\dfrac{1}{4}$. Chạm vào dòng sai.
+\dong{$-\dfrac{1}{4}=-0{,}25$}
+\dong{$0{,}{{a}}>0{,}25$}
+\dongsai{$-0{,}{{a}}>-0{,}25$}{Thêm dấu trừ vào hai số dương thì thứ tự đổi chiều.}
+\loigiai{$0{,}{{a}}>0{,}25$ nên $-0{,}{{a}}<-0{,}25$, tức là $-0{,}{{a}}<-\dfrac{1}{4}$.}
+\end{exloi}
+
+\mannho{Xếp thứ tự nhiều số}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(1,2,3)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-{{a+0.5}}$}
+\buoc{$-{{a}}$}
+\buoc{$0{,}5$}
+\loigiai{$-{{a+0.5}}<-{{a}}<0<0{,}5$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Số nào nhỏ nhất?
+\choice{\True $-{{a}}$}{$-\dfrac{1}{{{a}}}$ \sai{Số này lớn hơn $-1$.}}{$0$ \sai{Số âm nhỏ hơn $0$.}}
+\loigiai{$-{{a}}<-1<-\dfrac{1}{{{a}}}<0$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(3,4,5)
+Xếp các số theo thứ tự giảm dần.
+\buoc{$\dfrac{1}{{{a}}}$}
+\buoc{$-\dfrac{1}{{{a}}}$}
+\buoc{$-1$}
+\loigiai{$\dfrac{1}{{{a}}}>0>-\dfrac{1}{{{a}}}>-1$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2,4,5)
+Tìm số nguyên lớn nhất nhỏ hơn $-{{a+0.5}}$.
+\shortans{{{-a-1}}}
+\saithuong{{{-a}}}{Số này lớn hơn số đã cho.}
+\loigiai{$-{{a+1}}<-{{a+0.5}}<-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Kéo số thích hợp vào chỗ trống. $-1<$ \dien{$-\dfrac{3}{4}$} $<-\dfrac{1}{2}$
+\thenhieu{$-\dfrac{1}{4}$}{$-\dfrac{5}{4}$}
+\loigiai{$-1<-0{,}75<-0{,}5$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(3,4)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-\dfrac{1}{2}$}
+\buoc{$-0{,}{{a}}$}
+\buoc{$-\dfrac{1}{5}$}
+\loigiai{Đổi ra số thập phân được $-0{,}5<-0{,}{{a}}<-0{,}2$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5,6)
+Số nào nằm giữa $-0{,}{{a}}$ và $0$?
+\choice{\True $-\dfrac{1}{4}$}{$-\dfrac{3}{4}$ \sai{Đổi ra số thập phân rồi so sánh.}}{$\dfrac{1}{4}$ \sai{Số này lớn hơn $0$.}}
+\loigiai{$-0{,}{{a}}<-0{,}25<0$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k7-b1:3}
+%@ a = chon(4,5,7)
+Lúc 5 giờ, nhiệt độ ở hai nơi $A$ và $B$ lần lượt là $-1{,}{{a}}^\circ$C và $-1{,}{{a+2}}^\circ$C. Nơi nào lạnh hơn?
+\choice{\True Nơi $B$}{Nơi $A$ \sai{Nhiệt độ thấp hơn thì lạnh hơn.}}
+\loigiai{$-1{,}{{a+2}}<-1{,}{{a}}$ nên nơi $B$ lạnh hơn.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b1:2}
+%@ a = chon(2,3,4,6)
+Mực nước dưới mặt biển $0{,}{{a}}$ m được ghi là $-0{,}{{a}}$ m. Số đối của số đó là bao nhiêu?
+\shortans{{{a/10}}}
+\saithuong{{{-a/10}}}{Đây là số đã ghi, chưa phải số đối.}
+\loigiai{Số đối của $-0{,}{{a}}$ là $0{,}{{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+\kn{k7-b1:1}
+Nối mỗi số với phân số bằng nó.
+\pair{$-0{,}2$}{$-\dfrac{1}{5}$}
+\pair{$-2$}{$\dfrac{-4}{2}$}
+\pair{$0{,}25$}{$\dfrac{1}{4}$}
+\loigiai{$-0{,}2=-\dfrac{2}{10}=-\dfrac{1}{5}$, $-2=\dfrac{-4}{2}$, $0{,}25=\dfrac{25}{100}=\dfrac{1}{4}$.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{2}
+\kn{k7-b1:3}
+%@ a = chon(1,2,3)
+Ba bạn An, Bình, Chi chạy chậm hơn kỉ lục lần lượt $0{,}{{a}}$ giây, $\dfrac{1}{2}$ giây, $0{,}{{a+5}}$ giây. Xếp tên theo thứ tự chạy nhanh đến chạy chậm.
+\buoc{An}
+\buoc{Bình}
+\buoc{Chi}
+\loigiai{$0{,}{{a}}<0{,}5<0{,}{{a+5}}$. Ai chậm hơn kỉ lục ít nhất thì chạy nhanh nhất.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b1:3}
+%@ a = chon(3,4,5)
+Có bao nhiêu số nguyên nằm giữa $-{{a}}{,}5$ và $0{,}5$?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Đừng quên số $0$.}
+\loigiai{Các số đó là $-{{a}}$, …, $-1$, $0$, có ${{a+1}}$ số.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k7-b1:2}
+%@ a = chon(3,5,7)
+Biết $x$ và $\dfrac{{{a}}}{4}$ là hai số đối nhau. Khi đó điểm biểu diễn $x$ nằm ở \dien{bên trái} điểm $0$ trên trục số nằm ngang.
+\thenhieu{bên phải}
+\loigiai{$x=-\dfrac{{{a}}}{4}<0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b1:3}
+%@ a = chon(3,4,5)
+Tìm số nguyên $x$ biết $-1<\dfrac{x}{{{a}}}<0$ và $x$ nhỏ nhất.
+\shortans{{{1-a}}}
+\saithuong{{{-a}}}{Khi đó phân số bằng $-1$, chưa lớn hơn $-1$.}
+\saithuong{-1}{Hãy xét mọi số nguyên $x$ thoả mãn rồi chọn số nhỏ nhất.}
+\loigiai{$-{{a}}<x<0$ nên số nguyên nhỏ nhất là ${{1-a}}$.}
+\end{exfb}
+
+\end{tram}
