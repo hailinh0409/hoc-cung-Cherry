@@ -1,6 +1,6 @@
 /* ---------- Thử thách 60 giây (thầy yêu cầu 10/12/2026; mở cho học sinh 11/12/2026) ----------
    File này ghép vào public/moi.js (scripts/gv-nguon.mjs moiNguon), mọi tài khoản tải lúc đăng nhập.
-   Thầy chốt: đặt trong trang Thi đấu, dưới nút Thi đấu đơn (phương án A) + nhiệm vụ ngày "Chơi 1 lượt Thử thách" (D)
+   Thầy chốt: đặt ở màn chọn môn, dưới các môn (31/12/2026; trước đó ở trang Thi đấu) + nhiệm vụ ngày "Chơi 1 lượt Thử thách" (D)
    + bảng xếp hạng Thử thách chỉ top 10. Lấy ý từ Góc đố của Cherry (Lật thẻ tìm cặp, Ước lượng nhanh, Phán quyết).
    3 trò, mỗi lượt 60 giây, sai trừ 3 giây, số tự sinh theo khối (thầy không phải soạn):
      nn  Nối nhanh   — hai cột thẻ, chạm hai thẻ bằng nhau; ghép xong thì thẻ mới vào chỗ trống
@@ -21,17 +21,18 @@ const TT_TRO={
   iq:{n:'Đố IQ',c:'#2fd18b',d:'#1fa56b',moc:100,ico:'IQ',m:'Tìm quy luật'}};
 // Thầy chốt 12/12/2026: TẠM ẩn Nhẩm chớp và Phán quyết (an:1), chỉ giữ Nối nhanh. Mã còn nguyên: bỏ an:1 là trò hiện lại.
 const ttHien=()=>Object.entries(TT_TRO).filter(([,X])=>!X.an&&(!X.gv||ACC&&ACC.teacher));
-const TT_BOLT=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#ff7a59" stroke="#b8285c" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 let TT=null; // lượt đang chơi
 
 // Có Thử thách không (mở cho mọi tài khoản 11/12/2026)
 function ttMo(){return true}
 const ttRnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const ttPick=a=>a[Math.floor(Math.random()*a.length)];
-const ttKhoi=()=>{const k=parseInt(curK||ACC&&ACC.khoi,10);return k>=6&&k<=9?k:k>9?9:6};
+// khối của em; thầy: khối đang xem (màn chọn môn chưa mở khối nào thì khối xem lần trước)
+const ttK0=()=>parseInt(ACC&&ACC.khoi||(parseInt(curK,10)?curK:store.get('ltt:k',9)),10);
+const ttKhoi=()=>{const k=ttK0();return k>=6&&k<=9?k:k>9?9:6};
 const ttTuan=()=>weekId();
 // mốc chương cho lượt chơi (khối 10–12 dùng bộ lớp 9 đầy đủ)
-const ttMocCua=k=>{const t=parseInt(curK||ACC&&ACC.khoi,10);return t>=6&&t<=9?ttMocKhoi(k):0}; // thứ Hai đầu tuần, như bảng Tiến bộ tuần
+const ttMocCua=k=>{const t=ttK0();return t>=6&&t<=9?ttMocKhoi(k):0}; // thứ Hai đầu tuần, như bảng Tiến bộ tuần
 function ttData(){if(!P.tt||typeof P.tt!=='object')P.tt={};const t=P.tt,w=ttTuan();
   if(t.w!==w){t.w=w;for(const g in TT_TRO)t[g]=0}t.b=t.b||{};t.dm=t.dm||{};t.dk=t.dk||{};return t}
 // Gộp P.tt của máy chủ (máy khác đã chơi) vào máy này (21/12/2026: trước đó P.tt không được gửi lên, đổi máy là mất kỷ lục).
@@ -359,13 +360,13 @@ const TT_PHAN={
      [2,()=>{const a=ttRnd(2,5),b=ttRnd(-9,9),c=ttRnd(-9,20),x=ttRnd(-5,8);return ttMd(`$x = ${ttS(x)}$ thỏa mãn $${ttDa([[a,1],[b,0]],'x')} \\gt ${ttS(c)}$`,a*x+b>c)}]]};
 function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 
-/* ---------- Dải Thử thách trong trang Thi đấu (client/app.js ranked gọi) ---------- */
-function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T=ttData();
-  const neo=B.querySelector('#rPlay,#rPromo')||B.querySelector('.rlock');if(!neo)return;
+/* ---------- Mục Thử thách ở màn chọn môn (client/app.js subjects gọi) ----------
+   Thầy chốt 31/12/2026: chuyển từ trang Thi đấu ra màn chọn môn, vì sẽ thêm nhiều trò. Lưới 2 cột: thêm trò vào TT_TRO là có thêm ô,
+   số trò lẻ thì ô cuối nằm ngang kín hàng. Em chỉ học Toán mở app vẫn vào thẳng Toán; tới đây bằng nút ‹ ở Trang chủ hoặc bấm nhiệm vụ Thử thách. */
+function ttDai(){if(!ttMo())return;const neo=$('#subjBody .mons');if(!neo)return;const T=ttData();
   const d=document.createElement('div');d.className='ttdai';
-  d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách</b><small>Phá kỷ lục của chính em</small></span>
-    <button type="button" class="tttop" id="ttTop" aria-label="Bảng xếp hạng Thử thách">🏆<small>Top 10</small></button></div>
-    <div class="ttgs${ttHien().length<2?' mot':''}">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
+  d.innerHTML=`<div class="tthd"><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
+    <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span></button>`).join('')}</div>`;
   neo.after(d);
   d.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
   $('#ttTop').onclick=()=>{sfx.tap();ttBang(ttHien()[0][0])}}
@@ -373,7 +374,7 @@ function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T
 /* ---------- màn chơi ---------- */
 function ttMan(){let s=$('#thuthach');if(!s){s=document.createElement('section');s.className='scr';s.id='thuthach';
     s.innerHTML='<div class="scrollv" id="ttBody"></div>';$('#app').insertBefore(s,$('#ovl'))}return $('#ttBody')}
-function ttVe(){if(TT&&TT.dong)TT.dong();TT=null;ranked()}
+function ttVe(){if(TT&&TT.dong)TT.dong();TT=null;subjects()}
 function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="button" class="ttlui" id="ttLui" aria-label="Quay lại">‹</button><b>${X.n}</b>
   <span class="ttdiem"><small>Điểm</small><b id="ttDiem">0</b></span></div>
   <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
@@ -502,7 +503,7 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();if(st.g==='iq')ret
   $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>${g==='iq'?`<p class="iqdung">Đúng ${st.dungSo} câu × ${IQ_DIEM} + nhanh ${st.nhanh} = ${st.tho}<br><small>100 là mức trung bình, cao nhất 145</small></p>`:''}
     ${xp?`<p class="ttcc">+${xp} XP</p>`:''}<p>${st.diem>cu&&cu>0?'🎉 Kỷ lục mới!':st.diem===0?'Chưa có câu đúng, thử lại nhé!':cu===0?'Kỷ lục đầu tiên của em!':`Kỷ lục: ${cu}`}</p>
     ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
-    <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;
+    <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Trò khác</button></div></div>`;
   $('#ttLai').onclick=()=>{sfx.tap();ttVao(g)};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang(g)}}
 
 /* ---------- Bảng xếp hạng Thử thách: top 10 tuần, mỗi trò một bảng ---------- */
@@ -510,7 +511,7 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();if(st.g==='iq')ret
 // Thầy chốt 12/12/2026: bảng là tab thứ ba trong mục Xếp hạng (client/trang-chu.js xhTab), thay cho bảng nổi trong trang Thi đấu;
 // nút 🏆 Top 10 và nút Bảng xếp hạng sau lượt chơi mở thẳng tab này. Còn một trò thì tab mang tên trò, nhiều trò thì có nút chọn trò.
 let ttXhG='nn';
-function ttBang(g){ttXhG=g;xepHang('tt')}
+function ttBang(g){ttXhG=g;xhMon='toan';xepHang('tt')} // bảng Thử thách nằm bên Toán; em chỉ học Tiếng Anh vẫn xem được (xepHang)
 // Thầy chốt 12/12/2026: xếp theo KỶ LỤC MỌI THỜI GIAN (T.b, máy chủ gửi p.tt.b), không làm mới theo tuần, để các em nhìn kỷ lục mà phá.
 function ttXh(){const H=ttHien();if(!H.some(([x])=>x===ttXhG))ttXhG=H[0][0];const g=ttXhG,me=ACC.id,T=ttData(),kl=p=>p.tt&&p.tt.b&&+p.tt.b[g]||0;
   const ds=PLAYERS.filter(p=>p.id!==me&&kl(p)>0).map(p=>({p,v:kl(p)}));

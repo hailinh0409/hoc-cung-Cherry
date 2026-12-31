@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../client/thu-thach.js', import.meta.url), 'utf8');
-const code = src.slice(0, src.indexOf('/* ---------- Dải Thử thách')).replace(/^const TT_BOLT.*$/m, '');
+const code = src.slice(0, src.indexOf('/* ---------- Mục Thử thách ở màn chọn môn'));
 const ctx = {
   Math, JSON, Set, Array, Number, String, Object,
   GV: () => true, curK: '7', ACC: { id: 'thu' }, P: {}, weekId: () => 'w', mocOf: () => 0,
@@ -198,4 +198,11 @@ test('Nối nhanh: em chơi nhiều, đã gặp gần hết câu, vẫn luôn c�
     for (let i = 0; i < 500; i++) { const s = new Set(man), c = T.ttCap(k, s, muc); assert.ok(c, `khối ${k} mốc ${m} mức ${muc}: hết câu`); assert.ok(!s.has(c.k)); man.push(c.k); if (man.length > 6) man.shift(); }
   }
   T.moc(0); T.quen();
+});
+
+test('Thử thách nằm ở màn chọn môn, không còn trong trang Thi đấu (thầy chốt 31/12/2026)', () => {
+  const app = readFileSync(new URL('../client/app.js', import.meta.url), 'utf8');
+  const ham = ten => { const i = app.indexOf(`\nfunction ${ten}(`); assert.ok(i > 0, ten); return app.slice(i, app.indexOf('\nfunction ', i + 5)); };
+  assert.match(ham('subjects'), /ttDai\(\)/);
+  assert.doesNotMatch(ham('ranked'), /ttDai/);
 });

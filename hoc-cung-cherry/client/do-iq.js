@@ -276,6 +276,6 @@ function iqHet(st){
       :`Chơi thêm ${IQ_TB_IT-ds.length} lượt để có điểm xếp hạng<small>Điểm xếp hạng là trung bình ${IQ_TB} lượt gần nhất</small>`}</p>
     ${xp?`<p class="ttcc">+${xp} XP</p>`:''}
     ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Lượt đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
-    <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;
+    <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Trò khác</button></div></div>`;
   $('#ttLai').onclick=()=>{sfx.tap();ttVao('iq')};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang('iq')};
 }
