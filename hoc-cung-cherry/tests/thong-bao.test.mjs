@@ -128,3 +128,29 @@ test('baoBaiMoi Chuyên Toán: không lọc theo khối, chỉ em có môn Chuy�
   assert.ok(!eqs.includes('khoi'));
   assert.deepEqual(ids, ['c9']);
 });
+
+test('Giãn cách nhắc (31/12/2026): nhắc lúc 2 giờ sáng thì 19 giờ tối vẫn nhắc; vừa nhắc xong thì không nhắc lại', async () => {
+  const chay = async gio => {
+    const rows = {
+      ltt_assignments: [{ id: 1, class: '7', levels: 1, due_at: null, created_at: new Date(now - 48 * H).toISOString(), topic: { slug: 'a', title: 'Bài A', status: 'published', source: '' } }],
+      ltt_push_subs: [{ endpoint: 'https://x/1', account_id: 'u1', sub: {}, last_nhac: new Date(now - gio * H).toISOString() }],
+      ltt_accounts: [{ id: 'u1', khoi: '7', active: true, role: 'student' }], ltt_players: [],
+    };
+    const q = t => { const o = { select: () => o, in: () => o, eq: () => o, update: () => o, delete: () => o,
+      then: (r, j) => Promise.resolve({ data: rows[t] || [] }).then(r, j) }; return o; };
+    return (await nhacBai({ from: q }, now)).hocSinh;
+  };
+  const wp = (await import('web-push')).default, goc = wp.sendNotification;
+  wp.sendNotification = async () => {};
+  process.env.VAPID_PUBLIC_KEY ||= 'k'; process.env.VAPID_PRIVATE_KEY ||= 'k';
+  try {
+    assert.equal(await chay(17), 1);
+    assert.equal(await chay(1), 0);
+  } finally { wp.sendNotification = goc; }
+});
+test('Lịch nhắc 19 giờ Việt Nam đặt trên Cloudflare, cửa vào có hàm scheduled', async () => {
+  const { readFileSync } = await import('node:fs');
+  const doc = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  assert.match(doc('wrangler.jsonc'), /"crons": \["0 12 \* \* \*"\]/);
+  assert.match(doc('worker-cherry.js'), /async scheduled\(/);
+});

@@ -7,6 +7,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
+  // Nhắc bài mỗi tối: 12:00 UTC = 19:00 giờ Việt Nam (worker-cherry.js, scheduled). Chạy đúng giờ, khác lịch của GitHub Actions.
+  "triggers": { "crons": ["0 12 * * *"] },
   // Cơ sở dữ liệu D1. database_id: thay bằng mã thật sau khi tạo (npx wrangler d1 create cherry); trên máy không cần
   // Giới hạn lượt gọi /api/: 100 lượt / 10 giây mỗi phiên đăng nhập (chưa đăng nhập: mỗi IP). lib/gioi-han.js
   "ratelimits": [
