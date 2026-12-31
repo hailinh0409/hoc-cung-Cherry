@@ -5,17 +5,19 @@
 - Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
-Mục Thử thách do `ttDai()` (`hoc-cung-cherry/client/thu-thach.js`) vẽ, `subjects()` (`client/app.js`) gọi. Thêm trò: thêm một dòng vào `TT_TRO`, ô tự hiện trong lưới 2 cột.
+Đợt 1 đã gộp ở PR #346; đợt 2 (31/12) thay bố cục. `ttDai()` (`hoc-cung-cherry/client/thu-thach.js`) thêm thẻ Thử thách vào màn chọn môn, bấm vào `ttDs()` ra danh sách trò. Thêm trò: thêm một dòng vào `TT_TRO`, hàng tự hiện.
 
 ## Mục tiêu
 Thầy (31/12): "Đưa phần Thử thách từ mục thi đấu sang màn hình chọn môn, ta sẽ bổ sung thêm một số trò chơi, hiện tại mới chỉ có 2 trò chơi".
 
 ## Quyết định đã chốt với thầy
 - Thử thách ở màn chọn môn, không còn trong trang Thi đấu.
-- Giữ quyết định 12/12: em chỉ học Toán mở app vào thẳng Toán (Claude giữ nguyên, thầy có thể đổi).
+- Thầy (31/12, đợt 2): "1. Học sinh vào app thì đưa vào màn hình chọn môn. 2. Gom tất cả các trò chơi vào chung một mục: Thử thách (học sinh bấm vào sẽ ra một danh sách các trò chơi)". Thay quyết định 12/12 (chỉ học Toán thì vào thẳng Toán).
+- Còn bài thầy giao (hoặc bấm link) thì vẫn vào thẳng bài (30/12); đang chờ thầy xác nhận lại.
 
 ## Đã xong
-- [x] Lưới trò ở màn chọn môn; bỏ khỏi trang Thi đấu — `client/thu-thach.js`, `thu-thach.css`, `app.js`
+- [x] Mọi em mở app vào màn chọn môn (`vaoHoc`); nút Học tiếp ở đó mở trang chọn màn nhỏ như ở Trang chủ
+- [x] Một thẻ Thử thách, bấm vào ra danh sách trò; bỏ khỏi trang Thi đấu — `client/thu-thach.js`, `thu-thach.css`, `app.js`
 - [x] Em chỉ học Toán: nút ‹ ở Trang chủ về màn chọn môn (em có Chuyên Toán vẫn về danh sách khối trước)
 - [x] Nhiệm vụ "Chơi 1 lượt Thử thách" có nút Chơi — `client/trang-chu.js`
 - [x] Em chỉ học Tiếng Anh xem được bảng Thử thách chung
@@ -29,7 +31,7 @@ Thầy chọn trò mới. Đề xuất đã có: Cân bí ẩn, Tháp số (bả
 - `hoc-cung-cherry/tests/thu-thach.test.mjs`
 
 ## Cách kiểm tra
-`npm test` (496 đạt); `npm run build:cf` được. Chơi thử cục bộ 390×844 nền sáng: em chỉ Toán, em chỉ Tiếng Anh, thầy; 360×640 nền tối với 3 ô.
+`npm test` (496 đạt); `npm run build:cf` được. Chơi thử cục bộ 390×844 nền sáng: em chỉ Toán, em chỉ Tiếng Anh, thầy; 360×640 nền tối. Có bài giao thì vào thẳng bài.
 
 ## Lưu ý cho người tiếp quản
 `public/app.html` còn khoảng 1 KB dưới trần 1006 KB. Không ghi gì lên D1 thật.

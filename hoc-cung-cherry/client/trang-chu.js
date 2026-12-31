@@ -8,8 +8,8 @@
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
-const GN_HIEN=['anh','anhu','anhde','anhtd','xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={anh:'home',anhu:'home',anhde:'lt',anhtd:'rk',bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
+const GN_HIEN=['ttds','anh','anhu','anhde','anhtd','xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
+const GN_THE={ttds:'home',anh:'home',anhu:'home',anhde:'lt',anhtd:'rk',bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>',
   xh:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 3.5h10v5.2a5 5 0 01-10 0z" fill="#fff"/><path d="M7 5H3.8v1.6A3.6 3.6 0 007.6 10.2M17 5h3.2v1.6a3.6 3.6 0 01-3.8 3.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.6 13.4h2.8l.5 3.6h-3.8z" fill="#fff"/><rect x="7.5" y="17" width="9" height="3.6" rx="1.2" fill="#ffd23f"/><path d="M12 5.2l.8 1.6 1.7.25-1.25 1.2.3 1.7L12 9.1l-1.55.85.3-1.7L9.5 7.05l1.7-.25z" fill="#f0577d"/></svg>'};
@@ -44,9 +44,9 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
     <p class="tc-note">Học sinh thấy:</p>`:''}<div class="tc-nv">${questCard()}${mine?classCard():''}</div>`;
   show('nvu');
   $$('#nvBody [data-nv]').forEach(b=>b.onclick=()=>{sfx.tap();b.dataset.nv==='asg'?asgForm():track()});
-  // Nhiệm vụ Thử thách chưa làm: nút Chơi mở màn chọn môn, nơi có các trò (31/12/2026)
+  // Nhiệm vụ Thử thách chưa làm: nút Chơi mở danh sách trò (31/12/2026)
   if(!window.MON_ANH&&ttMo()){const q=qNow(),i=q.ids.indexOf('tt'),x=i<0?null:$$('#nvBody .qrow2')[i].querySelector('small');
-    if(x){const b=document.createElement('button');b.type='button';b.className='btn sm';b.id='nvTt';b.textContent='Chơi';b.onclick=()=>{sfx.tap();subjects()};x.replaceWith(b)}}
+    if(x){const b=document.createElement('button');b.type='button';b.className='btn sm';b.id='nvTt';b.textContent='Chơi';b.onclick=()=>{sfx.tap();ttDs()};x.replaceWith(b)}}
   bindQuest();$$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=qNow(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Bảng xếp hạng Chăm chỉ tuần (thầy chốt 11/12/2026) ----------
