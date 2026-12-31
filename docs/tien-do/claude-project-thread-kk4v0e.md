@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-kk4v0e`
 - Người đang làm: Claude · Cập nhật lần cuối: 31/12/2026
-- Trạng thái: đợt 3 (cờ vua) đang làm
+- Trạng thái: đợt 3 (cờ vua) xong, chờ thầy duyệt PR #348
 
 ## Đợt 3 (31/12): Cờ vua
 Thầy: "Bổ sung trò cờ vua vào thử thách. Cho phép nối mạng chơi 2 người."
@@ -10,7 +10,8 @@ Thầy: "Bổ sung trò cờ vua vào thử thách. Cho phép nối mạng chơi
 - [x] Ván qua mạng — `lib/co-vua.js`, `app/api/co-vua/route.js`, bảng mới `migrations/0012_co_vua.sql` (tự chạy khi gộp vào main)
 - [x] Giao diện — `client/co-vua.js`, `co-vua.css`, `co-vua-quan.js` → `public/co-vua.js` (tải khi mở, từ `ttCoVua` ở `client/thu-thach.js`)
 - [x] Kiểm thử — `tests/co-vua.test.mjs`
-- [ ] Chạy thử hai máy, mở PR, thầy duyệt
+- [x] Chạy thử hai máy cục bộ: chơi hết ván, xin hòa, tải lại giữa ván, đấu lại, mất mạng, rời ván, link mời, chơi với máy; `npm test` 508 đạt
+- [ ] Thầy duyệt PR #348
 
 Claude tự chọn (thầy chưa chốt): mỗi em 10 phút, mỗi nước cộng 5 giây; khác khối vẫn chơi được với nhau; không cộng quả, không xếp hạng; rời bàn 90 giây thì thua; chỉ tài khoản học sinh chơi qua mạng.
 
