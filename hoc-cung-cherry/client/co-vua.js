@@ -126,7 +126,7 @@ function coDoDi(m){const st=CO,x=cvDi(st.D.s,m),dung=st.nuoc?(st.con>1||cvChieu(
   const them=y=>{st.nuoc+=(st.nuoc?' ':'')+cvViet(y);st.D=cvDung(st.nuoc,st.dau);st.chon=null;st.goi=null};
   if(!dung){sfx.sai();st.chon=null;st.sai=(st.sai||0)+1;coVeVan();coDoTb('Chưa đúng, em thử nước khác','sai');return}
   st.tuDi=1;them(m);coVeVan();
-  if(!st.D.ds.length){st.xong=1;const t=coTc(),L=CO_THE[st.n].length,a=(t[st.n]||'').padEnd(L,'0').split('');a[st.i]='1';t[st.n]=a.join('');save();
+  if(!st.D.ds.length){st.xong=1;const t=coTc(),L=CO_THE[st.n].length,a=(t[st.n]||'').padEnd(L,'0').split('');a[st.i]='1';t[st.n]=a.join('');save();syncMine();
     sfx.win();confetti(60,.3);coDoTb('Chiếu hết!','dung');$('#coNut').innerHTML='<button type="button" class="btn" id="coTiep">Thế tiếp theo</button>';$('#coTiep').onclick=()=>{sfx.tap();coDo(st.n,coKeTiep(st.n,st.i+1))};return}
   sfx.dung();st.con--;st.nghi=1;coDoTb('Đúng rồi!','dung');
   st.tm=setTimeout(()=>{if(CO!==st)return;st.nghi=0;them(cvDo(st.D.s,st.con));coVeVan();coDoTb(`Còn ${st.con} nước`)},700)}
