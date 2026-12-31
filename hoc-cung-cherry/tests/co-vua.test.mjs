@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { moSqlite, sqliteExec } from '../lib/db/may.mjs';
 import { taoDb } from '../lib/db/d1.js';
-import { cvMoi, cvFen, cvNuoc, cvDi, cvDung, cvViet, cvTroi } from '../lib/co-vua-luat.js';
-import { cvMayDi } from '../lib/co-vua-may.js';
+import { cvMoi, cvFen, cvNuoc, cvDi, cvDung, cvViet, cvDoc, cvChieu, cvTroi } from '../lib/co-vua-luat.js';
+import { cvMayDi, cvBiHet, cvDo } from '../lib/co-vua-may.js';
+import { sanitize } from '../lib/validate.js';
 import { sanh, tao, vao, dong, moiBan, trangThai, di, thua, hoa, dauLai, GIO, CONG, NGOI, VANG } from '../lib/co-vua.js';
 
 const dem = (s, n) => { const d = cvNuoc(s); return n === 1 ? d.length : d.reduce((a, m) => a + dem(cvDi(s, m), n - 1), 0); };
@@ -115,6 +116,26 @@ test('mời bạn: báo điện thoại một lần, link mở đúng bàn; đó
   assert.deepEqual(gui.map(p => p.url), ['/?dau=cv-' + id]);
   assert.equal((await sanh(o.db, o.binh, T0)).ds[0].moi, 1);
   await dong(o.db, o.an, id); assert.equal((await sanh(o.db, o.binh, T0)).ds.length, 0);
+});
+test('đố thế cờ: mọi thế đúng luật, nước đầu là nước duy nhất chiếu hết đúng số nước, đi theo lời giải thì hết ván', () => {
+  const THE = new Function(readFileSync(new URL('../client/co-vua-the.js', import.meta.url), 'utf8') + ';return CO_THE')(), co = new Set();
+  for (const n of [1, 2, 3]) {
+    assert.ok(THE[n].length >= 15);
+    for (const [f, dap] of THE[n]) {
+      const s = cvFen(f), ds = cvNuoc(s), dung = k => ds.filter(m => cvBiHet(cvDi(s, m), k)).map(cvViet);
+      assert.ok(!co.has(f), f); co.add(f);
+      assert.equal(cvChieu(s, s.t === 'w' ? 'b' : 'w'), false, 'bên không tới lượt đang bị chiếu: ' + f);
+      for (let k = 1; k < n; k++) assert.deepEqual(dung(k), [], `chiếu hết sớm hơn: ${f}`);
+      assert.deepEqual(dung(n), [dap], f);
+      let x = s, con = n, m = dap;
+      for (;;) { x = cvDi(x, cvDoc(m)); if (!cvNuoc(x).length) break; con--; assert.ok(con > 0, f); x = cvDi(x, cvDo(x, con)); m = cvViet(cvNuoc(x).find(y => cvBiHet(cvDi(x, y), con))); }
+      assert.ok(cvChieu(x) && con === 1, 'chống đỡ hết số nước rồi mới bị chiếu hết: ' + f);
+    }
+  }
+});
+test('đố thế cờ: máy chủ giữ các thế đã giải, bỏ dữ liệu lạ', () => {
+  const o = sanitize(null, { tt: { tc: { 1: '0110', 2: 'x', 9: '1' } } }, { id: 'an', role: 'student', name: 'A', khoi: '8' }, Date.now());
+  assert.deepEqual(o.tt.tc, { 1: '0110' });
 });
 test('giao diện: public/co-vua.js đúng cú pháp máy cũ, giữ ghi chú bản quyền bộ quân', () => {
   const s = readFileSync(new URL('../public/co-vua.js', import.meta.url), 'utf8');

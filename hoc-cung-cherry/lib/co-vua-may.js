@@ -55,3 +55,15 @@ export function cvMayDi(s, muc, rand = Math.random, giay = 1200) {
   if (ds[0].d > 80000) return ds[0];
   return boc(ds.filter(m => m.d > ds[0].d - lech)); // các nước gần ngang nhau: bốc ngẫu nhiên để ván nào cũng khác
 }
+
+// ---- Đố thế cờ: chiếu hết trong n nước ----
+// Sau nước vừa đi, bên đang tới lượt (s) có bị chiếu hết trong tối đa n nước nữa của bên kia không (n = 1: phải hết ngay)
+export function cvBiHet(s, n) {
+  const ds = cvNuoc(s); if (!ds.length) return cvChieu(s);
+  if (n <= 1) return false;
+  return ds.every(m => cvCoHet(cvDi(s, m), n - 1));
+}
+// Bên đang tới lượt có nước chiếu hết trong n nước không
+export function cvCoHet(s, n) { return cvNuoc(s).some(m => { const x = cvDi(s, m); return (n > 1 || cvChieu(x)) && cvBiHet(x, n); }); }
+// Nước chống đỡ lâu nhất khi bên kia còn n nước để chiếu hết
+export function cvDo(s, n) { const ds = cvNuoc(s); return ds.find(m => n > 1 && !cvCoHet(cvDi(s, m), n - 1)) || ds[0]; }

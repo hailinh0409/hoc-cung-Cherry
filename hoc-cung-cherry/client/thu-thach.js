@@ -39,6 +39,7 @@ function ttData(){if(!P.tt||typeof P.tt!=='object')P.tt={};const t=P.tt,w=ttTuan
 // Kỷ lục mọi lúc, điểm tuần cùng tuần, điểm Đố IQ cao nhất: lấy số lớn hơn; tuần mới hơn thì lấy cả tuần đó; ngày đã nhận quả: gộp.
 function ttGop(d){if(!d||typeof d!=='object')return;const t=ttData(),mx=(a,b)=>{for(const g in b)if((+b[g]||0)>(+a[g]||0))a[g]=b[g]};
   mx(t.b,d.b||{});t.dm={...(d.dm||{}),...t.dm};t.dk={...(d.dk||{}),...t.dk};if((+d.iqm||0)>(+t.iqm||0))t.iqm=d.iqm;
+  if(d.tc){t.tc=t.tc||{};for(const n in d.tc){const a=t.tc[n]||'',b=String(d.tc[n]);let s='';for(let i=0;i<Math.max(a.length,b.length);i++)s+=a[i]==='1'||b[i]==='1'?1:0;t.tc[n]=s}} // Đố thế cờ đã giải: gộp hai máy
   if(d.w===t.w)for(const g in TT_TRO){const o={};o[g]=d[g];mx(t,o)}
   if(typeof d.dn==='string'&&/^[012]{30}$/.test(d.dn))t.dn=typeof t.dn==='string'&&t.dn.length===30?[...d.dn].map((c,i)=>c>t.dn[i]?c:t.dn[i]).join(''):d.dn; // Đong nước: màn nào cũng giữ kết quả tốt hơn
   for(const f of['iqd','iqr'])if(Array.isArray(d[f])&&d[f].length>(Array.isArray(t[f])?t[f].length:0))t[f]=d[f]}
@@ -374,7 +375,7 @@ function ttDs(){let s=$('#ttds');if(!s){s=document.createElement('section');s.cl
   window.MON_ANH=0;const T=ttData();
   $('#ttdsBody').innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="ttDsLui" aria-label="Quay lại">‹</button><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
     <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span><u>›</u></button>`).join('')}
-    <button type="button" class="ttg" id="ttCo" style="--c:#4c8fe0;--d:#2f6cb8"><i>♞</i><span><b>Cờ vua</b><em>Chơi với bạn, với máy</em></span><u>›</u></button>
+    <button type="button" class="ttg" id="ttCo" style="--c:#4c8fe0;--d:#2f6cb8"><i>♞</i><span><b>Cờ vua</b><em>Với bạn · với máy · đố</em></span><u>›</u></button>
     ${ttDnMo()?`<button type="button" class="ttg" id="ttDn" style="--c:#1fa3b0;--d:#137985"><i>${TT_DNICO}</i><span><b>Đong nước</b><em>Đã qua ${(String(T.dn||'').match(/[12]/g)||[]).length}/30 màn</em></span><u>›</u></button>`:''}</div>`;
   show('ttds');$('#ttCo').onclick=()=>{sfx.tap();ttCoVua()};if($('#ttDn'))$('#ttDn').onclick=()=>{sfx.tap();ttDongNuoc()};
   $('#ttDsLui').onclick=()=>{sfx.tap();subjects()};

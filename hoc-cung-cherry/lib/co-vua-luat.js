@@ -88,9 +88,9 @@ function cvThieu(s) {
   for (let i = 0; i < 64; i++) { const k = s.b[i].toLowerCase(); if (!k || k === 'k') continue; if (k !== 'n' && k !== 'b') return false; nhe.push(k === 'n' ? 'n' : ((i >> 3) + i) & 1); }
   return nhe.length < 2 || (nhe[0] !== 'n' && nhe.every(x => x === nhe[0]));
 }
-// Dựng lại ván từ chuỗi nước đi: {s: thế cờ, ds: nước hợp lệ, chieu, het: null | {thang: 'w'|'b'|null, ly}}
-export function cvDung(nuoc) {
-  let s = cvMoi(); const dem = {}, k0 = cvKhoa(s); dem[k0] = 1; let lap = 1;
+// Dựng lại ván từ chuỗi nước đi (dau: thế cờ ban đầu, mặc định là ván mới; Đố thế cờ bắt đầu từ thế cho sẵn): {s: thế cờ, ds: nước hợp lệ, chieu, het: null | {thang: 'w'|'b'|null, ly}}
+export function cvDung(nuoc, dau) {
+  let s = dau || cvMoi(); const dem = {}, k0 = cvKhoa(s); dem[k0] = 1; let lap = 1;
   for (const x of nuoc ? nuoc.split(' ') : []) { s = cvDi(s, cvDoc(x)); const k = cvKhoa(s); lap = dem[k] = (dem[k] || 0) + 1; }
   const ds = cvNuoc(s), chieu = cvChieu(s);
   const het = !ds.length ? (chieu ? { thang: s.t === 'w' ? 'b' : 'w', ly: 'chieu-het' } : { thang: null, ly: 'pat' })
