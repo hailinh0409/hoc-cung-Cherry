@@ -41,6 +41,7 @@ function ttGop(d){if(!d||typeof d!=='object')return;const t=ttData(),mx=(a,b)=>{
   mx(t.b,d.b||{});t.dm={...(d.dm||{}),...t.dm};t.dk={...(d.dk||{}),...t.dk};if((+d.iqm||0)>(+t.iqm||0))t.iqm=d.iqm;
   if(d.tc){t.tc=t.tc||{};for(const n in d.tc){const a=t.tc[n]||'',b=String(d.tc[n]);let s='';for(let i=0;i<Math.max(a.length,b.length);i++)s+=a[i]==='1'||b[i]==='1'?1:0;t.tc[n]=s}} // Đố thế cờ đã giải: gộp hai máy
   if(d.w===t.w)for(const g in TT_TRO){const o={};o[g]=d[g];mx(t,o)}
+  if(typeof d.dn==='string'&&/^[012]{30}$/.test(d.dn))t.dn=typeof t.dn==='string'&&t.dn.length===30?[...d.dn].map((c,i)=>c>t.dn[i]?c:t.dn[i]).join(''):d.dn; // Đong nước: màn nào cũng giữ kết quả tốt hơn
   for(const f of['iqd','iqr'])if(Array.isArray(d[f])&&d[f].length>(Array.isArray(t[f])?t[f].length:0))t[f]=d[f]}
 
 /* ---------- học tới đâu, câu tới đó (thầy 10/12): mỗi mẫu câu gắn chương (theo SGK) ----------
@@ -367,15 +368,16 @@ function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 const TT_ICO='<svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" opacity=".25"/><path d="M35 14L20 35h10l-3 15 17-22H33z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 function ttDai(){const neo=$('#subjBody .mons');if(!ttMo()||!neo)return;const b=document.createElement('button');
   b.className='mon';b.id='ttMuc';b.style.cssText='--c:#8d7bff;--d:#6a57e0;animation-delay:.2s';
-  b.innerHTML=`${TT_ICO}<b>Thử thách</b><span>${ttHien().length+1} trò chơi ›</span>`;
+  b.innerHTML=`${TT_ICO}<b>Thử thách</b><span>${ttHien().length+1+(ttDnMo()?1:0)} trò chơi ›</span>`;
   neo.appendChild(b);b.onclick=()=>{sfx.tap();ttDs()}}
 function ttDs(){let s=$('#ttds');if(!s){s=document.createElement('section');s.className='scr';s.id='ttds';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="ttdsBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
   window.MON_ANH=0;const T=ttData();
   $('#ttdsBody').innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="ttDsLui" aria-label="Quay lại">‹</button><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
     <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span><u>›</u></button>`).join('')}
-    <button type="button" class="ttg" id="ttCo" style="--c:#4c8fe0;--d:#2f6cb8"><i>♞</i><span><b>Cờ vua</b><em>Với bạn · với máy · đố</em></span><u>›</u></button></div>`;
-  show('ttds');$('#ttCo').onclick=()=>{sfx.tap();ttCoVua()};
+    <button type="button" class="ttg" id="ttCo" style="--c:#4c8fe0;--d:#2f6cb8"><i>♞</i><span><b>Cờ vua</b><em>Với bạn · với máy · đố</em></span><u>›</u></button>
+    ${ttDnMo()?`<button type="button" class="ttg" id="ttDn" style="--c:#1fa3b0;--d:#137985"><i>${TT_DNICO}</i><span><b>Đong nước</b><em>Đã qua ${(String(T.dn||'').match(/[12]/g)||[]).length}/30 màn</em></span><u>›</u></button>`:''}</div>`;
+  show('ttds');$('#ttCo').onclick=()=>{sfx.tap();ttCoVua()};if($('#ttDn'))$('#ttDn').onclick=()=>{sfx.tap();ttDongNuoc()};
   $('#ttDsLui').onclick=()=>{sfx.tap();subjects()};
   $$('#ttdsBody [data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
   $('#ttTop').onclick=()=>{sfx.tap();ttBang(ttHien()[0][0])}}
@@ -384,6 +386,14 @@ function ttDs(){let s=$('#ttds');if(!s){s=document.createElement('section');s.cl
 let TT_CO=null;
 function ttCoVua(ban){(window.__coOK?Promise.resolve():TT_CO||(TT_CO=fetch('/co-vua.js?v=@@COVUAV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Cờ vua');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=co-vua.js')}).catch(e=>{TT_CO=null;throw e})))
   .then(()=>coVuaMo(ban)).catch(e=>msgBox('Chưa mở được Cờ vua',esc(e.message||'Lỗi kết nối')))}
+
+// Đong nước (client/dong-nuoc.js, 31/12/2026): file riêng public/dong-nuoc.js, chỉ tải khi mở. Thầy chốt: thầy xem trước,
+// duyệt rồi mới mở cho học sinh (đổi ttDnMo thành return true). Tiến độ T.dn, chưa có trong Top 10.
+function ttDnMo(){return !!(ACC&&ACC.teacher)}
+const TT_DNICO='<svg viewBox="0 0 40 40" width="40" height="40"><path d="M9 19h22v12a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#2aa5e8"/><path d="M9 7v24a5 5 0 0 0 5 5h12a5 5 0 0 0 5-5V7M6 7h28" fill="none" stroke="#137985" stroke-width="3.5" stroke-linecap="round"/></svg>';
+let TT_DN=null;
+function ttDongNuoc(){(window.__dnOK?Promise.resolve():TT_DN||(TT_DN=fetch('/dong-nuoc.js?v=@@DONGNUOCV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Đong nước');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=dong-nuoc.js')}).catch(e=>{TT_DN=null;throw e})))
+  .then(()=>dongNuocMo()).catch(e=>msgBox('Chưa mở được Đong nước',esc(e.message||'Lỗi kết nối')))}
 
 /* ---------- màn chơi ---------- */
 function ttMan(){let s=$('#thuthach');if(!s){s=document.createElement('section');s.className='scr';s.id='thuthach';

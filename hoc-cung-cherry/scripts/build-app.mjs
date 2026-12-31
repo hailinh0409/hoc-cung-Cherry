@@ -88,7 +88,17 @@ var s=document.createElement('style');s.textContent=${JSON.stringify(coCss)};doc
 window.coVuaMo=coVuaMo;window.__coOK=1})();
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 writeFileSync(new URL('../public/co-vua.js', import.meta.url), coVua);
-const moi = transformSync(must(moiNguon(), '@@COVUAV@@', createHash('sha1').update(coVua).digest('hex').slice(0, 10)), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+// Đong nước (client/dong-nuoc.js + css + kho màn, bộ giải lib/dong-nuoc.js): file riêng public/dong-nuoc.js (client/thu-thach.js ttDongNuoc)
+const dnCss = transformSync(R('client/dong-nuoc.css'), { loader: 'css', target: TARGET, minify: true }).code;
+const dongNuoc = transformSync(`(function(){
+${strip(R('lib/dong-nuoc.js'))}
+${R('client/dong-nuoc-man.js')}
+${R('client/dong-nuoc.js')}
+var s=document.createElement('style');s.textContent=${JSON.stringify(dnCss)};document.head.appendChild(s);
+window.dongNuocMo=dnDs;window.__dnOK=1})();
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+writeFileSync(new URL('../public/dong-nuoc.js', import.meta.url), dongNuoc);
+const moi = transformSync(must(must(moiNguon(), '@@COVUAV@@', createHash('sha1').update(coVua).digest('hex').slice(0, 10)), '@@DONGNUOCV@@', createHash('sha1').update(dongNuoc).digest('hex').slice(0, 10)), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@MOIV@@', createHash('sha1').update(moi).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/moi.js', import.meta.url), moi);
 // Đấu 1–1 (client/dau.js + dau.css): file riêng public/dau.js, chỉ tải khi em mở Đấu 1–1 (client/app.js loadDau)
