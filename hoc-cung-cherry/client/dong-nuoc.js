@@ -17,9 +17,9 @@ const dnMoKhoa=(k,t)=>ACC.teacher||k%5===0||t[k-1]>'0'; // học sinh: nhóm nà
 const dnBoKey=()=>'dn-bo-'+ACC.id;
 let DN=null; // {k màn, v bộ số, m, gh, s, su:[các thế trước], chon, ban, cho, sach}
 
-function dnMan(){let s=$('#dongnuoc');if(!s){s=document.createElement('section');s.className='scr';s.id='dongnuoc';s.innerHTML='<div class="scrollv" id="dnBody"></div>';$('#app').insertBefore(s,$('#ovl'));
+function dnMan(){let s=$('#dongnuoc');if(!s){s=document.createElement('section');s.className='scr';s.id='dongnuoc';s.innerHTML='<div class="scrollv" id="dnBody"></div><div id="dnPhieu"></div>';$('#app').insertBefore(s,$('#ovl'));
     window.addEventListener('resize',()=>{if(dnOn()&&DN&&!DN.ban){dnDung();dnVe()}})}
-  show('dongnuoc');return $('#dnBody')}
+  $('#dnPhieu').innerHTML='';show('dongnuoc');return $('#dnBody')}
 function dnDs(){DN=null;const el=dnMan(),t=dnTd();let n=0;
   el.className='scrollv';el.innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="dnLui" aria-label="Quay lại">‹</button><h2>Đong nước</h2></div>
    ${DN_KHO.map(([ten,ms],g)=>`<div class="dnnhom" style="--c:${DN_MAU[g]}"><h3>${ten}</h3><div>${ms.map(()=>{const k=n++,x=t[k],mo=dnMoKhoa(k,t);
@@ -31,7 +31,7 @@ function dnVao(k,doi){const kho=DN_MAN[k].kho,bo=store.get(dnBoKey(),{});let v=b
   bo[k]=v;store.set(dnBoKey(),bo);const m=kho[v],el=dnMan();DN={k,v,m,gh:dnGiai(m).it,sach:true};
   el.className='scrollv dnchoi';el.innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="dnLui" aria-label="Quay lại">‹</button><h2>Màn ${k+1}<small>${DN_MAN[k].ten}</small></h2></div>
    <div class="dnde"><img id="dnAnh" alt=""><div id="dnDe" aria-live="polite"></div></div>
-   <div class="dndem"><span id="dnCon"></span><div id="dnGiot"></div></div>
+   <div class="dndem"><span id="dnCon">&nbsp;</span><div id="dnGiot"></div></div>
    <div id="dnSan"></div>
    ${m.voi?`<div class="dnhang"><button type="button" class="dnto" id="dnVoi"></button><button type="button" class="dnto bo" id="dnBo">${dnIco('bo')}<span>Đổ bỏ</span></button></div>`:''}
    <div class="dnhang"><button type="button" class="dnnho" id="dnLui1">Lùi 1 lần</button><button type="button" class="dnnho" id="dnLai">Làm lại</button><button type="button" class="dnnho" id="dnGoi">Gợi ý</button></div>`;
@@ -42,7 +42,7 @@ function dnVao(k,doi){const kho=DN_MAN[k].kho,bo=store.get(dnBoKey(),{});let v=b
   $('#dnGoi').onclick=dnGoiY;dnMoi()}
 function dnMoi(){Object.assign(DN,{s:dnDau(DN.m),su:[],chon:null,ban:false,cho:[]});$('#dnDe').innerHTML=dnDe();dnDung();dnVe()}
 function dnDe(){const{dich:d,voi}=DN.m;
-  return (d.length===1?`Đong được đúng <b>${d[0]} lít</b> trong một bình.`:`Hai bình, mỗi bình đúng <b>${d[0]} lít</b>.`)
+  return (d.length===1?`Đong được đúng <b>${d[0]}&nbsp;lít</b> trong một bình.`:`Hai bình, mỗi bình đúng <b>${d[0]}&nbsp;lít</b>.`)
     +(voi===0?'<small>Không có vòi, không được đổ bỏ.</small>':voi>0?`<small>Bể chỉ có ${voi} lít, đổ bỏ là mất.</small>`:'')}
 // Vẽ bình: dung tích lớn thì vừa cao vừa rộng hơn, vừa chỗ trống của màn
 function dnDung(){const san=$('#dnSan'),b=DN.m.b,W=Math.min(san.clientWidth,480),H=Math.max(100,Math.min(san.clientHeight-62,300)),mx=Math.max(...b),
@@ -92,7 +92,7 @@ function dnThang(){const{k,m,gh,sach}=DN,d=document.createElement('div');d.class
   if(sach){sfx.thuong();confetti(80,.35)}else sfx.luot();
   d.innerHTML=`<div><img alt="" src="${CHERRY_IMG['an-mung']}"><h2>${m.dich.length>1?'Đong chuẩn cả hai bình!':`Đúng ${m.dich[0]} lít!`}</h2><p>${gh} lần, ít nhất có thể.${sach?' Em giải một mạch, được vương miện!':''}</p>
    ${k<DN_MAN.length-1?'<button type="button" class="btn big" id="dnTiep">Màn tiếp</button>':''}<button type="button" class="btn alt" id="dnKhac">Màn này, bộ số khác</button><button type="button" class="btn alt" id="dnChon">Chọn màn</button></div>`;
-  $('#dnBody').appendChild(d);
+  $('#dnPhieu').appendChild(d);
   if($('#dnTiep'))$('#dnTiep').onclick=()=>{sfx.tap();dnVao(k+1)};$('#dnKhac').onclick=()=>{sfx.tap();dnVao(k,1)};$('#dnChon').onclick=()=>{sfx.tap();dnDs()}}
 // Gợi ý: giải tiếp từ thế đang đứng; không còn kịp thì bảo cần lùi mấy lần
 function dnGoiY(){const D=DN;if(D.ban||dnDat(D.m,D.s))return;D.sach=false;D.chon=null;const con=D.gh-D.su.length,r=dnGiai(D.m,D.s);

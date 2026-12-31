@@ -26,7 +26,7 @@ Khi thầy cho mở: chốt thưởng quả, XP và bảng xếp hạng (chưa c
 Các file trên, `scripts/build-app.mjs`, `tests/dong-nuoc.test.mjs`.
 
 ## Cách kiểm tra
-`npm test`. Chạy cục bộ, vào tài khoản thầy → Thử thách → Đong nước.
+`npm test`: 513 đạt. Đã chơi thử cục bộ đủ 30 màn (390×844, 390×700 nền sáng; 360×640 nền tối): thắng, hết lượt, gợi ý, tải lại vẫn còn tiến độ; tài khoản học sinh không thấy trò. Tự thử: tài khoản thầy → Thử thách → Đong nước.
 
 ## Lưu ý cho người tiếp quản
 Không ghi gì lên D1 thật. Chạy lại `scripts/dong-nuoc-kho.mjs` cho ra đúng kho hiện tại (có hạt giống cố định).
