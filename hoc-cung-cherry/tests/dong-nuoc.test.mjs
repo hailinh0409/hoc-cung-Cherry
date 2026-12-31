@@ -42,12 +42,22 @@ test('kho màn: 6 nhóm × 5 màn, bộ số không trùng, lời giải của m
 
 test('máy chủ giữ tiến độ Đong nước, bỏ chuỗi hỏng; hai máy gộp lấy kết quả tốt hơn', async () => {
   const src = readFileSync(new URL('../lib/validate.js', import.meta.url), 'utf8');
-  assert.match(src, /\{ dn: t\.dn \}/);
+  assert.match(src, /\{ dns: t\.dns \}/);
   const tt = readFileSync(new URL('../client/thu-thach.js', import.meta.url), 'utf8');
   const gop = tt.slice(tt.indexOf('function ttGop'), tt.indexOf('/* ---------- học tới đâu'));
-  const T = { w: 'a', b: {}, dm: {}, dk: {}, dn: '12' + '0'.repeat(28) };
-  new Function('ttData', 'TT_TRO', gop + ';ttGop({w:"a",dn:"201"+"0".repeat(27)});ttGop({w:"a",dn:"9"})')(() => T, {});
-  assert.equal(T.dn, '221' + '0'.repeat(27));
+  const sao = tt.slice(tt.indexOf('function ttDnSao'), tt.indexOf('const TT_DNICO'));
+  const T = { w: 'a', b: {}, dm: {}, dk: {}, dns: '12' + '0'.repeat(28) }, kq = {};
+  new Function('ttData', 'TT_TRO', sao + gop + ';ttGop({w:"a",dns:"301"+"0".repeat(27)});ttGop({w:"a",dns:"9"})')(() => T, {});
+  assert.equal(T.dns, '321' + '0'.repeat(27));
+  // tiến độ bản đầu (có giới hạn số lần): màn đã qua tính 3 sao
+  new Function('kq', 'ttData', sao + ";kq.a=ttDnSao({dn:'12'+'0'.repeat(28)});kq.b=ttDnSao({})")(kq, () => ({}));
+  assert.equal(kq.a, '33' + '0'.repeat(28)); assert.equal(kq.b, '0'.repeat(30));
+});
+
+test('chấm sao (thầy chốt 31/12): ít nhất 3 sao, hơn 1 lần 2 sao, hơn từ 2 lần 1 sao', () => {
+  const src = readFileSync(new URL('../client/dong-nuoc.js', import.meta.url), 'utf8').match(/const dnSaoCua=[^\n]+/)[0];
+  const sao = new Function(src + ';return dnSaoCua')();
+  assert.deepEqual([6, 7, 8, 9, 30].map(n => sao(n, 6)), [3, 2, 1, 1, 1]);
 });
 
 test('giao diện: public/dong-nuoc.js đúng cú pháp', () => {
