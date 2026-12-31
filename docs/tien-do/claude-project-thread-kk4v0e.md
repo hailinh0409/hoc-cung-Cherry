@@ -1,8 +1,18 @@
-# Tiến độ: Chuyển Thử thách ra màn chọn môn
+# Tiến độ: Thử thách ra màn chọn môn; Cờ vua hai người qua mạng
 
 - Nhánh: `claude/project-thread-kk4v0e`
 - Người đang làm: Claude · Cập nhật lần cuối: 31/12/2026
-- Trạng thái: xong, chờ thầy duyệt
+- Trạng thái: đợt 3 (cờ vua) đang làm
+
+## Đợt 3 (31/12): Cờ vua
+Thầy: "Bổ sung trò cờ vua vào thử thách. Cho phép nối mạng chơi 2 người."
+- [x] Luật cờ tự viết, dùng chung máy chủ và máy em — `lib/co-vua-luat.js` (đếm perft khớp); máy chơi ba mức — `lib/co-vua-may.js`
+- [x] Ván qua mạng — `lib/co-vua.js`, `app/api/co-vua/route.js`, bảng mới `migrations/0012_co_vua.sql` (tự chạy khi gộp vào main)
+- [x] Giao diện — `client/co-vua.js`, `co-vua.css`, `co-vua-quan.js` → `public/co-vua.js` (tải khi mở, từ `ttCoVua` ở `client/thu-thach.js`)
+- [x] Kiểm thử — `tests/co-vua.test.mjs`
+- [ ] Chạy thử hai máy, mở PR, thầy duyệt
+
+Claude tự chọn (thầy chưa chốt): mỗi em 10 phút, mỗi nước cộng 5 giây; khác khối vẫn chơi được với nhau; không cộng quả, không xếp hạng; rời bàn 90 giây thì thua; chỉ tài khoản học sinh chơi qua mạng.
 
 ## Bắt đầu từ đâu
 Đợt 1 đã gộp ở PR #346; đợt 2 (31/12) thay bố cục. `ttDai()` (`hoc-cung-cherry/client/thu-thach.js`) thêm thẻ Thử thách vào màn chọn môn, bấm vào `ttDs()` ra danh sách trò. Thêm trò: thêm một dòng vào `TT_TRO`, hàng tự hiện.

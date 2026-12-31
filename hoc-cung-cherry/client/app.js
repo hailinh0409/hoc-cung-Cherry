@@ -1912,7 +1912,7 @@ function loadDau(){if(window.__dauOK)return Promise.resolve();
 function dauMo(cho){sfx.tap();loadDau().then(()=>dauSanh(cho)).catch(e=>msgBox('Chưa mở được Đấu 1–1',esc(e.message||'Lỗi kết nối')))}
 // Lời mời Đấu 1–1 từ thông báo điện thoại (/?dau=<phòng>, lib/phong.js moiBan): về màn chính thì mở sảnh, phòng mời em nằm đầu danh sách
 let DAU_MOI=new URLSearchParams(location.search).get('dau');if(DAU_MOI)history.replaceState(null,'',location.pathname);
-function dauMoiMo(){if(!DAU_MOI||!ACC||ACC.teacher||(G&&!G.over))return;DAU_MOI=null;dauMo()}
+function dauMoiMo(){if(!DAU_MOI||!ACC||ACC.teacher||(G&&!G.over))return;const m=DAU_MOI;DAU_MOI=null;/^cv-/.test(m)?loadMoi().then(()=>ttCoVua(m.slice(3))):dauMo()}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.dau){DAU_MOI=e.data.dau;if($('#subj').classList.contains('on'))dauMoiMo()}});
 
 /* ---------- đồng bộ dữ liệu cá nhân ---------- */

@@ -77,7 +77,17 @@ js = must(js, '<script>\n{\n', '<script>\n(function(){\n');
 js = must(js, '@@GVV@@', createHash('sha1').update(gv).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/gv.js', import.meta.url), gv);
 // Bản mới cho học sinh (trang chủ danh sách, thanh dưới, Thử thách): public/moi.js, mọi tài khoản tải lúc đăng nhập (client/app.js loadMoi)
-const moi = transformSync(moiNguon(), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+// Cờ vua (client/co-vua.js + css, luật và máy chơi ở lib/): file riêng public/co-vua.js, tải khi em mở (client/thu-thach.js ttCoVua)
+const coCss = transformSync(R('client/co-vua.css'), { loader: 'css', target: TARGET, minify: true }).code;
+const coVua = transformSync(R('client/co-vua-quan.js') + `(function(){
+${strip(R('lib/co-vua-luat.js'))}
+${strip(R('lib/co-vua-may.js'))}
+${R('client/co-vua.js')}
+var s=document.createElement('style');s.textContent=${JSON.stringify(coCss)};document.head.appendChild(s);
+window.coVuaMo=coVuaMo;window.__coOK=1})();
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+writeFileSync(new URL('../public/co-vua.js', import.meta.url), coVua);
+const moi = transformSync(must(moiNguon(), '@@COVUAV@@', createHash('sha1').update(coVua).digest('hex').slice(0, 10)), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@MOIV@@', createHash('sha1').update(moi).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/moi.js', import.meta.url), moi);
 // Đấu 1–1 (client/dau.js + dau.css): file riêng public/dau.js, chỉ tải khi em mở Đấu 1–1 (client/app.js loadDau)

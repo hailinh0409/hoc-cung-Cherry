@@ -25,6 +25,7 @@ export const BANG = {
   ltt_hs_elo: { pk: 'account_id', json: [], bool: [] },
   ltt_kho: { pk: 'slug', json: ['cau'], bool: [] },
   ltt_phong: { pk: 'id', json: ['chu_the', 'khach_the', 'mix', 'qs', 'kq_chu', 'kq_khach', 'moi', 'ghi'], bool: [] },
+  ltt_co_vua: { pk: 'id', json: ['chu_the', 'khach_the', 'moi'], bool: [] },
   ltt_phong_lop: { pk: 'id', json: ['mix', 'qs'], bool: [] },
   ltt_phong_lop_hs: { pk: 'phong', json: ['the', 'kq'], bool: [] }, // khoá chính (phong, account_id): chỉ insert/update, không upsert
 };
