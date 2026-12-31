@@ -31,7 +31,7 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
   if(GN_LT){if(window.__ltOK){bindLuyen(LT);el.querySelectorAll('[data-lt]').forEach(b=>b.addEventListener('click',()=>{GN_LT=false;const p=el.querySelector('.gnlt');if(p)gnavVe()}))}
     else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}}
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
-  if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
+  if(k==='home'){if(!hasMon('toan')&&!window.MON_ANH)return subjects();if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
   if(k==='nv')return nhiemVu();if(k==='rk')return window.MON_ANH?anhThiDau():ranked(); // Thi đấu Tiếng Anh tách khỏi Toán (client/anh.js, 13/12/2026)
   if(k==='xh'){xhMon=window.MON_ANH?'anh':'toan';return xepHang('cc')}}
 
@@ -44,6 +44,9 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
     <p class="tc-note">Học sinh thấy:</p>`:''}<div class="tc-nv">${questCard()}${mine?classCard():''}</div>`;
   show('nvu');
   $$('#nvBody [data-nv]').forEach(b=>b.onclick=()=>{sfx.tap();b.dataset.nv==='asg'?asgForm():track()});
+  // Nhiệm vụ Thử thách chưa làm: nút Chơi mở màn chọn môn, nơi có các trò (31/12/2026)
+  if(!window.MON_ANH&&ttMo()){const q=qNow(),i=q.ids.indexOf('tt'),x=i<0?null:$$('#nvBody .qrow2')[i].querySelector('small');
+    if(x){const b=document.createElement('button');b.type='button';b.className='btn sm';b.id='nvTt';b.textContent='Chơi';b.onclick=()=>{sfx.tap();subjects()};x.replaceWith(b)}}
   bindQuest();$$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=qNow(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Bảng xếp hạng Chăm chỉ tuần (thầy chốt 11/12/2026) ----------
@@ -67,7 +70,7 @@ function xhTab(id){const B=id==='board'?$('#boardBody'):$('#xhBody');if(!B)retur
   // Tiếng Anh (13/12/2026): Thi đấu, Thử thách là bảng riêng (client/anh.js anhXh, chưa có nội dung)
   const H=anh?[[0,{n:'Thử thách'}]]:ttMo()?ttHien():[],cur=id==='board'||id==='atd'?'td':id==='tt'||id==='att'?'tt':'cc',on=x=>cur===x?'on':'';
   B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2>${hai?`<div class="seg xh-mon"><button type="button" data-xm="toan" class="${anh?'':'on'}">Toán</button><button type="button" data-xm="anh" class="${anh?'on':''}">Tiếng Anh</button></div>`:''}<div class="seg xh-tab"><button type="button" data-xt="cc" class="${on('cc')}">Chăm chỉ</button><button type="button" data-xt="td" class="${on('td')}">Thi đấu</button>${H.length?`<button type="button" data-xt="tt" class="${on('tt')}">${H.length>1?'Thử thách':H[0][1].n}</button>`:''}</div>`);
-  const di=x=>{sfx.tap();if(xhMon==='anh')return xepHang(x==='cc'?'cc':'a'+x);if(x==='td'){boardT=null;return board()}xepHang(x)};
+  const di=x=>{sfx.tap();if(xhMonOf()==='anh')return xepHang(x==='cc'?'cc':'a'+x);if(x==='td'){boardT=null;return board()}xepHang(x)};
   B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;di(b.dataset.xt)});
   B.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;xhMon=b.dataset.xm;di(cur==='tt'&&xhMon==='toan'&&!H.length?'cc':cur)})}
 const XH_TOP=10,XH_QUANH=2,XH_MAX=50; // XH_MAX: máy chủ chỉ gửi top 50 tuần (lib/xep-hang.js TOP_N), dưới đó không đánh số
@@ -75,8 +78,9 @@ let xhT='cc'; // tab đang mở trong mục Xếp hạng: cc Chăm chỉ | tt Th
 function xepHang(t){if(t)xhT=t;if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
   const anh=xhMonOf()==='anh';
+  if(!hasMon('toan')&&xhT==='att')xhT='tt'; // em chỉ học Tiếng Anh cũng chơi Thử thách ở màn chọn môn (31/12/2026) nên xem được bảng chung
   if(xhT[0]==='a'){if(anh)return anhXh(xhT);xhT='cc'} // atd/att: bảng Thi đấu, Thử thách riêng của Tiếng Anh
-  if(anh&&xhT==='tt')xhT='cc';
+  if(anh&&xhT==='tt'&&hasMon('toan'))xhT='cc';
   if(xhT==='tt'&&ttMo()&&ttHien().length)return ttXh();
   const me=ACC.id,w=weekId(),diem=p=>p.wk&&p.wk.w===w?Math.max(0,Math.floor(anh?p.wk.xa||0:(p.wk.xp||0)-(p.wk.xa||0))):0; // XP tuần theo môn: wk.xa phần Tiếng Anh (client/app.js addXP)
   const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,wk:wkE()};

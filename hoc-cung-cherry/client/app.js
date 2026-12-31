@@ -345,7 +345,7 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
   const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shop()};const skb=el.querySelector('[data-stk]');if(skb)skb.onclick=()=>{sfx.tap();window.chuoiMo&&chuoiMo()};
-  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='anhu'?anhKhoi():id==='journey'&&!ACC.teacher&&hasMon('anh')?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
+  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='anhu'?anhKhoi():id==='journey'&&!ACC.teacher&&(hasMon('anh')||!canOpenSpecial())?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
 
 /* ---------- Trang cá nhân: một mục, các thẻ Hồ sơ · Cửa hàng · Bạn bè · Thành tích (thầy dặn 01/12/2026).
    Lối vào: thanh Học | Cá nhân chỉ ở trang chủ và các thẻ cá nhân (thầy chốt 01/12/2026); chip Quả Cherry vàng mở thẻ Cửa hàng. Đăng xuất chỉ trong Hồ sơ.
@@ -466,6 +466,7 @@ function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const t
     if(!hasMon(m)){sfx.no();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return toast(`Em chưa đăng kí môn ${MON[m]?MON[m].n:m}. Em hỏi thầy để đăng kí nhé.`)}
     sfx.tap();m==='toan'?vaoToan():anh()});
   if(typeof bindPushCard==='function')bindPushCard();
+  if(window.ttDai)ttDai(); // Thử thách dưới các môn (client/thu-thach.js, thầy chốt 31/12/2026)
   if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
   $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
   // Màn chào có nút Học tiếp: tải ngầm luôn hình mẫu của trạm đó (học tới đâu tải tới đó, client/hinh-mau-bang.js)
@@ -1152,8 +1153,7 @@ ${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhấ
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
   $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
-  $('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()
-  if(window.ttDai)ttDai()} // Thử thách 60 giây dưới nút Thi đấu đơn (client/thu-thach.js, public/moi.js)
+  $('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()}
 // Phòng thi đấu cả lớp (thầy mở, lib/phong-lop.js): khối em có phòng thì hiện thẻ ở đầu màn Thi đấu; chạm thì tải client/dau.js.
 // Vào phòng lớp không xét khoá Thi đấu / thanh đầy: thầy cho cả lớp cùng thi.
 async function lopThe(){if(!TRAN_MC()||!ACC||ACC.teacher)return;let r=null;try{r=await api('/api/phong-lop')}catch(e){}
