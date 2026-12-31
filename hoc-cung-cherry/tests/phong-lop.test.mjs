@@ -71,7 +71,9 @@ test('mở phòng theo khối, mật khẩu tuỳ chọn; khối khác không v�
   // học sinh thấy biệt danh, không thấy tên thật, không thấy mật khẩu
   const sh = await trangThai(db, hs[0], id, T0 + 1000);
   assert.equal(sh.la, 'hs'); assert.equal(sh.n, 1);
-  assert.ok(!JSON.stringify(sh).includes('Học sinh 0') && !JSON.stringify(sh).includes('1234'));
+  const lo = JSON.stringify({ ...sh, id: '' }); // bỏ mã phòng: mã ngẫu nhiên thỉnh thoảng có sẵn '1234' (CI đỏ oan 31/12/2026)
+  assert.equal(sh.id, id);
+  assert.ok(!lo.includes('Học sinh 0') && !lo.includes('1234'));
   const st = await trangThai(db, GV, id, T0 + 1000);
   assert.equal(st.mk, '1234'); assert.equal(st.ds[0].ten, 'Học sinh 0');
   // phòng không mật khẩu

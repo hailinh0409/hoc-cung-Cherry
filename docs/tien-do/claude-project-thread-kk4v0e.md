@@ -35,3 +35,4 @@ Thầy chọn trò mới. Đề xuất đã có: Cân bí ẩn, Tháp số (bả
 
 ## Lưu ý cho người tiếp quản
 `public/app.html` còn khoảng 1 KB dưới trần 1006 KB. Không ghi gì lên D1 thật.
+- 31/12: lần đưa PR #347 lên app bị chặn vì `tests/phong-lop.test.mjs` đỏ oan: mã phòng ngẫu nhiên tình cờ chứa "1234", trùng mật khẩu thử. Đã sửa bài kiểm tra (bỏ mã phòng khi dò mật khẩu).
