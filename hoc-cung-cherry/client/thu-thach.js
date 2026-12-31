@@ -41,7 +41,7 @@ function ttGop(d){if(!d||typeof d!=='object')return;const t=ttData(),mx=(a,b)=>{
   mx(t.b,d.b||{});t.dm={...(d.dm||{}),...t.dm};t.dk={...(d.dk||{}),...t.dk};if((+d.iqm||0)>(+t.iqm||0))t.iqm=d.iqm;
   if(d.tc){t.tc=t.tc||{};for(const n in d.tc){const a=t.tc[n]||'',b=String(d.tc[n]);let s='';for(let i=0;i<Math.max(a.length,b.length);i++)s+=a[i]==='1'||b[i]==='1'?1:0;t.tc[n]=s}} // Đố thế cờ đã giải: gộp hai máy
   if(d.w===t.w)for(const g in TT_TRO){const o={};o[g]=d[g];mx(t,o)}
-  if(typeof d.dn==='string'&&/^[012]{30}$/.test(d.dn))t.dn=typeof t.dn==='string'&&t.dn.length===30?[...d.dn].map((c,i)=>c>t.dn[i]?c:t.dn[i]).join(''):d.dn; // Đong nước: màn nào cũng giữ kết quả tốt hơn
+  if(d.dns||d.dn){const x=ttDnSao(d),y=ttDnSao(t);t.dns=[...x].map((c,i)=>c>y[i]?c:y[i]).join('')} // Đong nước: màn nào cũng giữ số sao cao hơn
   for(const f of['iqd','iqr'])if(Array.isArray(d[f])&&d[f].length>(Array.isArray(t[f])?t[f].length:0))t[f]=d[f]}
 
 /* ---------- học tới đâu, câu tới đó (thầy 10/12): mỗi mẫu câu gắn chương (theo SGK) ----------
@@ -376,7 +376,7 @@ function ttDs(){let s=$('#ttds');if(!s){s=document.createElement('section');s.cl
   $('#ttdsBody').innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="ttDsLui" aria-label="Quay lại">‹</button><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
     <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span><u>›</u></button>`).join('')}
     <button type="button" class="ttg" id="ttCo" style="--c:#4c8fe0;--d:#2f6cb8"><i>♞</i><span><b>Cờ vua</b><em>Với bạn · với máy · đố</em></span><u>›</u></button>
-    ${ttDnMo()?`<button type="button" class="ttg" id="ttDn" style="--c:#1fa3b0;--d:#137985"><i>${TT_DNICO}</i><span><b>Đong nước</b><em>Đã qua ${(String(T.dn||'').match(/[12]/g)||[]).length}/30 màn</em></span><u>›</u></button>`:''}</div>`;
+    ${ttDnMo()?`<button type="button" class="ttg" id="ttDn" style="--c:#1fa3b0;--d:#137985"><i>${TT_DNICO}</i><span><b>Đong nước</b><em>${[...ttDnSao(T)].reduce((a,c)=>a+ +c,0)}/90 sao</em></span><u>›</u></button>`:''}</div>`;
   show('ttds');$('#ttCo').onclick=()=>{sfx.tap();ttCoVua()};if($('#ttDn'))$('#ttDn').onclick=()=>{sfx.tap();ttDongNuoc()};
   $('#ttDsLui').onclick=()=>{sfx.tap();subjects()};
   $$('#ttdsBody [data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
@@ -388,7 +388,9 @@ function ttCoVua(ban){(window.__coOK?Promise.resolve():TT_CO||(TT_CO=fetch('/co-
   .then(()=>coVuaMo(ban)).catch(e=>msgBox('Chưa mở được Cờ vua',esc(e.message||'Lỗi kết nối')))}
 
 // Đong nước (client/dong-nuoc.js, 31/12/2026): file riêng public/dong-nuoc.js, chỉ tải khi mở. Thầy chốt: thầy xem trước,
-// duyệt rồi mới mở cho học sinh (đổi ttDnMo thành return true). Tiến độ T.dn, chưa có trong Top 10.
+// duyệt rồi mới mở cho học sinh (đổi ttDnMo thành return true). Số sao T.dns, chưa có trong Top 10.
+// 30 kí tự, số sao 0–3 mỗi màn. Bản đầu (31/12, có giới hạn số lần) lưu ở dn: màn nào qua cũng là đong ít nhất, tính 3 sao.
+function ttDnSao(t=ttData()){return /^[0-3]{30}$/.test(t.dns)?t.dns:/^[012]{30}$/.test(t.dn)?t.dn.replace(/[12]/g,'3'):'0'.repeat(30)}
 function ttDnMo(){return !!(ACC&&ACC.teacher)}
 const TT_DNICO='<svg viewBox="0 0 40 40" width="40" height="40"><path d="M9 19h22v12a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#2aa5e8"/><path d="M9 7v24a5 5 0 0 0 5 5h12a5 5 0 0 0 5-5V7M6 7h28" fill="none" stroke="#137985" stroke-width="3.5" stroke-linecap="round"/></svg>';
 let TT_DN=null;

@@ -171,7 +171,8 @@ export function sanitize(old, doc, acc, now = Date.now()) {
       iqd: ds(t.iqd, 5, 200), iqr: ds(t.iqr, 20, 5000), iqm: so(t.iqm),
       // Đố thế cờ đã giải (client/co-vua.js): mỗi mục một chuỗi 0/1
       ...(t.tc && typeof t.tc === 'object' ? { tc: Object.fromEntries(['1', '2', '3'].filter(k => /^[01]{1,200}$/.test(t.tc[k] || '')).map(k => [k, t.tc[k]])) } : {}),
-      ...(typeof t.dn === 'string' && /^[012]{30}$/.test(t.dn) ? { dn: t.dn } : {}) }; // dn: Đong nước, 30 màn (client/dong-nuoc.js)
+      ...(typeof t.dn === 'string' && /^[012]{30}$/.test(t.dn) ? { dn: t.dn } : {}),
+      ...(typeof t.dns === 'string' && /^[0-3]{30}$/.test(t.dns) ? { dns: t.dns } : {}) }; // dns: Đong nước, số sao 30 màn (client/dong-nuoc.js); dn: bản đầu 31/12
   }
   n._saved = new Date(now).toISOString();
   return n;
