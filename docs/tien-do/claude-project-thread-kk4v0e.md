@@ -2,7 +2,14 @@
 
 - Nhánh: `claude/project-thread-kk4v0e`
 - Người đang làm: Claude · Cập nhật lần cuối: 31/12/2026
-- Trạng thái: đợt 3 (cờ vua) xong, chờ thầy duyệt PR #348
+- Trạng thái: đợt 4 (cờ vua 3 mục, Đố thế cờ) xong, chờ thầy duyệt; đợt 3 (PR #348) đã lên app
+
+## Đợt 4 (31/12): Cờ vua 3 mục
+Thầy: "Thêm 3 mục cho môn cờ vua. 1. Chơi với bạn. 2. Chơi với máy. 3. Đố thế cờ."
+- [x] Màn đầu ba mục (`coNha`); sảnh chơi với bạn, chọn mức máy tách màn riêng — `client/co-vua.js`
+- [x] Đố thế cờ: chiếu hết trong 1, 2, 3 nước (40, 40, 20 thế) — `client/co-vua-the.js`; nước đầu là duy nhất, `tests/co-vua.test.mjs` tính lại từng thế. Thêm thế mới thì nối vào cuối danh sách.
+- [x] Thế đã giải lưu ở `P.tt.tc`, đi theo tài khoản (`lib/validate.js`, `ttGop`)
+- [ ] Thầy duyệt PR
 
 ## Đợt 3 (31/12): Cờ vua
 Thầy: "Bổ sung trò cờ vua vào thử thách. Cho phép nối mạng chơi 2 người."
@@ -11,7 +18,7 @@ Thầy: "Bổ sung trò cờ vua vào thử thách. Cho phép nối mạng chơi
 - [x] Giao diện — `client/co-vua.js`, `co-vua.css`, `co-vua-quan.js` → `public/co-vua.js` (tải khi mở, từ `ttCoVua` ở `client/thu-thach.js`)
 - [x] Kiểm thử — `tests/co-vua.test.mjs`
 - [x] Chạy thử hai máy cục bộ: chơi hết ván, xin hòa, tải lại giữa ván, đấu lại, mất mạng, rời ván, link mời, chơi với máy; `npm test` 508 đạt
-- [ ] Thầy duyệt PR #348
+- [x] Thầy duyệt, PR #348 đã gộp và lên app
 
 Claude tự chọn (thầy chưa chốt): mỗi em 10 phút, mỗi nước cộng 5 giây; khác khối vẫn chơi được với nhau; không cộng quả, không xếp hạng; rời bàn 90 giây thì thua; chỉ tài khoản học sinh chơi qua mạng.
 

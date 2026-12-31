@@ -82,6 +82,7 @@ const coCss = transformSync(R('client/co-vua.css'), { loader: 'css', target: TAR
 const coVua = transformSync(R('client/co-vua-quan.js') + `(function(){
 ${strip(R('lib/co-vua-luat.js'))}
 ${strip(R('lib/co-vua-may.js'))}
+${R('client/co-vua-the.js')}
 ${R('client/co-vua.js')}
 var s=document.createElement('style');s.textContent=${JSON.stringify(coCss)};document.head.appendChild(s);
 window.coVuaMo=coVuaMo;window.__coOK=1})();

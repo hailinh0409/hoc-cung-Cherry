@@ -168,7 +168,9 @@ export function sanitize(old, doc, acc, now = Date.now()) {
     const g3 = o2 => Object.fromEntries(['nn', 'nc', 'pq', 'iq'].filter(g => o2 && o2[g] != null).map(g => [g, typeof o2[g] === 'string' ? o2[g].slice(0, 10) : so(o2[g])]));
     const ds = (a, k, tran) => (Array.isArray(a) ? a.slice(-k).map(x => Math.max(0, Math.min(tran, Math.floor(num(x))))) : []);
     n.tt = { w: typeof t.w === 'string' ? t.w.slice(0, 10) : '', ...g3({ nn: t.nn, nc: t.nc, pq: t.pq, iq: t.iq }), b: g3(t.b), dm: g3(t.dm), dk: g3(t.dk),
-      iqd: ds(t.iqd, 5, 200), iqr: ds(t.iqr, 20, 5000), iqm: so(t.iqm) };
+      iqd: ds(t.iqd, 5, 200), iqr: ds(t.iqr, 20, 5000), iqm: so(t.iqm),
+      // Đố thế cờ đã giải (client/co-vua.js): mỗi mục một chuỗi 0/1
+      ...(t.tc && typeof t.tc === 'object' ? { tc: Object.fromEntries(['1', '2', '3'].filter(k => /^[01]{1,200}$/.test(t.tc[k] || '')).map(k => [k, t.tc[k]])) } : {}) };
   }
   n._saved = new Date(now).toISOString();
   return n;

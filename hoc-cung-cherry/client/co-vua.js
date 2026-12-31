@@ -1,9 +1,10 @@
 /* ---------- Cờ vua trong mục Thử thách (thầy yêu cầu 31/12/2026; máy chủ: lib/co-vua.js, app/api/co-vua) ----------
-   Sảnh: Tạo bàn chơi với bạn (mọi khối), các bàn đang chờ, hoặc chơi với máy ba mức. Chạm quân rồi chạm ô đến.
+   Màn đầu có ba mục (thầy chốt 31/12/2026): Chơi với bạn, Chơi với máy (ba mức), Đố thế cờ. Chạm quân rồi chạm ô đến.
+   Đố thế cờ: chiếu hết trong 1, 2, 3 nước (client/co-vua-the.js); đã giải thế nào lưu ở P.tt.tc, đi theo tài khoản.
    Qua mạng: không có Realtime nên hỏi máy chủ 1,5 giây một lần lúc chờ bạn đi, 4 giây lúc tới lượt em, chỉ khi đang ở màn cờ.
    Chơi với máy: chạy ngay trên máy em (lib/co-vua-may.js), ván dở giữ trong máy.
    File riêng public/co-vua.js (scripts/build-app.mjs gói cùng lib/co-vua-luat.js, lib/co-vua-may.js, bộ quân), tải khi em mở (client/thu-thach.js ttCoVua). */
-let CO=null; // {kieu:'cho'|'mang'|'may', id, s: trạng thái máy chủ, lech, tm, nuoc, la:'w'|'b', D: thế cờ dựng lại, chon, gui, muc}
+let CO=null; // {kieu:'nha'|'sanh'|'mang'|'may'|'do', id, s: trạng thái máy chủ, lech, tm, nuoc, la:'w'|'b', D: thế cờ dựng lại, chon, gui, muc}
 let CO_TK=null;
 const CO_HOI=1500,CO_HOI_EM=4000,CO_MUC=['','Dễ','Vừa','Khó'];
 const CO_LY={'chieu-het':'Chiếu hết',thua:'Đầu hàng','het-gio':'Hết giờ',vang:'Rời bàn cờ',pat:'Hết nước đi',lap:'Lặp lại thế cờ ba lần','50':'50 nước không ăn quân',thieu:'Không đủ quân để chiếu hết','dong-y':'Hai bạn đồng ý hòa'};
@@ -21,17 +22,30 @@ function coMan(){let s=$('#covua');if(!s){s=document.createElement('section');s.
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&coOn()&&CO&&CO.id){clearTimeout(CO.tm);coHoi()}})}
   show('covua');return $('#coBody')}
 
-/* ----- Sảnh ----- */
-function coSanh(){coDung();const el=coMan(),st=CO={kieu:'sanh'},mang=!ACC.teacher,do0=store.get(coKho(),null);
-  el.innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="coLui" aria-label="Quay lại">‹</button><h2>Cờ vua</h2><span id="coTk" class="cotk"></span></div>
-   ${mang?`<button type="button" class="btn big" id="coTao">Chơi với bạn</button><div id="coDs" class="cods"></div>`:'<p class="cochu">Chơi hai người qua mạng: dùng tài khoản học sinh.</p>'}
-   <h3 class="coh3">Chơi với máy</h3><div class="comuc">${[1,2,3].map(m=>`<button type="button" data-may="${m}">${coSvg('pnq'[m-1])}<b>${CO_MUC[m]}</b></button>`).join('')}</div>
-   ${do0&&do0.nuoc?`<button type="button" class="btn alt" id="coDo">Chơi tiếp ván dở (máy ${CO_MUC[do0.muc]})</button>`:''}`;
-  coTk();
+/* ----- Màn đầu: ba mục ----- */
+const coDau=t=>`<div class="tthd"><button type="button" class="ttlui" id="coLui" aria-label="Quay lại">‹</button><h2>${t}</h2></div>`;
+function coNha(){coDung();const el=coMan(),st=CO={kieu:'nha'},gv=ACC.teacher,tong=[1,2,3].reduce((a,n)=>a+CO_THE[n].length,0),giai=[1,2,3].reduce((a,n)=>a+coDaGiai(n),0);
+  const muc=(id,p,t,m,c,d)=>`<button type="button" class="ttg" id="${id}" style="--c:${c};--d:${d}"><i>${p}</i><span><b>${t}</b><em>${m}</em></span><u>›</u></button>`;
+  el.innerHTML=coDau('Cờ vua')+`<div class="ttgs conha">${muc('coBanBe',coSvg('K')+coSvg('k'),'Chơi với bạn',gv?'Dành cho tài khoản học sinh':'Nối mạng hai máy','#ff8a4c','#d9642a')}
+   ${muc('coVoiMay',coSvg('n'),'Chơi với máy','Dễ · Vừa · Khó','#4c8fe0','#2f6cb8')}${muc('coDoThe',coSvg('q'),'Đố thế cờ',`Đã giải ${giai}/${tong}`,'#2fb787','#1f8a63')}</div>`;
   $('#coLui').onclick=()=>{sfx.tap();coDung();ttDs()};
+  $('#coBanBe').onclick=()=>{sfx.tap();if(gv)return msgBox('Chơi với bạn','Chơi qua mạng dành cho tài khoản học sinh. Thầy cô chơi với máy hoặc Đố thế cờ nhé.');coSanh()};
+  $('#coVoiMay').onclick=()=>{sfx.tap();coChonMay()};$('#coDoThe').onclick=()=>{sfx.tap();coDoMuc()};
+  if(!gv)coHoiSanh(st)}
+function coSoBan(ds){const b=$('#coBanBe'),m=ds.some(x=>x.moi);if(!b)return;b.classList.toggle('moi',m);
+  b.querySelector('em').textContent=m?'💌 Có bạn mời em':ds.length?ds.length+' bạn đang chờ':'Nối mạng hai máy'}
+function coChonMay(){coDung();const el=coMan(),do0=store.get(coKho(),null);CO={kieu:'nha'};
+  el.innerHTML=coDau('Chơi với máy')+`<div class="comuc">${[1,2,3].map(m=>`<button type="button" data-may="${m}">${coSvg('pnq'[m-1])}<b>${CO_MUC[m]}</b></button>`).join('')}</div>
+   ${do0&&do0.nuoc?`<button type="button" class="btn alt" id="coDo">Chơi tiếp ván dở (máy ${CO_MUC[do0.muc]})</button>`:''}`;
+  $('#coLui').onclick=()=>{sfx.tap();coNha()};
   $$('#coBody [data-may]').forEach(b=>b.onclick=()=>{sfx.tap();coMay(+b.dataset.may)});
-  if($('#coDo'))$('#coDo').onclick=()=>{sfx.tap();coMay(do0.muc,do0)};
-  if(!mang)return;
+  if($('#coDo'))$('#coDo').onclick=()=>{sfx.tap();coMay(do0.muc,do0)}}
+
+/* ----- Chơi với bạn: sảnh ----- */
+function coSanh(){coDung();const el=coMan(),st=CO={kieu:'sanh'};
+  el.innerHTML=coDau('Chơi với bạn')+`<button type="button" class="btn big" id="coTao">+ Tạo bàn</button><p id="coTk" class="cotk"></p><div id="coDs" class="cods"></div>`;
+  coTk();
+  $('#coLui').onclick=()=>{sfx.tap();coNha()};
   $('#coTao').onclick=async()=>{const b=$('#coTao');if(b.disabled)return;b.disabled=true;sfx.tap();
     try{const r=await coGoi('tao');if(CO===st)coVan(r.id)}catch(e){b.disabled=false;coLoi(e)}};
   coHoiSanh(st)}
@@ -40,9 +54,9 @@ async function coHoiSanh(st){let r=null;if(CO!==st||!coOn())return;
   if(!document.hidden)try{r=await api('/api/co-vua'+(st.lan?'':'?lan=1'))}catch(e){}
   if(CO!==st||!coOn())return;
   if(r){st.lan=1;if(r.tk){CO_TK=r.tk;coTk()}if(r.cua)return coVan(r.cua); // ván đang chơi dở: vào lại luôn
-    const k=JSON.stringify(r.ds);if(st.ve!==k){st.ve=k;
+    const k=JSON.stringify(r.ds);if(st.ve!==k){st.ve=k;if(st.kieu==='nha')coSoBan(r.ds);else{
       $('#coDs').innerHTML=r.ds.map(x=>`<button type="button" class="coban${x.moi?' moi':''}" data-ban="${esc(x.id)}">${coAva(x.chu,44)}<span><b>${coTen(x.chu)}</b><em>${x.moi?'💌 Mời em chơi':'Đang chờ bạn'}</em></span><u>Vào ›</u></button>`).join('');
-      $$('#coDs [data-ban]').forEach(b=>b.onclick=()=>{sfx.tap();coVao('vao',b.dataset.ban)})}}
+      $$('#coDs [data-ban]').forEach(b=>b.onclick=()=>{sfx.tap();coVao('vao',b.dataset.ban)})}}}
   st.tm=setTimeout(()=>coHoiSanh(st),4000)}
 async function coVao(act,id){const st=CO;if(st.vao)return;st.vao=1;try{const r=await coGoi(act,{id});if(CO===st)coVan(r.id)}catch(e){st.vao=0;coLoi(e)}}
 
@@ -62,7 +76,7 @@ function coNhan(s){const st=CO;
   const cu=st.s;st.s=s;st.lech=s.now-Date.now();
   if(s.tt==='cho')return coVeCho(s);
   st.la=s.la;st.xong=s.tt==='xong';
-  if(!st.D||st.nuoc!==s.nuoc||!$('#coBan')){st.nuoc=s.nuoc;st.D=cvDung(s.nuoc);st.chon=null;if($('#coPhong'))closeOvl();coVeVan()}
+  if(!st.D||st.nuoc!==s.nuoc||!$('#coBan')){st.nuoc=s.nuoc;st.D=cvDung(s.nuoc);st.chon=null;if($('#ovl.on #coPhong'))closeOvl();coVeVan()}
   coVeBen();
   if(s.hoa==='ban'&&(!cu||cu.hoa!=='ban')){overlay(`<h2>${coTen(s.ban)} xin hòa</h2><button class="btn" id="coDongY">Đồng ý</button><button class="btn alt" id="coKhong">Để sau</button>`);
     $('#coDongY').onclick=()=>{closeOvl();coLam('hoa')};$('#coKhong').onclick=()=>{closeOvl();coLam('khong-hoa')}}
@@ -97,20 +111,44 @@ function coMayNghi(){const st=CO;if(st.xong||st.D.s.t===st.la)return;st.nghi=1;
 function coDiLai(){const st=CO,a=st.nuoc?st.nuoc.split(' '):[];if(st.nghi||st.xong)return; // về trước nước gần nhất của em
   const n=a.length-2;if(n<0)return;st.nuoc=a.slice(0,n).join(' ');coMaySau()}
 
+/* ----- Đố thế cờ ----- */
+const coTc=()=>{const t=ttData();if(!t.tc||typeof t.tc!=='object')t.tc={};return t.tc};
+const coGiaiRoi=(n,i)=>(coTc()[n]||'')[i]==='1';
+const coDaGiai=n=>CO_THE[n].filter((_,i)=>coGiaiRoi(n,i)).length;
+const coKeTiep=(n,tu)=>{const L=CO_THE[n].length;for(let k=0;k<L;k++){const i=(tu+k)%L;if(!coGiaiRoi(n,i))return i}return tu%L}; // giải hết rồi thì chơi lại lần lượt
+function coDoMuc(){coDung();const el=coMan();CO={kieu:'nha'};
+  el.innerHTML=coDau('Đố thế cờ')+`<div class="ttgs">${[1,2,3].map(n=>{const g=coDaGiai(n),L=CO_THE[n].length;return `<button type="button" class="codo" data-do="${n}"><i>${n}</i><span><b>Chiếu hết trong ${n} nước</b><s><u style="width:${g*100/L}%"></u></s></span><em>${g}/${L}</em></button>`}).join('')}</div>`;
+  $('#coLui').onclick=()=>{sfx.tap();coNha()};$$('#coBody [data-do]').forEach(b=>b.onclick=()=>{sfx.tap();coDo(+b.dataset.do,coKeTiep(+b.dataset.do,0))})}
+function coDo(n,i){coDung();coMan().innerHTML='';const dau=cvFen(CO_THE[n][i][0]);
+  CO={kieu:'do',n,i,dau,con:n,nuoc:'',la:dau.t,D:cvDung('',dau)};coVeVan();$('#coTt').textContent=`Chiếu hết trong ${n} nước`;coDoTb(`Thế ${i+1} · Em cầm quân ${dau.t==='w'?'trắng':'đen'}`)}
+function coDoTb(t,c){const e=$('#coTb');if(e){e.textContent=t;e.className='cotb '+(c||'')}}
+function coDoDi(m){const st=CO,x=cvDi(st.D.s,m),dung=st.nuoc?(st.con>1||cvChieu(x))&&cvBiHet(x,st.con):cvViet(m)===CO_THE[st.n][st.i][1];
+  const them=y=>{st.nuoc+=(st.nuoc?' ':'')+cvViet(y);st.D=cvDung(st.nuoc,st.dau);st.chon=null;st.goi=null};
+  if(!dung){sfx.sai();st.chon=null;st.sai=(st.sai||0)+1;coVeVan();coDoTb('Chưa đúng, em thử nước khác','sai');return}
+  st.tuDi=1;them(m);coVeVan();
+  if(!st.D.ds.length){st.xong=1;const t=coTc(),L=CO_THE[st.n].length,a=(t[st.n]||'').padEnd(L,'0').split('');a[st.i]='1';t[st.n]=a.join('');save();
+    sfx.win();confetti(60,.3);coDoTb('Chiếu hết!','dung');$('#coNut').innerHTML='<button type="button" class="btn" id="coTiep">Thế tiếp theo</button>';$('#coTiep').onclick=()=>{sfx.tap();coDo(st.n,coKeTiep(st.n,st.i+1))};return}
+  sfx.dung();st.con--;st.nghi=1;coDoTb('Đúng rồi!','dung');
+  st.tm=setTimeout(()=>{if(CO!==st)return;st.nghi=0;them(cvDo(st.D.s,st.con));coVeVan();coDoTb(`Còn ${st.con} nước`)},700)}
+// Gợi ý: tô quân cần đi
+function coGoiY(){const st=CO;if(st.xong||st.nghi)return;
+  const m=st.nuoc?st.D.ds.find(y=>{const x=cvDi(st.D.s,y);return (st.con>1||cvChieu(x))&&cvBiHet(x,st.con)}):cvDoc(CO_THE[st.n][st.i][1]);st.goi=m.f;st.chon=null;coVeVan();coDoTb('Đi quân đang sáng')}
+
 /* ----- Bàn cờ ----- */
-function coVeVan(){const st=CO,may=st.kieu==='may';
+function coVeVan(){const st=CO,may=st.kieu==='may',doT=st.kieu==='do';
   if(!$('#coBan')){
     $('#coBody').innerHTML=`<div class="covan"><div class="tthd"><button type="button" class="ttlui" id="coLui" aria-label="Quay lại">‹</button><h2 id="coTt"></h2></div>
-     <div class="coben" id="coTren"></div><div class="cobang" id="coBan"></div><div class="coben" id="coDuoi"></div>
-     <div class="conut" id="coNut">${may?'<button type="button" id="coDiLai">Đi lại</button><button type="button" id="coMoiVan">Ván mới</button>':'<button type="button" id="coHoa">Xin hòa</button><button type="button" id="coThua">Đầu hàng</button>'}</div></div>`;
-    $('#coLui').onclick=()=>{sfx.tap();if(may||CO.xong)return coSanh();coHoiThua('Rời ván cờ?')};
-    if(may){$('#coDiLai').onclick=()=>{sfx.tap();coDiLai()};$('#coMoiVan').onclick=()=>{sfx.tap();coMay(CO.muc)}}
+     ${doT?'':'<div class="coben" id="coTren"></div>'}<div class="cobang${doT?' do':''}" id="coBan"></div>${doT?'<p class="cotb" id="coTb"></p>':'<div class="coben" id="coDuoi"></div>'}
+     <div class="conut" id="coNut">${doT?'<button type="button" id="coGoi">Gợi ý</button><button type="button" id="coBo">Thế khác</button>':may?'<button type="button" id="coDiLai">Đi lại</button><button type="button" id="coMoiVan">Ván mới</button>':'<button type="button" id="coHoa">Xin hòa</button><button type="button" id="coThua">Đầu hàng</button>'}</div></div>`;
+    $('#coLui').onclick=()=>{sfx.tap();if(doT){guiNgay();return coDoMuc()}if(may)return coChonMay();if(CO.xong)return coSanh();coHoiThua('Rời ván cờ?')};
+    if(doT){$('#coGoi').onclick=()=>{sfx.tap();coGoiY()};$('#coBo').onclick=()=>{sfx.tap();coDo(CO.n,coKeTiep(CO.n,CO.i+1))}}
+    else if(may){$('#coDiLai').onclick=()=>{sfx.tap();coDiLai()};$('#coMoiVan').onclick=()=>{sfx.tap();coMay(CO.muc)}}
     else{$('#coHoa').onclick=()=>{sfx.tap();coLam('hoa')};$('#coThua').onclick=()=>{sfx.tap();coHoiThua('Đầu hàng?')};CO.dh=setInterval(coGio,250)}
     $('#coBan').onclick=e=>{const o=e.target.closest&&e.target.closest('[data-o]');if(o)coCham(+o.dataset.o)}}
   const b=st.D.s.b,lat=st.la==='b',a=st.nuoc?st.nuoc.split(' '):[],cuoi=a.length?cvDoc(a[a.length-1]):null,vua=st.D.chieu?b.indexOf(st.D.s.t==='w'?'K':'k'):-1;
   const toi=st.chon==null?[]:st.D.ds.filter(m=>m.f===st.chon).map(m=>m.t);
   let h='';for(let v=0;v<64;v++){const i=lat?63-v:v,p=b[i],r=v>>3,c=v&7;
-    h+=`<div data-o="${i}" class="${(r+c)&1?'x':'s'}${cuoi&&(cuoi.f===i||cuoi.t===i)?' vua':''}${st.chon===i?' chon':''}${vua===i?' chieu':''}${toi.includes(i)?(p?' an':' toi'):''}">${c===0?`<small>${8-(i>>3)}</small>`:''}${r===7?`<small class="d">${'abcdefgh'[i&7]}</small>`:''}${p?coSvg(p):''}</div>`}
+    h+=`<div data-o="${i}" class="${(r+c)&1?'x':'s'}${cuoi&&(cuoi.f===i||cuoi.t===i)?' vua':''}${st.chon===i||st.goi===i?' chon':''}${vua===i?' chieu':''}${toi.includes(i)?(p?' an':' toi'):''}">${c===0?`<small>${8-(i>>3)}</small>`:''}${r===7?`<small class="d">${'abcdefgh'[i&7]}</small>`:''}${p?coSvg(p):''}</div>`}
   $('#coBan').innerHTML=h;coCo();
   // quân vừa đi trượt từ ô cũ tới ô mới (một lần cho mỗi nước)
   if(cuoi&&st.truot!==a.length&&st.truot!=null&&!st.tuDi){const vi=i=>lat?63-i:i,x=(vi(cuoi.f)&7)-(vi(cuoi.t)&7),y=(vi(cuoi.f)>>3)-(vi(cuoi.t)>>3),q=$(`#coBan [data-o="${cuoi.t}"] svg`);
@@ -141,6 +179,7 @@ function coPhong(ds){const st=CO;overlay(`<h2>Phong cấp</h2><div class="cophon
   $('#coPhongX').onclick=closeOvl;$$('#coPhong [data-k]').forEach(b=>b.onclick=()=>{closeOvl();if(CO===st)coDi(ds[+b.dataset.k])})}
 function coDi(m){const st=CO,x=cvViet(m),cu=st.nuoc;st.nuoc=cu+(cu?' ':'')+x;st.tuDi=1;
   if(st.kieu==='may')return coMaySau();
+  if(st.kieu==='do'){st.nuoc=cu;return coDoDi(m)}
   const so=st.s.so;st.gui=1;clearTimeout(st.tm);st.D=cvDung(st.nuoc);st.chon=null;coVeVan();coVeBen(); // hiện nước đi ngay, máy chủ xác nhận sau
   const gui=async lan=>{let s=null,e=null;try{s=await coGoi('di',{id:st.id,so,nuoc:x})}catch(er){e=er}
     if(CO!==st)return;
@@ -157,4 +196,4 @@ function coHet(kq,ly,vui){const may=CO.kieu==='may';$('#coTt').innerHTML=`<span 
   $('#coNut').innerHTML=`<p class="cochu">${ly}</p><button type="button" class="btn" id="coLai">${may?'Ván mới':'Đấu lại'}</button>`;
   $('#coLai').onclick=()=>{sfx.tap();if(may)coMay(CO.muc);else coVao('lai',CO.id)}}
 // Mở từ danh sách Thử thách, hoặc từ thông báo lời mời (bàn = mã bàn cờ)
-function coVuaMo(ban){coSanh();if(ban&&!ACC.teacher)coVao('vao',ban)}
+function coVuaMo(ban){if(ban&&!ACC.teacher){coSanh();coVao('vao',ban)}else coNha()}
