@@ -1,10 +1,9 @@
 name: Nhắc bài tập chưa làm
-# Mỗi tối khoảng 19 giờ (giờ Việt Nam) gửi thông báo cho học sinh còn bài thầy giao chưa làm xong.
+# CHỈ CHẠY TAY, dùng khi cần nhắc bù. Lịch 19 giờ mỗi tối chạy trên Cloudflare (wrangler.jsonc "triggers",
+# worker-cherry.js scheduled) từ 31/12/2026, vì lịch của GitHub trễ nhiều giờ, học sinh nhận thông báo lúc nửa đêm.
+# Em nào đã được nhắc trong 12 giờ qua thì không bị nhắc lại.
 # Dùng chung 3 khóa với "Tự dịch hình TikZ": CF_ACCOUNT_ID, CF_D1_ID, CF_API_TOKEN (cơ sở dữ liệu D1 trên Cloudflare).
-# GitHub có thể chạy trễ vài chục phút so với giờ đặt.
 on:
-  schedule:
-    - cron: '0 12 * * *'   # 12:00 UTC = 19:00 giờ Việt Nam
   workflow_dispatch:
 concurrency:
   group: nhac-bai

@@ -5,7 +5,7 @@ import { tomTat } from './tom-tat.js';
 import { monBai, hocMon } from './mon-bai.mjs';
 
 const MAIL = 'mailto:hailinh0409@users.noreply.github.com';
-export const NHAC_CACH_GIO = 20;      // một máy nhận tối đa 1 lời nhắc trong 20 giờ (lịch chạy mỗi tối)
+export const NHAC_CACH_GIO = 12;      // một máy nhận tối đa 1 lời nhắc trong 12 giờ (lịch chạy 19 giờ mỗi tối; chạy tay thêm cũng không nhắc trùng)
 export const NHAC_SAU_HAN_NGAY = 2;   // vẫn nhắc thêm 2 ngày sau hạn nộp
 export const NHAC_KHONG_HAN_NGAY = 7; // bài không có hạn: nhắc trong 7 ngày kể từ lúc giao
 export const NHAC_CHO_GIO = 3;

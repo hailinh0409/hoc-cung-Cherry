@@ -1,4 +1,5 @@
-// Nhắc học sinh chưa làm bài thầy giao (gửi thông báo về máy). GitHub Actions chạy mỗi tối (.github/workflows/nhac-bai.yml).
+// Nhắc học sinh chưa làm bài thầy giao (gửi thông báo về máy). Mỗi tối 19 giờ Cloudflare tự chạy (worker-cherry.js);
+// file này để nhắc bù bằng tay (.github/workflows/nhac-bai.yml).
 // Chạy tay trên máy:  node --env-file=.env.local scripts/nhac-bai.mjs
 import { scriptDb } from '../lib/db/script.mjs';
 import { nhacBai } from '../lib/push-core.mjs';
