@@ -451,9 +451,9 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
     ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
-// Mở app vào thẳng Trang chủ (thầy 12/12/2026, như Duolingo): học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k)
-// 13/12/2026: em học cả Toán và Tiếng Anh (và thầy) vào màn chọn môn trước; em chỉ học Toán vẫn vào thẳng Toán
-const vaoHoc=()=>!window.trangChu||!hasMon('toan')||hasMon('anh')?subjects():vaoToan();
+// Mở app: mọi em vào màn chọn môn (thầy chốt 31/12/2026, thay cho vào thẳng Toán); còn bài thầy giao thì giaoDi vào thẳng bài.
+// vaoToan: học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k)
+const vaoHoc=()=>subjects();
 const vaoToan=()=>{curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
 function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
@@ -468,7 +468,7 @@ function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const t
   if(typeof bindPushCard==='function')bindPushCard();
   if(window.ttDai)ttDai(); // Thử thách dưới các môn (client/thu-thach.js, thầy chốt 31/12/2026)
   if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
-  $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
+  $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;window.bmtCo&&bmtCo(td.t)?bmtMo(td.t):startTram(td.t,td.i)});
   // Màn chào có nút Học tiếp: tải ngầm luôn hình mẫu của trạm đó (học tới đâu tải tới đó, client/hinh-mau-bang.js)
   if(td&&td.t.trams&&td.t.trams[td.i])taiHinhMau(hmCan(td.t.trams[td.i].chat)).catch(()=>{});
   if(GV()&&typeof gvLive==='function')gvLive(); // số em đang thi đấu, số cặp đối kháng (client/gv.js)

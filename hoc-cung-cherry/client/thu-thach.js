@@ -1,6 +1,6 @@
 /* ---------- Thử thách 60 giây (thầy yêu cầu 10/12/2026; mở cho học sinh 11/12/2026) ----------
    File này ghép vào public/moi.js (scripts/gv-nguon.mjs moiNguon), mọi tài khoản tải lúc đăng nhập.
-   Thầy chốt: đặt ở màn chọn môn, dưới các môn (31/12/2026; trước đó ở trang Thi đấu) + nhiệm vụ ngày "Chơi 1 lượt Thử thách" (D)
+   Thầy chốt: một mục ở màn chọn môn, bấm vào ra danh sách trò (31/12/2026; trước đó ở trang Thi đấu) + nhiệm vụ ngày "Chơi 1 lượt Thử thách" (D)
    + bảng xếp hạng Thử thách chỉ top 10. Lấy ý từ Góc đố của Cherry (Lật thẻ tìm cặp, Ước lượng nhanh, Phán quyết).
    3 trò, mỗi lượt 60 giây, sai trừ 3 giây, số tự sinh theo khối (thầy không phải soạn):
      nn  Nối nhanh   — hai cột thẻ, chạm hai thẻ bằng nhau; ghép xong thì thẻ mới vào chỗ trống
@@ -361,20 +361,27 @@ const TT_PHAN={
 function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 
 /* ---------- Mục Thử thách ở màn chọn môn (client/app.js subjects gọi) ----------
-   Thầy chốt 31/12/2026: chuyển từ trang Thi đấu ra màn chọn môn, vì sẽ thêm nhiều trò. Lưới 2 cột: thêm trò vào TT_TRO là có thêm ô,
-   số trò lẻ thì ô cuối nằm ngang kín hàng. Em chỉ học Toán mở app vẫn vào thẳng Toán; tới đây bằng nút ‹ ở Trang chủ hoặc bấm nhiệm vụ Thử thách. */
-function ttDai(){if(!ttMo())return;const neo=$('#subjBody .mons');if(!neo)return;const T=ttData();
-  const d=document.createElement('div');d.className='ttdai';
-  d.innerHTML=`<div class="tthd"><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
-    <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span></button>`).join('')}</div>`;
-  neo.after(d);
-  d.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
+   Thầy chốt 31/12/2026: màn chọn môn có MỘT thẻ Thử thách ngang hàng Toán, Tiếng Anh; bấm vào ra danh sách trò (ttDs).
+   Thêm trò: thêm một dòng vào TT_TRO, hàng tự hiện. */
+const TT_ICO='<svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" opacity=".25"/><path d="M35 14L20 35h10l-3 15 17-22H33z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+function ttDai(){const neo=$('#subjBody .mons');if(!ttMo()||!neo)return;const b=document.createElement('button');
+  b.className='mon';b.id='ttMuc';b.style.cssText='--c:#8d7bff;--d:#6a57e0;animation-delay:.2s';
+  b.innerHTML=`${TT_ICO}<b>Thử thách</b><span>${ttHien().length} trò chơi ›</span>`;
+  neo.appendChild(b);b.onclick=()=>{sfx.tap();ttDs()}}
+function ttDs(){let s=$('#ttds');if(!s){s=document.createElement('section');s.className='scr';s.id='ttds';
+    s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="ttdsBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
+  window.MON_ANH=0;const T=ttData();
+  $('#ttdsBody').innerHTML=`<div class="tthd"><button type="button" class="ttlui" id="ttDsLui" aria-label="Quay lại">‹</button><h2>Thử thách</h2><button type="button" class="tttop" id="ttTop">🏆 Top 10</button></div>
+    <div class="ttgs">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><span><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></span><u>›</u></button>`).join('')}</div>`;
+  show('ttds');
+  $('#ttDsLui').onclick=()=>{sfx.tap();subjects()};
+  $$('#ttdsBody [data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
   $('#ttTop').onclick=()=>{sfx.tap();ttBang(ttHien()[0][0])}}
 
 /* ---------- màn chơi ---------- */
 function ttMan(){let s=$('#thuthach');if(!s){s=document.createElement('section');s.className='scr';s.id='thuthach';
     s.innerHTML='<div class="scrollv" id="ttBody"></div>';$('#app').insertBefore(s,$('#ovl'))}return $('#ttBody')}
-function ttVe(){if(TT&&TT.dong)TT.dong();TT=null;subjects()}
+function ttVe(){if(TT&&TT.dong)TT.dong();TT=null;ttDs()}
 function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="button" class="ttlui" id="ttLui" aria-label="Quay lại">‹</button><b>${X.n}</b>
   <span class="ttdiem"><small>Điểm</small><b id="ttDiem">0</b></span></div>
   <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
