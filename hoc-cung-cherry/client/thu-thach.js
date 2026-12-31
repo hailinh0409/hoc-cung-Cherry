@@ -387,11 +387,11 @@ let TT_CO=null;
 function ttCoVua(ban){(window.__coOK?Promise.resolve():TT_CO||(TT_CO=fetch('/co-vua.js?v=@@COVUAV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Cờ vua');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=co-vua.js')}).catch(e=>{TT_CO=null;throw e})))
   .then(()=>coVuaMo(ban)).catch(e=>msgBox('Chưa mở được Cờ vua',esc(e.message||'Lỗi kết nối')))}
 
-// Đong nước (client/dong-nuoc.js, 31/12/2026): file riêng public/dong-nuoc.js, chỉ tải khi mở. Thầy chốt: thầy xem trước,
-// duyệt rồi mới mở cho học sinh (đổi ttDnMo thành return true). Số sao T.dns, chưa có trong Top 10.
+// Đong nước (client/dong-nuoc.js, 31/12/2026): file riêng public/dong-nuoc.js, chỉ tải khi mở.
+// Thầy xem trước rồi mở cho học sinh 31/12/2026 (ttDnMo). Số sao T.dns, chưa có trong Top 10.
 // 30 kí tự, số sao 0–3 mỗi màn. Bản đầu (31/12, có giới hạn số lần) lưu ở dn: màn nào qua cũng là đong ít nhất, tính 3 sao.
 function ttDnSao(t=ttData()){return /^[0-3]{30}$/.test(t.dns)?t.dns:/^[012]{30}$/.test(t.dn)?t.dn.replace(/[12]/g,'3'):'0'.repeat(30)}
-function ttDnMo(){return !!(ACC&&ACC.teacher)}
+function ttDnMo(){return true}
 const TT_DNICO='<svg viewBox="0 0 40 40" width="40" height="40"><path d="M9 19h22v12a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#2aa5e8"/><path d="M9 7v24a5 5 0 0 0 5 5h12a5 5 0 0 0 5-5V7M6 7h28" fill="none" stroke="#137985" stroke-width="3.5" stroke-linecap="round"/></svg>';
 let TT_DN=null;
 function ttDongNuoc(){(window.__dnOK?Promise.resolve():TT_DN||(TT_DN=fetch('/dong-nuoc.js?v=@@DONGNUOCV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Đong nước');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=dong-nuoc.js')}).catch(e=>{TT_DN=null;throw e})))

@@ -4,7 +4,7 @@
    Lùi thì trừ lại số lần. 6 nhóm × 5 màn, mỗi màn nhiều bộ số cùng độ khó
    (client/dong-nuoc-man.js), mỗi em nhận ngẫu nhiên một bộ để không chép đáp án.
    Tiến độ: P.tt.dns = chuỗi 30 kí tự, mỗi kí tự là số sao 0–3; bản đầu 31/12 lưu ở P.tt.dn, qua màn nào cũng là đủ 3 sao (lib/validate.js lọc, ttGop gộp hai máy).
-   Bộ số đang dùng chỉ nhớ trong máy. CHƯA có quả, XP, bảng xếp hạng. Đang chỉ giáo viên thấy: client/thu-thach.js ttDnMo().
+   Bộ số đang dùng chỉ nhớ trong máy. CHƯA có quả, XP, bảng xếp hạng. Mở cho học sinh 31/12/2026: client/thu-thach.js ttDnMo().
    File riêng public/dong-nuoc.js (scripts/build-app.mjs), tải khi mở (ttDongNuoc). */
 const DN_MAU=['#ff7a59','#3aa8e0','#8d7bff','#e0567f','#1f9e68','#c77d12'];
 const DN_MAN=DN_KHO.flatMap(([ten,n])=>n.map(kho=>({ten,kho})));
