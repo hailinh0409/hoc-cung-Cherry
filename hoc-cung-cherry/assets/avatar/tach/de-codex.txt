@@ -1,0 +1,33 @@
+NHIỆM VỤ: tách avatar a1 (ảnh tach/a1-goc.png, 1024x1024, nền trong suốt) thành CÁC LỚP BỘ PHẬN riêng để làm hoạt ảnh 2D (kiểu rig cắt giấy), rồi làm trang xem thử có hoạt ảnh.
+
+Thư mục làm việc: thư mục hiện tại (hoc-cung-cherry/assets/avatar/tach). Chỉ ghi file trong thư mục này. Không sửa file nào ngoài nó. Không git commit.
+
+1. CÁC LỚP (mỗi lớp 1 PNG 1024x1024 nền trong suốt, CÙNG KHUNG TỌA ĐỘ với ảnh gốc, đặt trong lop/):
+   - toc-sau.png   : phần tóc phía sau đầu (sau mặt, sau cổ)
+   - than.png      : cổ + vai + áo (thân), KÉO DÀI phần cổ lên phía trên khuất dưới cằm để khi đầu nghiêng/gật không lộ lỗ
+   - dau.png       : da mặt + tai, KHÔNG có mắt, KHÔNG có miệng, không có tóc mái (vùng mắt/miệng tô lại bằng màu da và má hồng cho liền)
+   - mat-mo.png    : 2 mắt mở (đúng như gốc)
+   - mat-nham.png  : 2 mắt nhắm (nét cong ^^ hoặc vạch cong xuống, cùng nét viền nâu đậm #3a1a10, cùng vị trí)
+   - long-may.png  : lông mày (nếu gốc có; nếu không có thì bỏ)
+   - mieng-cuoi.png: miệng cười khép như gốc
+   - mieng-mo.png  : miệng hé mở cười (để nói/vui), cùng vị trí, cùng phong cách
+   - toc-truoc.png : tóc mái + tóc phía trước mặt
+   Ghép lại theo thứ tự toc-sau, than, dau, long-may, mat-mo, mieng-cuoi, toc-truoc phải GIỐNG ảnh gốc (sai khác nhỏ ở mép là chấp nhận được). Kiểm tra bằng script: ghép lại, so với gốc, in % điểm ảnh lệch, lưu ghep-thu.png.
+
+   Cách làm gợi ý: cắt bằng Python (Pillow/numpy) theo mặt nạ màu/vùng từ ảnh gốc là chính (giữ nguyên nét vẽ). Chỗ bị che (da dưới mắt/miệng, cổ dưới cằm, tóc sau bị đầu che) thì tô bù bằng code hoặc dùng công cụ vẽ ảnh (image generation) của bạn, nhưng phải giữ đúng phong cách: chibi, viền nâu đậm dày #3a1a10, màu phẳng, một lớp bóng nhẹ. Mắt nhắm và miệng mở có thể vẽ bằng code (đường cong dày, cùng màu viền) nếu đẹp hơn.
+
+2. KHỚP XOAY: ghi lop/khop.json với điểm xoay (tọa độ px trong khung 1024) cho: dau (điểm cằm-cổ, nơi đầu xoay khi gật/nghiêng), toc-sau (cùng điểm dau), than (giữa đáy). Và hộp chứa (x,y,w,h) mỗi lớp.
+
+3. Xuất bản nhẹ cho web: mỗi lớp thêm 1 bản .webp 300x300 (giống avatar trong app, chất lượng ~85) vào web/.
+
+4. TRANG XEM THỬ xem-thu.html (mở trực tiếp bằng trình duyệt, không cần máy chủ, dùng ảnh web/): avatar ghép từ các lớp bằng <img> chồng nhau trong khung tròn như app (nền #cfe3ff). Hoạt ảnh CSS/JS:
+   - Đứng yên: thở nhẹ (thân co dãn dọc 1-2%), đầu lắc lư rất nhẹ ±2° quanh điểm cằm, tóc sau trễ pha một chút.
+   - Chớp mắt ngẫu nhiên mỗi 2-5 giây (đổi mat-mo -> mat-nham trong ~120ms).
+   - Nút "Vui": đầu gật nảy 2 lần, miệng mở, nhún người.
+   - Nút "Buồn/sai": đầu cúi nhẹ, mắt nhắm ngắn.
+   - Nút "Nói": miệng mở/khép xen kẽ ~2 giây.
+   Hiện 3 cỡ: 200px, 88px, 44px. Bên cạnh hiện ảnh gốc a1 để so.
+
+5. Viết ket-qua.md ngắn: các file, cách làm, chỗ nào chưa ổn.
+
+Xong khi: đủ các file trên, ghep-thu.png gần như trùng gốc, xem-thu.html chạy được.
