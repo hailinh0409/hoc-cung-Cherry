@@ -287,3 +287,10 @@ test('Thách Đấu: trận thoát không tính, phong độ thấp mới tụt'
   assert.deepEqual([kem.tier, kem.down, kem.tdh], [TOP - 1, true, []], 'phong độ dưới 700 từ 5 trận thì tụt');
   assert.equal(sauTran({ tier: TOP, lp: 1200, shield: 0, tdh: [0.5] }, -20, 5, 10).tier, TOP, 'mới 2 trận chưa xét tụt');
 });
+
+test('Câu nối có hai vế phải trùng chữ: nối thẻ nào cũng đúng (02/01/2027)', () => {
+  const q = { type: 'exmatch', pairs: [['tall', 'short'], ['long', 'short'], ['big', 'small']] };
+  assert.equal(chamCau(q, { 0: 1, 1: 0, 2: 2 }), true);
+  assert.equal(chamCau(q, { 0: 0, 1: 2, 2: 1 }), false);
+  assert.equal(chamCau(q, { 0: 9, 1: 0, 2: 2 }), false);
+});

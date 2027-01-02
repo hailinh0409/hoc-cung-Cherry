@@ -205,6 +205,7 @@ const LOI={don:'ý',dung:'Lời giải có dòng sai:',
 const dnHTML=(q,o)=>{const a=q.stem.split(/\[\[(\d+)\]\]/);return a.map((x,j)=>{if(!(j%2))return tex(x);const d=/^[.,;:?!)]+/.exec(a[j+1]);if(!d)return o(+x);
   a[j+1]=a[j+1].slice(d[0].length);return `<span style="white-space:nowrap">${o(+x)}${d[0]}</span>`}).join('')};
 const dnRight=q=>`<div class="dn-de">${dnHTML(q,k=>`<span class="dn-o full">${tex(q.steps[k].t)}</span>`)}</div>`;
+const dnKhac=q=>(q.khac||[]).map(s=>`<div class="va">Cũng đúng: ${tex(s)}</div>`).join('');
 const DN={don:'ô',dung:'Điền đúng:',
   init:q=>{let id=0;const seen=new Set(q.steps.map(s=>s.t));const bl=[...q.steps.map(s=>({t:s.t})),...(q.bad||[]).filter(b=>!seen.has(b.t)).map(b=>({t:b.t,x:1}))];
     return {blocks:shuffle(bl).map(b=>({...b,id:id++})),place:q.steps.map(()=>null),sel:0,dn:1}},
@@ -215,10 +216,11 @@ const DN={don:'ô',dung:'Điền đúng:',
     $$('#qc [data-drop]').forEach(b=>b.onclick=q2Cham(b=>{const k=+b.dataset.drop;S.place[k]=null;S.sel=k;q2Draw()}));
     $$('#dock [data-b]').forEach(b=>b.onclick=q2Cham(b=>{const k=S.sel!=null?S.sel:S.place.indexOf(null);if(k>=0)dat(+b.dataset.b,k)}));
     q2Keo((id,k)=>dat(+id,+k))},
-  score:(q,S)=>{S.mark={};const wrong=[];let ok=0;S.place.forEach((id,k)=>{const B=S.blocks.find(b=>b.id===id),good=B&&B.t===q.steps[k].t;S.mark[k]=good?'ok':'no';if(good)ok++;
+  score:(q,S)=>{S.mark={};const wrong=[];let ok=0;const cau=S.place.map(id=>(S.blocks.find(b=>b.id===id)||{}).t||'?').join(' ').replace(/\s+/g,' '),khac=(q.khac||[]).includes(cau); // \cachkhac: thứ tự khác cũng đúng
+    S.place.forEach((id,k)=>{const B=S.blocks.find(b=>b.id===id),good=B&&(khac||B.t===q.steps[k].t);S.mark[k]=good?'ok':'no';if(good)ok++;
       else wrong.push(`Chỗ trống ${k+1}: <span class="q2b">${B?tex(B.t):'?'}</span> chưa đúng.`)});
-    return {ok,tot:q.steps.length,wrong,right:dnRight(q),ans:S.place.map((id,k)=>(k+1)+') '+((S.blocks.find(b=>b.id===id)||{}).t||'?')).join('; ')}},
-  right:q=>dnRight(q)+(q.bad||[]).map(b=>`<div class="va">Thẻ nhiễu: ${tex(b.t)}</div>`).join('')};
+    return {ok,tot:q.steps.length,wrong,right:dnRight(q)+dnKhac(q),ans:S.place.map((id,k)=>(k+1)+') '+((S.blocks.find(b=>b.id===id)||{}).t||'?')).join('; ')}},
+  right:q=>dnRight(q)+dnKhac(q)+(q.bad||[]).map(b=>`<div class="va">Thẻ nhiễu: ${tex(b.t)}</div>`).join('')};
 // Vẽ lại phần đề của câu điền thẻ (chỗ trống nằm ngay trong đề)
 function dnStem(q){const S=G.q2,st=$('#qc .stem'),mk=S.mark||{};if(!st)return;
   st.innerHTML=`<div class="dn-de">${dnHTML(q,k=>{const B=S.place[k]!=null?S.blocks.find(b=>b.id===S.place[k]):null;

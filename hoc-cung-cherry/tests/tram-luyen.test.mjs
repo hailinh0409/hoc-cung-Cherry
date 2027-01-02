@@ -127,3 +127,11 @@ test('\\mannho chia trạm luyện thành màn nhỏ; app thêm màn ⚡ Trộn 
   assert.ok(docBaiMan(`\\chude{x}\n\\begin{tram}{Thử}\n${c(1, 0)}\\mannho{A}\n${c(1, 1)}${c(1, 2)}\\end{tram}`).errors.some(e => /sau \\mannho/.test(e.msg)));
   assert.equal(chiaMan({ qs: [] }), null); // trạm không có \mannho: như cũ
 });
+test('exdien: \\cachkhac nhận thứ tự khác cũng đúng, không đổi mã câu; sai từ thì báo lỗi (02/01/2027)', () => {
+  const cau = them => parseBank(`\\chude{T}\n\\man{1}{x}\n\\begin{exdien}\nSắp xếp: \\dien{Lan} \\dien{and} \\dien{Mai} \\dien{walk}\n${them}\\end{exdien}`);
+  const a = cau(''), b = cau('\\cachkhac{Mai and  Lan walk}\n'), q = b.levels[0].qs[0];
+  assert.deepEqual(q.khac, ['Mai and Lan walk']);
+  assert.doesNotMatch(q.stem, /cachkhac/);
+  assert.equal(q.key, a.levels[0].qs[0].key);
+  assert.match(cau('\\cachkhac{Mai and Nam walk}\n').errors.map(e => e.msg).join(), /đúng các từ/);
+});
