@@ -1,6 +1,6 @@
 # Tiến độ: Đề thi Chuyên Toán hiện cả đề, lời giải ẩn
 
-- Nhánh: `claude/project-thread-bdw3fv`
+- Nhánh: `claude/project-thread-bdw3fv` · PR: #353
 - Người đang làm: Claude · Cập nhật lần cuối: 02/01/2027
 - Trạng thái: xong, chờ thầy duyệt
 
