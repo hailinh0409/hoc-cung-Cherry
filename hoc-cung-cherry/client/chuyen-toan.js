@@ -3,7 +3,8 @@
    Chuyên đề (thầy chốt 12/12): danh sách chuyên đề có mã (CT_CD); bấm một chuyên đề ra các đề nhỏ NN1, NN2… (4–5 câu trích từ đề thi thật,
    đã lọc trùng), đánh số theo thứ tự thời gian, đề xong có dấu ✓. Đề nhỏ là chủ đề phan='chuyen-de', tên đúng bằng mã + số (vd "NN3").
    Số 0 (vd "NN0") là thẻ Phương pháp của chuyên đề: khối \begin{lythuyet} (\quytac, \congthuc, \luuy, \vidu…), đóng sẵn, bấm mới mở.
-   Bấm một hàng là mở đề: mục lục ý, chat từng ý với Cherry (tlDe, client/app.js). Kho làm đầy dần.
+   Bấm một đề thi: hiện toàn bộ đề, mỗi câu có nút Xem lời giải đang ẩn, không chat (thầy chốt 02/01/2027, ctDeGiay).
+   Bấm một đề nhỏ Chuyên đề có kịch bản: mục lục ý, chat từng ý với Cherry (tlDe, client/app.js). Kho làm đầy dần.
    Gói trong public/moi.js (scripts/gv-nguon.mjs moiNguon); onTap() (client/app.js) gọi ctTrang khi curK là Chuyên Toán. */
 let CT_TAB='de',CT_MO=''; // CT_MO: mã chuyên đề đang mở ('' = danh sách chuyên đề)
 // Danh mục chuyên đề: mã (đầu tên đề nhỏ) và tên
@@ -12,6 +13,7 @@ const ctMa=t=>{const m=String(t.title).trim().match(/^([A-ZĐ]{1,4})(\d+)$/);ret
 const ctHSG=t=>/\bHSG\b|học sinh giỏi/i.test(t.title);
 // Số ý của đề: mỗi \cau trong huongdan là một ý; câu chưa có kịch bản tính một ý (như otlYs, client/on-tu-luan.js)
 const ctSoY=t=>t.levels.flatMap(l=>l.qs).reduce((s,q)=>s+Math.max(1,(String(q.guide||'').match(/\\cau\s*\{/g)||[]).length),0);
+const ctSoCau=t=>t.levels.reduce((s,l)=>s+l.qs.length,0);
 const ctXong=t=>{const o=(P.otl||{})[t.id];return o&&o.y?Object.keys(o.y).length:0};
 function ctTrang(){
   try{const v=localStorage.getItem('ltt-ct');if(v==='de'||v==='cd')CT_TAB=v}catch(e){}
@@ -19,10 +21,10 @@ function ctTrang(){
   const tab=(de,cd)=>`<div class="phead" style="--c:#4679c1;--d:#325d9b"><b>Chuyên Toán</b></div><div class="tc-tabs ct-tabs">${tab1('de','Đề thi',de)}${tab1('cd','Chuyên đề',cd)}</div>`;
   const dem=L=>L.length?`${L.filter(deDone).length}/${L.length}`:'';
   const tab1=(k,n,L)=>`<button type="button" class="tc-tab${k===CT_TAB?' on':''}" data-ct="${k}" aria-pressed="${k===CT_TAB}"><span><b>${n}</b><small>${dem(L)}</small></span></button>`;
-  const hang=(t,i)=>{const n=ctSoY(t),a=Math.min(ctXong(t),n),xong=deDone(t),g=asgFor(t),ga=g&&!asgStatus(g,myPt).complete;
+  const hang=(t,i)=>{const xong=deDone(t),g=asgFor(t),ga=g&&!asgStatus(g,myPt).complete;
     const sub=gv&&t.status!=='giao'?({an:'Ẩn'})[t.status]||'Nháp':ga?'Thầy giao':'';
-    return `<div class="tc-bai${xong?' xong':a?'':' chua'}" data-ctd="${esc(t.id)}" role="button" tabindex="0"><span class="tc-so">${i+1}</span>`+
-      `<div class="tc-bt"><b>${esc(t.title)}</b>${sub?`<small>${sub}</small>`:''}</div><span class="ct-y">${xong?'✓':`${a}/${n}`}<small>ý</small></span></div>`};
+    return `<div class="tc-bai${xong?' xong':' chua'}" data-ctd="${esc(t.id)}" role="button" tabindex="0"><span class="tc-so">${i+1}</span>`+
+      `<div class="tc-bt"><b>${esc(ctChu(t.title))}</b>${sub?`<small>${sub}</small>`:''}</div><span class="ct-y">${xong?'✓':`${ctSoCau(t)}<small>câu</small>`}</span></div>`};
   const nhom=(ten,L)=>L.length?(ten?`<p class="ct-nh">${ten}</p>`:'')+L.map(hang).join(''):'';
   const rong=s=>`<div class="tc-bai cho"><div class="tc-bt"><b>${s}</b></div></div>`;
   let body;
@@ -57,10 +59,41 @@ function ctChuyenDe(B,[m,n],L,dau,t0){const gv=GV(),so=L.reduce((x,t)=>Math.max(
   const nw=$('#ctNew');if(nw)nw.onclick=async()=>{sfx.tap();nw.disabled=true;const title=m+so;
     try{const r=await DB.collection('topics').doc().set({title,khoi:CHUYEN_TOAN,phan:'chuyen-de',text:`\\chude{${title}}\n\n\\man{1}{Đề}\n${QT.extl}\n`});const d=r&&TOPICS.find(t=>t.id===r.id);sfx.ok();
       if(d){BANKON=false;curT=d;qedit(d)}else ctTrang()}catch(e){nw.disabled=false;msgBox('Chưa tạo được',esc(e&&e.message||'Lỗi kết nối'))}}}
-// Học sinh: bấm là vào thẳng mục lục ý (học sinh chuyên tự giác, bớt một bước). Thầy: bảng Mở / Sửa / Cài đặt.
+// Học sinh: bấm là vào thẳng đề (học sinh chuyên tự giác, bớt một bước). Thầy: bảng Mở / Sửa / Cài đặt.
 function ctMoDe(t){const c=ctMa(t),M=c&&CT_CD.find(x=>x[0]===c[0]),lab=t.phan==='chuyen-de'?(M?M[1]:'Chuyên đề'):'Đề';
   if(!GV())return tlDe(t,lab);
-  overlay(`<h2>${esc(t.title)}</h2><p>${ctSoY(t)} ý · ${({giao:'Đang giao cho học sinh',an:'Đang ẩn'})[t.status]||'Nháp, học sinh chưa thấy'}</p>`+
+  overlay(`<h2>${esc(t.title)}</h2><p>${t.phan==='chuyen-de'?ctSoY(t)+' ý':ctSoCau(t)+' câu'} · ${({giao:'Đang giao cho học sinh',an:'Đang ẩn'})[t.status]||'Nháp, học sinh chưa thấy'}</p>`+
     `<button class="btn" id="dGo">Mở</button>${t.status==='giao'&&hasQ(t)?'<button class="btn alt" id="dGb">Giao bài</button>':''}<button class="btn alt" id="dEd">Sửa đề</button><button class="btn alt" id="dSet">Cài đặt đề</button><button class="btn alt" id="dNo">Để sau</button>`);
   $('#dGo').onclick=()=>{closeOvl();tlDe(t,lab)};$('#dEd').onclick=()=>{closeOvl();BANKON=false;curT=t;qedit(t)};
   $('#dSet').onclick=()=>{closeOvl();tOpts(t)};const gb=$('#dGb');if(gb)gb.onclick=()=>{closeOvl();curK=CHUYEN_TOAN;asgForm(t.id)};$('#dNo').onclick=closeOvl}
+/* Đề thi hiện trọn trên một trang (thầy chốt 02/01/2027): học sinh tự học, làm vào vở; mỗi câu một nút "Xem lời giải" đang ẩn.
+   Lời giải lấy từ \loigiai; câu chưa có \loigiai mà có kịch bản huongdan cũ thì ghép các \buocgiai. CT_GIAI: câu đang mở lời giải. */
+const CT_GIAI=new Set();
+// Dấu nháy, gạch nối kiểu LaTeX ngoài công thức: ``đẹp'' → “đẹp”, 2025--2026 → 2025–2026
+const ctChu=s=>String(s||'').split(TL_MATH).map((p,i)=>i%2?p:p.replace(/``/g,'“').replace(/''/g,'”').replace(/(\d)--(?=\d)/g,'$1–')).join('');
+function ctDong(s){const H=[];return tlDong(ctChu(String(s).replace(TIKZ_RE,c=>`@@TK${H.push(c)-1}@@`))).map(l=>{
+  const m=l.t.match(/^((?:\d{1,2}\.\s*)?[a-hA-H]\)|\d{1,2}[.)])\s+/),x=m?l.t.slice(m[0].length):l.t;
+  return `<p>${m?`<b class="tl-lab">${m[1]}</b> `:''}${tex(noiCT(x)).replace(/@@TK(\d+)@@/g,(_,i)=>tex(H[i]))}</p>`}).join('')}
+function ctLoiGiai(q){if(q.sol)return ctDong(q.sol);if(!q.guide)return '';
+  return parseGiaiMau(q.guide,true).items.map(x=>x.k==='cau'?`<p><b class="tl-lab">${tex(x.title||'')}</b></p>`:x.k==='buocgiai'?ctDong(x.body):'').join('')}
+function ctDeGiay(t,lab){
+  const body=$('#tlBody'),gv=GV(),k=key(t,0),done=P.pt&&P.pt[k],a=asgFor(t),as=a&&asgStatus(a,myPt),qs=tlQs(t);
+  const dangMo=$('#tlde').classList.contains('on')&&tlT?.id===t.id,dau=[t.id,t.raw,done,a&&a.id,gv].join('|');
+  if(dangMo&&body._ct===dau&&body.querySelector('.ct-de'))return; // app tự làm mới mỗi phút: nội dung không đổi thì không vẽ lại
+  const st=dangMo?body.scrollTop:0;if(!dangMo)CT_GIAI.clear();
+  body._tlChat?.dispose();body._tlChat=null;body._ct=dau;body.classList.remove('chat-host');tlT=t;if(lab)tlLab=lab;show('tlde');
+  body.innerHTML=`<div class="ct-de"><header class="tl-exam-head"><h1>${esc(ctChu(t.title))}</h1></header>`+
+    (a?`<aside class="tl-assignment"><b>Thầy giao · ${dueLabel(a,as)}</b>${a.note?`<span>${esc(a.note)}</span>`:''}</aside>`:'')+
+    `<div class="tl-exam-paper">${qs.map((q,i)=>{const s=tlStem(/tikzpicture/.test(q.stem)?q.stem:ctChu(q.stem)),co=q.sol||q.guide;
+      return `<section class="tl-question" aria-labelledby="ctq${i}"><h2 id="ctq${i}">Câu ${i+1}</h2>${s.pts?`<span class="tl-pts">${s.pts}</span>`:''}<div class="stem tl-question-text">${s.html}</div>`+
+        `<div class="tl-question-actions">${co?`<button type="button" class="ct-xem" data-g="${i}" aria-expanded="false" aria-controls="ctg${i}"><span>Xem lời giải</span></button>`:'<small>Chưa có lời giải</small>'}${canReport({...q,tid:t.id})?`<div class="tlrp">${repBtn(q,'rpT'+i)}</div>`:''}</div>`+
+        (co?`<div class="tl-annotation tl-solution ct-giai" id="ctg${i}" hidden></div>`:'')+`</section>`}).join('')||'<p class="tl-empty">Đề chưa có câu hỏi.</p>'}</div>`+
+    `<footer class="tl-exam-footer">${gv?'<button class="btn alt" id="tlEd">Sửa đề này</button>':done?`<p class="tl-completed">✓ Đã làm xong ngày ${new Date(done).toLocaleDateString('vi-VN')}</p>`:qs.length?'<button class="btn" id="tlOk">Em đã làm xong</button>':''}</footer></div>`;
+  // Lời giải chỉ dựng (và vẽ công thức) khi bấm mở, để đề dài vẫn mở nhanh
+  const mo=(b,on)=>{const i=+b.dataset.g,g=$('#ctg'+i);b.setAttribute('aria-expanded',on);b.firstElementChild.textContent=on?'Ẩn lời giải':'Xem lời giải';g.hidden=!on;
+    if(on){CT_GIAI.add(qs[i].key);if(!g.innerHTML){g.innerHTML=ctLoiGiai(qs[i]);typeset(g)}}else CT_GIAI.delete(qs[i].key)};
+  body.querySelectorAll('[data-g]').forEach(b=>{if(CT_GIAI.has(qs[+b.dataset.g].key))mo(b,true);b.onclick=()=>{sfx.tap();mo(b,b.getAttribute('aria-expanded')!=='true')}});
+  body.scrollTop=st;typeset(body);
+  body.querySelectorAll('.rpb').forEach(b=>{const q=qs.find(x=>x.key===b.dataset.k);if(q)b.onclick=e=>reportQ({...q,tid:t.id,title:t.title},e.currentTarget)});
+  const ed=$('#tlEd');if(ed)ed.onclick=()=>{sfx.tap();BANKON=false;curT=t;qedit(t)};
+  const ok=$('#tlOk');if(ok)ok.onclick=()=>{sfx.ok();P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;save();syncMine();ctDeGiay(t)}}

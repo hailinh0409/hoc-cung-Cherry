@@ -32,7 +32,7 @@ export function topNames(src) {
 
 export function gvSource() {
   const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  const src = R('gv.js') + '\n' + R('gv-bai-giao.js'); // gv-bai-giao.js: theo dõi từng bài đã giao
+  const src = R('gv.js') + '\n' + R('gv-bai-giao.js') + '\n' + R('gv-dan-de.js'); // gv-dan-de.js: dán đề .tex của thầy; gv-bai-giao.js: theo dõi từng bài đã giao
   return src + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
 }
 
