@@ -1,0 +1,1976 @@
+% =====================================================================
+% Toán 8 · Chương IV. Định lí Thalès · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b15 · phan: hinh-hoc
+% =====================================================================
+\chude{Định lí Thalès trong tam giác}
+
+\begin{tram}{Dùng định lí Thalès để tính độ dài}
+\muctieu{Tính tỉ số hai đoạn thẳng, lập tỉ lệ thức khi có đường song song và tìm độ dài chưa biết.}
+\yccd{8.H4 · Giải thích được định lí Thalès trong tam giác và dùng định lí để tính độ dài đoạn thẳng.}
+\kinang{k8-b15:1}
+
+\mannho{Tỉ số hai đoạn thẳng}
+\begin{exfb}
+\muc{1}
+Biết $AB=3$ xentimét và $CD=6$ xentimét. Tính $\dfrac{AB}{CD}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{2}{Hãy chia độ dài đoạn $AB$ cho độ dài đoạn $CD$.}
+\loigiai{$3:6=0{,}5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Biết $AB={{a}}$ xentimét và $CD=10$ xentimét. Tính $\dfrac{AB}{CD}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\shortans{{{a/10}}}
+\saithuong{{{a}}}{Mới lấy độ dài đoạn $AB$; hãy chia cho độ dài đoạn $CD$.}
+\loigiai{${{a}}:10={{a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Biết $AB=2$ xentimét và $CD=5$ xentimét. Điền $\dfrac{AB}{CD}$. \dien{$0{,}4$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\thenhieu{$2{,}5$}
+\loigiai{$2:5=0{,}4$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Biết $AB={{a}}$ xentimét và $CD=5$ xentimét. Chọn $\dfrac{AB}{CD}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(2.7,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(1.55,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\choice{\True ${{a/5}}$}{$\dfrac{5}{{{a}}}$ \sai{Tử số là độ dài đoạn $AB$.}}
+\loigiai{$\dfrac{AB}{CD}=\dfrac{{{a}}}{5}={{a/5}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Biết $AB={{4*a}}$ xentimét và $CD=4$ xentimét. Điền $\dfrac{AB}{CD}$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(2.7,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(1.55,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\thenhieu{$\dfrac{1}{{{a}}}$}{$1$}
+\loigiai{${{4*a}}:4={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Biết $CD={{3*a}}$ xentimét và $AB=3$ xentimét. Tính $\dfrac{CD}{AB}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{1/a}}}{Tỉ số $CD:AB$ lấy độ dài $CD$ ở tử số.}
+\loigiai{${{3*a}}:3={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Biết $AB=4$ xentimét và $CD=5$ xentimét. Nối mỗi tỉ số với giá trị của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\pair{$\dfrac{AB}{CD}$}{$0{,}8$}
+\pair{$\dfrac{CD}{AB}$}{$1{,}25$}
+\loigiai{Hai tỉ số lần lượt là $4:5$ và $5:4$.}
+\end{exmatch}
+
+\mannho{Viết tỉ lệ thức}
+\begin{exdien}
+\muc{1}
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$ và $MN\parallel BC$. Điền đoạn thẳng ở vế phải của $\dfrac{AM}{AB}=\dfrac{?}{AC}$. \dien{$AN$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\thenhieu{$NC$}{$AM$}
+\loigiai{$\dfrac{AM}{AB}=\dfrac{AN}{AC}$ theo định lí Thalès.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$ và $DE\parallel QR$. Nối mỗi tỉ số trên $PQ$ với tỉ số tương ứng trên $PR$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\pair{$\dfrac{PD}{DQ}$}{$\dfrac{PE}{ER}$}
+\pair{$\dfrac{DQ}{PQ}$}{$\dfrac{ER}{PR}$}
+\loigiai{Ghép đoạn gần đỉnh, đoạn còn lại và cả cạnh ở hai phía theo đúng vị trí.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$ và $UV\parallel YZ$. Tỉ lệ thức nào đúng?
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\choice{\True $\dfrac{XY}{XU}=\dfrac{XZ}{XV}$}{$\dfrac{XY}{XU}=\dfrac{XV}{XZ}$ \sai{Hai tỉ số phải cùng lấy cả cạnh chia cho đoạn gần đỉnh.}}{$\dfrac{XY}{XU}=\dfrac{XZ}{VZ}$ \sai{Đoạn tương ứng với $XU$ là $XV$.}}
+\loigiai{Trên cả hai cạnh, lấy cả cạnh chia cho đoạn gần đỉnh $X$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$ và $MN\parallel BC$. Biết $AM={{a}}$ và $AB=10$; điền tỉ số bằng $\dfrac{AN}{AC}$. \dien{$\dfrac{{{a}}}{10}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\thenhieu{$\dfrac{10}{{{a}}}$}{$\dfrac{{{a}}}{{{10-a}}}$}
+\loigiai{$\dfrac{AN}{AC}=\dfrac{AM}{AB}=\dfrac{{{a}}}{10}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$ và $DE\parallel QR$. Biết $DQ={{a}}$ và $PQ=12$; điền tỉ số bằng $\dfrac{ER}{PR}$. \dien{$\dfrac{{{a}}}{12}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{$\dfrac{12}{{{a}}}$}{$\dfrac{{{a}}}{{{12-a}}}$}
+\loigiai{$\dfrac{ER}{PR}=\dfrac{DQ}{PQ}=\dfrac{{{a}}}{12}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$ và $UV\parallel YZ$. Biết $XU={{a}}$ và $UY=10$; điền tỉ số bằng $\dfrac{XV}{VZ}$. \dien{$\dfrac{{{a}}}{10}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\thenhieu{$\dfrac{10}{{{a}}}$}{$\dfrac{{{a}}}{{{10-a}}}$}
+\loigiai{$\dfrac{XV}{VZ}=\dfrac{XU}{UY}=\dfrac{{{a}}}{10}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,9)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$ và $HK\parallel EF$. Biết $DK={{a}}$ và $DF=10$; điền tỉ số bằng $\dfrac{DH}{DE}$. \dien{$\dfrac{{{a}}}{10}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\thenhieu{$\dfrac{10}{{{a}}}$}{$\dfrac{{{a}}}{{{10-a}}}$}
+\loigiai{$\dfrac{DH}{DE}=\dfrac{DK}{DF}=\dfrac{{{a}}}{10}$.}
+\end{exdien}
+
+\mannho{Tìm đoạn thẳng}
+\begin{exfb}
+\muc{2}
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$ và $MN\parallel BC$. Biết $AM=2,\ AN=4,\ MB=3$. Tính $NC$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Hai đoạn tương ứng không bằng nhau; hãy nhân với tỉ số $\dfrac{AN}{AM}$.}
+\loigiai{$\dfrac{NC}{MB}=\dfrac{AN}{AM}$, nên $NC=3\cdot \dfrac{4}{2}=6$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$ và $DE\parallel QR$. Biết $PD=3,\ PE=6,\ DQ={{a}}$. Tính $ER$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\shortans{{{a*6/3}}}
+\saithuong{{{a}}}{Hai đoạn tương ứng không bằng nhau; hãy nhân với tỉ số $\dfrac{PE}{PD}$.}
+\loigiai{$\dfrac{ER}{DQ}=\dfrac{PE}{PD}$, nên $ER={{a}}\cdot \dfrac{6}{3}={{a*6/3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,6)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$ và $UV\parallel YZ$. Biết $VZ=4,\ UY=2,\ XV={{a}}$. Điền độ dài của $XU$. \dien{${{a*2/4}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\thenhieu{${{a}}$}{${{a*4/2}}$}
+\loigiai{$\dfrac{XU}{XV}=\dfrac{UY}{VZ}$, nên $XU={{a}}\cdot \dfrac{2}{4}={{a*2/4}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$ và $HK\parallel EF$. Biết $DK=2,\ DH=6,\ KF={{a}}$. Tính $HE$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\choice{\True ${{a*6/2}}$}{${{a}}$ \sai{Hãy nhân độ dài đoạn tương ứng với tỉ số $\dfrac{DH}{DK}$.}}{${{a+6}}$ \sai{Các độ dài có quan hệ tỉ lệ.}}
+\loigiai{$\dfrac{HE}{KF}=\dfrac{DH}{DK}$, nên $HE={{a}}\cdot \dfrac{6}{2}={{a*6/2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6,7)
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$ và $VW\parallel TU$. Biết $VT=3,\ WU=9,\ SV={{a}}$. Điền độ dài của $SW$. \dien{${{a*9/3}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawSegment(V,W)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\thenhieu{${{a}}$}{${{a*3/9}}$}
+\loigiai{$\dfrac{SW}{SV}=\dfrac{WU}{VT}$, nên $SW={{a}}\cdot \dfrac{9}{3}={{a*9/3}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$ và $MP\parallel HL$. Biết $GP=2,\ GM=4,\ PL={{a}}$. Tính $MH$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawSegment(M,P)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\shortans{{{a*4/2}}}
+\saithuong{{{a}}}{Hai đoạn tương ứng không bằng nhau; hãy nhân với tỉ số $\dfrac{GM}{GP}$.}
+\loigiai{$\dfrac{MH}{PL}=\dfrac{GM}{GP}$, nên $MH={{a}}\cdot \dfrac{4}{2}={{a*4/2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9)
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$ và $ST\parallel QR$. Biết $IS=2,\ IT=6,\ SQ={{a}}$. Tính $TR$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawSegment(S,T)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\shortans{{{a*6/2}}}
+\saithuong{{{a}}}{Hai đoạn tương ứng không bằng nhau; hãy nhân với tỉ số $\dfrac{IT}{IS}$.}
+\loigiai{$\dfrac{TR}{SQ}=\dfrac{IT}{IS}$, nên $TR={{a}}\cdot \dfrac{6}{2}={{a*6/2}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$ và $MN\parallel BC$. Biết $\dfrac{AM}{AB}=\dfrac{{{a}}}{10}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\dong{$\dfrac{AM}{AB}=\dfrac{{{a}}}{10}$.}
+\dong{$\dfrac{AM}{AB}=\dfrac{AN}{AC}$ theo định lí Thalès.}
+\dongsai{$\dfrac{NC}{AC}=\dfrac{{{a}}}{10}$.}{Đoạn tương ứng với $AM$ là $AN$.}
+\loigiai{$\dfrac{AN}{AC}=\dfrac{{{a}}}{10}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$ và $DE\parallel QR$. Biết $\dfrac{PD}{DQ}=\dfrac{{{a}}}{3}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\dong{$\dfrac{PD}{DQ}=\dfrac{{{a}}}{3}$.}
+\dong{$\dfrac{PD}{DQ}=\dfrac{PE}{ER}$ theo định lí Thalès.}
+\dongsai{$\dfrac{ER}{PE}=\dfrac{{{a}}}{3}$.}{Hai tỉ số phải cùng lấy đoạn gần đỉnh chia cho đoạn còn lại.}
+\loigiai{$\dfrac{PE}{ER}=\dfrac{{{a}}}{3}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$ và $UV\parallel YZ$. Biết $\dfrac{UY}{XY}=\dfrac{{{a}}}{4}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\dong{$\dfrac{UY}{XY}=\dfrac{{{a}}}{4}$.}
+\dong{$\dfrac{UY}{XY}=\dfrac{VZ}{XZ}$ theo định lí Thalès.}
+\dongsai{$\dfrac{VZ}{XV}=\dfrac{{{a}}}{4}$.}{Mẫu số tương ứng với cả cạnh $XY$ là cả cạnh $XZ$.}
+\loigiai{$\dfrac{VZ}{XZ}=\dfrac{{{a}}}{4}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$ và $HK\parallel EF$. Biết $\dfrac{HD}{HE}=\dfrac{{{a}}}{2}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\dong{$\dfrac{HD}{HE}=\dfrac{{{a}}}{2}$.}
+\dong{$\dfrac{HD}{HE}=\dfrac{KD}{KF}$ theo định lí Thalès.}
+\dongsai{$\dfrac{KD}{DF}=\dfrac{{{a}}}{2}$.}{Đoạn tương ứng với $HE$ là $KF$.}
+\loigiai{$\dfrac{KD}{KF}=\dfrac{{{a}}}{2}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$ và $VW\parallel TU$. Chạm vào tỉ lệ thức sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawSegment(V,W)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\dong{$\dfrac{SV}{ST}=\dfrac{SW}{SU}$}
+\dong{$\dfrac{VT}{SV}=\dfrac{WU}{SW}$}
+\dongsai{$\dfrac{ST}{VT}=\dfrac{WU}{SU}$}{Vế trái lớn hơn $1$ vì $ST>VT$, còn vế phải nhỏ hơn $1$ vì $WU<SU$.}
+\loigiai{Tỉ lệ thức đúng là $\dfrac{ST}{VT}=\dfrac{SU}{WU}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$ và $MP\parallel HL$. Biết $GM<GP$. Chạm vào dòng sai khi tìm $PL$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawSegment(M,P)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\dong{$\dfrac{GM}{MH}=\dfrac{GP}{PL}$}
+\dong{$\dfrac{PL}{MH}=\dfrac{GP}{GM}$}
+\dongsai{$PL=MH\cdot \dfrac{GM}{GP}$}{Phải nhân với tỉ số $GP:GM$.}
+\loigiai{Từ $\dfrac{PL}{MH}=\dfrac{GP}{GM}$ suy ra $PL=MH\cdot \dfrac{GP}{GM}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$ và $ST\parallel QR$. Biết $IQ=8$, $IS=6$. Bạn viết nhầm $\dfrac{IT}{IR}=\dfrac{1}{4}$. Điền giá trị đúng của tỉ số. \dien{$\dfrac{3}{4}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawSegment(S,T)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\thenhieu{$\dfrac{1}{4}$}{$\dfrac{4}{3}$}
+\loigiai{$\dfrac{IT}{IR}=\dfrac{IS}{IQ}$, nên $\dfrac{IT}{IR}=\dfrac{6}{8}=\dfrac{3}{4}$.}
+\end{exdien}
+
+\mannho{Tìm cạnh cả tam giác}
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$ và $MN\parallel BC$. Biết $AM=2,\ MB={{a}},\ AN=4$. Tính $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\shortans{{{4*(a+2)/2}}}
+\saithuong{{{4*a/2}}}{Kết quả đó là độ dài $NC$. Hãy tính cả cạnh $AC$.}
+\loigiai{Theo định lí Thalès, $\dfrac{AC}{AN}=\dfrac{AB}{AM}$, nên $AC=4\cdot \dfrac{{{a+2}}}{2}={{4*(a+2)/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(5,6)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$ và $DE\parallel QR$. Biết $DQ=3,\ PD={{a}},\ PE=9$. Điền độ dài của $PR$. \dien{${{9*(a+3)/3}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{${{9*a/3}}$}{$9$}
+\loigiai{Theo định lí Thalès, $\dfrac{PR}{PE}=\dfrac{PQ}{DQ}$, nên $PR=9\cdot \dfrac{{{a+3}}}{3}={{9*(a+3)/3}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$ và $UV\parallel YZ$. Biết $XU=2,\ UY={{a}},\ XV=6$. Tính $XZ$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\shortans{{{6*(a+2)/2}}}
+\saithuong{{{6*a/2}}}{Kết quả đó là độ dài $VZ$. Hãy tính cả cạnh $XZ$.}
+\loigiai{Theo định lí Thalès, $\dfrac{XZ}{XV}=\dfrac{XY}{XU}$, nên $XZ=6\cdot \dfrac{{{a+2}}}{2}={{6*(a+2)/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(7,8)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$ và $HK\parallel EF$. Biết $HE=2,\ DH={{a}},\ DK=5$. Điền độ dài của $DF$. \dien{${{5*(a+2)/2}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\thenhieu{${{5*a/2}}$}{$5$}
+\loigiai{Theo định lí Thalès, $\dfrac{DF}{DK}=\dfrac{DE}{HE}$, nên $DF=5\cdot \dfrac{{{a+2}}}{2}={{5*(a+2)/2}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1,2)
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$ và $VW\parallel TU$. Biết $SV=3,\ VT={{a}},\ SW=3$. Tính $SU$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawSegment(V,W)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\shortans{{{3*(a+3)/3}}}
+\saithuong{{{3*a/3}}}{Kết quả đó là độ dài $WU$. Hãy tính cả cạnh $SU$.}
+\loigiai{Theo định lí Thalès, $\dfrac{SU}{SW}=\dfrac{ST}{SV}$, nên $SU=3\cdot \dfrac{{{a+3}}}{3}={{3*(a+3)/3}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$ và $MP\parallel HL$. Biết $MH=2,\ GM={{a}},\ GP=8$. Tính $GL$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawSegment(M,P)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\shortans{{{8*(a+2)/2}}}
+\saithuong{{{8*a/2}}}{Kết quả đó là độ dài $PL$. Hãy tính cả cạnh $GL$.}
+\loigiai{Theo định lí Thalès, $\dfrac{GL}{GP}=\dfrac{GH}{MH}$, nên $GL=8\cdot \dfrac{{{a+2}}}{2}={{8*(a+2)/2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$ và $ST\parallel QR$. Biết $IS=3,\ SQ={{a}},\ IT=12$. Tính $IR$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawSegment(S,T)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\shortans{{{12*(a+3)/3}}}
+\saithuong{{{12*a/3}}}{Kết quả đó là độ dài $TR$. Hãy tính cả cạnh $IR$.}
+\loigiai{Theo định lí Thalès, $\dfrac{IR}{IT}=\dfrac{IQ}{IS}$, nên $IR=12\cdot \dfrac{{{a+3}}}{3}={{12*(a+3)/3}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng định lí Thalès đảo}
+\muctieu{So sánh các tỉ số tương ứng và dùng định lí Thalès đảo để chứng minh hai đường thẳng song song.}
+\yccd{8.H4 · Giải thích và vận dụng được định lí Thalès đảo.}
+\kinang{k8-b15:2}
+
+\mannho{So sánh hai tỉ số}
+\begin{ex}
+\muc{1}
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$. Biết $AM=2,\ MB=4,\ AN=3,\ NC=6$. Chọn so sánh đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True $\dfrac{AM}{MB}=\dfrac{AN}{NC}$}{$\dfrac{AM}{MB}<\dfrac{AN}{NC}$ \sai{Hãy rút gọn từng tỉ số trước khi so sánh.}}
+\loigiai{Cả hai tỉ số đều bằng $\dfrac{1}{2}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$. Biết $PD={{a}},\ DQ={{2*a}},\ PE=3,\ ER=9$. Chọn so sánh đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\choice{\True $\dfrac{PD}{DQ}>\dfrac{PE}{ER}$}{$\dfrac{PD}{DQ}<\dfrac{PE}{ER}$ \sai{Rút gọn được hai phân số cùng tử số $1$; phân số có mẫu số $2$ lớn hơn.}}{$\dfrac{PD}{DQ}=\dfrac{PE}{ER}$ \sai{Tỉ số bên phải là $3:9$, còn tỉ số bên trái bằng $1:2$.}}
+\loigiai{So sánh $1:2$ với $1:3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$. Biết $XU={{a}},\ UY={{4*a}},\ XV=3,\ VZ=6$. Điền dấu thích hợp giữa $\dfrac{XU}{UY}$ và $\dfrac{XV}{VZ}$. \dien{$<$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\thenhieu{$>$}{$=$}
+\loigiai{So sánh $1:4$ với $1:2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$. Biết $DH={{a}},\ HE={{5*a}},\ DK=2,\ KF=5$. Tỉ số nào nhỏ hơn?
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\choice{\True $\dfrac{DH}{HE}$}{$\dfrac{DK}{KF}$ \sai{Rút gọn tỉ số còn lại để đưa hai phân số về mẫu số $5$.}}
+\loigiai{So sánh $1:5$ với $2:5$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$. Biết $SV={{a}},\ VT={{10*a}},\ SW=3,\ WU=10$. Nối mỗi tỉ số với giá trị của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\pair{$\dfrac{SV}{VT}$}{$0{,}1$}
+\pair{$\dfrac{SW}{WU}$}{$0{,}3$}
+\loigiai{Tỉ số thứ nhất rút gọn thành $1:10$, tỉ số thứ hai là $3:10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$. Biết $GM={{a}},\ MH={{2*a}},\ GP=3,\ PL=12$. Tỉ số $GM:MH$ lớn gấp mấy lần tỉ số $GP:PL$?
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Số $4$ là mẫu số của tỉ số đã rút gọn; hãy lấy tỉ số thứ nhất chia cho tỉ số thứ hai.}
+\loigiai{Tỉ số $GM:MH$ bằng $1:2$, gấp đôi tỉ số $GP:PL$ bằng $1:4$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$. Biết $IS=3,\ SQ=9,\ IT=2,\ TR=4$. Chạm vào dòng sai khi so sánh hai tỉ số.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\dong{$\dfrac{IS}{SQ}=\dfrac{1}{3}$.}
+\dong{$\dfrac{IT}{TR}=\dfrac{1}{2}$.}
+\dongsai{$\dfrac{IS}{SQ}>\dfrac{IT}{TR}$.}{Với cùng tử số $1$, mẫu số $3$ cho phân số bé hơn.}
+\loigiai{$\dfrac{IS}{SQ}<\dfrac{IT}{TR}$.}
+\end{exloi}
+
+\mannho{Có song song không}
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$. Xếp mỗi bộ độ dài $(AM;MB;AN;NC)$ theo quan hệ giữa $MN$ và $BC$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\nhom{Song song}{$({{a}};{{2*a}};3;6)$ \sai{Hai tỉ số đều bằng $\dfrac{1}{2}$.}}
+\nhom{Không song song}{$({{a}};{{2*a}};6;3)$ \sai{Hai tỉ số bị đảo so với nhau.}}{$({{a}};{{2*a}};3;7)$ \sai{Kiểm tra xem mẫu số bên phải có gấp đôi tử số bên phải không.}}
+\loigiai{Hai đường thẳng song song đúng khi $\dfrac{AM}{MB}=\dfrac{AN}{NC}$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$. Xếp mỗi bộ độ dài $(PD;DQ;PE;ER)$ theo quan hệ giữa $DE$ và $QR$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\nhom{Song song}{$({{a}};{{3*a}};2;6)$ \sai{Hai tỉ số đều bằng $\dfrac{1}{3}$.}}
+\nhom{Không song song}{$({{a}};{{3*a}};2;8)$ \sai{Hãy dùng đoạn còn lại ở mẫu thay vì cả cạnh.}}{$({{a}};{{3*a}};6;2)$ \sai{Cả hai tỉ số phải lấy đoạn gần đỉnh chia cho đoạn còn lại.}}
+\loigiai{Hai đường thẳng song song đúng khi $\dfrac{PD}{DQ}=\dfrac{PE}{ER}$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$. Xếp mỗi bộ độ dài $(XU;UY;XV;VZ)$ theo quan hệ giữa $UV$ và $YZ$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\nhom{Song song}{$({{a}};{{4*a}};2;8)$ \sai{Hai tỉ số đều bằng $\dfrac{1}{4}$.}}
+\nhom{Không song song}{$({{a}};{{4*a}};2;9)$ \sai{Mẫu bên phải phải bằng $4\cdot 2$.}}{$({{a}};{{4*a}};8;2)$ \sai{Hai tỉ số bị đảo so với nhau.}}
+\loigiai{Hai đường thẳng song song đúng khi $\dfrac{XU}{UY}=\dfrac{XV}{VZ}$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$. Xếp mỗi bộ độ dài $(DH;HE;DK;KF)$ theo quan hệ giữa $HK$ và $EF$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\nhom{Song song}{$({{a}};{{2*a}};4;8)$ \sai{Hai tỉ số đều bằng $\dfrac{1}{2}$.}}{$({{a}};{{2*a}};8;16)$ \sai{Rút gọn tỉ số bên phải cũng được $\dfrac{1}{2}$.}}
+\nhom{Không song song}{$({{a}};{{2*a}};4;12)$ \sai{Hãy đối chiếu đoạn còn lại trên hai cạnh.}}
+\loigiai{Hai đường thẳng song song đúng khi $\dfrac{DH}{HE}=\dfrac{DK}{KF}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$. Biết $SV={{a}},\ VT={{3*a}},\ SW=4,\ WU=12$. Điền kết luận về hai đường thẳng $VW$ và $TU$. \dien{Song song}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\thenhieu{Không song song}
+\loigiai{Cả hai tỉ số đều bằng $\dfrac{1}{3}$, nên hai đường thẳng song song theo định lí Thalès đảo.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$. Biết $GM={{a}},\ MH={{5*a}},\ GP=2,\ PL=11$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\dong{$\dfrac{GM}{MH}=\dfrac{1}{5}$.}
+\dong{$\dfrac{GP}{PL}=\dfrac{2}{11}$.}
+\dongsai{$MP\parallel HL$.}{Hai tỉ số khác nhau. Nếu hai đường thẳng song song, định lí Thalès cho hai tỉ số bằng nhau.}
+\loigiai{Hai tỉ số khác nhau nên hai đường thẳng không song song.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$. Xếp mỗi bộ độ dài $(IS;SQ;IT;TR)$ theo quan hệ giữa $ST$ và $QR$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\nhom{Song song}{$(3;6;5;10)$ \sai{Hai tỉ số đều bằng $\dfrac{1}{2}$.}}
+\nhom{Không song song}{$(3;6;5;11)$ \sai{Thử nhân tử số bên phải với $2$.}}{$(3;6;5;15)$ \sai{Mẫu số của tỉ số bên phải là đoạn còn lại.}}
+\loigiai{Hai đường thẳng song song đúng khi $\dfrac{IS}{SQ}=\dfrac{IT}{TR}$.}
+\end{expl}
+
+\mannho{Xếp lời chứng minh}
+\begin{exsx}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $MN$ cắt $AB$ tại $M$ và $AC$ tại $N$. Biết $AM={{a}},\ MB={{2*a}},\ AN=3,\ NC=6$. Xếp ba bước chứng minh $MN\parallel BC$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(2.15,0){C}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\buoc{Tính hai tỉ số $\dfrac{AM}{MB}=\dfrac{1}{2}$ và $\dfrac{AN}{NC}=\dfrac{1}{2}$}
+\buoc{Suy ra $\dfrac{AM}{MB}=\dfrac{AN}{NC}$}
+\buoc{Dùng định lí Thalès đảo để kết luận $MN\parallel BC$}
+\loigiai{Theo định lí Thalès đảo, $MN\parallel BC$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$. Biết $PD={{a}},\ DQ={{3*a}},\ PE=2,\ ER=6$. Điền tỉ số cần so sánh với $\dfrac{PD}{DQ}$ để chứng minh $DE\parallel QR$. \dien{$\dfrac{PE}{ER}$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{$\dfrac{ER}{PE}$}{$\dfrac{PE}{PR}$}
+\loigiai{$\dfrac{PD}{DQ}=\dfrac{1}{3}$ và $\dfrac{PE}{ER}=\dfrac{1}{3}$, nên $\dfrac{PD}{DQ}=\dfrac{PE}{ER}$. Theo định lí Thalès đảo, $DE\parallel QR$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$. Biết $XU={{a}},\ UY={{4*a}},\ XV=2,\ VZ=8$. Nối mỗi bước lập luận với kết quả tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\pair{So sánh hai tỉ số}{$\dfrac{XU}{UY}=\dfrac{XV}{VZ}$}
+\pair{Dùng định lí Thalès đảo}{$UV\parallel YZ$}
+\loigiai{$\dfrac{XU}{UY}=\dfrac{1}{4}$ và $\dfrac{XV}{VZ}=\dfrac{1}{4}$. Theo định lí Thalès đảo, $UV\parallel YZ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$. Biết $DH={{a}},\ HE={{2*a}},\ DK=4,\ KF=8$. Chạm vào dòng sai trong lời chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\dong{$\dfrac{DH}{HE}=\dfrac{1}{2}$ và $\dfrac{DK}{KF}=\dfrac{1}{2}$.}
+\dong{$\dfrac{DH}{HE}=\dfrac{DK}{KF}$.}
+\dongsai{Dùng định lí Thalès đảo để kết luận $HK\parallel HD$.}{Phải kết luận $HK$ song song với cạnh thứ ba $EF$.}
+\loigiai{Theo định lí Thalès đảo, $HK\parallel EF$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $STU$, $VW$ cắt $ST$ tại $V$ và $SU$ tại $W$. Biết $SV={{a}},\ ST={{4*a}},\ SW=3,\ SU=12$. Xếp ba bước chứng minh $VW\parallel TU$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){S}
+\tkzDefPoint(-2,0){T}
+\tkzDefPoint(2.15,0){U}
+\tkzDefPoint(-0.825,1.3){V}
+\tkzDefPoint(1.25,1.3){W}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPoints(S,T,U,V,W)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[left](V)
+\tkzLabelPoints[right](W)
+\end{tikzpicture}
+\buoc{Tính $\dfrac{SV}{ST}=\dfrac{1}{4}$ và $\dfrac{SW}{SU}=\dfrac{1}{4}$}
+\buoc{Suy ra $\dfrac{SV}{ST}=\dfrac{SW}{SU}$}
+\buoc{Dùng định lí Thalès đảo để kết luận $VW\parallel TU$}
+\loigiai{Theo định lí Thalès đảo, $VW\parallel TU$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$. Biết $GM=2,\ MH=8,\ GP=2,\ PL=8$. Biết $\dfrac{GM}{MH}=\dfrac{GP}{PL}$. Dùng định lí nào để suy ra $MP\parallel HL$?
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\choice{\True Định lí Thalès đảo}{Định lí Thalès \sai{Định lí Thalès dùng đường thẳng song song để suy ra các đoạn thẳng tương ứng tỉ lệ.}}
+\loigiai{Theo định lí Thalès đảo, $MP\parallel HL$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $IQR$, $ST$ cắt $IQ$ tại $S$ và $IR$ tại $T$. Biết $SQ=5,\ IS=2,\ TR=10,\ IT=4$. Từ $\dfrac{SQ}{IS}=\dfrac{TR}{IT}$, điền kết luận của định lí Thalès đảo. \dien{$ST\parallel QR$}
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){I}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){S}
+\tkzDefPoint(1.25,1.3){T}
+\tkzDrawPolygon(I,Q,R)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\thenhieu{$ST\parallel IR$}{$ST\parallel IQ$}
+\loigiai{Theo định lí Thalès đảo, $ST\parallel QR$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Đo khoảng cách không tới được}
+\muctieu{Dùng định lí Thalès để tính chiều cao vật và bề rộng sông từ các độ dài đo được.}
+\yccd{8.H4 · Vận dụng được định lí Thalès để giải quyết bài toán đo chiều cao và khoảng cách trong thực tiễn.}
+\kinang{k8-b15:3}
+
+\mannho{Hình ↔ tỉ lệ thức}
+\begin{exmatch}
+\muc{1}
+Cọc $AB$ và cột cờ $CD$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $O$. Nối mỗi tỉ số với cách viết trên hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.65,0){A}
+\tkzDefPoint(1.65,1){B}
+\tkzDefPoint(3.95,0){C}
+\tkzDefPoint(3.95,2.4){D}
+\tkzDrawSegments(O,C O,D A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\pair{Chiều cao cọc so với chiều cao cột cờ}{$\dfrac{AB}{CD}$}
+\pair{Độ dài bóng cọc so với độ dài bóng cột cờ}{$\dfrac{OA}{OC}$}
+\loigiai{Bóng cọc là $OA$ và bóng cột cờ là $OC$. Kẻ $BE\parallel OC$ với $E$ thuộc $CD$, được $AB=CE$. Định lí Thalès cho $CE:CD=OB:OD$ và $OB:OD=OA:OC$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Cọc $PQ$ và cây $RS$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $I$. Nối mỗi tỉ số độ dài bóng với tỉ số chiều cao tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(1.65,0){P}
+\tkzDefPoint(1.65,1){Q}
+\tkzDefPoint(3.95,0){R}
+\tkzDefPoint(3.95,2.4){S}
+\tkzDrawSegments(I,R I,S P,Q R,S)
+\tkzDrawPoints(I,P,Q,R,S)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[below](R)
+\tkzLabelPoints[above](S)
+\end{tikzpicture}
+\pair{$\dfrac{IP}{IR}$}{$\dfrac{PQ}{RS}$}
+\pair{$\dfrac{IR}{IP}$}{$\dfrac{RS}{PQ}$}
+\loigiai{Tỉ số độ dài hai bóng bằng tỉ số chiều cao tương ứng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Cọc $XY$ và cột đèn $UV$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $E$. Điền tỉ số bằng $\dfrac{UV}{XY}$. \dien{$\dfrac{EU}{EX}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.65,0){X}
+\tkzDefPoint(1.65,1){Y}
+\tkzDefPoint(3.95,0){U}
+\tkzDefPoint(3.95,2.4){V}
+\tkzDrawSegments(E,U E,V X,Y U,V)
+\tkzDrawPoints(E,X,Y,U,V)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below](X)
+\tkzLabelPoints[above left](Y)
+\tkzLabelPoints[below](U)
+\tkzLabelPoints[above](V)
+\end{tikzpicture}
+\thenhieu{$\dfrac{EX}{EU}$}{$\dfrac{XU}{EX}$}
+\loigiai{Hai tỉ số cùng lấy đại lượng của cột đèn chia cho đại lượng của cọc.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Cọc $HL$ và cột cờ $MN$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $G$. Biết $MN={{a}},\ HL=2$. Điền tỉ số bằng $\dfrac{GM}{GH}$. \dien{$\dfrac{{{a}}}{2}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){G}
+\tkzDefPoint(1.65,0){H}
+\tkzDefPoint(1.65,1){L}
+\tkzDefPoint(3.95,0){M}
+\tkzDefPoint(3.95,2.4){N}
+\tkzDrawSegments(G,M G,N H,L M,N)
+\tkzDrawPoints(G,H,L,M,N)
+\tkzLabelPoints[below left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[below](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\thenhieu{$\dfrac{2}{{{a}}}$}{$\dfrac{{{a-2}}}{2}$}
+\loigiai{Dùng tỉ lệ giữa chiều cao và độ dài bóng, được $\dfrac{GM}{GH}=\dfrac{MN}{HL}=\dfrac{{{a}}}{2}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6,7)
+Cọc $AC$ và cây $DE$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $T$. Biết $TD={{a}},\ TA=2$. Nối mỗi tỉ số về chiều cao với giá trị tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(1.65,0){A}
+\tkzDefPoint(1.65,1){C}
+\tkzDefPoint(3.95,0){D}
+\tkzDefPoint(3.95,2.4){E}
+\tkzDrawSegments(T,D T,E A,C D,E)
+\tkzDrawPoints(T,A,C,D,E)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\pair{$\dfrac{DE}{AC}$}{$\dfrac{{{a}}}{2}$}
+\pair{$\dfrac{AC}{DE}$}{$\dfrac{2}{{{a}}}$}
+\loigiai{Dùng tỉ lệ giữa chiều cao và độ dài bóng, được $\dfrac{DE}{AC}=\dfrac{TD}{TA}=\dfrac{{{a}}}{2}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(8,9)
+Cọc $PQ$ và cột cờ $HK$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $V$. Biết $HK={{a}},\ PQ=2$. Chọn giá trị của $\dfrac{VH}{VP}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(1.65,0){P}
+\tkzDefPoint(1.65,1){Q}
+\tkzDefPoint(3.95,0){H}
+\tkzDefPoint(3.95,2.4){K}
+\tkzDrawSegments(V,H V,K P,Q H,K)
+\tkzDrawPoints(V,P,Q,H,K)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a}}}{2}$}{$\dfrac{2}{{{a}}}$ \sai{Hai tỉ số phải cùng lấy chiều cao của cột chia cho chiều cao của cọc.}}{$\dfrac{{{a-2}}}{2}$ \sai{Tử số dùng cả chiều cao của cột.}}
+\loigiai{Dùng tỉ lệ giữa chiều cao và độ dài bóng, được $\dfrac{VH}{VP}=\dfrac{HK}{PQ}=\dfrac{{{a}}}{2}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10,11)
+Cọc $BC$ và cột đèn $LM$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $F$. Biết $FL={{a}},\ FB=3$. Điền tỉ số bằng $\dfrac{LM}{BC}$. \dien{$\dfrac{{{a}}}{3}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(1.65,0){B}
+\tkzDefPoint(1.65,1){C}
+\tkzDefPoint(3.95,0){L}
+\tkzDefPoint(3.95,2.4){M}
+\tkzDrawSegments(F,L F,M B,C L,M)
+\tkzDrawPoints(F,B,C,L,M)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[below](L)
+\tkzLabelPoints[above](M)
+\end{tikzpicture}
+\thenhieu{$\dfrac{3}{{{a}}}$}{$\dfrac{{{a-3}}}{3}$}
+\loigiai{Dùng tỉ lệ giữa chiều cao và độ dài bóng, được $\dfrac{LM}{BC}=\dfrac{FL}{FB}=\dfrac{{{a}}}{3}$.}
+\end{exdien}
+
+\mannho{Tính chiều cao}
+\begin{exfb}
+\muc{2}
+Cọc $AB$ và cột cờ $CD$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $O$. Biết $AB=2,\ OA=1,\ OC=3$ (mét). Tính chiều cao của cột cờ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.65,0){A}
+\tkzDefPoint(1.65,1){B}
+\tkzDefPoint(3.95,0){C}
+\tkzDefPoint(3.95,2.4){D}
+\tkzDrawSegments(O,C O,D A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Đây là chiều dài bóng. Hãy nhân độ dài bóng với tỉ số giữa chiều cao và độ dài bóng của cọc.}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{CD}{AB}=\dfrac{OC}{OA}$, nên $CD=2\cdot \dfrac{3}{1}=6$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Cọc $PQ$ và cây $RS$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $I$. Biết $PQ=2,\ IP=1,\ IR={{a}}$ (mét). Điền chiều cao của cây theo mét. \dien{${{2*a/1}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(1.65,0){P}
+\tkzDefPoint(1.65,1){Q}
+\tkzDefPoint(3.95,0){R}
+\tkzDefPoint(3.95,2.4){S}
+\tkzDrawSegments(I,R I,S P,Q R,S)
+\tkzDrawPoints(I,P,Q,R,S)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[below](R)
+\tkzLabelPoints[above](S)
+\end{tikzpicture}
+\thenhieu{${{a+2}}$}{${{a/2}}$}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{RS}{PQ}=\dfrac{IR}{IP}$, nên $RS=2\cdot \dfrac{{{a}}}{1}={{2*a/1}}$ mét.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(18,21)
+Cọc $XY$ và cột đèn $UV$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $E$. Biết $XY=2,\ EX=3,\ EU={{a}}$ (mét). Cột đèn cao bao nhiêu mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.65,0){X}
+\tkzDefPoint(1.65,1){Y}
+\tkzDefPoint(3.95,0){U}
+\tkzDefPoint(3.95,2.4){V}
+\tkzDrawSegments(E,U E,V X,Y U,V)
+\tkzDrawPoints(E,X,Y,U,V)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below](X)
+\tkzLabelPoints[above left](Y)
+\tkzLabelPoints[below](U)
+\tkzLabelPoints[above](V)
+\end{tikzpicture}
+\choice{\True ${{2*a/3}}$}{${{a*3/2}}$ \sai{Tỉ số từ cọc là chiều cao $2$ chia cho độ dài bóng $3$.}}{${{a}}$ \sai{Đây là độ dài bóng, hãy đổi theo tỉ số của cọc.}}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{UV}{XY}=\dfrac{EU}{EX}$, nên $UV=2\cdot \dfrac{{{a}}}{3}={{2*a/3}}$ mét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,10)
+Cọc $HL$ và cột cờ $MN$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $G$. Biết $HL=1,\ GH=2,\ GM={{a}}$ (mét). Tính chiều cao của cột cờ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){G}
+\tkzDefPoint(1.65,0){H}
+\tkzDefPoint(1.65,1){L}
+\tkzDefPoint(3.95,0){M}
+\tkzDefPoint(3.95,2.4){N}
+\tkzDrawSegments(G,M G,N H,L M,N)
+\tkzDrawPoints(G,H,L,M,N)
+\tkzLabelPoints[below left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[below](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\shortans{{{1*a/2}}}
+\saithuong{{{a}}}{Đây là chiều dài bóng. Hãy nhân độ dài bóng với tỉ số giữa chiều cao và độ dài bóng của cọc.}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{MN}{HL}=\dfrac{GM}{GH}$, nên $MN=1\cdot \dfrac{{{a}}}{2}={{1*a/2}}$ mét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Cọc $AC$ và cây $DE$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $T$. Biết $AC=3,\ TA=2,\ TD=6$ (mét). Chạm vào dòng sai khi tính chiều cao của cây.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(1.65,0){A}
+\tkzDefPoint(1.65,1){C}
+\tkzDefPoint(3.95,0){D}
+\tkzDefPoint(3.95,2.4){E}
+\tkzDrawSegments(T,D T,E A,C D,E)
+\tkzDrawPoints(T,A,C,D,E)
+\tkzLabelPoints[below left](T)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\dong{$\dfrac{DE}{AC}=\dfrac{TD}{TA}$.}
+\dong{$DE=3\cdot \dfrac{6}{2}$.}
+\dongsai{$DE=3+3=6$ mét.}{Hệ số $3$ nhân với chiều cao cọc, không cộng với chiều cao cọc.}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{DE}{AC}=\dfrac{TD}{TA}$, nên $DE=3\cdot \dfrac{6}{2}=9$ mét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10,12)
+Cọc $PQ$ và cột cờ $HK$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $V$. Biết $PQ=3,\ VP=2,\ VH={{a}}$ (mét). Tính chiều cao của cột cờ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(1.65,0){P}
+\tkzDefPoint(1.65,1){Q}
+\tkzDefPoint(3.95,0){H}
+\tkzDefPoint(3.95,2.4){K}
+\tkzDrawSegments(V,H V,K P,Q H,K)
+\tkzDrawPoints(V,P,Q,H,K)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{{{3*a/2}}}
+\saithuong{{{a}}}{Đây là chiều dài bóng. Hãy nhân độ dài bóng với tỉ số giữa chiều cao và độ dài bóng của cọc.}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{HK}{PQ}=\dfrac{VH}{VP}$, nên $HK=3\cdot \dfrac{{{a}}}{2}={{3*a/2}}$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(8,10)
+Cọc $BC$ và cột đèn $LM$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $F$. Biết $BC=4,\ FB=2,\ FL={{a}}$ (mét). Điền chiều cao của cột đèn theo mét. \dien{${{4*a/2}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(1.65,0){B}
+\tkzDefPoint(1.65,1){C}
+\tkzDefPoint(3.95,0){L}
+\tkzDefPoint(3.95,2.4){M}
+\tkzDrawSegments(F,L F,M B,C L,M)
+\tkzDrawPoints(F,B,C,L,M)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[below](L)
+\tkzLabelPoints[above](M)
+\end{tikzpicture}
+\thenhieu{${{a+4}}$}{${{a/4}}$}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{LM}{BC}=\dfrac{FL}{FB}$, nên $LM=4\cdot \dfrac{{{a}}}{2}={{4*a/2}}$ mét.}
+\end{exdien}
+
+\mannho{Bề rộng con sông}
+\begin{exfb}
+\muc{3}
+%@ a = chon(4,5)
+Hai bờ sông song song, $AB$ vuông góc với bờ. Từ điểm $O$ trên đất liền, ngắm dọc theo cầu $MN$ và theo đường thẳng $AB$ như hình. Biết $MN={{6*a}},\ OM=8,\ OA=4$ (mét). Tính bề rộng của con sông theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){O}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.7,0){M}
+\tkzDefPoint(0,2){B}
+\tkzDefPoint(3.4,2){N}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(O,B O,M)
+\tkzDrawSegment[brown!70!black,thick](M,N)
+\tkzDrawPoints(O,A,M,B,N)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[above right](N)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{Đây là chiều dài cầu, cần nhân với tỉ số giữa hai đoạn tương ứng trên bờ.}
+\loigiai{Theo định lí Thalès, $\dfrac{AB}{MN}=\dfrac{OA}{OM}$, nên $AB=\dfrac{4}{8}\cdot {{6*a}}={{3*a}}$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4,5)
+Hai bờ sông song song, $PR$ vuông góc với bờ. Từ điểm $I$ trên đất liền, ngắm dọc theo cầu $DE$ và theo đường thẳng $PR$ như hình. Biết $DE={{8*a}},\ ID=8,\ IP=4$ (mét). Điền bề rộng của con sông theo mét. \dien{${{4*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){I}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.7,0){D}
+\tkzDefPoint(0,2){R}
+\tkzDefPoint(3.4,2){E}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(I,R I,D)
+\tkzDrawSegment[brown!70!black,thick](D,E)
+\tkzDrawPoints(I,P,D,R,E)
+\tkzLabelPoints[below](I)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[above left](R)
+\tkzLabelPoints[above right](E)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\thenhieu{${{8*a}}$}{${{3*a}}$}
+\loigiai{Theo định lí Thalès, $\dfrac{PR}{DE}=\dfrac{IP}{ID}$, nên $PR=\dfrac{4}{8}\cdot {{8*a}}={{4*a}}$ mét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Hai bờ sông song song, $XZ$ vuông góc với bờ. Từ điểm $E$ trên đất liền, ngắm dọc theo cầu $UV$ và theo đường thẳng $XZ$ như hình. Biết $EV={{12+9*a}},\ EU=12,\ EX=4$ (mét). Tính bề rộng của con sông theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){E}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(1.7,0){U}
+\tkzDefPoint(0,2){Z}
+\tkzDefPoint(3.4,2){V}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(E,Z E,U)
+\tkzDrawSegment[brown!70!black,thick](U,V)
+\tkzDrawPoints(E,X,U,Z,V)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[left](X)
+\tkzLabelPoints[below right](U)
+\tkzLabelPoints[above left](Z)
+\tkzLabelPoints[above right](V)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{9*a}}}{Đây là chiều dài cầu, cần nhân với tỉ số giữa hai đoạn tương ứng trên bờ.}
+\loigiai{$UV=EV-EU={{9*a}}$ mét. Theo định lí Thalès, $\dfrac{XZ}{UV}=\dfrac{EX}{EU}$, nên $XZ=\dfrac{4}{12}\cdot {{9*a}}={{3*a}}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(6,7)
+Hai bờ sông song song, $HL$ vuông góc với bờ. Từ điểm $G$ trên đất liền, ngắm dọc theo cầu $MN$ và theo đường thẳng $HL$ như hình. Biết $GN={{12+12*a}},\ GM=12,\ GH=4$ (mét). Con sông rộng bao nhiêu mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.7,0){M}
+\tkzDefPoint(0,2){L}
+\tkzDefPoint(3.4,2){N}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(G,L G,M)
+\tkzDrawSegment[brown!70!black,thick](M,N)
+\tkzDrawPoints(G,H,M,L,N)
+\tkzLabelPoints[below](G)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](N)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\choice{\True ${{4*a}}$}{${{4*a+4}}$ \sai{Hãy trừ đoạn trên bờ trước khi nhân với tỉ số.}}{${{12*a}}$ \sai{Đây là chiều dài cầu. Bề rộng là đoạn vuông góc với bờ.}}
+\loigiai{$MN=GN-GM={{12*a}}$ mét. Theo định lí Thalès, $\dfrac{HL}{MN}=\dfrac{GH}{GM}$, nên $HL=\dfrac{4}{12}\cdot {{12*a}}={{4*a}}$ mét.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Hai bờ sông song song, $SU$ vuông góc với bờ. Từ điểm $T$ trên đất liền, ngắm dọc theo cầu $WV$ và theo đường thẳng $SU$ như hình. Biết $WV={{6*a}},\ TW=6,\ TS=5$ (mét). Tính bề rộng của con sông theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){T}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(1.7,0){W}
+\tkzDefPoint(0,2){U}
+\tkzDefPoint(3.4,2){V}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(T,U T,W)
+\tkzDrawSegment[brown!70!black,thick](W,V)
+\tkzDrawPoints(T,S,W,U,V)
+\tkzLabelPoints[below](T)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](U)
+\tkzLabelPoints[above right](V)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{6*a}}}{Đây là chiều dài cầu, cần nhân với tỉ số giữa hai đoạn tương ứng trên bờ.}
+\loigiai{Theo định lí Thalès, $\dfrac{SU}{WV}=\dfrac{TS}{TW}$, nên $SU=\dfrac{5}{6}\cdot {{6*a}}={{5*a}}$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(8,9)
+Hai bờ sông song song, $PQ$ vuông góc với bờ. Từ điểm $V$ trên đất liền, ngắm dọc theo cầu $HK$ và theo đường thẳng $PQ$ như hình. Biết $HK={{5*a}},\ VH=5,\ VP=4$ (mét). Điền bề rộng của con sông theo mét. \dien{${{4*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){V}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.7,0){H}
+\tkzDefPoint(0,2){Q}
+\tkzDefPoint(3.4,2){K}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(V,Q V,H)
+\tkzDrawSegment[brown!70!black,thick](H,K)
+\tkzDrawPoints(V,P,H,Q,K)
+\tkzLabelPoints[below](V)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[below right](H)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[above right](K)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\thenhieu{${{5*a}}$}{${{3*a}}$}
+\loigiai{Theo định lí Thalès, $\dfrac{PQ}{HK}=\dfrac{VP}{VH}$, nên $PQ=\dfrac{4}{5}\cdot {{5*a}}={{4*a}}$ mét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(8,9)
+Hai bờ sông song song, $BC$ vuông góc với bờ. Từ điểm $F$ trên đất liền, ngắm dọc theo cầu $LP$ và theo đường thẳng $BC$ như hình. Biết $LP={{10*a}},\ FL=8,\ FB=4$ (mét). Tính bề rộng của con sông theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){F}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.7,0){L}
+\tkzDefPoint(0,2){C}
+\tkzDefPoint(3.4,2){P}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(F,C F,L)
+\tkzDrawSegment[brown!70!black,thick](L,P)
+\tkzDrawPoints(F,B,L,C,P)
+\tkzLabelPoints[below](F)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](P)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{10*a}}}{Đây là chiều dài cầu, cần nhân với tỉ số giữa hai đoạn tương ứng trên bờ.}
+\loigiai{Theo định lí Thalès, $\dfrac{BC}{LP}=\dfrac{FB}{FL}$, nên $BC=\dfrac{4}{8}\cdot {{10*a}}={{5*a}}$ mét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+\begin{exdien}
+\muc{1}
+\kn{k8-b15:1}
+%@ a = chon(2,3)
+Biết $AB=7$ xentimét và $CD={{7*a}}$ xentimét. Điền $\dfrac{CD}{AB}$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.55,1){B}
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(2.7,0){D}
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\thenhieu{$\dfrac{1}{{{a}}}$}{${{7*a}}$}
+\loigiai{${{7*a}}:7={{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b15:2}
+%@ a = chon(2,3)
+Trong tam giác $PQR$, $DE$ cắt $PQ$ tại $D$ và $PR$ tại $E$. Biết $PD={{a}},\ DQ={{4*a}},\ PE=2,\ ER=8$. Hai đường thẳng $DE$ và $QR$ có song song không?
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){P}
+\tkzDefPoint(-2,0){Q}
+\tkzDefPoint(2.15,0){R}
+\tkzDefPoint(-0.825,1.3){D}
+\tkzDefPoint(1.25,1.3){E}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPoints(P,Q,R,D,E)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Hai tỉ số $PD:DQ$ và $PE:ER$ đều bằng $1:4$.}}
+\loigiai{Hai tỉ số tương ứng bằng nhau, nên $DE\parallel QR$ theo định lí Thalès đảo.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b15:3}
+%@ a = chon(8,10)
+Cọc $XY$ và cột đèn $UV$ thẳng đứng trên mặt đất ngang, có đầu bóng chung tại $E$. Biết $XY=3,\ EX=2,\ EU={{a}}$ (mét). Tính chiều cao của cột đèn theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.65,0){X}
+\tkzDefPoint(1.65,1){Y}
+\tkzDefPoint(3.95,0){U}
+\tkzDefPoint(3.95,2.4){V}
+\tkzDrawSegments(E,U E,V X,Y U,V)
+\tkzDrawPoints(E,X,Y,U,V)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below](X)
+\tkzLabelPoints[above left](Y)
+\tkzLabelPoints[below](U)
+\tkzLabelPoints[above](V)
+\end{tikzpicture}
+\shortans{{{3*a/2}}}
+\saithuong{{{a}}}{Đây là chiều dài bóng. Hãy nhân độ dài bóng với tỉ số giữa chiều cao và độ dài bóng của cọc.}
+\loigiai{Tỉ số chiều cao bằng tỉ số độ dài hai bóng, nên $\dfrac{UV}{XY}=\dfrac{EU}{EX}$, nên $UV=3\cdot \dfrac{{{a}}}{2}={{3*a/2}}$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b15:1}
+%@ a = chon(4,5)
+Trong tam giác $DEF$, $HK$ cắt $DE$ tại $H$ và $DF$ tại $K$ và $HK\parallel EF$. Biết $DH=3,\ DK=6,\ HE={{a}}$. Tính $KF$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){D}
+\tkzDefPoint(-2,0){E}
+\tkzDefPoint(2.15,0){F}
+\tkzDefPoint(-0.825,1.3){H}
+\tkzDefPoint(1.25,1.3){K}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints(D,E,F,H,K)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đoạn $DK$ gấp đôi đoạn $DH$, nên $KF$ gấp đôi $HE$.}
+\loigiai{$\dfrac{KF}{HE}=\dfrac{DK}{DH}$, nên $KF=2\cdot {{a}}={{2*a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k8-b15:2}
+%@ a = chon(4,5)
+Trong tam giác $XYZ$, $UV$ cắt $XY$ tại $U$ và $XZ$ tại $V$. Biết $XU=3,\ UY=6,\ XV={{a}},\ VZ={{2*a}}$. Xếp ba bước chứng minh $UV\parallel YZ$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){X}
+\tkzDefPoint(-2,0){Y}
+\tkzDefPoint(2.15,0){Z}
+\tkzDefPoint(-0.825,1.3){U}
+\tkzDefPoint(1.25,1.3){V}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPoints(X,Y,Z,U,V)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below left](Y)
+\tkzLabelPoints[below right](Z)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\buoc{Tính cả hai tỉ số $XU:UY$ và $XV:VZ$ bằng $1:2$.}
+\buoc{Suy ra $\dfrac{XU}{UY}=\dfrac{XV}{VZ}$.}
+\buoc{Dùng định lí Thalès đảo để kết luận $UV\parallel YZ$.}
+\loigiai{Hai tỉ số tương ứng bằng nhau, nên $UV\parallel YZ$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b15:1}
+%@ a = chon(6,7)
+Trong tam giác $GHL$, $MP$ cắt $GH$ tại $M$ và $GL$ tại $P$ và $MP\parallel HL$. Biết $GM=3,\ MH=6,\ GP={{a}}$. Tính $GL$.
+\begin{tikzpicture}
+\tkzDefPoint(0.35,2.6){G}
+\tkzDefPoint(-2,0){H}
+\tkzDefPoint(2.15,0){L}
+\tkzDefPoint(-0.825,1.3){M}
+\tkzDefPoint(1.25,1.3){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawSegment(M,P)
+\tkzDrawPoints(G,H,L,M,P)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](L)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Đây là độ dài $PL$. Hãy tính cả cạnh $GL$.}
+\loigiai{Ta có $GH=9$. Theo định lí Thalès, $\dfrac{GL}{GP}=\dfrac{GH}{GM}$, nên $GL=3\cdot {{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b15:3}
+%@ a = chon(7,8)
+Hai bờ sông song song, $QS$ vuông góc với bờ. Từ điểm $I$ trên đất liền, ngắm dọc theo cầu $RT$ và theo đường thẳng $QS$ như hình. Biết $RT={{5*a}},\ IR=5,\ IQ=4$ (mét). Tính bề rộng của con sông theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,-2){I}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(1.7,0){R}
+\tkzDefPoint(0,2){S}
+\tkzDefPoint(3.4,2){T}
+\draw[dashed,blue!55!black] (-.65,0) -- (4.35,0) (-.65,2) -- (4.35,2);
+\tkzDrawSegments(I,S I,R)
+\tkzDrawSegment[brown!70!black,thick](R,T)
+\tkzDrawPoints(I,Q,R,S,T)
+\tkzLabelPoints[below](I)
+\tkzLabelPoints[left](Q)
+\tkzLabelPoints[below right](R)
+\tkzLabelPoints[above left](S)
+\tkzLabelPoints[above right](T)
+\node[text=blue!55!black] at (3.55,.8) {S\^ong};
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{5*a}}}{Đây là chiều dài cầu, cần nhân với tỉ số giữa hai đoạn tương ứng trên bờ.}
+\loigiai{Theo định lí Thalès, $\dfrac{QS}{RT}=\dfrac{IQ}{IR}$, nên $QS=\dfrac{4}{5}\cdot {{5*a}}={{4*a}}$ mét.}
+\end{exfb}
+\end{tram}

@@ -1,0 +1,1152 @@
+% =====================================================================
+% Toán 8 · Chương III. Tứ giác · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b11 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình thang cân}
+
+\begin{tram}{Dùng tính chất hình thang cân}
+\muctieu{Chỉ ra hai đáy và hai cạnh bên. Dùng tính chất của góc kề một đáy, cạnh bên và đường chéo.}
+\yccd{8.H2 · Giải thích được tính chất về góc kề một đáy, cạnh bên và đường chéo của hình thang cân.}
+\kinang{k8-b11:1}
+
+\mannho{Đáy và cạnh bên}
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp cạnh của hình thang cân $ABCD$ với tên gọi phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$AB$ và $CD$}{Hai đáy}
+\pair{$AD$ và $BC$}{Hai cạnh bên}
+\loigiai{$AB$ và $CD$ song song nên là hai đáy.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1,3)
+Một đáy của hình thang cân trong hình là $M_{{n}}M_{{n+1}}$. Đáy kia là \dien{$M_{{4-n}}M_{{5-n}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M_1$}
+\tkzLabelPoint[above right](B){$M_2$}
+\tkzLabelPoint[below right](C){$M_3$}
+\tkzLabelPoint[below left](D){$M_4$}
+\end{tikzpicture}
+\thenhieu{$M_{{n+1}}M_{{4-n}}$}
+\loigiai{Hai đáy là hai cạnh song song.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Trong hình thang cân ở hình, cạnh bên nào đi qua đỉnh $P_{{n}}$?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$P_1$}
+\tkzLabelPoint[above right](B){$P_2$}
+\tkzLabelPoint[below right](C){$P_3$}
+\tkzLabelPoint[below left](D){$P_4$}
+\end{tikzpicture}
+\choice{\True $P_{{n}}P_{{5-n}}$}{$P_{{n}}P_{{3-n}}$ \sai{Đoạn này thuộc cặp cạnh song song.}}{$P_{{n}}P_{{n+2}}$ \sai{Đoạn này nối hai đỉnh đối diện.}}
+\loigiai{Cạnh bên qua $P_{{n}}$ nối hai đáy và nằm trên đường viền.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(3,4)
+Nối mỗi đoạn thẳng qua $Q_{{n}}$ của hình thang cân ở hình với tên gọi phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$Q_1$}
+\tkzLabelPoint[above right](B){$Q_2$}
+\tkzLabelPoint[below right](C){$Q_3$}
+\tkzLabelPoint[below left](D){$Q_4$}
+\end{tikzpicture}
+\pair{$Q_{{n}}Q_{{5-n}}$}{Cạnh bên}
+\pair{$Q_{{n}}Q_{{n-2}}$}{Đường chéo}
+\pair{$Q_{{n}}Q_{{7-n}}$}{Đáy}
+\loigiai{Đáy thuộc cặp cạnh song song, còn đường chéo nối hai đỉnh đối diện.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1,2)
+Một cạnh bên của hình thang cân trong hình là $S_{{n}}S_{{5-n}}$. Cạnh bên kia là \dien{$S_{{3-n}}S_{{n+2}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$S_1$}
+\tkzLabelPoint[above right](B){$S_2$}
+\tkzLabelPoint[below right](C){$S_3$}
+\tkzLabelPoint[below left](D){$S_4$}
+\end{tikzpicture}
+\thenhieu{$S_1S_2$}{$S_1S_3$}
+\loigiai{Hai cạnh bên nối hai đáy và không có đỉnh chung.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Trong hình thang cân $EFGH$ có $EF\parallel GH$, cạnh bên nào đi qua đỉnh $F$?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\choice{\True $FG$}{$FH$ \sai{Đoạn nối hai đỉnh đối diện là đường chéo.}}{$GH$ \sai{Cạnh này thuộc cặp cạnh song song.}}
+\loigiai{$FG$ nối đỉnh $F$ ở đáy này với đỉnh $G$ ở đáy kia.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đỉnh của hình thang cân $UVXY$ với cạnh bên đi qua đỉnh đó.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,1.65){C}
+\tkzDefPoint(0,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$U$}
+\tkzLabelPoint[below right](B){$V$}
+\tkzLabelPoint[above right](C){$X$}
+\tkzLabelPoint[above left](D){$Y$}
+\end{tikzpicture}
+\pair{$U$}{$UY$}
+\pair{$X$}{$VX$}
+\loigiai{Hai cạnh bên nối các đầu mút của hai đáy và nằm trên đường viền.}
+\end{exmatch}
+
+\mannho{Góc kề một đáy}
+\begin{exfb}
+\muc{1}
+Hình thang cân $ABCD$ có $AB\parallel CD$ và $\widehat{D}=70^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.60055,0){A}
+\tkzDefPoint(3.39945,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.46](C,D,A)
+\tkzLabelAngle[pos=.85](C,D,A){$70^\circ$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{70}
+\saithuong{110}{Hai góc này cùng kề đáy dưới.}
+\loigiai{Hai góc kề đáy $CD$ bằng nhau, nên $\widehat{C}=70^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(100,106)
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $\widehat{M}={{g}}^\circ$. Số đo góc $\widehat{N}$ là \dien{${{g}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\thenhieu{${{180-g}}^\circ$}
+\loigiai{Hai góc kề đáy $MN$ bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(55,60)
+Hình thang cân $EFGH$ có $EF\parallel GH$ và $\widehat{G}={{g}}^\circ$. Tính số đo góc $\widehat{H}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{Hai góc cùng kề một đáy thì bằng nhau.}
+\loigiai{Hai góc kề đáy $GH$ bằng nhau, nên $\widehat{H}={{g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(40,45)
+Hình thang cân $UVXY$ có $UV\parallel XY$ và $\widehat{Y}={{g}}^\circ$. Góc $\widehat{U}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\choice{\True ${{180-g}}^\circ$}{${{g}}^\circ$ \sai{Hai góc này kề một cạnh bên nên bù nhau.}}
+\loigiai{Góc $U$ và góc $Y$ bù nhau vì cùng kề cạnh bên $UY$, nên $\widehat{U}={{180-g}}^\circ$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ g = chon(112,118)
+Hình thang cân $ABCD$ có $AB\parallel CD$ và $\widehat{B}={{g}}^\circ$. Điền số đo hai góc $\widehat{A}$ và $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\oso{Góc $A$}{{{g}}}
+\oso{Góc $C$}{{{180-g}}}
+\loigiai{Góc $A$ cùng kề đáy $AB$ với góc $B$. Góc $C$ bù với góc $B$ vì hai góc này kề cạnh bên $BC$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $\widehat{P}=75^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\dong{$\widehat{Q}=75^\circ$.}
+\dong{$\widehat{N}=105^\circ$.}
+\dongsai{$\widehat{M}=75^\circ$.}{Hai góc kề cạnh bên $MQ$ bù nhau.}
+\loigiai{Góc $M$ bù với góc $Q$ nên $\widehat{M}=105^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(130,145)
+Hình thang cân $EFGH$ có $EF\parallel GH$ và $\widehat{E}={{g}}^\circ$. Tính số đo góc $\widehat{H}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc kề cạnh bên $EH$ bù nhau.}
+\loigiai{Góc $H$ bù với góc $E$ nên $\widehat{H}={{180-g}}^\circ$.}
+\end{exfb}
+
+\mannho{Cạnh bên, đường chéo}
+\begin{exfb}
+\muc{2}
+Hình thang cân $ABCD$ có $AB\parallel CD$ và $AC=7$ xentimét. Tính $BD$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{7}
+\saithuong{14}{Hai đường chéo bằng nhau.}
+\loigiai{Hai đường chéo của hình thang cân bằng nhau, nên $BD=7$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $MQ={{a}}$ xentimét. Độ dài $NP$ là \dien{${{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{$MQ$ và $NP$ là hai cạnh bên của hình thang cân nên bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(80,84)
+Khung cửa hình thang cân $EFGH$ có $EF\parallel GH$ và $FH={{a}}$ xentimét. Tính $EG$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Hãy so sánh hai đường chéo nguyên vẹn.}
+\loigiai{Hai đường chéo bằng nhau nên $EG={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6)
+Hình thang cân $UVXY$ có $UV\parallel XY$, $VX={{a}}$ xentimét và $UX={{a+6}}$ xentimét. Độ dài $VY$ là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\choice{\True ${{a+6}}$ xentimét}{${{a}}$ xentimét \sai{Số này là độ dài một cạnh bên. Hãy so sánh hai đường chéo.}}
+\loigiai{$VY$ và $UX$ là hai đường chéo nên bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đoạn thẳng của hình thang cân $ABCD$ với đoạn có cùng độ dài. Biết $AB\parallel CD$.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$AD$}{$BC$}
+\pair{$BD$}{$AC$}
+\loigiai{Hai cạnh bên bằng nhau và hai đường chéo bằng nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9)
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $NP={{a}}$ xentimét. Tính $MQ$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,1.65){C}
+\tkzDefPoint(0,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$M$}
+\tkzLabelPoint[below right](B){$N$}
+\tkzLabelPoint[above right](C){$P$}
+\tkzLabelPoint[above left](D){$Q$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Chỉ tìm độ dài một cạnh bên.}
+\loigiai{Hai cạnh bên bằng nhau nên $MQ={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(13,14)
+Hình thang cân $EFGH$ có $EF\parallel GH$ và hai đường chéo có tổng độ dài ${{2*a}}$ xentimét. Mỗi đường chéo dài \dien{${{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{Hai đường chéo dài bằng nhau, nên mỗi đường dài bằng nửa tổng.}
+\end{exdien}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Hình thang cân $ABCD$ có hai đáy $AB$ và $CD$ dài khác nhau. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dongsai{$AB=CD$.}{Hai đáy của hình này dài khác nhau.}
+\dong{$AD=BC$.}
+\dong{$AC=BD$.}
+\loigiai{Hai cạnh bên bằng nhau và hai đường chéo bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $MQ={{a}}$ xentimét. Chọn dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\choice{\True $NP={{2*a}}$ xentimét.}{$MQ$ là cạnh bên. \sai{Đoạn này nối hai đáy và nằm trên đường viền.}}{$MQ=NP$. \sai{Hai cạnh bên của hình thang cân bằng nhau.}}
+\loigiai{Ta có $NP=MQ={{a}}$ xentimét.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(60,65)
+Hình thang cân $EFGH$ có $EF\parallel GH$ và $\widehat{H}={{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\dong{Góc $G$ và góc $H$ cùng kề đáy $GH$.}
+\dong{$\widehat{G}={{g}}^\circ$.}
+\dongsai{$\widehat{F}={{g}}^\circ$.}{Góc $F$ bù với góc $G$ vì $EF$ song song với $GH$.}
+\loigiai{Góc $F$ bù với góc $G$ nên $\widehat{F}={{180-g}}^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,6)
+Hình thang cân $UVXY$ có $UV\parallel XY$, $UV={{a}}$ xentimét và $XY={{a+3}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\dong{$VX=UY$.}
+\dongsai{Hai đáy đều dài ${{a}}$ xentimét.}{Hãy đối chiếu hai độ dài đáy đã cho.}
+\dong{$UX=VY$.}
+\loigiai{Hai đáy trong đề có độ dài khác nhau.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(12,14)
+Một bạn tính $AC={{a/2}}$ xentimét khi hình thang cân $ABCD$ có $AB\parallel CD$ và $BD={{a}}$ xentimét. Dòng sửa đúng là \dien{$AC={{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AC={{2*a}}$ xentimét}
+\loigiai{Hai đường chéo bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Hình thang cân $MNPQ$ có $MN\parallel PQ$ và $\widehat{Q}=72^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\dongsai{Hai góc $M$ và $N$ có tổng số đo $180^\circ$.}{Hai góc kề cùng một đáy có số đo bằng nhau.}
+\dong{$\widehat{M}=108^\circ$.}
+\dong{Góc $M$ và góc $N$ cùng kề đáy $MN$.}
+\loigiai{Góc $N$ bằng góc $M$, nên cả hai góc đều tù.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi dòng sai về hình thang cân $EFGH$ với dòng sửa đúng. Biết $EF\parallel GH$ và $EH=5$ xentimét, $EG=8$ xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\pair{$FG=8$ xentimét}{$FG=5$ xentimét}
+\pair{$FH=5$ xentimét}{$FH=8$ xentimét}
+\loigiai{Hai cạnh bên bằng nhau và hai đường chéo bằng nhau.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Chứng minh hình thang cân}
+\muctieu{Dùng hai góc kề một đáy bằng nhau hoặc hai đường chéo bằng nhau để chứng minh hình thang cân.}
+\yccd{8.H2 · Nhận biết được dấu hiệu để một hình thang là hình thang cân.}
+\kinang{k8-b11:2}
+
+\mannho{Đủ dấu hiệu chưa}
+\begin{ex}
+\muc{1}
+Hình thang $ABCD$ có $AB\parallel CD$ và $AD=BC$. Dữ kiện hai cạnh bên bằng nhau có đủ để kết luận hình thang cân không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3.8,-1.6){C}
+\tkzDefPoint(0.8,-1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True Chưa đủ.}{Đủ. \sai{Hai cạnh bên bằng nhau là một tính chất. Hãy kiểm tra dấu hiệu nhận biết.}}
+\loigiai{Hình minh họa có hai cạnh bên bằng nhau nhưng hai góc kề đáy $CD$ khác nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9,10)
+Hình thang $MNPQ$ có $MN\parallel PQ$ và $MP=NQ={{a}}$ xentimét. Có thể kết luận gì?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\choice{\True Hình thang cân.}{Chỉ biết là hình thang. \sai{Hãy dùng dấu hiệu về hai đường chéo.}}
+\loigiai{Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(60,70)
+Với hình thang $EFGH$ có $EF\parallel GH$, kéo mỗi dữ kiện vào nhóm phù hợp để kết luận hình thang cân.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$\widehat{G}=\widehat{H}={{a}}^\circ$ \sai{Hai góc này cùng kề đáy $GH$ và bằng nhau.}}
+\nhom{Chưa đủ dữ kiện}{$EH=FG={{a/10}}$ xentimét \sai{Hai cạnh bên bằng nhau chưa đủ để nhận biết hình thang cân.}}{Chỉ biết $\widehat{E}={{180-a}}^\circ$ \sai{Biết một góc chưa cho biết hai góc kề đáy có bằng nhau hay không.}}
+\loigiai{Hai góc kề đáy $GH$ bằng nhau là dữ kiện đủ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(11,13)
+Tứ giác $UVXY$ có hai đường chéo $UX$ và $VY$ cùng dài ${{a}}$ xentimét. Cần kiểm tra thêm điều gì để dùng dấu hiệu đường chéo?
+\begin{tikzpicture}
+\tkzDefPoint(0.5,0){A}
+\tkzDefPoint(3.5,0.35){B}
+\tkzDefPoint(4,-1.6){C}
+\tkzDefPoint(0,-1.25){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\choice{\True Tứ giác là hình thang.}{Tứ giác có hai cạnh kề bằng nhau. \sai{Dấu hiệu này áp dụng sau khi đã biết tứ giác có một cặp cạnh đối song song.}}
+\loigiai{Dấu hiệu hai đường chéo bằng nhau áp dụng cho hình thang.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(8,10)
+Với hình thang $ABCD$ có $AB\parallel CD$, kéo mỗi dữ kiện vào nhóm phù hợp để kết luận hình thang cân.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$AC=BD={{a}}$ xentimét \sai{Hai đường chéo bằng nhau đủ để nhận biết hình thang cân.}}
+\nhom{Chưa đủ dữ kiện}{$CD={{a+2}}$ xentimét \sai{Biết độ dài một đáy chưa đủ.}}{$AD={{a-3}}$ xentimét \sai{Biết độ dài một cạnh bên chưa đủ.}}
+\loigiai{Chỉ dữ kiện về hai đường chéo bằng nhau là đủ.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Hình thang $STUV$ có $ST\parallel UV$, $\widehat{U}=65^\circ$ và $\widehat{V}=75^\circ$. Vì sao hình thang này không cân?
+\begin{tikzpicture}
+\tkzDefPoint(0.32,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(4,-1.6){C}
+\tkzDefPoint(0,-1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$S$}
+\tkzLabelPoint[above right](B){$T$}
+\tkzLabelPoint[below right](C){$U$}
+\tkzLabelPoint[below left](D){$V$}
+\end{tikzpicture}
+\choice{\True Hai góc kề đáy $UV$ khác nhau.}{Hai góc kề cạnh bên $SV$ khác nhau. \sai{Trong hình thang cân, hai góc kề cạnh bên bù nhau và có thể khác nhau.}}
+\loigiai{Hình thang cân có hai góc kề cùng một đáy bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Tứ giác $MNPQ$ có $MN\parallel PQ$ và $MQ=NP$. Chạm vào kết luận chưa đủ căn cứ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3.8,-1.6){C}
+\tkzDefPoint(0.8,-1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\dong{$MNPQ$ là hình thang.}
+\dong{$MQ$ và $NP$ là hai cạnh bên của hình thang.}
+\dongsai{$MNPQ$ là hình thang cân.}{Hai cạnh bên bằng nhau chưa đủ để kết luận hình thang cân.}
+\loigiai{Hình minh họa có hai cạnh bên bằng nhau nhưng hai góc ở đáy $PQ$ khác nhau.}
+\end{exloi}
+
+\mannho{Chọn dấu hiệu}
+\begin{exmatch}
+\muc{2}
+Nối mỗi dữ kiện của hình thang $ABCD$ có $AB\parallel CD$ với dấu hiệu phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$\widehat{D}=\widehat{C}$}{Hai góc kề một đáy bằng nhau}
+\pair{$AC=BD$}{Hai đường chéo bằng nhau}
+\loigiai{Cả hai dấu hiệu đều cho phép kết luận $ABCD$ là hình thang cân.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(63,67)
+Hình thang $MNPQ$ có $MN\parallel PQ$ và $\widehat{P}=\widehat{Q}={{g}}^\circ$. Dùng dấu hiệu nào?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\choice{\True Hai góc cùng kề đáy $PQ$ bằng nhau.}{Hai góc kề cạnh bên bằng nhau. \sai{Hai góc đã cho cùng kề một đáy.}}
+\loigiai{Góc $P$ và góc $Q$ cùng kề đáy $PQ$ và có số đo bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(110,115)
+%@ a = chon(11,12)
+Nối mỗi dữ kiện với dấu hiệu tương ứng của hình thang $EFGH$ có $EF\parallel GH$.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\pair{$\widehat{E}=\widehat{F}={{g}}^\circ$}{Hai góc kề đáy $EF$ bằng nhau}
+\pair{$EG=FH={{a}}$ xentimét}{Hai đường chéo có cùng độ dài}
+\loigiai{Góc $E$ và góc $F$ cùng kề đáy $EF$. $EG$ và $FH$ nối các cặp đỉnh đối diện.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(10,13)
+Hình thang $UVXY$ có $UV\parallel XY$, $UX={{a}}$ xentimét và $VY={{a}}$ xentimét. Chọn cặp đường chéo dùng để chứng minh hình thang cân.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\choice{\True $UX$ và $VY$}{$UY$ và $VX$ \sai{Hai đoạn này là hai cạnh bên.}}{$UV$ và $XY$ \sai{Hai đoạn này là hai đáy.}}
+\loigiai{Hai đường chéo nối các đỉnh đối diện và có độ dài bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(120,125)
+Hình thang $STUV$ có $ST\parallel UV$ và $\widehat{S}={{g}}^\circ$. Để dùng hai góc cùng kề đáy $ST$, cần thêm \dien{$\widehat{T}={{g}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$S$}
+\tkzLabelPoint[above right](B){$T$}
+\tkzLabelPoint[below right](C){$U$}
+\tkzLabelPoint[below left](D){$V$}
+\end{tikzpicture}
+\thenhieu{$\widehat{V}={{g}}^\circ$}{$\widehat{T}={{180-g}}^\circ$}
+\loigiai{Góc $S$ và góc $T$ cùng kề đáy $ST$ và phải bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Hình thang $ABCD$ có $AB\parallel CD$ và $\widehat{C}=70^\circ$. Cặp góc nào cần bằng nhau để dùng dấu hiệu ở đáy $CD$?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True Góc $C$ và góc $D$.}{Góc $B$ và góc $C$. \sai{Hai góc này cùng kề cạnh bên $BC$.}}{Góc $A$ và góc $C$. \sai{Hai góc này nằm ở hai đỉnh đối diện.}}
+\loigiai{Hai đỉnh của đáy $CD$ là $C$ và $D$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hình thang $MNPQ$ có $MN\parallel PQ$ và $NQ=14$ xentimét. Để dùng dấu hiệu đường chéo, cần thêm \dien{$MP=14$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\thenhieu{$MQ=14$ xentimét}{$NP=14$ xentimét}
+\loigiai{Hai đường chéo của hình thang là $MP$ và $NQ$.}
+\end{exdien}
+
+\mannho{Xếp lời chứng minh}
+\begin{exsx}
+\muc{2}
+Cho tứ giác $ABCD$ có $AB\parallel CD$ và $AC=BD$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\buoc{$AB\parallel CD$ nên $ABCD$ là hình thang.}
+\buoc{Hai đường chéo $AC$ và $BD$ bằng nhau.}
+\buoc{Vậy $ABCD$ là hình thang cân.}
+\loigiai{Nhận ra hình thang rồi áp dụng dấu hiệu hai đường chéo bằng nhau.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ g = chon(63,68)
+Cho tứ giác $MNPQ$ có $MN\parallel PQ$ và $\widehat{P}=\widehat{Q}={{g}}^\circ$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\buoc{$MN\parallel PQ$ nên $MNPQ$ là hình thang.}
+\buoc{Hai góc kề đáy $PQ$ cùng bằng ${{g}}^\circ$.}
+\buoc{Vậy $MNPQ$ là hình thang cân.}
+\loigiai{Dùng hai góc bằng nhau ở hai đầu của đáy $PQ$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(9,12)
+Tứ giác $EFGH$ có $EF\parallel GH$, $EG=FH={{a}}$ xentimét. Điền lí do để kết luận hình thang $EFGH$ cân. \dien{Hai đường chéo cùng dài ${{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\thenhieu{Hai cạnh bên cùng dài ${{a}}$ xentimét}
+\loigiai{$EG$ và $FH$ là hai đường chéo vì chúng nối các đỉnh đối diện.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ g = chon(112,116)
+Hình thang $UVXY$ có $UV\parallel XY$ và $\widehat{U}=\widehat{V}={{g}}^\circ$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\buoc{$UV$ là một đáy của hình thang.}
+\buoc{Hai góc kề đáy $UV$ cùng bằng ${{g}}^\circ$.}
+\buoc{Vậy $UVXY$ là hình thang cân.}
+\loigiai{Chỉ ra đáy để xác định đúng cặp góc kề đáy.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(15,17)
+Cho $ST\parallel UV$ và $SU=TV={{a}}$ xentimét. Sau khi xác định $STUV$ là hình thang, chọn dòng tiếp theo để kết luận hình thang cân.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$S$}
+\tkzLabelPoint[above right](B){$T$}
+\tkzLabelPoint[below right](C){$U$}
+\tkzLabelPoint[below left](D){$V$}
+\end{tikzpicture}
+\choice{\True $SU$ và $TV$ là hai đường chéo bằng nhau.}{$SU$ và $TV$ là hai cạnh bên bằng nhau. \sai{Hai đoạn này nối các đỉnh đối diện.}}{$ST$ và $UV$ là hai đáy song song. \sai{Tính song song chỉ giúp nhận ra hình thang.}}
+\loigiai{Dùng dấu hiệu đường chéo để chuyển từ hình thang sang hình thang cân.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Cho tứ giác $KLMN$ có $KL\parallel MN$ và $\widehat{K}=\widehat{L}$. Chạm vào dòng dùng sai tên cạnh hoặc góc.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$K$}
+\tkzLabelPoint[above right](B){$L$}
+\tkzLabelPoint[below right](C){$M$}
+\tkzLabelPoint[below left](D){$N$}
+\end{tikzpicture}
+\dong{$KL\parallel MN$ nên $KLMN$ là hình thang.}
+\dongsai{Hai góc $K$ và $L$ cùng kề đáy $MN$ và bằng nhau.}{Hãy tìm đáy có hai đầu mút là $K$ và $L$.}
+\dong{Vậy $KLMN$ là hình thang cân.}
+\loigiai{Hai góc $K$ và $L$ cùng kề đáy $KL$ và bằng nhau.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Tứ giác $ABCD$ có $AB\parallel CD$, $\widehat{A}=126^\circ$ và $\widehat{B}=126^\circ$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\buoc{$ABCD$ là hình thang vì $AB\parallel CD$.}
+\buoc{Hai góc $A$ và $B$ kề đáy $AB$ và cùng bằng $126^\circ$.}
+\buoc{Vậy hình thang $ABCD$ cân.}
+\loigiai{Hai góc kề đáy $AB$ bằng nhau là dấu hiệu nhận biết.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b11:1}
+Nối mỗi cạnh của hình thang cân $KLMN$ trong hình với tên gọi phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,1.65){C}
+\tkzDefPoint(0,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$K$}
+\tkzLabelPoint[below right](B){$L$}
+\tkzLabelPoint[above right](C){$M$}
+\tkzLabelPoint[above left](D){$N$}
+\end{tikzpicture}
+\pair{$MN$}{Đáy}
+\pair{$KN$}{Cạnh bên}
+\loigiai{Hai đáy song song. Cạnh bên nối một đỉnh của đáy này với một đỉnh của đáy kia.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b11:2}
+%@ a = chon(7,8)
+Hình thang $STUV$ có $ST\parallel UV$ và $SU=TV={{a}}$ xentimét. Dùng dữ kiện nào để kết luận hình thang cân?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$S$}
+\tkzLabelPoint[above right](B){$T$}
+\tkzLabelPoint[below right](C){$U$}
+\tkzLabelPoint[below left](D){$V$}
+\end{tikzpicture}
+\choice{\True Hai đường chéo $SU$ và $TV$ có cùng độ dài.}{Hai đáy $ST$ và $UV$ song song. \sai{Hai đáy song song mới xác định được đây là hình thang.}}
+\loigiai{Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b11:1}
+%@ g = chon(62,64)
+Mặt bàn hình thang cân $ABCD$ có $AB\parallel CD$ và $\widehat{D}={{g}}^\circ$. Tính số đo góc $\widehat{A}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc kề cạnh bên $AD$ bù nhau.}
+\loigiai{Vì $AB\parallel CD$ nên góc $A$ và góc $D$ bù nhau. Do đó $\widehat{A}={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b11:2}
+%@ g = chon(68,74)
+Hình thang $EFGH$ có $EF\parallel GH$ và $\widehat{G}={{g}}^\circ$. Muốn dùng dấu hiệu về hai góc kề đáy $GH$, cần có \dien{$\widehat{H}={{g}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\thenhieu{$\widehat{E}={{g}}^\circ$}{$\widehat{H}={{180-g}}^\circ$}
+\loigiai{Góc $G$ và góc $H$ cùng kề đáy $GH$ và phải bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b11:1}
+%@ a = chon(22,24)
+Khung ảnh hình thang cân $MNPQ$ có hai thanh đường chéo. Thanh $MP$ dài ${{a}}$ xentimét. Thanh $NQ$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[above left](A){$M$}
+\tkzLabelPoint[above right](B){$N$}
+\tkzLabelPoint[below right](C){$P$}
+\tkzLabelPoint[below left](D){$Q$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{So sánh độ dài của cả hai đường chéo.}
+\loigiai{Hai đường chéo của hình thang cân bằng nhau, nên $NQ={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k8-b11:2}
+Cho tứ giác $UVXY$ có $UV\parallel XY$ và $\widehat{X}=\widehat{Y}$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\buoc{$UV\parallel XY$ nên $UVXY$ là hình thang.}
+\buoc{Hai góc kề đáy $XY$ bằng nhau.}
+\buoc{Vậy $UVXY$ là hình thang cân.}
+\loigiai{Sau khi xác định hình thang, dùng dấu hiệu hai góc kề một đáy bằng nhau.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b11:1}
+Viền mặt ghế hình thang cân $KLMN$ có $KL=12$ xentimét, $MN=16$ xentimét và $KN=7$ xentimét. Tính độ dài cả viền theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.85,0){A}
+\tkzDefPoint(3.15,0){B}
+\tkzDefPoint(4,-1.65){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$K$}
+\tkzLabelPoint[above right](B){$L$}
+\tkzLabelPoint[below right](C){$M$}
+\tkzLabelPoint[below left](D){$N$}
+\end{tikzpicture}
+\shortans{42}
+\saithuong{35}{Hãy tính cả hai cạnh bên trong chu vi.}
+\loigiai{Cạnh bên $LM$ bằng $KN$. Chu vi là $12+16+2\cdot 7=42$ xentimét.}
+\end{exfb}
+
+\end{tram}

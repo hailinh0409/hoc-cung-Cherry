@@ -1,0 +1,1165 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Luyện tập chung · Bản nháp
+% Mã bài: k9-c9-lt2 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Tính góc qua các đỉnh đều}
+\muctieu{Dùng các cung bằng nhau giữa những đỉnh kề để tính góc nội tiếp và liên hệ hai góc đối của tứ giác.}
+\yccd{Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng $180^\circ$. Mô tả được các phép quay giữ nguyên hình đa giác đều.}
+\kinang{k9-c9-lt2:1}
+
+\mannho{Đếm cung giữa các đỉnh}
+\begin{ex}
+\muc{1}
+Nối bốn đỉnh $A,B,D,E$ của lục giác đều theo thứ tự đó. Vì sao tứ giác $ABDE$ nội tiếp?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawSegment(V1,V3)
+\tkzDrawSegment(V0,V4)
+\tkzDrawPoints(V0,V1,V3,V4)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$B$};
+\node at (0,-1.78) {$D$};
+\node at (-1.5415252,-0.89) {$E$};
+\end{tikzpicture}
+\choice{\True Bốn đỉnh cùng thuộc một đường tròn}{Bốn cạnh của tứ giác bằng nhau \sai{Nối các đỉnh không liên tiếp có thể tạo ra các cạnh khác độ dài.}}
+\loigiai{Các đỉnh của lục giác đều cùng nằm trên đường tròn tâm của lục giác.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ d = chon(2, 3, 4)
+Trên đường tròn qua các đỉnh của đa giác đều mười hai cạnh, cung gồm ${{d}}$ cung nhỏ giữa các đỉnh kề có số đo \dien{${{30*d}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\thenhieu{${{15*d}}^\circ$}{${{60*d}}^\circ$}
+\loigiai{Mỗi cung nhỏ giữa hai đỉnh kề có số đo $30^\circ$. Nhân số đo đó với số cung nhỏ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ d = chon(1, 2, 3)
+Một mặt gương hình đa giác đều mười cạnh được đặt trong khung tròn vừa chạm các đỉnh. Cung nhỏ giữa hai đỉnh đã chọn gồm ${{d}}$ cung giữa hai đỉnh kề. Cung lớn giữa hai đỉnh đó có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.8522886,1.1730746){V1}
+\tkzDefPoint(1.3790319,0.4480746){V2}
+\tkzDefPoint(1.3790319,-0.4480746){V3}
+\tkzDefPoint(0.8522886,-1.1730746){V4}
+\tkzDefPoint(0,-1.45){V5}
+\tkzDefPoint(-0.8522886,-1.1730746){V6}
+\tkzDefPoint(-1.3790319,-0.4480746){V7}
+\tkzDefPoint(-1.3790319,0.4480746){V8}
+\tkzDefPoint(-0.8522886,1.1730746){V9}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9)
+\end{tikzpicture}
+\shortans{{{360-36*d}}}
+\saithuong{{{36*d}}}{Phép tính này cho số đo cung nhỏ. Lấy cả vòng tròn trừ đi số đo cung nhỏ.}
+\loigiai{Mỗi cung giữa hai đỉnh kề có số đo $36^\circ$. Cung lớn có số đo $360^\circ-{{36*d}}^\circ={{360-36*d}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Trên đường tròn qua các đỉnh của bát giác đều trong hình, nối mỗi cung nhỏ với số đo.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.0253048,1.0253048){V1}
+\tkzDefPoint(1.45,0){V2}
+\tkzDefPoint(1.0253048,-1.0253048){V3}
+\tkzDefPoint(0,-1.45){V4}
+\tkzDefPoint(-1.0253048,-1.0253048){V5}
+\tkzDefPoint(-1.45,0){V6}
+\tkzDefPoint(-1.0253048,1.0253048){V7}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7)
+\tkzDrawPoints(V0,V1,V3)
+\node at (0,1.78) {$A$};
+\node at (1.2586501,1.2586501) {$B$};
+\node at (1.2586501,-1.2586501) {$D$};
+\end{tikzpicture}
+\pair{Cung nhỏ $AB$}{$45^\circ$}
+\pair{Cung nhỏ $AD$}{$135^\circ$}
+\loigiai{Cung nhỏ $AB$ gồm một cung giữa hai đỉnh kề, cung nhỏ $AD$ gồm ba cung như vậy. Mỗi cung giữa hai đỉnh kề có số đo $45^\circ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ d = chon(2, 3, 4)
+Xét cung gồm ${{d}}$ cung nhỏ liên tiếp giữa các đỉnh kề của đa giác đều mười hai cạnh. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\dong{Mỗi cung nhỏ giữa hai đỉnh kề có số đo $30^\circ$.}
+\dongsai{Phải chia số đo một cung nhỏ cho ${{d}}$ để tính số đo cung đã nêu.}{Ghép nhiều cung thì cộng số đo các cung thành phần.}
+\dong{Số đo cung đã nêu là ${{d}}\cdot 30^\circ$.}
+\loigiai{Cung đã nêu gồm ${{d}}$ cung nhỏ nên có số đo ${{30*d}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ d = chon(1, 2, 4)
+Một bánh xe có mười tám đầu nan hoa cách đều trên vành. Cung nhỏ từ đầu nan này đến đầu nan kia qua ${{d}}$ khoảng liên tiếp. Số đo cung đó bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.4959292,1.3625543){V1}
+\tkzDefPoint(0.932042,1.1107644){V2}
+\tkzDefPoint(1.2557368,0.725){V3}
+\tkzDefPoint(1.4279712,0.2517899){V4}
+\tkzDefPoint(1.4279712,-0.2517899){V5}
+\tkzDefPoint(1.2557368,-0.725){V6}
+\tkzDefPoint(0.932042,-1.1107644){V7}
+\tkzDefPoint(0.4959292,-1.3625543){V8}
+\tkzDefPoint(0,-1.45){V9}
+\tkzDefPoint(-0.4959292,-1.3625543){V10}
+\tkzDefPoint(-0.932042,-1.1107644){V11}
+\tkzDefPoint(-1.2557368,-0.725){V12}
+\tkzDefPoint(-1.4279712,-0.2517899){V13}
+\tkzDefPoint(-1.4279712,0.2517899){V14}
+\tkzDefPoint(-1.2557368,0.725){V15}
+\tkzDefPoint(-0.932042,1.1107644){V16}
+\tkzDefPoint(-0.4959292,1.3625543){V17}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V1)
+\tkzDrawSegment[gray!65](O,V2)
+\tkzDrawSegment[gray!65](O,V3)
+\tkzDrawSegment[gray!65](O,V4)
+\tkzDrawSegment[gray!65](O,V5)
+\tkzDrawSegment[gray!65](O,V6)
+\tkzDrawSegment[gray!65](O,V7)
+\tkzDrawSegment[gray!65](O,V8)
+\tkzDrawSegment[gray!65](O,V9)
+\tkzDrawSegment[gray!65](O,V10)
+\tkzDrawSegment[gray!65](O,V11)
+\tkzDrawSegment[gray!65](O,V12)
+\tkzDrawSegment[gray!65](O,V13)
+\tkzDrawSegment[gray!65](O,V14)
+\tkzDrawSegment[gray!65](O,V15)
+\tkzDrawSegment[gray!65](O,V16)
+\tkzDrawSegment[gray!65](O,V17)
+\end{tikzpicture}
+\choice{\True ${{20*d}}^\circ$}{${{10*d}}^\circ$ \sai{Hãy chia một vòng tròn cho số khoảng trên vành, rồi nhân với số khoảng đã đi.}}{${{360-20*d}}^\circ$ \sai{Đây là số đo cung đi theo chiều còn lại.}}
+\loigiai{Mỗi khoảng ứng với cung $360^\circ:18=20^\circ$. Cung đã nêu có số đo ${{20*d}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 3)
+Hai đỉnh của bát giác đều chia đường tròn ngoại tiếp thành hai cung. Cung nhỏ gồm ${{d}}$ cung giữa hai đỉnh kề. Cung lớn gồm bao nhiêu cung giữa hai đỉnh kề?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.0253048,1.0253048){V1}
+\tkzDefPoint(1.45,0){V2}
+\tkzDefPoint(1.0253048,-1.0253048){V3}
+\tkzDefPoint(0,-1.45){V4}
+\tkzDefPoint(-1.0253048,-1.0253048){V5}
+\tkzDefPoint(-1.45,0){V6}
+\tkzDefPoint(-1.0253048,1.0253048){V7}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7)
+\end{tikzpicture}
+\shortans{{{8-d}}}
+\saithuong{{{d}}}{Đây là số cung thành phần của cung nhỏ. Hãy đếm phần còn lại trên cả vòng.}
+\loigiai{Có tám cung giữa các đỉnh kề trên cả đường tròn, nên cung lớn gồm $8-{{d}}={{8-d}}$ cung.}
+\end{exfb}
+
+
+\mannho{Tính góc nội tiếp}
+\begin{ex}
+\muc{2}
+Hai góc $\widehat{ADB}$ và $\widehat{AEB}$ có đỉnh ở hai đỉnh của lục giác đều trong hình. So sánh hai góc.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawSegment(V0,V3)
+\tkzDrawSegment(V1,V3)
+\tkzDrawSegment(V0,V4)
+\tkzDrawSegment(V1,V4)
+\tkzDrawPoints(V0,V1,V3,V4)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$B$};
+\node at (0,-1.78) {$D$};
+\node at (-1.5415252,-0.89) {$E$};
+\end{tikzpicture}
+\choice{\True $\widehat{ADB}=\widehat{AEB}$}{$\widehat{ADB}=2\widehat{AEB}$ \sai{Cả hai đều là góc nội tiếp chắn cung nhỏ $AB$.}}
+\loigiai{Hai góc nội tiếp cùng chắn cung nhỏ $AB$ nên bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ d = chon(2, 3, 4)
+Một góc nội tiếp chắn cung gồm ${{d}}$ cung nhỏ liên tiếp giữa các đỉnh kề của đa giác đều mười hai cạnh. Góc đó có số đo \dien{${{15*d}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\thenhieu{${{30*d}}^\circ$}{${{60*d}}^\circ$}
+\loigiai{Mỗi cung giữa hai đỉnh kề có số đo $30^\circ$. Góc nội tiếp có số đo ${{30*d}}^\circ:2={{15*d}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 3)
+Một góc nội tiếp chắn cung gồm ${{d}}$ cung nhỏ liên tiếp giữa các đỉnh kề của đa giác đều mười cạnh. Tính số đo góc đó theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.8522886,1.1730746){V1}
+\tkzDefPoint(1.3790319,0.4480746){V2}
+\tkzDefPoint(1.3790319,-0.4480746){V3}
+\tkzDefPoint(0.8522886,-1.1730746){V4}
+\tkzDefPoint(0,-1.45){V5}
+\tkzDefPoint(-0.8522886,-1.1730746){V6}
+\tkzDefPoint(-1.3790319,-0.4480746){V7}
+\tkzDefPoint(-1.3790319,0.4480746){V8}
+\tkzDefPoint(-0.8522886,1.1730746){V9}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9)
+\end{tikzpicture}
+\shortans{{{18*d}}}
+\saithuong{{{36*d}}}{Kết quả này là số đo của cả cung bị chắn.}
+\loigiai{Mỗi cung giữa hai đỉnh kề có số đo $36^\circ$, nên số đo góc là ${{36*d}}^\circ:2={{18*d}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Các đỉnh trong hình thuộc đa giác đều chín cạnh. Nối mỗi góc với số đo.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.932042,1.1107644){V1}
+\tkzDefPoint(1.4279712,0.2517899){V2}
+\tkzDefPoint(1.2557368,-0.725){V3}
+\tkzDefPoint(0.4959292,-1.3625543){V4}
+\tkzDefPoint(-0.4959292,-1.3625543){V5}
+\tkzDefPoint(-1.2557368,-0.725){V6}
+\tkzDefPoint(-1.4279712,0.2517899){V7}
+\tkzDefPoint(-0.932042,1.1107644){V8}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8)
+\tkzDrawSegment(V0,V5)
+\tkzDrawSegment(V1,V5)
+\tkzDrawSegment(V2,V5)
+\tkzDrawPoints(V0,V1,V2,V5)
+\node at (0,1.78) {$A$};
+\node at (1.1441619,1.3635591) {$B$};
+\node at (1.7529578,0.3090938) {$C$};
+\node at (-0.6087959,-1.6726529) {$F$};
+\end{tikzpicture}
+\pair{$\widehat{AFB}$}{$20^\circ$}
+\pair{$\widehat{AFC}$}{$40^\circ$}
+\loigiai{Góc $\widehat{AFB}$ chắn một cung giữa hai đỉnh kề, góc $\widehat{AFC}$ chắn hai cung như vậy. Mỗi cung giữa hai đỉnh kề có số đo $40^\circ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ d = chon(1, 2)
+Một góc nội tiếp chắn cung gồm ${{d}}$ cung nhỏ liên tiếp giữa các đỉnh kề của ngũ giác đều. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.3790319,0.4480746){V1}
+\tkzDefPoint(0.8522886,-1.1730746){V2}
+\tkzDefPoint(-0.8522886,-1.1730746){V3}
+\tkzDefPoint(-1.3790319,0.4480746){V4}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4)
+\end{tikzpicture}
+\dong{Cung giữa hai đỉnh kề có số đo $72^\circ$.}
+\dongsai{Góc nội tiếp có số đo ${{72*d}}^\circ$.}{Đây là số đo cung bị chắn. Góc nội tiếp chỉ bằng một nửa số đo ấy.}
+\dong{Góc ở tâm chắn cùng cung có số đo gấp đôi góc nội tiếp.}
+\loigiai{Số đo góc nội tiếp là ${{72*d}}^\circ:2={{36*d}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ d = chon(1, 2, 3)
+Hai đỉnh của đa giác đều mười hai cạnh giới hạn một cung nhỏ gồm ${{d}}$ cung giữa các đỉnh kề. Một góc nội tiếp chắn cung lớn giữa hai đỉnh ấy có số đo bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\choice{\True ${{180-15*d}}^\circ$}{${{15*d}}^\circ$ \sai{Kết quả này ứng với góc nội tiếp chắn cung nhỏ.}}{${{360-30*d}}^\circ$ \sai{Đây mới là số đo cung lớn, chưa chia đôi.}}
+\loigiai{Lấy $360^\circ$ trừ ${{30*d}}^\circ$ được số đo cung lớn. Chia đôi kết quả được ${{180-15*d}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 4)
+Trên vành bánh xe, mười lăm đầu nan hoa cách đều nhau. Một góc nội tiếp chắn cung gồm ${{d}}$ khoảng liên tiếp giữa các đầu nan. Tính số đo góc đó theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.5897681,1.3246409){V1}
+\tkzDefPoint(1.07756,0.9702394){V2}
+\tkzDefPoint(1.3790319,0.4480746){V3}
+\tkzDefPoint(1.4420567,-0.1515663){V4}
+\tkzDefPoint(1.2557368,-0.725){V5}
+\tkzDefPoint(0.8522886,-1.1730746){V6}
+\tkzDefPoint(0.301472,-1.418314){V7}
+\tkzDefPoint(-0.301472,-1.418314){V8}
+\tkzDefPoint(-0.8522886,-1.1730746){V9}
+\tkzDefPoint(-1.2557368,-0.725){V10}
+\tkzDefPoint(-1.4420567,-0.1515663){V11}
+\tkzDefPoint(-1.3790319,0.4480746){V12}
+\tkzDefPoint(-1.07756,0.9702394){V13}
+\tkzDefPoint(-0.5897681,1.3246409){V14}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V1)
+\tkzDrawSegment[gray!65](O,V2)
+\tkzDrawSegment[gray!65](O,V3)
+\tkzDrawSegment[gray!65](O,V4)
+\tkzDrawSegment[gray!65](O,V5)
+\tkzDrawSegment[gray!65](O,V6)
+\tkzDrawSegment[gray!65](O,V7)
+\tkzDrawSegment[gray!65](O,V8)
+\tkzDrawSegment[gray!65](O,V9)
+\tkzDrawSegment[gray!65](O,V10)
+\tkzDrawSegment[gray!65](O,V11)
+\tkzDrawSegment[gray!65](O,V12)
+\tkzDrawSegment[gray!65](O,V13)
+\tkzDrawSegment[gray!65](O,V14)
+\end{tikzpicture}
+\shortans{{{12*d}}}
+\saithuong{{{24*d}}}{Số đo cung bị chắn gấp đôi số đo góc nội tiếp.}
+\loigiai{Mỗi khoảng trên vành ứng với cung $24^\circ$. Góc nội tiếp có số đo ${{24*d}}^\circ:2={{12*d}}^\circ$.}
+\end{exfb}
+
+
+\mannho{Dùng hai góc đối}
+\begin{ex}
+\muc{2}
+Tứ giác $ABCE$ có các đỉnh lấy từ lục giác đều trong hình. Theo tính chất hai góc đối, góc $\widehat{ABC}$ cộng với góc nào được $180^\circ$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawSegment(V2,V4)
+\tkzDrawSegment(V0,V4)
+\tkzDrawPoints(V0,V1,V2,V4)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$B$};
+\node at (1.5415252,-0.89) {$C$};
+\node at (-1.5415252,-0.89) {$E$};
+\end{tikzpicture}
+\choice{\True $\widehat{AEC}$}{$\widehat{BCE}$ \sai{Góc tại đỉnh $C$ kề với góc tại đỉnh $B$.}}{$\widehat{EAB}$ \sai{Góc tại đỉnh $A$ kề với góc tại đỉnh $B$.}}
+\loigiai{Bốn đỉnh cùng thuộc một đường tròn. Góc tại $E$ đối với góc tại $B$ và tổng hai góc đối bằng $180^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Tứ giác $ACGJ$ có các đỉnh lấy từ đa giác đều trong hình. Hai cung có đầu mút $C,J$ lần lượt bị chắn bởi $\widehat{CAJ}$ và $\widehat{CGJ}$ ghép lại thành \dien{cả đường tròn}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\tkzDrawSegment(V0,V2)
+\tkzDrawSegment(V2,V6)
+\tkzDrawSegment(V6,V9)
+\tkzDrawSegment(V0,V9)
+\tkzDrawPoints(V0,V2,V6,V9)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$C$};
+\node at (0,-1.78) {$G$};
+\node at (-1.78,0) {$J$};
+\end{tikzpicture}
+\thenhieu{nửa đường tròn}{cùng một cung nhỏ}
+\loigiai{Hai đỉnh $A$ và $G$ nằm ở hai phía của dây $CJ$. Hai góc chắn hai cung ghép lại thành cả đường tròn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(20, 24, 28)
+Tứ giác $ABCE$ lấy bốn đỉnh của lục giác đều. Biết $\widehat{ABC}=120^\circ$ và $\widehat{AEC}=(2x+{{g}})^\circ$. Tìm $x$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawSegment(V2,V4)
+\tkzDrawSegment(V0,V4)
+\tkzDrawPoints(V0,V1,V2,V4)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$B$};
+\node at (1.5415252,-0.89) {$C$};
+\node at (-1.5415252,-0.89) {$E$};
+\end{tikzpicture}
+\shortans{{{(60-g)/2}}}
+\saithuong{{{(120-g)/2}}}{Hai góc đã cho bù nhau. Cần tìm số đo góc tại $E$ trước khi tính ẩn.}
+\loigiai{Góc đối với góc $120^\circ$ có số đo $60^\circ$. Từ $2x+{{g}}=60$ suy ra $x={{(60-g)/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(15, 21, 27)
+Tứ giác $ACGJ$ lấy bốn đỉnh của đa giác đều. Biết $\widehat{CGJ}=75^\circ$ và $\widehat{CAJ}=(3x+{{g}})^\circ$. Giá trị của $x$ là \dien{${{(105-g)/3}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\tkzDrawSegment(V0,V2)
+\tkzDrawSegment(V2,V6)
+\tkzDrawSegment(V6,V9)
+\tkzDrawSegment(V0,V9)
+\tkzDrawPoints(V0,V2,V6,V9)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$C$};
+\node at (0,-1.78) {$G$};
+\node at (-1.78,0) {$J$};
+\end{tikzpicture}
+\thenhieu{${{(75-g)/3}}$}{${{105-g}}$}
+\loigiai{Góc tại $A$ có số đo $105^\circ$. Giải $3x+{{g}}=105$ được $x={{(105-g)/3}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(2, 4, 6)
+Tứ giác $ABEH$ lấy bốn đỉnh của đa giác đều. Các góc tại $A,B,E,H$ theo thứ tự có số đo tính theo độ là $3y+{{g+6}},108,72,2x+{{g}}$. Nối mỗi cặp góc đối với phương trình tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.8522886,1.1730746){V1}
+\tkzDefPoint(1.3790319,0.4480746){V2}
+\tkzDefPoint(1.3790319,-0.4480746){V3}
+\tkzDefPoint(0.8522886,-1.1730746){V4}
+\tkzDefPoint(0,-1.45){V5}
+\tkzDefPoint(-0.8522886,-1.1730746){V6}
+\tkzDefPoint(-1.3790319,-0.4480746){V7}
+\tkzDefPoint(-1.3790319,0.4480746){V8}
+\tkzDefPoint(-0.8522886,1.1730746){V9}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9)
+\tkzDrawSegment(V1,V4)
+\tkzDrawSegment(V4,V7)
+\tkzDrawSegment(V0,V7)
+\tkzDrawPoints(V0,V1,V4,V7)
+\node at (0,1.78) {$A$};
+\node at (1.0462577,1.4400502) {$B$};
+\node at (1.0462577,-1.4400502) {$E$};
+\node at (-1.6928806,-0.5500502) {$H$};
+\end{tikzpicture}
+\pair{Góc tại $A$ và $E$}{$3y+{{g+6}}+72=180$}
+\pair{Góc tại $B$ và $H$}{$2x+{{g}}+108=180$}
+\loigiai{Trong tứ giác nội tiếp $ABEH$, góc tại $A$ bù với góc tại $E$, góc tại $B$ bù với góc tại $H$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(5, 9, 13)
+Tứ giác $ACGJ$ lấy bốn đỉnh của đa giác đều. Biết $\widehat{CGJ}=75^\circ$ và $\widehat{CAJ}=(2x+{{g}})^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\tkzDrawSegment(V0,V2)
+\tkzDrawSegment(V2,V6)
+\tkzDrawSegment(V6,V9)
+\tkzDrawSegment(V0,V9)
+\tkzDrawPoints(V0,V2,V6,V9)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$C$};
+\node at (0,-1.78) {$G$};
+\node at (-1.78,0) {$J$};
+\end{tikzpicture}
+\dong{Góc ở đỉnh $A$ đối với góc ở đỉnh $G$.}
+\dongsai{$2x+{{g}}+75=90$}{Hai góc đối của tứ giác nội tiếp có tổng bằng một góc bẹt.}
+\dong{$2x+{{g}}=105$}
+\loigiai{Tổng hai góc phải bằng $180^\circ$, nên $2x+{{g}}=180-75=105$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(32, 36, 40)
+Tứ giác $ABEH$ lấy bốn đỉnh của đa giác đều. Biết $\widehat{EHA}=72^\circ$ và $\widehat{ABE}=(4x-{{g}})^\circ$. Tìm $x$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.8522886,1.1730746){V1}
+\tkzDefPoint(1.3790319,0.4480746){V2}
+\tkzDefPoint(1.3790319,-0.4480746){V3}
+\tkzDefPoint(0.8522886,-1.1730746){V4}
+\tkzDefPoint(0,-1.45){V5}
+\tkzDefPoint(-0.8522886,-1.1730746){V6}
+\tkzDefPoint(-1.3790319,-0.4480746){V7}
+\tkzDefPoint(-1.3790319,0.4480746){V8}
+\tkzDefPoint(-0.8522886,1.1730746){V9}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9)
+\tkzDrawSegment(V1,V4)
+\tkzDrawSegment(V4,V7)
+\tkzDrawSegment(V0,V7)
+\tkzDrawPoints(V0,V1,V4,V7)
+\node at (0,1.78) {$A$};
+\node at (1.0462577,1.4400502) {$B$};
+\node at (1.0462577,-1.4400502) {$E$};
+\node at (-1.6928806,-0.5500502) {$H$};
+\end{tikzpicture}
+\shortans{{{(108+g)/4}}}
+\saithuong{{{(108-g)/4}}}{Khi chuyển số hạng đang bị trừ sang vế phải, phải đổi dấu.}
+\loigiai{Góc tại $B$ có số đo $108^\circ$. Từ $4x-{{g}}=108$ suy ra $4x={{108+g}}$ nên $x={{(108+g)/4}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Chọn đỉnh và dùng đường kính}
+\muctieu{Dùng phép quay nửa vòng để chọn hai đầu đường kính, nhận ra hình chữ nhật hoặc hình vuông và kiểm tra kích thước khung tròn.}
+\yccd{Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông. Mô tả được các phép quay giữ nguyên hình đa giác đều.}
+\kinang{k9-c9-lt2:2}
+
+\mannho{Chọn hai đầu đường kính}
+\begin{ex}
+\muc{1}
+Trên đường tròn qua các đỉnh của bát giác đều, đỉnh $A$ là một đầu đường kính. Đầu còn lại là đỉnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.0253048,1.0253048){V1}
+\tkzDefPoint(1.45,0){V2}
+\tkzDefPoint(1.0253048,-1.0253048){V3}
+\tkzDefPoint(0,-1.45){V4}
+\tkzDefPoint(-1.0253048,-1.0253048){V5}
+\tkzDefPoint(-1.45,0){V6}
+\tkzDefPoint(-1.0253048,1.0253048){V7}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7)
+\tkzDrawPoints(V0,V3,V4,V5,O)
+\node at (0,1.78) {$A$};
+\node at (1.2586501,-1.2586501) {$D$};
+\node at (0,-1.78) {$E$};
+\node at (-1.2586501,-1.2586501) {$F$};
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\choice{\True $E$}{$D$ \sai{Từ đỉnh $A$ phải đi đúng nửa vòng mới đến đầu kia của đường kính.}}{$F$ \sai{Đỉnh này đã qua nửa vòng nếu đi theo chiều kim đồng hồ.}}
+\loigiai{Đỉnh $E$ cách đỉnh $A$ bốn bước giữa các đỉnh kề, tức nửa vòng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ d = chon(2, 3, 4)
+Trên đường tròn qua các đỉnh của đa giác đều mười hai cạnh, đi từ một đầu đường kính qua ${{d}}$ cung giữa các đỉnh kề. Tiếp tục cùng chiều, cần đi thêm \dien{${{6-d}}$} cung như thế để đến đầu kia.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\thenhieu{${{12-d}}$}
+\loigiai{Nửa vòng gồm sáu cung, nên cần đi thêm $6-{{d}}={{6-d}}$ cung.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ d = chon(1, 2, 3)
+Mười móc treo cách đều quanh một vành tròn. Từ một đầu đường kính đã đi qua ${{d}}$ khoảng giữa các móc kề theo chiều kim đồng hồ. Quay thêm quanh tâm bao nhiêu độ theo chiều ấy để tới đầu kia?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.8522886,1.1730746){V1}
+\tkzDefPoint(1.3790319,0.4480746){V2}
+\tkzDefPoint(1.3790319,-0.4480746){V3}
+\tkzDefPoint(0.8522886,-1.1730746){V4}
+\tkzDefPoint(0,-1.45){V5}
+\tkzDefPoint(-0.8522886,-1.1730746){V6}
+\tkzDefPoint(-1.3790319,-0.4480746){V7}
+\tkzDefPoint(-1.3790319,0.4480746){V8}
+\tkzDefPoint(-0.8522886,1.1730746){V9}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPoints(V0,V1,V2,V3,V4,V5,V6,V7,V8,V9)
+\end{tikzpicture}
+\shortans{{{180-36*d}}}
+\saithuong{{{360-36*d}}}{Phép tính này đưa ta về đầu xuất phát vì dùng cả vòng.}
+\loigiai{Mỗi khoảng ứng với $36^\circ$. Phần còn lại của nửa vòng là $180^\circ-{{36*d}}^\circ={{180-36*d}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Trên đường tròn qua các đỉnh của lục giác đều, nối mỗi đỉnh với đầu còn lại của đường kính qua đỉnh đó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawPoints(V0,V2,V3,V5,O)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,-0.89) {$C$};
+\node at (0,-1.78) {$D$};
+\node at (-1.5415252,0.89) {$F$};
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\pair{$A$}{$D$}
+\pair{$C$}{$F$}
+\loigiai{Quay nửa vòng quanh tâm đưa $A$ tới $D$ và $C$ tới $F$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ d = chon(1, 2, 3)
+Trên đường tròn qua các đỉnh của bát giác đều, từ đỉnh $A$ đi qua ${{d}}$ cung giữa các đỉnh kề. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.0253048,1.0253048){V1}
+\tkzDefPoint(1.45,0){V2}
+\tkzDefPoint(1.0253048,-1.0253048){V3}
+\tkzDefPoint(0,-1.45){V4}
+\tkzDefPoint(-1.0253048,-1.0253048){V5}
+\tkzDefPoint(-1.45,0){V6}
+\tkzDefPoint(-1.0253048,1.0253048){V7}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7)
+\tkzDrawPoints(V0,O)
+\node at (0,1.78) {$A$};
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\dong{Mỗi cung giữa hai đỉnh kề có số đo $45^\circ$.}
+\dongsai{Đỉnh vừa đến là đầu kia của đường kính đi qua $A$.}{Số cung đã đi chưa đủ nửa vòng.}
+\dong{Góc quay quanh tâm vừa thực hiện là ${{45*d}}^\circ$.}
+\loigiai{Nửa vòng cần đi qua bốn cung nhỏ. Mới đi ${{d}}$ cung nên chưa tới đầu kia của đường kính.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ d = chon(7, 8, 9)
+Từ đỉnh $A$ của đa giác đều mười hai cạnh, đi theo đường tròn ngoại tiếp qua ${{d}}$ cung giữa các đỉnh kề cùng chiều. Để về đúng đầu kia của đường kính qua $A$, phải quay lùi quanh tâm bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\tkzDrawPoints(V0,O)
+\node at (0,1.78) {$A$};
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\choice{\True ${{30*d-180}}^\circ$}{${{30*d-120}}^\circ$ \sai{Để tìm phần đã đi quá, phải so góc đã quay với nửa vòng.}}{${{30*d}}^\circ$ \sai{Quay lùi toàn bộ góc này sẽ về đỉnh xuất phát.}}
+\loigiai{Nửa vòng là $180^\circ$. Đã quay ${{30*d}}^\circ$ nên cần quay lùi ${{30*d-180}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 3)
+Một bánh xe có mười tám đầu nan hoa cách đều. Từ một đầu đường kính đã đi qua ${{d}}$ khoảng liên tiếp giữa các đầu nan. Cần đi thêm bao nhiêu khoảng theo cùng chiều để tới đầu kia?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.4959292,1.3625543){V1}
+\tkzDefPoint(0.932042,1.1107644){V2}
+\tkzDefPoint(1.2557368,0.725){V3}
+\tkzDefPoint(1.4279712,0.2517899){V4}
+\tkzDefPoint(1.4279712,-0.2517899){V5}
+\tkzDefPoint(1.2557368,-0.725){V6}
+\tkzDefPoint(0.932042,-1.1107644){V7}
+\tkzDefPoint(0.4959292,-1.3625543){V8}
+\tkzDefPoint(0,-1.45){V9}
+\tkzDefPoint(-0.4959292,-1.3625543){V10}
+\tkzDefPoint(-0.932042,-1.1107644){V11}
+\tkzDefPoint(-1.2557368,-0.725){V12}
+\tkzDefPoint(-1.4279712,-0.2517899){V13}
+\tkzDefPoint(-1.4279712,0.2517899){V14}
+\tkzDefPoint(-1.2557368,0.725){V15}
+\tkzDefPoint(-0.932042,1.1107644){V16}
+\tkzDefPoint(-0.4959292,1.3625543){V17}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V0)
+\tkzDrawSegment[gray!65](O,V1)
+\tkzDrawSegment[gray!65](O,V2)
+\tkzDrawSegment[gray!65](O,V3)
+\tkzDrawSegment[gray!65](O,V4)
+\tkzDrawSegment[gray!65](O,V5)
+\tkzDrawSegment[gray!65](O,V6)
+\tkzDrawSegment[gray!65](O,V7)
+\tkzDrawSegment[gray!65](O,V8)
+\tkzDrawSegment[gray!65](O,V9)
+\tkzDrawSegment[gray!65](O,V10)
+\tkzDrawSegment[gray!65](O,V11)
+\tkzDrawSegment[gray!65](O,V12)
+\tkzDrawSegment[gray!65](O,V13)
+\tkzDrawSegment[gray!65](O,V14)
+\tkzDrawSegment[gray!65](O,V15)
+\tkzDrawSegment[gray!65](O,V16)
+\tkzDrawSegment[gray!65](O,V17)
+\end{tikzpicture}
+\shortans{{{9-d}}}
+\saithuong{{{18-d}}}{Đếm theo cả vòng sẽ đưa về đầu xuất phát.}
+\loigiai{Nửa vòng gồm chín khoảng nên cần đi thêm $9-{{d}}={{9-d}}$ khoảng.}
+\end{exfb}
+
+
+\mannho{Nhận ra hình chữ nhật và hình vuông}
+\begin{ex}
+\muc{2}
+Trong lục giác đều, $AD$ và $BE$ là hai đường kính của đường tròn ngoại tiếp. Vì sao tứ giác $ABDE$ là hình chữ nhật?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\tkzDrawSegment(V0,V3)
+\tkzDrawSegment(V1,V4)
+\tkzDrawSegment(V1,V3)
+\tkzDrawSegment(V0,V4)
+\tkzDrawPoints(V0,V1,V3,V4)
+\node at (0,1.78) {$A$};
+\node at (1.5415252,0.89) {$B$};
+\node at (0,-1.78) {$D$};
+\node at (-1.5415252,-0.89) {$E$};
+\end{tikzpicture}
+\choice{\True Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường}{Hai đường chéo cắt nhau tại tâm nên vuông góc \sai{Hai đường kính qua cùng tâm có thể tạo thành góc khác góc vuông.}}
+\loigiai{Hai đường chéo là hai đường kính nên bằng nhau và cắt nhau tại trung điểm mỗi đường.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ d = chon(1, 2, 3)
+Trên đường tròn qua các đỉnh của đa giác đều mười sáu cạnh, giữ nguyên một đường kính và quay đường kính thứ hai từ vị trí trùng nó qua ${{d}}$ cung giữa các đỉnh kề. Cần quay tiếp \dien{${{4-d}}$} cung cùng chiều để bốn đầu mút tạo thành hình vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.554891,1.3396253){V1}
+\tkzDefPoint(1.0253048,1.0253048){V2}
+\tkzDefPoint(1.3396253,0.554891){V3}
+\tkzDefPoint(1.45,0){V4}
+\tkzDefPoint(1.3396253,-0.554891){V5}
+\tkzDefPoint(1.0253048,-1.0253048){V6}
+\tkzDefPoint(0.554891,-1.3396253){V7}
+\tkzDefPoint(0,-1.45){V8}
+\tkzDefPoint(-0.554891,-1.3396253){V9}
+\tkzDefPoint(-1.0253048,-1.0253048){V10}
+\tkzDefPoint(-1.3396253,-0.554891){V11}
+\tkzDefPoint(-1.45,0){V12}
+\tkzDefPoint(-1.3396253,0.554891){V13}
+\tkzDefPoint(-1.0253048,1.0253048){V14}
+\tkzDefPoint(-0.554891,1.3396253){V15}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15)
+\end{tikzpicture}
+\thenhieu{${{8-d}}$}
+\loigiai{Hình vuông cần hai đường kính vuông góc. Một phần tư vòng gồm bốn cung, nên số cung cần quay tiếp là $4-{{d}}={{4-d}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 4)
+Hai đường kính nối các đỉnh của đa giác đều hai mươi cạnh. Cung nhỏ nối hai đầu mút kề nhau của tứ giác gồm ${{d}}$ cung giữa các đỉnh kề của đa giác. Tính số đo góc ở tâm chắn cung ngắn giữa hai đầu mút ấy theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.4480746,1.3790319){V1}
+\tkzDefPoint(0.8522886,1.1730746){V2}
+\tkzDefPoint(1.1730746,0.8522886){V3}
+\tkzDefPoint(1.3790319,0.4480746){V4}
+\tkzDefPoint(1.45,0){V5}
+\tkzDefPoint(1.3790319,-0.4480746){V6}
+\tkzDefPoint(1.1730746,-0.8522886){V7}
+\tkzDefPoint(0.8522886,-1.1730746){V8}
+\tkzDefPoint(0.4480746,-1.3790319){V9}
+\tkzDefPoint(0,-1.45){V10}
+\tkzDefPoint(-0.4480746,-1.3790319){V11}
+\tkzDefPoint(-0.8522886,-1.1730746){V12}
+\tkzDefPoint(-1.1730746,-0.8522886){V13}
+\tkzDefPoint(-1.3790319,-0.4480746){V14}
+\tkzDefPoint(-1.45,0){V15}
+\tkzDefPoint(-1.3790319,0.4480746){V16}
+\tkzDefPoint(-1.1730746,0.8522886){V17}
+\tkzDefPoint(-0.8522886,1.1730746){V18}
+\tkzDefPoint(-0.4480746,1.3790319){V19}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17,V18,V19)
+\end{tikzpicture}
+\shortans{{{18*d}}}
+\saithuong{{{9*d}}}{Số đo bằng nửa cung ứng với góc nội tiếp. Đề hỏi góc ở tâm.}
+\loigiai{Một cung giữa hai đỉnh kề có số đo $18^\circ$, nên góc ở tâm có số đo ${{18*d}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối góc nhỏ hơn hoặc bằng $90^\circ$ tạo bởi hai đường kính với loại tứ giác do bốn đầu mút tạo thành.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.0253048,1.0253048){V1}
+\tkzDefPoint(1.45,0){V2}
+\tkzDefPoint(1.0253048,-1.0253048){V3}
+\tkzDefPoint(0,-1.45){V4}
+\tkzDefPoint(-1.0253048,-1.0253048){V5}
+\tkzDefPoint(-1.45,0){V6}
+\tkzDefPoint(-1.0253048,1.0253048){V7}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7)
+\end{tikzpicture}
+\pair{$90^\circ$}{Hình vuông}
+\pair{$45^\circ$}{Hình chữ nhật có hai cạnh kề khác nhau}
+\loigiai{Bốn đầu mút luôn tạo thành hình chữ nhật. Khi hai đường chéo vuông góc, hình chữ nhật đó có hai cạnh kề bằng nhau nên là hình vuông.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ d = chon(1, 2)
+Hai đường kính qua các đỉnh của đa giác đều mười hai cạnh tạo thành một góc ở tâm chắn cung gồm ${{d}}$ cung giữa các đỉnh kề. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\end{tikzpicture}
+\dong{Góc ở tâm đã nêu có số đo ${{30*d}}^\circ$.}
+\dongsai{Bốn đầu mút tạo thành hình vuông vì hai đường chéo bằng nhau.}{Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường chưa đủ để kết luận là hình vuông.}
+\dong{Bốn đầu mút tạo thành hình chữ nhật.}
+\loigiai{Hai đường chéo của hình chữ nhật này tạo thành góc ${{30*d}}^\circ$ nên chưa vuông góc.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ d = chon(4, 5)
+Từ vị trí trùng nhau, quay một đường kính quanh tâm đa giác đều mười hai cạnh qua ${{d}}$ cung giữa các đỉnh kề. Phải quay lùi bao nhiêu độ để bốn đầu mút tạo thành hình vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.725,1.2557368){V1}
+\tkzDefPoint(1.2557368,0.725){V2}
+\tkzDefPoint(1.45,0){V3}
+\tkzDefPoint(1.2557368,-0.725){V4}
+\tkzDefPoint(0.725,-1.2557368){V5}
+\tkzDefPoint(0,-1.45){V6}
+\tkzDefPoint(-0.725,-1.2557368){V7}
+\tkzDefPoint(-1.2557368,-0.725){V8}
+\tkzDefPoint(-1.45,0){V9}
+\tkzDefPoint(-1.2557368,0.725){V10}
+\tkzDefPoint(-0.725,1.2557368){V11}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\choice{\True ${{30*d-90}}^\circ$}{${{180-30*d}}^\circ$ \sai{Góc này ứng với phần còn thiếu để quay tiếp tới nửa vòng.}}{${{30*d}}^\circ$ \sai{Quay lùi từng ấy sẽ làm hai đường kính trùng nhau.}}
+\loigiai{Hai đường chéo của hình vuông vuông góc. Đã quay ${{30*d}}^\circ$ nên phải quay lùi ${{30*d-90}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(1, 2, 4)
+Chọn hai đầu mút $A,B$ của hai đường kính qua các đỉnh của đa giác đều mười tám cạnh. Cung nhỏ $AB$ gồm ${{d}}$ cung giữa các đỉnh kề. Tính số đo góc $\widehat{OAB}$ theo độ, với $O$ là tâm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(0.4959292,1.3625543){V1}
+\tkzDefPoint(0.932042,1.1107644){V2}
+\tkzDefPoint(1.2557368,0.725){V3}
+\tkzDefPoint(1.4279712,0.2517899){V4}
+\tkzDefPoint(1.4279712,-0.2517899){V5}
+\tkzDefPoint(1.2557368,-0.725){V6}
+\tkzDefPoint(0.932042,-1.1107644){V7}
+\tkzDefPoint(0.4959292,-1.3625543){V8}
+\tkzDefPoint(0,-1.45){V9}
+\tkzDefPoint(-0.4959292,-1.3625543){V10}
+\tkzDefPoint(-0.932042,-1.1107644){V11}
+\tkzDefPoint(-1.2557368,-0.725){V12}
+\tkzDefPoint(-1.4279712,-0.2517899){V13}
+\tkzDefPoint(-1.4279712,0.2517899){V14}
+\tkzDefPoint(-1.2557368,0.725){V15}
+\tkzDefPoint(-0.932042,1.1107644){V16}
+\tkzDefPoint(-0.4959292,1.3625543){V17}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5,V6,V7,V8,V9,V10,V11,V12,V13,V14,V15,V16,V17)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\shortans{{{90-10*d}}}
+\saithuong{{{20*d}}}{Đây là số đo góc tại tâm. Hãy tính góc ở đáy của tam giác cân.}
+\loigiai{Tam giác $OAB$ cân tại $O$. Góc tại tâm có số đo ${{20*d}}^\circ$, nên góc tại $A$ có số đo $(180^\circ-{{20*d}}^\circ):2={{90-10*d}}^\circ$.}
+\end{exfb}
+
+
+\mannho{Kiểm tra kích thước khung tròn}
+\begin{ex}
+\muc{2}
+Để đặt tấm gương vuông vào khung tròn, cần so đường kính lọt lòng của khung với đoạn nào của tấm gương?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.45,0){V1}
+\tkzDefPoint(0,-1.45){V2}
+\tkzDefPoint(-1.45,0){V3}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3)
+\tkzDrawPoints(V0,V1,V2,V3)
+\node at (0,1.78) {$A$};
+\node at (1.78,0) {$B$};
+\node at (0,-1.78) {$C$};
+\node at (-1.78,0) {$D$};
+\end{tikzpicture}
+\choice{\True Đường chéo của tấm gương}{Một cạnh của tấm gương \sai{Cạnh ngắn hơn đoạn nối hai góc đối diện nên chưa đủ để kiểm tra độ vừa.}}
+\loigiai{Đường chéo nối hai đỉnh đối diện và bằng đường kính của đường tròn ngoại tiếp hình vuông.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(1, 2, 3)
+Một giá đỡ hình chữ nhật có hai cạnh kề dài ${{3*g}}$ và ${{4*g}}$ xentimét. Đường kính nhỏ nhất của mặt bàn tròn để đặt vừa giá đỡ là \dien{${{5*g}}$} xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.4,1.05){A}
+\tkzDefPoint(1.4,1.05){B}
+\tkzDefPoint(1.4,-1.05){C}
+\tkzDefPoint(-1.4,-1.05){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\thenhieu{${{4*g}}$}{${{10*g}}$}
+\loigiai{Đường chéo giá đỡ dài ${{5*g}}$ xentimét theo định lí Pythagore. Mặt bàn nhỏ nhất có đường kính bằng đường chéo này.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(6, 8, 10)
+Một tấm biển hình lục giác đều có cạnh dài ${{g}}$ xentimét. Đường kính nhỏ nhất của khung tròn chứa được tấm biển là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.2557368,0.725){V1}
+\tkzDefPoint(1.2557368,-0.725){V2}
+\tkzDefPoint(0,-1.45){V3}
+\tkzDefPoint(-1.2557368,-0.725){V4}
+\tkzDefPoint(-1.2557368,0.725){V5}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3,V4,V5)
+\end{tikzpicture}
+\shortans{{{2*g}}}
+\saithuong{{{g}}}{Cạnh của lục giác đều bằng bán kính đường tròn ngoại tiếp. Đề hỏi đường kính.}
+\loigiai{Hai bán kính đến hai đỉnh kề cùng với cạnh lục giác tạo thành tam giác đều. Vì vậy đường kính bằng hai lần cạnh, tức ${{2*g}}$ xentimét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Một khung có đường kính lọt lòng $17$ xentimét. Nối mỗi tấm gương vuông với khả năng đặt gọn trong khung.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.45,0){V1}
+\tkzDefPoint(0,-1.45){V2}
+\tkzDefPoint(-1.45,0){V3}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3)
+\end{tikzpicture}
+\pair{Đường chéo $16$ xentimét}{Đặt gọn trong khung}
+\pair{Đường chéo $18$ xentimét}{Vượt đường kính của khung}
+\loigiai{Đường kính nhỏ nhất để chứa tấm gương vuông bằng đường chéo của nó. Ta có $16<17<18$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(9, 11, 14)
+Đường chéo của tấm kính vuông dài ${{2*g}}$ xentimét. Khi tìm bán kính $R$ của khung tròn nhỏ nhất theo xentimét, một bạn lập được phương trình $R^2={{g*g}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.45,0){V1}
+\tkzDefPoint(0,-1.45){V2}
+\tkzDefPoint(-1.45,0){V3}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3)
+\end{tikzpicture}
+\dong{Đường kính của khung bằng đường chéo tấm kính.}
+\dongsai{Cả hai nghiệm $R={{g}}$ và $R={{-g}}$ đều dùng được.}{Bán kính là độ dài dương nên phải loại nghiệm âm.}
+\dong{Bán kính bằng nửa đường chéo, tức ${{g}}$ xentimét.}
+\loigiai{Đường kính của khung là ${{2*g}}$ xentimét. Giá trị $R={{g}}$ thỏa mãn điều kiện $R>0$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(2, 3, 4)
+Tấm gương vuông cạnh $(x+{{g}})$ xentimét vừa khít khung tròn bán kính $5\sqrt{2}$ xentimét. Từ phương trình đường chéo thu được $x={{10-g}}$ hoặc $x={{-10-g}}$. Chọn nghiệm phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.45){V0}
+\tkzDefPoint(1.45,0){V1}
+\tkzDefPoint(0,-1.45){V2}
+\tkzDefPoint(-1.45,0){V3}
+\tkzDrawCircle[gray!65](O,V0)
+\tkzDrawPolygon[gray!70](V0,V1,V2,V3)
+\end{tikzpicture}
+\choice{\True $x={{10-g}}$}{$x={{-10-g}}$ \sai{Thử lại vào biểu thức độ dài cạnh và kiểm tra dấu của kết quả.}}
+\loigiai{Cạnh phải có độ dài dương. Với $x={{10-g}}$, cạnh dài $10$ xentimét. Với nghiệm còn lại, biểu thức độ dài cạnh âm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(2, 4, 6)
+Một tấm kính chữ nhật có hai cạnh kề dài ${{5*g}}$ và ${{12*g}}$ xentimét. Muốn cả bốn góc chạm mép khung tròn, phải chọn khung bán kính bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.44,0.6){A}
+\tkzDefPoint(1.44,0.6){B}
+\tkzDefPoint(1.44,-0.6){C}
+\tkzDefPoint(-1.44,-0.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\shortans{{{13*g/2}}}
+\saithuong{{{13*g}}}{Kết quả này là đường chéo tấm kính, cũng là đường kính của khung.}
+\loigiai{Đường chéo dài ${{13*g}}$ xentimét theo định lí Pythagore. Chọn khung có bán kính ${{13*g/2}}$ xentimét để cả bốn góc chạm mép.}
+\end{exfb}
+
+\end{tram}

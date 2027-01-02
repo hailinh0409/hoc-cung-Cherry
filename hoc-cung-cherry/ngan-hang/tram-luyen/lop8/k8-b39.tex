@@ -1,0 +1,885 @@
+% =====================================================================
+% Toán 8 · Chương X. Một số hình khối trong thực tiễn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b39 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chóp tứ giác đều}
+
+\begin{tram}{Mô tả hình chóp tứ giác đều}
+\muctieu{Chỉ ra đáy, mặt bên và chiều cao của hình chóp tứ giác đều.}
+\yccd{8.H10 · Mô tả được các yếu tố của hình chóp tứ giác đều.}
+\kinang{k8-b39:1}
+
+\mannho{Đáy, mặt bên, chiều cao}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi yếu tố của hình chóp tứ giác đều $S.ABCD$ với kí hiệu tương ứng, biết $O$ là tâm đáy.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.825,.415){O}
+\tkzLabelPoint[right](O){$O$}
+\tkzDrawPoints(O)
+\end{tikzpicture}
+\pair{Mặt đáy}{$ABCD$}
+\pair{Mặt bên chứa $AB$}{$SAB$}
+\pair{Đoạn biểu diễn chiều cao}{$SO$}
+\loigiai{Đáy là hình vuông $ABCD$. Mặt $SAB$ chứa cạnh đáy $AB$. Chiều cao đo theo đoạn $SO$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Hình chóp tứ giác đều $S.ABCD$ có $AB={{a}}$ xentimét. Điền độ dài $BC$ theo xentimét. \dien{${{a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Hai cạnh $AB$ và $BC$ của hình vuông đáy bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6)
+Hình chóp tứ giác đều $S.ABCD$ có $AB={{a}}$ xentimét và $SA={{a+2}}$ xentimét. Nối mỗi đoạn với độ dài theo xentimét.
+\pair{$CD$}{${{a}}$}
+\pair{$SB$}{${{a+2}}$}
+\loigiai{$CD=AB$ vì đáy là hình vuông. Các cạnh bên bằng nhau nên $SB=SA$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9,10)
+Hình chóp tứ giác đều $S.ABCD$ có tâm đáy $O$, $SO={{a}}$ xentimét và $SA={{a+3}}$ xentimét. Chọn chiều cao theo xentimét.
+\choice{\True ${{a}}$}{${{a+3}}$ \sai{$SA$ là cạnh bên. Chiều cao được đo theo $SO$.}}
+\loigiai{$SO$ vuông góc với mặt đáy tại tâm $O$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Cho hình chóp tứ giác đều $S.ABCD$. Chạm vào dòng gọi sai tên yếu tố.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{$SBC$ là một mặt bên.}
+\dongsai{$AC$ là một cạnh đáy.}{$AC$ nối hai đỉnh đối diện của đáy.}
+\dong{$ABCD$ là mặt đáy.}
+\loigiai{$AC$ là đường chéo của hình vuông $ABCD$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(11,12)
+Hình chóp tứ giác đều $S.ABCD$ có $BC={{a}}$ xentimét. Nối mỗi mặt với mô tả tương ứng.
+\pair{Mặt đáy}{Hình vuông cạnh ${{a}}$ xentimét}
+\pair{Mặt bên $SBC$}{Tam giác cân có đáy dài ${{a}}$ xentimét}
+\loigiai{$BC$ vừa là cạnh hình vuông đáy, vừa là đáy của tam giác cân $SBC$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Cho hình chóp tứ giác đều $S.ABCD$. Điền tên mặt bên chứa cạnh đáy $CD$. \dien{$SCD$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$SBC$}
+\loigiai{Mặt bên chứa $CD$ có ba đỉnh là $S$, $C$ và $D$.}
+\end{exdien}
+
+\mannho{Đếm}
+
+\begin{exfb}
+\muc{1}
+Hình chóp tứ giác đều $S.ABCD$ có bao nhiêu mặt bên?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{5}{Chỉ đếm các mặt đi qua đỉnh $S$.}
+\loigiai{Mỗi cạnh đáy ứng với một mặt bên nên có bốn mặt bên.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình chóp tứ giác đều $S.ABCD$ có tất cả \dien{$8$} cạnh.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$5$}
+\loigiai{Có bốn cạnh đáy và bốn cạnh bên.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hình chóp tứ giác đều có tất cả bao nhiêu đỉnh?
+\choice{\True $5$}{$4$ \sai{Hãy đếm thêm đỉnh ở phía trên mặt đáy.}}
+\loigiai{Bốn đỉnh của đáy cùng với đỉnh hình chóp tạo thành năm đỉnh.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4)
+Có ${{a}}$ hộp quà hình chóp tứ giác đều. Mỗi mặt bên dán một nhãn. Cần bao nhiêu nhãn?
+\shortans{{{a*4}}}
+\saithuong{{{a*5}}}{Chỉ dán nhãn lên các mặt bên.}
+\loigiai{Mỗi hộp có bốn mặt bên nên cần $4\cdot {{a}}={{4*a}}$ nhãn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6)
+Có ${{a}}$ khung hình chóp tứ giác đều rời nhau. Mỗi cạnh dùng một que. Điền tổng số que. \dien{${{8*a}}$}.
+\thenhieu{${{4*a}}$}
+\loigiai{Mỗi khung có tám cạnh nên cần $8\cdot {{a}}={{8*a}}$ que.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,6)
+Có ${{a}}$ hộp hình chóp tứ giác đều. Mỗi mặt, kể cả mặt đáy, được bọc một miếng giấy. Cần bao nhiêu miếng?
+\shortans{{{5*a}}}
+\saithuong{{{4*a}}}{Mỗi hộp còn cần một miếng cho mặt đáy.}
+\loigiai{Mỗi hộp có năm mặt nên cần $5\cdot {{a}}={{5*a}}$ miếng.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8)
+Mỗi đỉnh của ${{a}}$ khung hình chóp tứ giác đều rời nhau gắn một hạt. Chạm vào dòng đếm sai.
+\dong{Mỗi khung có bốn đỉnh ở đáy.}
+\dongsai{Cần tất cả ${{4*a}}$ hạt.}{Hãy tính thêm một hạt ở đỉnh phía trên đáy của mỗi khung.}
+\dong{Mỗi khung có một đỉnh phía trên đáy.}
+\loigiai{Cần $5\cdot {{a}}={{5*a}}$ hạt vì mỗi khung có năm đỉnh.}
+\end{exloi}
+
+\mannho{Đúng hay sai}
+
+\begin{ex}
+\muc{1}
+Xét các mặt bên của hình chóp tứ giác đều $S.ABCD$. Chọn nhận định đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Mỗi mặt bên là một tam giác cân.}{Mặt bên $SAB$ có đáy là $SA$. \sai{$SA$ là cạnh bên. Đáy của tam giác cân $SAB$ là $AB$.}}
+\loigiai{Các mặt bên là những tam giác cân tại $S$. Tam giác $SAB$ có đáy là $AB$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Hình chóp tứ giác đều $S.ABCD$ có cạnh bên $SA={{a+3}}$ xentimét và cạnh đáy $AB={{a}}$ xentimét. Chọn nhận định đúng.
+\choice{\True Cạnh $SD$ dài ${{a+3}}$ xentimét.}{Tam giác $SAB$ là tam giác đều. \sai{Hai cạnh bên dài hơn cạnh đáy nên tam giác $SAB$ là tam giác cân có ba cạnh không cùng độ dài.}}
+\loigiai{Các cạnh bên dài bằng nhau. Trong tam giác $SAB$, cạnh $AB$ ngắn hơn $SA$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Cho hình chóp tứ giác đều $S.ABCD$. Đỉnh cân của mặt bên $SCD$ là \dien{$S$}.
+\thenhieu{$D$}
+\loigiai{Hai cạnh bên $SC$ và $SD$ bằng nhau và cùng đi qua $S$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,6)
+Mặt bên $SBC$ của hình chóp tứ giác đều $S.ABCD$ có đáy $BC={{a}}$ xentimét. Chọn nhận định đúng.
+\choice{\True Hai mặt bên $SBC$ và $SCD$ bằng nhau.}{Mặt bên $SCD$ có đáy dài ${{a+1}}$ xentimét. \sai{$BC$ và $CD$ là hai cạnh của cùng một hình vuông nên dài bằng nhau.}}
+\loigiai{Hai mặt bên bằng nhau và hai cạnh đáy $BC$, $CD$ đều dài ${{a}}$ xentimét.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7,8)
+Một mặt bên của hình chóp tứ giác đều có chu vi ${{3*a-2}}$ xentimét. Chọn chu vi của mặt bên đối diện theo xentimét.
+\choice{\True ${{3*a-2}}$}{${{2*(3*a-2)}}$ \sai{Hai mặt bên bằng nhau nên có cùng chu vi.}}
+\loigiai{Chu vi mặt bên đối diện cũng là ${{3*a-2}}$ xentimét.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(9,10)
+Hình chóp tứ giác đều $S.ABCD$ có $AB={{a}}$ xentimét và $SA={{a+2}}$ xentimét. Chạm vào dòng sai.
+\dong{$SAB$ là tam giác cân tại $S$.}
+\dongsai{$SC={{a}}$ xentimét.}{$SC$ bằng cạnh bên $SA$.}
+\dong{$AD={{a}}$ xentimét.}
+\loigiai{$SC=SA={{a+2}}$ xentimét vì các cạnh bên bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Xét hình chóp tứ giác đều $S.ABCD$. Chọn nhận định đúng.
+\choice{\True Hai tam giác $SAB$ và $SCD$ có diện tích bằng nhau.}{Mặt đáy bằng một mặt bên. \sai{Mặt đáy là hình vuông, còn mỗi mặt bên là một tam giác.}}
+\loigiai{Các mặt bên bằng nhau. Mặt đáy là hình vuông, còn mỗi mặt bên là một tam giác.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích xung quanh và toàn phần}
+\muctieu{Tính diện tích xung quanh và cộng diện tích đáy để được diện tích toàn phần.}
+\yccd{8.H10 · Tính được diện tích xung quanh và diện tích toàn phần của hình chóp tứ giác đều.}
+\kinang{k8-b39:2}
+
+\mannho{Diện tích xung quanh}
+
+\begin{exfb}
+\muc{1}
+Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=4$ xentimét và trung đoạn $SM=5$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.4,0){M}
+\tkzDrawSegment(S,M)
+\tkzLabelPoint[below](M){$M$}
+\node[below] at (.62,-.12) {$4$};
+\node[left] at (1.62,1.39) {$5$};
+\end{tikzpicture}
+\shortans{40}
+\saithuong{80}{Hãy nhân với nửa chu vi đáy.}
+\loigiai{Diện tích xung quanh là $(2\cdot 4)\cdot 5=40$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,6)
+Hình chóp tứ giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $3$ xentimét. Điền diện tích xung quanh theo xentimét vuông. \dien{${{3*a}}$}.
+\thenhieu{${{6*a}}$}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 3={{3*a}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Một hộp hình chóp tứ giác đều có cạnh đáy $3$ xentimét và trung đoạn ${{a}}$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{6*a}}}
+\saithuong{{{12*a}}}{Nửa chu vi đáy là $6$ xentimét.}
+\loigiai{Diện tích xung quanh là $6\cdot {{a}}={{6*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6)
+Mỗi mặt bên của hình chóp tứ giác đều có diện tích ${{a+5}}$ xentimét vuông. Chọn diện tích xung quanh theo xentimét vuông.
+\choice{\True ${{4*(a+5)}}$}{${{3*(a+5)}}$ \sai{Hình chóp tứ giác đều có bốn mặt bên.}}
+\loigiai{Diện tích xung quanh là $4\cdot {{a+5}}={{4*(a+5)}}$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7)
+Hình chóp tứ giác đều có cạnh đáy $5$ xentimét và trung đoạn ${{a}}$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{10*a}}}
+\saithuong{{{20*a}}}{Lấy nửa chu vi đáy là $10$ xentimét.}
+\loigiai{Diện tích xung quanh là $10\cdot {{a}}={{10*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối đại lượng với cách tính tương ứng, biết $p$ là nửa chu vi đáy và $d$ là trung đoạn của hình chóp tứ giác đều.
+\pair{Diện tích một mặt bên}{$p\cdot d:4$}
+\pair{Diện tích xung quanh}{$p\cdot d$}
+\loigiai{Diện tích xung quanh bằng $p\cdot d$ và gồm bốn mặt bên bằng nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Hình chóp tứ giác đều có chu vi đáy $16$ xentimét và trung đoạn $6$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{48}
+\saithuong{96}{Hãy chia chu vi đáy cho $2$ trước khi nhân.}
+\loigiai{Diện tích xung quanh là $(16:2)\cdot 6=48$ xentimét vuông.}
+\end{exfb}
+
+\mannho{Cộng diện tích đáy}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tứ giác đều $S.ABCD$ có diện tích xung quanh $40$ xentimét vuông và diện tích đáy $16$ xentimét vuông. Tính diện tích toàn phần theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{56}
+\saithuong{40}{Diện tích toàn phần gồm cả mặt đáy.}
+\loigiai{Diện tích toàn phần là $40+16=56$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(18,24)
+Một hộp hình chóp tứ giác đều có diện tích xung quanh ${{a}}$ xentimét vuông và diện tích đáy $9$ xentimét vuông. Điền diện tích toàn phần theo xentimét vuông. \dien{${{a+9}}$}.
+\thenhieu{${{a}}$}
+\loigiai{Diện tích toàn phần là ${{a}}+9={{a+9}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5)
+Hình chóp tứ giác đều có diện tích xung quanh $30$ xentimét vuông và cạnh đáy ${{a}}$ xentimét. Tính diện tích toàn phần theo xentimét vuông.
+\shortans{{{30+a*a}}}
+\saithuong{{{30+4*a}}}{Hãy cộng diện tích hình vuông đáy.}
+\loigiai{Diện tích toàn phần là $30+{{a}}^2={{30+a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(40,48)
+Hình chóp tứ giác đều có diện tích toàn phần ${{a}}$ xentimét vuông và diện tích xung quanh ${{a-16}}$ xentimét vuông. Chọn phép tính diện tích đáy.
+\choice{\True ${{a}}-{{a-16}}$}{${{a}}+{{a-16}}$ \sai{Diện tích toàn phần đã gồm diện tích xung quanh.}}
+\loigiai{Lấy diện tích toàn phần trừ diện tích xung quanh để được diện tích đáy.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9)
+Mỗi mặt bên của hình chóp tứ giác đều có diện tích ${{a}}$ xentimét vuông và mặt đáy có diện tích $4$ xentimét vuông. Tính diện tích toàn phần theo xentimét vuông.
+\shortans{{{4*a+4}}}
+\saithuong{{{4*a}}}{Hãy cộng diện tích mặt đáy.}
+\loigiai{Diện tích toàn phần là $4\cdot {{a}}+4={{4*a+4}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hình chóp tứ giác đều có diện tích xung quanh $35$ xentimét vuông và cạnh đáy $3$ xentimét. Chạm vào dòng sai.
+\dong{Mặt đáy là hình vuông cạnh $3$ xentimét.}
+\dongsai{Diện tích toàn phần là $35+3$ xentimét vuông.}{Hãy cộng với diện tích đáy là $3^2$ xentimét vuông.}
+\loigiai{Diện tích toàn phần là $35+9=44$ xentimét vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một mô hình hình chóp tứ giác đều có diện tích xung quanh $50$ xentimét vuông và diện tích đáy $25$ xentimét vuông. Tính diện tích toàn phần theo xentimét vuông.
+\shortans{75}
+\saithuong{50}{Cần tính thêm diện tích mặt đáy.}
+\loigiai{Diện tích toàn phần là $50+25=75$ xentimét vuông.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Hình chóp tứ giác đều có diện tích đáy ${{a*a}}$ xentimét vuông và diện tích xung quanh ${{8*a}}$ xentimét vuông. Chạm vào dòng sai.
+\dong{Diện tích xung quanh bằng tổng diện tích bốn mặt bên.}
+\dongsai{Diện tích toàn phần là ${{8*a}}$ xentimét vuông.}{Cần cộng thêm diện tích đáy.}
+\loigiai{Diện tích toàn phần là ${{8*a}}+{{a*a}}={{8*a+a*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(10,12)
+Hình chóp tứ giác đều có diện tích xung quanh ${{3*a}}$ xentimét vuông và diện tích đáy $9$ xentimét vuông. Kéo phép tính diện tích toàn phần. \dien{${{3*a}}+9$}.
+\thenhieu{${{3*a}}$}
+\loigiai{Diện tích toàn phần bao gồm diện tích xung quanh và diện tích đáy.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Một hộp hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét và bốn mặt bên có tổng diện tích $28$ xentimét vuông. Chạm vào dòng sai.
+\dong{Diện tích đáy là ${{a*a}}$ xentimét vuông.}
+\dongsai{Cần $28$ xentimét vuông giấy để phủ kín cả hộp.}{Số $28$ chỉ tính bốn mặt bên.}
+\loigiai{Phủ cả đáy cần $28+{{a*a}}={{28+a*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Mỗi mặt bên của một hình chóp tứ giác đều có diện tích ${{a}}$ xentimét vuông và đáy có diện tích $9$ xentimét vuông. Phép tính nào bỏ sót mặt đáy?
+\choice{\True $4\cdot {{a}}$}{$4\cdot {{a}}+9$ \sai{Phép tính này đã cộng diện tích đáy.}}
+\loigiai{$4\cdot {{a}}$ chỉ tính diện tích bốn mặt bên.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Một mô hình hình chóp tứ giác đều có diện tích xung quanh $36$ xentimét vuông và diện tích đáy $25$ xentimét vuông. Chạm vào dòng sai.
+\dong{Mặt đáy có diện tích $25$ xentimét vuông.}
+\dongsai{Diện tích toàn phần là $36-25$ xentimét vuông.}{Hãy cộng hai diện tích.}
+\loigiai{Diện tích toàn phần là $36+25=61$ xentimét vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Bạn An tính diện tích toàn phần của hình chóp tứ giác đều được $54$ xentimét vuông vì chỉ tính các mặt bên. Diện tích toàn phần đúng là $70$ xentimét vuông. Tính diện tích mặt bị bỏ sót theo xentimét vuông.
+\shortans{16}
+\saithuong{54}{Số $54$ là tổng diện tích bốn mặt bên.}
+\loigiai{Mặt bị bỏ sót là mặt đáy, có diện tích $70-54=16$ xentimét vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hình chóp tứ giác đều có diện tích xung quanh $80$ xentimét vuông và đáy là hình vuông cạnh $5$ xentimét. Chạm vào dòng sai.
+\dong{Diện tích đáy là $25$ xentimét vuông.}
+\dongsai{Diện tích toàn phần là $80+4\cdot 25$ xentimét vuông.}{Chỉ có một mặt đáy cần cộng thêm.}
+\loigiai{Diện tích toàn phần là $80+25=105$ xentimét vuông.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính thể tích}
+\muctieu{Tính thể tích từ diện tích đáy và chiều cao của hình chóp tứ giác đều.}
+\yccd{8.H10 · Tính được thể tích của hình chóp tứ giác đều.}
+\kinang{k8-b39:3}
+
+\mannho{Diện tích đáy}
+
+\begin{exfb}
+\muc{1}
+Hình chóp tứ giác đều có cạnh đáy $6$ xentimét. Tính diện tích đáy theo xentimét vuông.
+\shortans{36}
+\saithuong{24}{Số $24$ là chu vi đáy.}
+\loigiai{Diện tích đáy là $6^2=36$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Một mô hình hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét. Điền diện tích đáy theo xentimét vuông. \dien{${{a*a}}$}.
+\thenhieu{${{4*a}}$}
+\loigiai{Diện tích đáy là ${{a}}^2={{a*a}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,7)
+Hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét. Chọn diện tích đáy theo xentimét vuông.
+\choice{\True ${{a*a}}$}{${{4*a}}$ \sai{Nhân cạnh với $4$ cho chu vi đáy.}}
+\loigiai{Bình phương cạnh đáy được ${{a*a}}$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Một hộp hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét. Tính diện tích đáy theo xentimét vuông.
+\shortans{{{a*a}}}
+\saithuong{{{2*a}}}{Hãy nhân độ dài cạnh với chính nó.}
+\loigiai{Diện tích đáy là ${{a}}\cdot {{a}}={{a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10,11)
+Một mô hình hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét. Chạm vào dòng sai.
+\dong{Đáy là hình vuông.}
+\dongsai{Diện tích đáy là ${{4*a}}$ xentimét vuông.}{Nhân cạnh với $4$ cho chu vi đáy.}
+\loigiai{Diện tích đáy là ${{a}}^2={{a*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Hình chóp tứ giác đều có chu vi đáy $16$ xentimét. Kéo phép tính diện tích đáy. \dien{$(16:4)^2$}.
+\thenhieu{$16^2$}
+\loigiai{Cạnh đáy bằng chu vi chia cho $4$. Bình phương cạnh để tính diện tích đáy.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Một chiếc chặn giấy hình chóp tứ giác đều có cạnh đáy $1{,}5$ xentimét. Chọn diện tích đáy theo xentimét vuông.
+\choice{\True $2{,}25$}{$3$ \sai{Hãy nhân $1{,}5$ với chính nó.}}
+\loigiai{Diện tích đáy là $1{,}5\cdot 1{,}5=2{,}25$ xentimét vuông.}
+\end{ex}
+
+\mannho{Thể tích}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=6$ xentimét và chiều cao $SO=5$ xentimét. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.825,.415){O}
+\tkzLabelPoint[right](O){$O$}
+\tkzDrawSegment[dashed](S,O)
+\node[below] at (.72,-.12) {$6$};
+\node[right] at (1.84,1.12) {$5$};
+\end{tikzpicture}
+\shortans{60}
+\saithuong{180}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $6^2\cdot 5:3=60$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Hình chóp tứ giác đều có diện tích đáy $9$ xentimét vuông và chiều cao ${{a}}$ xentimét. Điền thể tích theo xentimét khối. \dien{${{3*a}}$}.
+\thenhieu{${{9*a}}$}
+\loigiai{Thể tích là $9\cdot {{a}}:3={{3*a}}$ xentimét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5)
+Hình chóp tứ giác đều có cạnh đáy $4$ xentimét và chiều cao ${{3*a}}$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{{{16*a}}}
+\saithuong{{{4*a}}}{Hãy nhân với diện tích đáy rồi chia cho $3$.}
+\loigiai{Thể tích là $4^2\cdot {{3*a}}:3={{16*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Hình chóp tứ giác đều có diện tích đáy $25$ xentimét vuông và chiều cao ${{3*a}}$ xentimét. Chọn phép tính thể tích.
+\choice{\True $25\cdot {{3*a}}:3$}{$25\cdot {{3*a}}$ \sai{Phải chia tích cho $3$.}}
+\loigiai{Thể tích bằng một phần ba tích của diện tích đáy và chiều cao.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Hình chóp tứ giác đều có diện tích đáy $9$ xentimét vuông và chiều cao ${{a}}$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{{{3*a}}}
+\saithuong{{{9*a}}}{Hãy chia tích cho $3$.}
+\loigiai{Thể tích là $9\cdot {{a}}:3={{3*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đại lượng của hình chóp tứ giác đều với kí hiệu trong công thức $V=S\cdot h:3$.
+\pair{Diện tích hình vuông đáy}{$S$}
+\pair{Khoảng cách từ đỉnh đến mặt đáy}{$h$}
+\pair{Thể tích hình chóp}{$V$}
+\loigiai{Lấy diện tích đáy nhân với chiều cao rồi chia cho $3$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=2$ xentimét và chiều cao $SO=3$ xentimét. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.825,.415){O}
+\tkzLabelPoint[right](O){$O$}
+\tkzDrawSegment[dashed](S,O)
+\node[below] at (.72,-.12) {$2$};
+\node[right] at (1.84,1.12) {$3$};
+\end{tikzpicture}
+\shortans{4}
+\saithuong{12}{Hãy chia tích cho $3$.}
+\loigiai{Thể tích là $2^2\cdot 3:3=4$ xentimét khối.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,6)
+Hình chóp tứ giác đều có diện tích đáy $9$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chạm vào dòng sai.
+\dong{Diện tích đáy là $9$ xentimét vuông.}
+\dongsai{$V=9\cdot {{a}}$.}{Hãy chia tích cho $3$.}
+\loigiai{Thể tích là $9\cdot {{a}}:3={{3*a}}$ xentimét khối.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Bạn Dung nhân diện tích đáy $16$ xentimét vuông với chiều cao ${{3*a}}$ xentimét để tính thể tích hình chóp tứ giác đều. Kéo phép tính đúng. \dien{$16\cdot {{3*a}}:3$}.
+\thenhieu{$16\cdot {{3*a}}$}
+\loigiai{Sau khi nhân diện tích đáy với chiều cao, cần chia cho $3$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Hình chóp tứ giác đều có cạnh đáy ${{a}}$ xentimét và chiều cao $6$ xentimét. Chạm vào dòng sai.
+\dong{Diện tích đáy là ${{a*a}}$ xentimét vuông.}
+\dongsai{Thể tích là ${{a*a}}\cdot 6$ xentimét khối.}{Cần lấy một phần ba tích vừa tính.}
+\loigiai{Thể tích là ${{a*a}}\cdot 6:3={{2*a*a}}$ xentimét khối.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,8)
+Hình chóp tứ giác đều có diện tích đáy $36$ xentimét vuông và chiều cao ${{a}}$ xentimét. Phép tính nào quên dùng hệ số $\dfrac{1}{3}$?
+\choice{\True $36\cdot {{a}}$}{$36\cdot {{a}}:3$ \sai{Chia cho $3$ chính là lấy một phần ba.}}
+\loigiai{Phải chia tích $36\cdot {{a}}$ cho $3$ để tính thể tích.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Hình chóp tứ giác đều có cạnh đáy $5$ xentimét và chiều cao $3$ xentimét. Chạm vào dòng sai.
+\dong{Diện tích đáy là $25$ xentimét vuông.}
+\dongsai{Thể tích là $25\cdot 3$ xentimét khối.}{Chia tích cho $3$ để được thể tích hình chóp.}
+\loigiai{Thể tích là $25\cdot 3:3=25$ xentimét khối.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Khi tính thể tích hình chóp tứ giác đều, bạn Hoa nhân diện tích đáy theo xentimét vuông với chiều cao theo xentimét và được $27$. Tính thể tích theo xentimét khối.
+\shortans{9}
+\saithuong{27}{Cần chia tích cho $3$.}
+\loigiai{Thể tích là $27:3=9$ xentimét khối.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hình chóp tứ giác đều có diện tích đáy $49$ xentimét vuông và chiều cao $6$ xentimét. Chạm vào dòng sai.
+\dong{Tích của diện tích đáy và chiều cao là $294$.}
+\dongsai{Thể tích là $294:2$ xentimét khối.}{Thể tích bằng một phần ba tích vừa tính.}
+\loigiai{Thể tích là $294:3=98$ xentimét khối.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với hình chóp}
+\muctieu{Tính diện tích tôn lợp mái và thể tích kim tự tháp mô hình.}
+\yccd{8.H10 · Vận dụng diện tích xung quanh và thể tích của hình chóp tứ giác đều vào thực tế.}
+\kinang{k8-b39:4}
+
+\mannho{Vật liệu làm mái}
+
+\begin{exfb}
+\muc{1}
+Mái nhà chòi dạng hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=4$ mét và trung đoạn $SM=5$ mét. Tính diện tích tôn lợp bốn mặt mái theo mét vuông, bỏ qua phần chồng mép.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.4,0){M}
+\tkzDrawSegment(S,M)
+\tkzLabelPoint[below](M){$M$}
+\node[below] at (.62,-.12) {$4$};
+\node[left] at (1.62,1.39) {$5$};
+\end{tikzpicture}
+\shortans{40}
+\saithuong{56}{Tôn chỉ phủ bốn mặt mái.}
+\loigiai{Diện tích tôn là $(2\cdot 4)\cdot 5=40$ mét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Một mái chòi dạng hình chóp tứ giác đều có mỗi mặt mái rộng ${{a}}$ mét vuông. Điền diện tích tôn phủ bốn mặt mái theo mét vuông. \dien{${{4*a}}$}.
+\thenhieu{${{5*a}}$}
+\loigiai{Bốn mặt mái có diện tích $4\cdot {{a}}={{4*a}}$ mét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Mái hiên dạng hình chóp tứ giác đều có cạnh đáy $3$ mét và trung đoạn ${{a}}$ mét. Tính diện tích tôn phủ bốn mặt mái theo mét vuông, bỏ qua phần chồng mép.
+\shortans{{{6*a}}}
+\saithuong{{{12*a}}}{Hãy dùng nửa chu vi đáy là $6$ mét.}
+\loigiai{Diện tích tôn là $6\cdot {{a}}={{6*a}}$ mét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Mái che dạng hình chóp tứ giác đều có cạnh đáy ${{a}}$ mét và trung đoạn $4$ mét. Chọn phép tính diện tích tôn phủ bốn mặt mái, bỏ qua phần chồng mép.
+\choice{\True $2\cdot {{a}}\cdot 4$}{$2\cdot {{a}}\cdot 4+{{a}}^2$ \sai{Đáy nằm ngang không thuộc phần mái cần lợp.}}
+\loigiai{Lấy nửa chu vi đáy $2\cdot {{a}}$ nhân với trung đoạn $4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Một mái đình nhỏ dạng hình chóp tứ giác đều có nửa chu vi đáy $10$ mét và trung đoạn ${{a}}$ mét. Tính diện tích tôn phủ bốn mặt mái theo mét vuông, bỏ qua phần chồng mép.
+\shortans{{{10*a}}}
+\saithuong{{{20*a}}}{Số $10$ đã là nửa chu vi đáy.}
+\loigiai{Diện tích tôn là $10\cdot {{a}}={{10*a}}$ mét vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Mái chòi dạng hình chóp tứ giác đều có mỗi mặt mái rộng $7$ mét vuông và đáy rộng $9$ mét vuông. Chạm vào dòng tính sai diện tích tôn phủ bốn mặt mái.
+\dong{Mái có bốn mặt cần lợp.}
+\dongsai{Diện tích tôn phủ mái là $4\cdot 7+9$ mét vuông.}{Mặt đáy nằm ngang không thuộc phần mái cần lợp.}
+\loigiai{Diện tích tôn là $4\cdot 7=28$ mét vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Mái chòi dạng hình chóp tứ giác đều có chu vi đáy $16$ mét và trung đoạn $4$ mét. Tính diện tích tôn phủ bốn mặt mái theo mét vuông, bỏ qua phần chồng mép.
+\shortans{32}
+\saithuong{64}{Hãy nhân trung đoạn với nửa chu vi đáy.}
+\loigiai{Diện tích tôn là $(16:2)\cdot 4=32$ mét vuông.}
+\end{exfb}
+
+\mannho{Thể tích kim tự tháp mô hình}
+
+\begin{exfb}
+\muc{3}
+Một mô hình kim tự tháp dạng hình chóp tứ giác đều có cạnh đáy $AB=2$ đềximét và chiều cao $SO=3$ đềximét. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.825,2.65){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(3.65,.83){C}
+\tkzDefPoint(.85,.83){D}
+\tkzDrawSegments(S,A S,B S,C A,B B,C)
+\tkzDrawSegments[dashed](A,D D,C S,D)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDefPoint(1.825,.415){O}
+\tkzLabelPoint[right](O){$O$}
+\tkzDrawSegment[dashed](S,O)
+\node[below] at (.72,-.12) {$2$};
+\node[right] at (1.84,1.12) {$3$};
+\end{tikzpicture}
+\shortans{4000}
+\saithuong{400}{Mỗi đềximét khối bằng $1\,000$ xentimét khối.}
+\loigiai{Thể tích là $2^2\cdot 3:3=4$ đềximét khối, bằng $4\,000$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,4)
+Một mô hình kim tự tháp có đáy hình vuông diện tích ${{3*a}}$ đềximét vuông và chiều cao $1$ đềximét. Điền thể tích theo xentimét khối. \dien{${{a}}\,000$}.
+\thenhieu{${{100*a}}$}
+\loigiai{Thể tích là ${{3*a}}\cdot 1:3={{a}}$ đềximét khối, bằng ${{a}}\,000$ xentimét khối.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(12,15)
+Một mô hình kim tự tháp có diện tích đáy $60$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chọn phép tính thể tích theo đềximét khối.
+\choice{\True $60\cdot {{a}}:3:1\,000$}{$60\cdot {{a}}:3:100$ \sai{Đổi từ xentimét khối sang đềximét khối phải chia cho $1\,000$.}}
+\loigiai{$60\cdot {{a}}:3$ cho thể tích theo xentimét khối. Chia tiếp cho $1\,000$ để đổi sang đềximét khối.}
+\end{ex}
+
+\begin{exloi}
+\muc{3}
+%@ a = chon(2,4)
+Một mô hình kim tự tháp có đáy là hình vuông cạnh $3$ đềximét và chiều cao ${{a}}$ đềximét. Chạm vào dòng sai.
+\dong{Thể tích là ${{3*a}}$ đềximét khối.}
+\dongsai{Thể tích là ${{300*a}}$ xentimét khối.}{Mỗi đềximét khối bằng $1\,000$ xentimét khối.}
+\loigiai{Thể tích là $3^2\cdot {{a}}:3={{3*a}}$ đềximét khối, bằng ${{3*a}}\,000$ xentimét khối.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(15,18)
+Một mô hình kim tự tháp có diện tích đáy $90$ xentimét vuông và chiều cao ${{a}}$ xentimét. Tính thể tích theo đềximét khối.
+\shortans{{{3*a/100}}}
+\saithuong{{{30*a}}}{Đây là thể tích theo xentimét khối. Hãy chia cho $1\,000$.}
+\loigiai{Thể tích là $90\cdot {{a}}:3={{30*a}}$ xentimét khối. Chia cho $1\,000$ để đổi sang đềximét khối.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,472 @@
+% =====================================================================
+% Toán 8 · Chương VIII. Mở đầu về tính xác suất của biến cố · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b30 · phan: thong-ke
+% =====================================================================
+\chude{Kết quả có thể và kết quả thuận lợi}
+
+\begin{tram}{Liệt kê kết quả có thể}
+\muctieu{Liệt kê đủ kết quả của phép thử và nhận biết khi nào các kết quả có khả năng xảy ra như nhau.}
+\yccd{8.S4 · Sử dụng được tỉ số để mô tả xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k8-b30:1}
+
+\mannho{Số kết quả có thể}
+
+\begin{exfb}
+\muc{1}
+Gieo một con xúc xắc sáu mặt rồi ghi số chấm ở mặt trên. Có bao nhiêu kết quả có thể?
+\shortans{6}
+\saithuong{1}{Một lần gieo cho một kết quả. Hãy đếm mọi số chấm có thể xuất hiện.}
+\loigiai{Có sáu kết quả, từ $1$ đến $6$ chấm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(7,8)
+Rút một thẻ trong các thẻ đánh số từ $1$ đến ${{n}}$, mỗi số có một thẻ. Khi ghi số trên thẻ, có \dien{${{n}}$} kết quả có thể.
+\thenhieu{$1$}{${{n-1}}$}
+\loigiai{Mỗi số từ $1$ đến ${{n}}$ là một kết quả có thể.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Rút một thẻ trong các thẻ đánh số liên tiếp từ ${{a}}$ đến ${{a+8}}$. Có bao nhiêu số có thể rút được?
+\shortans{9}
+\saithuong{8}{Lấy hiệu hai đầu mút rồi cộng thêm một để tính cả hai đầu mút.}
+\loigiai{Có ${{a+8}}-{{a}}+1=9$ số.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tung một đồng xu rồi ghi mặt ngửa hoặc mặt sấp. Có bao nhiêu kết quả có thể?
+\choice{\True $2$}{$1$ \sai{Hãy tính cả hai mặt có thể xuất hiện dù mỗi lần tung chỉ thấy một mặt.}}
+\loigiai{Mặt ngửa và mặt sấp là hai kết quả có thể.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(3,4)
+Hộp có các viên bi đỏ đánh số từ $1$ đến ${{n}}$. Lấy một viên và ghi số trên viên bi. Có bao nhiêu kết quả có thể?
+\shortans{{{n}}}
+\saithuong{1}{Đề yêu cầu ghi số trên bi. Các viên cùng màu vẫn có số khác nhau.}
+\loigiai{Mỗi số trên bi là một kết quả, nên có ${{n}}$ kết quả.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(13,15)
+Rút một vé trong các vé mang số liên tiếp từ ${{a}}$ đến ${{a+9}}$. Có \dien{$10$} số có thể rút được.
+\thenhieu{$9$}{${{a+9}}$}
+\loigiai{Đếm cả hai đầu mút được ${{a+9}}-{{a}}+1=10$ số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Rút một trong các thẻ ở hình rồi ghi chữ trên thẻ. Có bao nhiêu kết quả có thể?
+\begin{tikzpicture}
+\foreach \x/\card in {0/A,.9/B,1.8/C,2.7/D,3.6/E}{
+  \draw[rounded corners=2pt] (\x,0) rectangle ++(.65,.9);
+  \node at ({\x+.325},.45) {$\card$};
+}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{1}{Hãy đếm tất cả chữ có thể rút được, dù mỗi lần chỉ rút một thẻ.}
+\loigiai{Có năm chữ khác nhau là $A$, $B$, $C$, $D$ và $E$.}
+\end{exfb}
+
+\mannho{Đồng khả năng không}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Hộp có ${{a}}$ bi đỏ và ${{a+2}}$ bi xanh cùng kích thước. Lấy ngẫu nhiên một viên. Hai kết quả theo màu có khả năng xảy ra như nhau. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Mỗi màu có số viên khác nhau. Hãy so sánh số viên của từng màu.}}
+\loigiai{Có nhiều bi xanh hơn bi đỏ nên lấy được bi xanh dễ hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Hộp có ${{a}}$ bi đỏ và ${{a-2}}$ bi xanh cùng kích thước. Lấy ngẫu nhiên một viên thì dễ gặp \dien{bi đỏ hơn}.
+\thenhieu{bi xanh hơn}{hai màu như nhau}
+\loigiai{Số bi đỏ nhiều hơn số bi xanh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,5)
+Hộp có ${{a}}$ bi đỏ và ${{a}}$ bi xanh cùng kích thước. Lấy ngẫu nhiên một viên. Hai kết quả theo màu có khả năng xảy ra như nhau. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Mỗi màu có cùng số viên.}}
+\loigiai{Hai màu có số viên bằng nhau và mỗi viên có cơ hội được lấy như nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,4)
+Lấy ngẫu nhiên một viên bi và ghi màu. Kéo mỗi cách xếp bi cùng kích thước vào nhóm thích hợp.
+\nhom{Hai màu có khả năng như nhau}{${{a}}$ bi đỏ, ${{a}}$ bi xanh}
+\nhom{Hai màu có khả năng khác nhau}{${{a+1}}$ bi đỏ, ${{a}}$ bi xanh}{${{a}}$ bi đỏ, ${{a+2}}$ bi xanh}
+\loigiai{Hai màu có khả năng xảy ra như nhau khi số bi mỗi màu bằng nhau.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6)
+Mỗi hộp có các viên bi cùng kích thước. Nối từng hộp với màu dễ lấy hơn khi lấy ngẫu nhiên một viên.
+\pair{Hộp có ${{a}}$ bi đỏ, ${{a-3}}$ bi xanh}{Màu đỏ}
+\pair{Hộp có ${{a-2}}$ bi đỏ, ${{a}}$ bi xanh}{Màu xanh}
+\loigiai{Trong mỗi hộp, màu có nhiều viên hơn dễ được lấy hơn.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Hộp có $2$ bi đỏ và $5$ bi xanh cùng kích thước. Chạm vào nhận xét sai khi lấy ngẫu nhiên một viên.
+\dong{Màu đỏ và màu xanh đều có thể xuất hiện.}
+\dongsai{Có hai màu nên hai màu dễ xuất hiện như nhau.}{Cần so sánh số viên của mỗi màu.}
+\dong{Dễ lấy được bi xanh hơn bi đỏ.}
+\loigiai{Có $5$ bi xanh và $2$ bi đỏ nên hai màu có khả năng xuất hiện khác nhau.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Hộp có ${{a}}$ bi đỏ và ${{a+4}}$ bi xanh cùng kích thước. Cần thêm bao nhiêu bi đỏ để khi lấy ngẫu nhiên một viên, hai màu có khả năng xuất hiện như nhau?
+\shortans{4}
+\saithuong{{{a+4}}}{Hãy tính số bi cần thêm vì hộp đã có bi đỏ.}
+\loigiai{Cần thêm ${{a+4}}-{{a}}=4$ bi đỏ để số viên hai màu bằng nhau.}
+\end{exfb}
+
+\mannho{Liệt kê đủ}
+
+\begin{exdien}
+\muc{2}
+Tung hai đồng xu. Ghi mặt của đồng xu thứ nhất trước. Nếu đồng xu thứ nhất ngửa, hai kết quả có thể là \dien{(ngửa, ngửa) và (ngửa, sấp)}.
+\thenhieu{(ngửa, ngửa) và (sấp, ngửa)}{(ngửa, ngửa) và (sấp, sấp)}
+\loigiai{Vị trí đầu luôn là ngửa. Vị trí sau có thể là ngửa hoặc sấp.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Tung đồng xu số ${{a}}$ và đồng xu số $1$. Ghi mặt đồng xu số ${{a}}$ trước rồi kéo các cặp vào nhóm thích hợp.
+\nhom{Đồng xu số ${{a}}$ sấp}{(sấp, sấp)}{(sấp, ngửa)}
+\nhom{Đồng xu số ${{a}}$ ngửa}{(ngửa, ngửa)}
+\loigiai{Đọc mặt của đồng xu số ${{a}}$ ở vị trí đầu trong mỗi cặp.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4,6)
+Tung đồng xu số $1$ và đồng xu số ${{a}}$. Ghi mặt của đồng xu số $1$ trước. Nối mỗi cặp với mô tả tương ứng.
+\pair{(ngửa, sấp)}{Đồng xu số ${{a}}$ sấp, đồng xu số $1$ ngửa}
+\pair{(sấp, ngửa)}{Đồng xu số ${{a}}$ ngửa, đồng xu số $1$ sấp}
+\loigiai{Vị trí thứ hai trong cặp là mặt của đồng xu số ${{a}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Tung hai đồng xu và ghi mặt sấp hay ngửa của từng đồng xu theo thứ tự. Có bao nhiêu kết quả có thể?
+\shortans{4}
+\saithuong{3}{Sấp rồi ngửa và ngửa rồi sấp là hai kết quả khác nhau khi có xét thứ tự.}
+\saithuong{2}{Mỗi mặt của đồng xu thứ nhất đi cùng được với cả hai mặt của đồng xu thứ hai.}
+\loigiai{Có bốn cặp là (sấp, sấp), (sấp, ngửa), (ngửa, sấp) và (ngửa, ngửa).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,7)
+Tung đồng xu số $2$ và đồng xu số ${{a}}$. Ghi mặt theo thứ tự số $2$ rồi số ${{a}}$. Cặp (sấp, ngửa) nghĩa là \dien{đồng xu số ${{a}}$ ngửa, đồng xu số $2$ sấp}.
+\thenhieu{đồng xu số ${{a}}$ sấp, đồng xu số $2$ ngửa}{cả hai đồng xu đều sấp}
+\loigiai{Mặt ngửa đứng sau nên thuộc về đồng xu số ${{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(7,9)
+Tung đồng xu số $3$ và đồng xu số ${{a}}$. Ghi mặt đồng xu số $3$ trước. Chạm vào dòng sai.
+\dong{Nếu đồng xu số $3$ sấp thì có thể được (sấp, sấp) hoặc (sấp, ngửa).}
+\dong{Nếu đồng xu số $3$ ngửa thì có thể được (ngửa, sấp) hoặc (ngửa, ngửa).}
+\dongsai{Có thể gộp (sấp, ngửa) và (ngửa, sấp) làm một kết quả.}{Hai cặp cho biết hai mặt khác nhau của đồng xu số $3$.}
+\loigiai{Phải giữ cả hai cặp vì có ghi thứ tự hai đồng xu.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Tung hai đồng xu và ghi số mặt ngửa xuất hiện. Chọn danh sách đầy đủ các kết quả có thể.
+\choice{\True $0$, $1$, $2$}{$1$, $2$ \sai{Cả hai đồng xu cũng có thể cùng sấp.}}{$0$, $1$ \sai{Cả hai đồng xu cũng có thể cùng ngửa.}}
+\loigiai{Có thể không có mặt ngửa, có một mặt ngửa hoặc có hai mặt ngửa.}
+\end{ex}
+
+\end{tram}
+
+
+\begin{tram}{Liệt kê kết quả thuận lợi}
+\muctieu{Chỉ ra những kết quả làm biến cố xảy ra.}
+\yccd{8.S4 · Sử dụng được tỉ số để mô tả xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k8-b30:2}
+
+\mannho{Kết quả thuận lợi}
+
+\begin{expl}
+\muc{1}
+Gieo một con xúc xắc sáu mặt. Xếp các số chấm theo biến cố “Số chấm là số chẵn”.
+\nhom{Thuận lợi}{$2$}{$6$}
+\nhom{Không thuận lợi}{$5$ \sai{Số chấm này là số lẻ.}}
+\loigiai{$2$ và $6$ là số chẵn. $5$ là số lẻ.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3)
+Gieo một con xúc xắc sáu mặt. Xếp các số chấm theo biến cố “Số chấm lớn hơn ${{a}}$”.
+\nhom{Thuận lợi}{$5$}
+\nhom{Không thuận lợi}{${{a}}$ \sai{Bằng mốc chưa thỏa mãn điều kiện lớn hơn.}}{${{a-1}}$}
+\loigiai{Trong ba thẻ, chỉ $5$ lớn hơn ${{a}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Rút một thẻ ghi số từ $1$ đến $6$. Kéo vào ô số thuận lợi cho biến cố “Số rút được gấp đôi ${{a-2}}$”. \dien{${{2*a-4}}$}.
+\thenhieu{${{a-2}}$}{${{a-1}}$}
+\loigiai{Số cần tìm là $2\cdot {{a-2}}={{2*a-4}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Quay vòng quay trong hình. Xếp các số theo biến cố “Kim chỉ vào một số nhỏ hơn $3$”. Nếu kim chỉ đúng vạch chia thì quay lại.
+\begin{tikzpicture}
+\draw (0,0) circle (1.25);
+\foreach \g/\n in {45/1,135/4,225/2,315/3}{
+  \node at (\g:.83) {$\n$};
+}
+\draw (-1.25,0) -- (1.25,0) (0,-1.25) -- (0,1.25);
+\fill (0,0) circle (1.4pt);
+\end{tikzpicture}
+\nhom{Thuận lợi}{$1$}{$2$}
+\nhom{Không thuận lợi}{$3$ \sai{Số $3$ bằng mốc, không nhỏ hơn mốc.}}
+\loigiai{Hai số $1$ và $2$ nhỏ hơn $3$.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,5)
+Rút một thẻ ghi số từ $1$ đến $8$. Nối mỗi biến cố với kết quả thuận lợi duy nhất của nó.
+\pair{Số rút được bằng ${{a}}$}{Rút được ${{a}}$}
+\pair{Số rút được lớn hơn $7$}{Rút được $8$}
+\loigiai{Biến cố đầu chỉ nhận số ${{a}}$. Trong các số trên thẻ, chỉ $8$ lớn hơn $7$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,4)
+Rút một thẻ ghi số từ $1$ đến $9$. Xếp các số theo biến cố “Số rút được chia hết cho ${{a}}$”.
+\nhom{Thuận lợi}{${{a}}$}{${{2*a}}$}
+\nhom{Không thuận lợi}{${{2*a-1}}$ \sai{Số này kém một bội của số chia đúng một đơn vị.}}
+\loigiai{${{a}}$ và ${{2*a}}$ chia hết cho ${{a}}$, còn ${{2*a-1}}$ thì không.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7,9)
+Rút một thẻ ghi số từ $1$ đến ${{a+2}}$. Chọn tất cả kết quả thuận lợi cho biến cố “Số rút được lớn hơn ${{a}}$”.
+\choice{\True ${{a+1}}$, ${{a+2}}$}{${{a}}$, ${{a+1}}$, ${{a+2}}$ \sai{Số bằng mốc cần được loại ra.}}{${{a+2}}$ \sai{Cần xét cả số liền sau mốc.}}
+\loigiai{Hai số trên thẻ lớn hơn ${{a}}$ là ${{a+1}}$ và ${{a+2}}$.}
+\end{ex}
+
+\mannho{Đếm}
+
+\begin{exfb}
+\muc{1}
+Gieo một con xúc xắc sáu mặt. Biến cố “Số chấm chia hết cho $3$” có bao nhiêu kết quả thuận lợi?
+\shortans{2}
+\saithuong{3}{Hãy đếm các mặt có số chấm chia hết cho ba, thay vì lấy số chia.}
+\loigiai{Các kết quả thuận lợi là $3$ và $6$ chấm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Rút một thẻ ghi số từ $1$ đến ${{a}}$. Biến cố “Số rút được chia hết cho $3$” có \dien{$1$} kết quả thuận lợi.
+\thenhieu{$2$}{${{a}}$}
+\loigiai{Trong các số từ $1$ đến ${{a}}$, chỉ $3$ chia hết cho $3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9,11)
+Rút một thẻ ghi số từ $1$ đến ${{a}}$. Có bao nhiêu kết quả thuận lợi cho biến cố “Số rút được chia hết cho $3$”?
+\shortans{3}
+\saithuong{2}{Hãy kiểm tra cả thẻ ghi số chín.}
+\loigiai{Ba kết quả thuận lợi là $3$, $6$ và $9$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(12,15)
+Rút một thẻ ghi số từ $1$ đến ${{a}}$. Có bao nhiêu kết quả thuận lợi cho biến cố “Số rút được chia hết cho $3$”?
+\choice{\True ${{a/3}}$}{${{a/3-1}}$ \sai{Tính cả thẻ cuối vì số trên thẻ chia hết cho ba.}}{${{a}}$ \sai{Đó là số kết quả có thể. Chỉ đếm thẻ ghi bội của ba.}}
+\loigiai{Có ${{a/3}}$ bội dương của $3$ từ $1$ đến ${{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Rút một thẻ trong ba thẻ ghi số $2$, $5$, $8$. Có bao nhiêu kết quả thuận lợi cho biến cố “Số rút được chia hết cho $3$”?
+\shortans{0}
+\saithuong{3}{Cần kiểm tra điều kiện chia hết cho ba trước khi đếm.}
+\loigiai{Cả ba số $2$, $5$, $8$ đều không chia hết cho $3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7)
+Rút một vé trong các vé mang số từ $1$ đến ${{3*a}}$. Có \dien{${{a}}$} số vé chia hết cho $3$.
+\thenhieu{${{a-1}}$}{${{3*a}}$}
+\loigiai{Các số vé thỏa mãn là $3$, $6$, …, ${{3*a}}$. Có ${{3*a}}:3={{a}}$ số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Rút một thẻ ghi số từ $1$ đến ${{2*a+1}}$. Có bao nhiêu kết quả thuận lợi cho biến cố “Số rút được là số chẵn”?
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{Thẻ cuối mang số lẻ. Hãy đếm từ số chẵn đầu tiên đến số chẵn cuối cùng.}
+\loigiai{Các kết quả thuận lợi là $2$, $4$, …, ${{2*a}}$, gồm ${{a}}$ số.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Rút một thẻ ghi số từ $1$ đến $8$. Xét biến cố “Số rút được là ước của $8$”. Chạm vào dòng sai.
+\dong{$2$ và $4$ đều là kết quả thuận lợi.}
+\dongsai{$1$ không là kết quả thuận lợi.}{Số $8$ chia hết cho $1$.}
+\dong{$8$ là một kết quả thuận lợi.}
+\loigiai{Các ước dương của $8$ là $1$, $2$, $4$ và $8$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,5)
+Rút một thẻ ghi số từ $1$ đến $6$. An chỉ ghi ${{a}}$ khi liệt kê kết quả thuận lợi cho “Số rút được là ước của ${{a}}$”. Kéo danh sách đã sửa vào ô. \dien{$1$, ${{a}}$}.
+\thenhieu{$2$, ${{a}}$}{${{a}}$}
+\loigiai{${{a}}$ là số nguyên tố nên hai ước dương là $1$ và ${{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,9)
+Rút một thẻ ghi số từ $1$ đến $10$. Xét biến cố “Số rút được là ước của ${{a}}$”. Chạm vào dòng sai.
+\dongsai{Có thể bỏ số $1$ khi đếm các ước của ${{a}}$.}{Mọi số nguyên dương đều chia hết cho $1$.}
+\dong{Số ${{a}}$ chia hết cho chính nó.}
+\dong{Số ${{a+1}}$ không là ước của ${{a}}$.}
+\loigiai{Cần tính thẻ ghi $1$ vì $1$ là ước của ${{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,10)
+Rút một thẻ ghi số từ $1$ đến ${{a}}$. An đếm được $3$ kết quả thuận lợi cho “Số rút được là ước của ${{a}}$” vì quên thẻ ghi $1$. Số kết quả thuận lợi đúng là bao nhiêu?
+\shortans{4}
+\saithuong{3}{Số thẻ An đếm chưa gồm thẻ ghi số một.}
+\loigiai{Thêm thẻ ghi $1$ vào ba thẻ An đã đếm được bốn thẻ.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(12,14)
+Rút một thẻ ghi số từ $1$ đến ${{a}}$. Mai ghi ${{a/2}}$ và ${{a}}$ là các ước của ${{a}}$ nhưng bỏ qua $1$. Vì sao phải tính cả $1$?
+\choice{\True ${{a}}$ chia hết cho $1$.}{$1$ chia hết cho ${{a}}$. \sai{Khi tìm ước của một số, lấy chính số đó làm số bị chia.}}{$1$ là số nguyên tố. \sai{Số một chỉ có một ước dương.}}
+\loigiai{Số $1$ là ước của ${{a}}$ vì ${{a}}$ chia hết cho $1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,7)
+Rút một thẻ ghi số từ $2$ đến $8$. Xét biến cố “Số rút được là ước của ${{a}}$”. Chạm vào dòng sai.
+\dong{Hai ước dương của ${{a}}$ là $1$ và ${{a}}$.}
+\dong{Trong các thẻ có thẻ ghi ${{a}}$.}
+\dongsai{Cả $1$ và ${{a}}$ đều là kết quả thuận lợi.}{Số $1$ là ước nhưng không có thẻ ghi $1$.}
+\loigiai{Chỉ thẻ ${{a}}$ có thể được rút và thỏa mãn điều kiện là ước.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Rút một thẻ ghi số từ $1$ đến $5$. Nam ghi $2$, $3$ là các kết quả thuận lợi cho “Số rút được là ước của $6$”. Nam cần bổ sung \dien{$1$}.
+\thenhieu{$5$}{$6$}
+\loigiai{$1$ là ước của $6$ và có trên thẻ. Số $6$ là ước nhưng không có trên thẻ.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b30:1}
+%@ a = chon(8,9)
+Rút một vé trong các vé mang số liên tiếp từ $1$ đến ${{a}}$. Có bao nhiêu số vé có thể rút được?
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Đếm cả vé mang số đầu và số cuối.}
+\loigiai{Mỗi số vé là một kết quả. Có ${{a}}$ số vé.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+\kn{k8-b30:2}
+%@ a = chon(2,4)
+Gieo một con xúc xắc sáu mặt. Xếp các số chấm theo biến cố “Số chấm nhỏ hơn ${{a+1}}$”.
+\nhom{Thuận lợi}{${{a}}$}{${{a-1}}$}
+\nhom{Không thuận lợi}{${{a+1}}$}
+\loigiai{${{a}}$ và ${{a-1}}$ đều nhỏ hơn ${{a+1}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b30:1}
+%@ a = chon(3,4)
+Hộp có ${{a}}$ bi trắng và ${{a+2}}$ bi đen cùng kích thước. Lấy ngẫu nhiên một viên thì \dien{bi đen dễ được lấy hơn}.
+\thenhieu{bi trắng dễ được lấy hơn}{hai màu có khả năng như nhau}
+\loigiai{Bi đen có nhiều viên hơn bi trắng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b30:2}
+%@ a = chon(4,5)
+Rút một thẻ ghi số từ $1$ đến ${{2*a}}$. Biến cố “Số rút được là số lẻ” có bao nhiêu kết quả thuận lợi?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Cần bỏ các số chẵn trước khi đếm.}
+\loigiai{Trong mỗi cặp số liên tiếp $(1;2)$, $(3;4)$, …, $({{2*a-1}};{{2*a}})$ có một số lẻ. Có ${{a}}$ số lẻ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b30:1}
+Tung hai đồng xu và ghi mặt của đồng xu thứ nhất trước. Nếu đồng xu thứ hai sấp thì hai kết quả có thể là \dien{(sấp, sấp) và (ngửa, sấp)}.
+\thenhieu{(sấp, sấp) và (sấp, ngửa)}{(sấp, sấp) và (ngửa, ngửa)}
+\loigiai{Hai cặp cần tìm đều có mặt sấp ở vị trí sau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b30:2}
+%@ a = chon(6,10)
+Rút một thẻ ghi số từ $1$ đến $10$. Chạm vào dòng sai khi xét biến cố “Số rút được là ước của ${{a}}$”.
+\dong{$1$ là một kết quả thuận lợi.}
+\dongsai{$4$ là kết quả thuận lợi vì ${{a}}$ là số chẵn.}{Một số chẵn chưa chắc chia hết cho $4$.}
+\dong{$2$ là một kết quả thuận lợi.}
+\loigiai{Số ${{a}}$ không chia hết cho $4$, nên $4$ không là kết quả thuận lợi.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b30:1}
+Vòng quay có một phần ghi An và hai phần ghi Bình. Quay vòng và ghi tên ở phần kim chỉ. Nếu kim chỉ đúng vạch chia thì quay lại. Có bao nhiêu kết quả có thể?
+\choice{\True $2$}{$3$ \sai{Hai phần mang tên Bình cho cùng một kết quả vì đề yêu cầu ghi tên.}}{$1$ \sai{Dù mỗi lần quay chỉ ghi một tên, cả hai tên đều có thể xuất hiện.}}
+\loigiai{Hai kết quả có thể là An và Bình.}
+\end{ex}
+
+\end{tram}

@@ -1,0 +1,1025 @@
+% =====================================================================
+% Toán 8 · Chương V. Dữ liệu và biểu đồ · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b19 · phan: thong-ke
+% =====================================================================
+\chude{Biểu diễn dữ liệu bằng bảng, biểu đồ}
+
+\begin{tram}{Chọn biểu đồ phù hợp}
+\muctieu{Chọn biểu đồ cột, biểu đồ đoạn thẳng hoặc biểu đồ quạt tròn theo mục đích.}
+\yccd{8.S2 · Chọn biểu đồ cột, biểu đồ đoạn thẳng hoặc biểu đồ quạt tròn theo mục đích.}
+\kinang{k8-b19:1}
+
+\mannho{Mục đích ↔ biểu đồ}
+\begin{exmatch}
+\muc{1}
+Nối mỗi mục đích với biểu đồ phù hợp nhất.
+\pair{So sánh số sách giữa các tổ}{Biểu đồ cột}
+\pair{Theo dõi nhiệt độ qua các ngày}{Biểu đồ đoạn thẳng}
+\pair{Thể hiện tỉ lệ từng loại rác}{Biểu đồ quạt tròn}
+\loigiai{Cột giúp so sánh, đoạn thẳng cho thấy sự thay đổi theo thời gian, quạt tròn cho thấy tỉ lệ các phần trong một tổng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(20, 40, 60)
+Để thấy mỗi loại bánh chiếm bao nhiêu phần trăm trong ${{a}}$ chiếc bánh đã bán, dùng \dien{biểu đồ quạt tròn}.
+\thenhieu{biểu đồ đoạn thẳng}
+\loigiai{Mỗi loại bánh là một phần trong tổng số bánh đã bán.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Mục đích nào phù hợp nhất với biểu đồ đoạn thẳng khi theo dõi cây đậu trong ${{a}}$ tuần?
+\choice{\True Theo dõi chiều cao cây qua từng tuần}{So sánh chiều cao các cây trong cùng một ngày \sai{Đây là so sánh giữa các cây tại một thời điểm.}}
+\loigiai{Nối các điểm theo thứ tự tuần giúp quan sát sự thay đổi chiều cao qua thời gian.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(40, 60, 80)
+Nối mỗi biểu đồ với cách trình bày phù hợp cho sổ của đội tình nguyện.
+\pair{Biểu đồ cột}{So sánh số truyện và số vở đã góp}
+\pair{Biểu đồ quạt tròn}{Thể hiện tỉ lệ từng loại trong ${{a}}$ món đồ đã góp}
+\loigiai{Số lượng từng loại phù hợp với các cột. Tỉ lệ mỗi phần của cả đợt phù hợp với các hình quạt.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5, 6, 7)
+Chạm vào dòng chọn biểu đồ chưa phù hợp với mục đích.
+\dong{Biểu đồ cột để so sánh số xe ở các bãi.}
+\dongsai{Biểu đồ quạt tròn để theo dõi quãng đường đã đi sau mỗi phút trong ${{a}}$ phút.}{Các số đo được ghi theo thời gian và không phải các phần của một tổng.}
+\dong{Biểu đồ quạt tròn để thể hiện tỉ lệ học sinh theo phương tiện đến trường.}
+\loigiai{Quãng đường đi được thay đổi theo thời gian. Biểu đồ đoạn thẳng giúp theo dõi sự thay đổi ấy.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Để so sánh số bàn thắng giữa ${{a}}$ đội tại giải của trường, dùng \dien{biểu đồ cột}.
+\thenhieu{biểu đồ đoạn thẳng}
+\loigiai{Đặt các cột cạnh nhau để so sánh số bàn thắng giữa các đội.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Mục đích nào phù hợp nhất với biểu đồ quạt tròn khi khảo sát phương tiện đi học?
+\choice{\True Thể hiện tỉ lệ học sinh theo từng phương tiện chính}{Theo dõi số xe đạp tới trường qua các ngày \sai{Việc theo dõi qua các ngày cần giữ thứ tự thời gian.}}
+\loigiai{Mỗi phương tiện chiếm một phần trong tổng số học sinh, nếu mỗi bạn chỉ chọn một phương tiện chính.}
+\end{ex}
+
+\mannho{Chọn biểu đồ}
+\begin{ex}
+\muc{2}
+Bảng ghi nhiệt độ lúc 12 giờ trong một tuần. Chọn biểu đồ phù hợp nhất để thấy nhiệt độ thay đổi qua các ngày.
+\begin{tikzpicture}[font=\small]
+\node[inner sep=0pt] {\begin{tabular}{|l|ccccccc|}
+\hline
+Ngày & Hai & Ba & Tư & Năm & Sáu & Bảy & Chủ nhật \\
+\hline
+Nhiệt độ ($^\circ$C) & 26 & 28 & 29 & 28 & 27 & 26 & 27 \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\choice{\True Biểu đồ đoạn thẳng}{Biểu đồ cột \sai{Các cột giúp so sánh từng ngày. Mục đích ở đây là thấy diễn biến liên tiếp.}}{Biểu đồ quạt tròn \sai{Nhiệt độ các ngày không phải các phần của một tổng.}}
+\loigiai{Biểu đồ đoạn thẳng nối các điểm theo thứ tự ngày.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối từng biểu đồ với việc có thể làm từ bảng ghi số lượt mượn sách ở thư viện.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Tuần & Tuần 1 & Tuần 2 & Tuần 3 \\
+\hline
+Số lượt & $12$ & $18$ & $10$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\pair{Biểu đồ đoạn thẳng}{Theo dõi số lượt mượn qua ba tuần}
+\pair{Biểu đồ quạt tròn}{Thể hiện tỉ lệ lượt mượn của mỗi tuần trong cả đợt}
+\loigiai{Các tuần có thứ tự thời gian. Tổng lượt mượn trong cả đợt gồm lượt mượn của các tuần.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Chọn cách vẽ phù hợp nhất để so sánh số cây của ba lớp trong bảng.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Lớp & Lớp 8A & Lớp 8B & Lớp 8C \\
+\hline
+Số cây & $8$ & $12$ & $10$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\choice{\True Vẽ ba cột cho ba lớp}{Nối ba điểm theo thứ tự tên lớp \sai{Tên các lớp không tạo thành một dãy theo thời gian.}}
+\loigiai{Dùng một cột cho mỗi lớp, với đỉnh cột ở giá trị ứng với số cây.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6, 8, 10)
+Bảng ghi số lượt chọn từng loại câu lạc bộ. Để thấy phần của mỗi loại trong tổng số lượt chọn, hãy \dien{chia hình tròn thành ba hình quạt}.
+$$\begin{array}{l|ccc}\text{Loại} & \text{Toán} & \text{Cờ vua} & \text{Mĩ thuật}\\ \hline \text{Lượt chọn} & {{a}} & 12 & 10\end{array}$$
+\thenhieu{nối ba điểm theo thứ tự tên câu lạc bộ}
+\loigiai{Mỗi hình quạt biểu diễn tỉ lệ lượt chọn một loại trong tổng số lượt chọn.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Trạm đo ghi mực nước sông lúc 7 giờ mỗi ngày trong ${{a}}$ ngày. Chọn cách trình bày để thấy mực nước thay đổi qua các ngày.
+\choice{\True Nối các điểm theo thứ tự ngày đo}{Nối các điểm theo thứ tự từ mực nước thấp đến cao \sai{Sắp theo mực nước làm mất thứ tự ngày đo.}}{Chia hình tròn theo tỉ lệ các số đo \sai{Các số đo mực nước không phải các phần của một tổng.}}
+\loigiai{Trục ngang ghi các ngày theo thứ tự đo, rồi nối các điểm liên tiếp.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Một quầy ghi số li nước cam bán được theo từng buổi trong ${{a}}$ ngày. Chạm vào cách vẽ chưa phù hợp với mục đích nêu ở dòng đó.
+\dong{Vẽ các cột để so sánh số li bán vào các buổi.}
+\dongsai{Dùng các hình quạt để theo dõi số li bán tăng giảm từ buổi này sang buổi sau.}{Các hình quạt thể hiện phần của một tổng, khó thấy sự thay đổi qua từng buổi.}
+\dong{Vẽ các đoạn nối theo thứ tự các buổi để theo dõi số li bán ra.}
+\loigiai{Theo dõi số li bán ra theo thời gian cần giữ thứ tự các buổi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(14, 16, 18)
+Bảng ghi số xe đạp ở ba bãi lúc tan học. Để so sánh số xe giữa các bãi, hãy \dien{dùng một cột cho mỗi bãi}.
+$$\begin{array}{l|ccc}\text{Bãi xe} & \text{Bãi A} & \text{Bãi B} & \text{Bãi C}\\ \hline \text{Số xe} & 12 & {{a}} & 10\end{array}$$
+\thenhieu{nối ba điểm theo thứ tự tên bãi}
+\loigiai{Ba cột cho thấy ngay sự chênh lệch về số xe giữa các bãi.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Chuyển bảng thành biểu đồ}
+\muctieu{Dùng bảng số liệu để hoàn thiện biểu đồ cột và biểu đồ quạt tròn.}
+\yccd{8.S2 · Dùng bảng số liệu để hoàn thiện biểu đồ cột và biểu đồ quạt tròn.}
+\kinang{k8-b19:2}
+
+\mannho{Chiều cao cột}
+\begin{exfb}
+\muc{1}
+Ở biểu đồ số sách trả theo ngày, đỉnh cột thứ Ba ứng với số nào trên trục dọc?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Thứ & Hai & Ba & Tư \\
+\hline
+Số sách trả & $4$ & $6$ & $8$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (3.43,0) rectangle (4.01,4);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số sách trả};
+\node[below] at (1.24,0) {Hai};
+\node[below] at (2.48,0) {Ba};
+\node[below] at (3.72,0) {Tư};
+\end{tikzpicture}
+\shortans{6}
+\saithuong{4}{Hãy đọc số sách ở cột Thứ Ba trong bảng.}
+\loigiai{Thứ Ba trả 6 quyển, nên đỉnh cột thứ Ba ứng với vạch 6.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 9)
+Điền giá trị trên trục dọc ứng với đỉnh cột của lớp 8B khi vẽ biểu đồ số chậu cây được chăm sóc. \dien{${{a}}$}.
+$$\begin{array}{l|ccc}\text{Lớp} & \text{8A} & \text{8B} & \text{8C}\\ \hline \text{Số chậu} & 7 & {{a}} & 10\end{array}$$
+\thenhieu{$7$}{$10$}
+\loigiai{Lấy số chậu cây ở cột Lớp 8B trong bảng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(12, 14)
+Khi vẽ biểu đồ số lượt mượn truyện, đỉnh cột của tuần 3 ứng với số nào trên trục dọc?
+$$\begin{array}{l|ccc}\text{Tuần} & \text{Tuần 1} & \text{Tuần 2} & \text{Tuần 3}\\ \hline \text{Số lượt} & 10 & 8 & {{a}}\end{array}$$
+\shortans{{{a}}}
+\saithuong{10}{Số lượt mượn ở tuần 1 nằm ở cột đầu của bảng.}
+\loigiai{Tuần 3 có ${{a}}$ lượt mượn, nên đặt đỉnh cột tại giá trị ấy.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3)
+Nối mỗi cột của biểu đồ lượng mưa với số đo ứng với đỉnh cột.
+$$\begin{array}{l|cc}\text{Ngày} & \text{Thứ Hai} & \text{Thứ Ba}\\ \hline \text{Lượng mưa (milimét)} & {{a}} & {{a+2}}\end{array}$$
+\pair{Cột thứ Hai}{${{a}}$ milimét}
+\pair{Cột thứ Ba}{${{a+2}}$ milimét}
+\loigiai{Đọc lượng mưa ở ngày tương ứng rồi dùng số đo đó để xác định đỉnh cột.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(16, 18)
+Khi vẽ biểu đồ số lượt gửi xe, đỉnh cột buổi trưa ứng với giá trị nào?
+$$\begin{array}{l|ccc}\text{Buổi} & \text{Sáng} & \text{Trưa} & \text{Chiều}\\ \hline \text{Số lượt} & 12 & {{a}} & 8\end{array}$$
+\choice{\True ${{a}}$}{$12$ \sai{Đây là số lượt gửi xe vào buổi sáng.}}{$8$ \sai{Đây là số lượt gửi xe vào buổi chiều.}}
+\loigiai{Đọc số lượt gửi xe tại buổi trưa rồi chọn đúng giá trị trên trục dọc.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 24)
+Khi vẽ biểu đồ số vỏ chai thu gom được, đỉnh cột của tổ 1 ứng với số nào trên trục dọc?
+$$\begin{array}{l|ccc}\text{Tổ} & \text{Tổ 1} & \text{Tổ 2} & \text{Tổ 3}\\ \hline \text{Số vỏ chai} & {{a}} & 18 & 14\end{array}$$
+\shortans{{{a}}}
+\saithuong{18}{Hãy lấy số vỏ chai của tổ 1. Số 18 là của tổ 2.}
+\loigiai{Số vỏ chai của tổ 1 là ${{a}}$. Đỉnh cột của tổ 1 ứng với giá trị đó.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Vẽ biểu đồ cột số vé theo buổi, mỗi khoảng giữa hai vạch liền nhau ứng với 5 vé. Cột buổi tối cao bao nhiêu khoảng?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Buổi & Sáng & Chiều & Tối \\
+\hline
+Số vé & $15$ & $25$ & $35$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\shortans{7}
+\saithuong{35}{Em đã đọc đúng số vé, hãy chia cho số vé ứng với mỗi khoảng.}
+\loigiai{Từ vạch 0 đến vạch 35 có $35:5=7$ khoảng.}
+\end{exfb}
+
+\mannho{Góc ở tâm của hình quạt}
+\begin{exfb}
+\muc{1}
+Trong biểu đồ quạt tròn, nhóm đi xe đạp chiếm $25\%$. Góc ở tâm của hình quạt này bằng bao nhiêu độ?
+\shortans{90}
+\saithuong{25}{Tỉ lệ phần trăm cho biết phần của cả hình tròn. Hãy lấy phần đó của góc trọn 360 độ.}
+\loigiai{Một phần tư của $360^\circ$ là $90^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10, 20)
+Tỉ lệ lượt chọn của một câu lạc bộ là ${{a}}\%$. Góc ở tâm của hình quạt tương ứng bằng \dien{${{3.6*a}}^\circ$}.
+\thenhieu{${{a}}^\circ$}{${{1.8*a}}^\circ$}
+\loigiai{Nhân góc trọn 360 độ với tỉ lệ phần trăm của câu lạc bộ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(30, 40)
+Hình quạt biểu diễn ${{a}}\%$ số phiếu có góc ở tâm bằng bao nhiêu?
+\choice{\True ${{3.6*a}}^\circ$}{${{1.8*a}}^\circ$ \sai{Em đã lấy tỉ lệ phần trăm của nửa hình tròn.}}{${{a}}^\circ$ \sai{Số phần trăm chưa phải số đo góc ở tâm.}}
+\loigiai{Lấy đúng tỉ lệ phần trăm của $360^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(50, 75)
+Một loại rác chiếm ${{a}}\%$ khối lượng rác thu gom. Góc ở tâm của hình quạt biểu diễn loại rác đó bằng bao nhiêu độ?
+\shortans{{{3.6*a}}}
+\saithuong{{{a}}}{Hãy đổi tỉ lệ phần trăm sang số đo góc bằng cách nhân với góc trọn.}
+\loigiai{Nhân 360 với tỉ lệ của loại rác, được ${{3.6*a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 15)
+Nối tỉ lệ diện tích của mỗi nhóm cây với số đo góc ở tâm của hình quạt tương ứng.
+\pair{${{a}}\%$}{${{3.6*a}}^\circ$}
+\pair{${{100-a}}\%$}{${{3.6*(100-a)}}^\circ$}
+\loigiai{Mỗi số đo góc bằng 360 độ nhân với tỉ lệ của nhóm cây.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(60, 70)
+Khi vẽ hình quạt cho nhóm chiếm ${{a}}\%$ số học sinh, chạm vào dòng viết sai.
+\dong{Cả hình tròn ứng với $360^\circ$.}
+\dong{${{a}}\%=\dfrac{{{a}}}{100}$.}
+\dongsai{Góc ở tâm bằng ${{1.8*a}}^\circ$.}{Kết quả này lấy theo nửa hình tròn. Hãy lấy theo cả hình tròn.}
+\loigiai{Số đo góc bằng 360 độ nhân với tỉ lệ viết dưới dạng phân số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Hình quạt biểu diễn $\dfrac13$ tổng lượng nước tưới có góc ở tâm bằng bao nhiêu độ?
+\shortans{120}
+\saithuong{60}{Hãy chia góc trọn cho 3. Số 60 là kết quả khi chia góc bẹt.}
+\loigiai{Chia $360^\circ$ thành ba phần bằng nhau, được $120^\circ$ mỗi phần.}
+\end{exfb}
+
+\mannho{Cột nào sai}
+\begin{ex}
+\muc{2}
+Chọn cột vẽ sai trong biểu đồ số sách trả.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Ngày & Hai & Ba & Tư \\
+\hline
+Số sách trả & $4$ & $10$ & $6$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\fill[blue!52] (3.43,0) rectangle (4.01,3);
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số quyển};
+\node[below] at (1.24,0) {Hai};
+\node[below] at (2.48,0) {Ba};
+\node[below] at (3.72,0) {Tư};
+\end{tikzpicture}
+\choice{\True Cột thứ Ba}{Cột thứ Hai \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}{Cột thứ Tư \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}
+\loigiai{Cột thứ Ba đang dừng ở vạch 8, trong khi bảng ghi 10.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(15, 20)
+Đối chiếu số vé trong bảng với biểu đồ rồi chạm vào nhận xét sai.
+$$\begin{array}{l|ccc}\text{Buổi} & \text{Sáng} & \text{Trưa} & \text{Tối}\\ \hline \text{Số vé} & {{a}} & 20 & 15\end{array}$$
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*5}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\fill[blue!52] (3.43,0) rectangle (4.01,3);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số vé};
+\node[below] at (1.24,0) {Sáng};
+\node[below] at (2.48,0) {Trưa};
+\node[below] at (3.72,0) {Tối};
+\end{tikzpicture}
+\dongsai{Cột sáng khớp với bảng.}{Đối chiếu giá trị đỉnh cột với đúng ô trong bảng.}
+\dong{Cột trưa khớp với bảng.}
+\dong{Cột tối khớp với bảng.}
+\loigiai{Cột buổi sáng đang ở vạch 10. Bảng ghi ${{a}}$ vé.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 6)
+Chọn cột sai trong biểu đồ số vòng chạy.
+$$\begin{array}{l|ccc}\text{Bạn} & \text{An} & \text{Bình} & \text{Chi}\\ \hline \text{Số vòng} & 3 & 5 & {{a}}\end{array}$$
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*1}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,5);
+\fill[blue!52] (3.43,0) rectangle (4.01,4);
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số vòng};
+\node[below] at (1.24,0) {An};
+\node[below] at (2.48,0) {Bình};
+\node[below] at (3.72,0) {Chi};
+\end{tikzpicture}
+\choice{\True Cột của Chi}{Cột của An \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}{Cột của Bình \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}
+\loigiai{Cột của Chi ở vạch 4, trong khi bảng ghi ${{a}}$ vòng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 25)
+Đối chiếu bảng số cây với biểu đồ rồi kéo tên cột vẽ sai vào ô. \dien{Cột tháng 2}.
+$$\begin{array}{l|ccc}\text{Tháng} & \text{Tháng 1} & \text{Tháng 2} & \text{Tháng 3}\\ \hline \text{Số cây} & 10 & {{a}} & 20\end{array}$$
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*5}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,3);
+\fill[blue!52] (3.43,0) rectangle (4.01,4);
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số cây};
+\node[below] at (1.24,0) {Tháng 1};
+\node[below] at (2.48,0) {Tháng 2};
+\node[below] at (3.72,0) {Tháng 3};
+\end{tikzpicture}
+\thenhieu{Cột tháng 1}{Cột tháng 3}
+\loigiai{Cột tháng 2 đang ở vạch 15. Bảng ghi ${{a}}$ cây.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(10, 12)
+Đối chiếu số chai thu gom rồi chạm vào nhận xét sai.
+$$\begin{array}{l|ccc}\text{Tổ} & \text{Tổ 1} & \text{Tổ 2} & \text{Tổ 3}\\ \hline \text{Số chai} & 8 & 10 & {{a}}\end{array}$$
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,4);
+\fill[blue!52] (2.19,0) rectangle (2.77,5);
+\fill[blue!52] (3.43,0) rectangle (4.01,3);
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số chai};
+\node[below] at (1.24,0) {Tổ 1};
+\node[below] at (2.48,0) {Tổ 2};
+\node[below] at (3.72,0) {Tổ 3};
+\end{tikzpicture}
+\dong{Cột tổ 1 khớp với bảng.}
+\dong{Cột tổ 2 khớp với bảng.}
+\dongsai{Cột tổ 3 khớp với bảng.}{Đối chiếu giá trị đỉnh cột với đúng ô trong bảng.}
+\loigiai{Cột tổ 3 đang ở vạch 6. Bảng ghi ${{a}}$ chai.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 25)
+Chọn cột sai trong biểu đồ số xe ở ba bãi.
+$$\begin{array}{l|ccc}\text{Bãi xe} & \text{Bãi A} & \text{Bãi B} & \text{Bãi C}\\ \hline \text{Số xe} & {{a}} & 10 & 20\end{array}$$
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*5}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,2);
+\fill[blue!52] (3.43,0) rectangle (4.01,4);
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số xe};
+\node[below] at (1.24,0) {Bãi A};
+\node[below] at (2.48,0) {Bãi B};
+\node[below] at (3.72,0) {Bãi C};
+\end{tikzpicture}
+\choice{\True Cột bãi A}{Cột bãi B \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}{Cột bãi C \sai{Giá trị ở đỉnh cột này khớp với số liệu trong bảng.}}
+\loigiai{Cột bãi A đang ở vạch 15, khác với số xe trong bảng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Đối chiếu bảng số bạn đăng kí từng môn rồi kéo tên cột vẽ sai vào ô. \dien{Cột bơi}.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Môn & Cờ vua & Bóng rổ & Bơi \\
+\hline
+Số bạn & $12$ & $16$ & $4$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*4}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\fill[blue!52] (3.43,0) rectangle (4.01,2);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số bạn};
+\node[below] at (1.24,0) {Cờ vua};
+\node[below] at (2.48,0) {Bóng rổ};
+\node[below] at (3.72,0) {Bơi};
+\end{tikzpicture}
+\thenhieu{Cột cờ vua}{Cột bóng rổ}
+\loigiai{Cột môn bơi đang ở vạch 8, nhưng bảng ghi 4 bạn.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Chuyển biểu đồ thành bảng}
+\muctieu{Đọc số liệu từ biểu đồ và dùng số liệu đó để lập lại bảng.}
+\yccd{8.S2 · Đọc số liệu từ biểu đồ và dùng số liệu đó để lập lại bảng.}
+\kinang{k8-b19:3}
+
+\mannho{Đọc giá trị}
+\begin{exfbs}
+\muc{1}
+Điền số quyển sách đã mượn của lớp 8A và lớp 8B.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\fill[blue!52] (3.43,0) rectangle (4.01,2);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số quyển};
+\node[below] at (1.24,0) {8A};
+\node[below] at (2.48,0) {8B};
+\node[below] at (3.72,0) {8C};
+\end{tikzpicture}
+\oso{Lớp 8A}{6}
+\oso{Lớp 8B}{8}
+\loigiai{Đọc các vạch ngang đi qua đỉnh hai cột 8A và 8B.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(1, 2)
+Điền khối lượng giấy thu gom của tổ ${{a}}$ và tổ 3 theo kilôgam.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*5}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,3);
+\fill[blue!52] (3.43,0) rectangle (4.01,5);
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Khối lượng giấy (kilôgam)};
+\node[below] at (1.24,0) {Tổ 1};
+\node[below] at (2.48,0) {Tổ 2};
+\node[below] at (3.72,0) {Tổ 3};
+\end{tikzpicture}
+\oso{Tổ ${{a}}$}{{{5*a+5}}}
+\oso{Tổ 3}{25}
+\loigiai{Đọc vạch ngang qua đỉnh cột của từng tổ. Mỗi khoảng ứng với 5 kilôgam.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Điền số cây theo từng nhóm. Nhóm 1 có \dien{$4$} cây, nhóm ${{a}}$ có \dien{${{2*a+8}}$} cây.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6,7} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,6);
+\fill[blue!52] (3.43,0) rectangle (4.01,7);
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số cây};
+\node[below] at (1.24,0) {Nhóm 1};
+\node[below] at (2.48,0) {Nhóm 2};
+\node[below] at (3.72,0) {Nhóm 3};
+\end{tikzpicture}
+\thenhieu{$2$}
+\loigiai{Đọc đỉnh cột của nhóm 1 và của nhóm còn lại được hỏi.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(1, 2)
+Điền số lượt mượn sách của tuần ${{a}}$ và tuần 4.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5} {
+  \draw[gray!26] (0,\y)--(5.51,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*6}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\fill[blue!52] (3.43,0) rectangle (4.01,2);
+\fill[blue!52] (4.67,0) rectangle (5.25,5);
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(5.63,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số lượt};
+\node[below] at (1.24,0) {Tuần 1};
+\node[below] at (2.48,0) {Tuần 2};
+\node[below] at (3.72,0) {Tuần 3};
+\node[below] at (4.96,0) {Tuần 4};
+\end{tikzpicture}
+\oso{Tuần ${{a}}$}{{{12+6*a}}}
+\oso{Tuần 4}{30}
+\loigiai{Đọc theo đỉnh cột của từng tuần, mỗi khoảng ứng với 6 lượt.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Nối loại cây với số cây tương ứng để hoàn thành bảng số liệu.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6,7} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*1}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,5);
+\fill[blue!52] (3.43,0) rectangle (4.01,7);
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số cây};
+\node[below] at (1.24,0) {Phượng};
+\node[below] at (2.48,0) {Bàng};
+\node[below] at (3.72,0) {Sấu};
+\end{tikzpicture}
+\pair{Phượng}{$2$}
+\pair{Bàng}{$5$}
+\pair{Sấu}{$7$}
+\loigiai{Cột phượng đến vạch 2, cột bàng đến vạch 5, cột sấu đến vạch 7.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3)
+Chạm vào dòng ghi sai số người ở các nhóm tham quan.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6,7,8,9} {
+  \draw[gray!26] (0,\y)--(5.51,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*3}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,1);
+\fill[blue!52] (2.19,0) rectangle (2.77,3);
+\fill[blue!52] (3.43,0) rectangle (4.01,7);
+\fill[blue!52] (4.67,0) rectangle (5.25,9);
+\draw[->] (0,0)--(0,9.65);
+\draw[->] (0,0)--(5.63,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,9.68) {Số người};
+\node[below] at (1.24,0) {Nhóm 1};
+\node[below] at (2.48,0) {Nhóm 2};
+\node[below] at (3.72,0) {Nhóm 3};
+\node[below] at (4.96,0) {Nhóm 4};
+\end{tikzpicture}
+\dong{Nhóm 1 có 3 người.}
+\dongsai{Nhóm ${{a}}$ có 27 người.}{Hãy đọc vạch ngang đi qua đỉnh cột của nhóm này.}
+\dong{Nhóm 4 có 27 người.}
+\loigiai{Đọc số người từ các đỉnh cột, mỗi khoảng ứng với 3 người.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+Điền số suất ăn đã chuẩn bị ở hai ca trong buổi tập huấn.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(3.0300000000000002,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*10}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(3.15,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số suất};
+\node[below] at (1.24,0) {Ca sáng};
+\node[below] at (2.48,0) {Ca chiều};
+\end{tikzpicture}
+\oso{Ca sáng}{20}
+\oso{Ca chiều}{40}
+\loigiai{Đọc vạch ngang qua đỉnh mỗi cột. Mỗi khoảng ứng với 10 suất.}
+\end{exfbs}
+
+\mannho{Phần trăm thành số lượng}
+\begin{exfb}
+\muc{2}
+Có 30 bạn bình chọn môn thể thao yêu thích. Đọc biểu đồ rồi tính số bạn chọn cầu lông.
+\begin{tikzpicture}[font=\small]
+\node[font=\small\bfseries] at (.92,1.74) {Môn thể thao được chọn};
+\fill[blue!25] (0,0)--(canvas polar cs:angle=90,radius=1.38cm) arc[start angle=90,end angle=234,radius=1.38]--cycle;
+\fill[orange!32] (0,0)--(canvas polar cs:angle=234,radius=1.38cm) arc[start angle=234,end angle=414,radius=1.38]--cycle;
+\fill[teal!25] (0,0)--(canvas polar cs:angle=414,radius=1.38cm) arc[start angle=414,end angle=450,radius=1.38]--cycle;
+\draw[white] (0,0)--(canvas polar cs:angle=90,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=234,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=414,radius=1.38cm);
+\node at (canvas polar cs:angle=162.00,radius=.90cm) {40\%};
+\node at (canvas polar cs:angle=324.00,radius=.90cm) {50\%};
+\node at (canvas polar cs:angle=432.00,radius=.90cm) {10\%};
+\fill[blue!25] (1.68,0.65) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.77) {Cầu lông};
+\fill[orange!32] (1.68,0.03) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.15) {Bóng đá};
+\fill[teal!25] (1.68,-0.59) rectangle +(0.24,0.24);
+\node[right] at (1.96,-0.47) {Bơi};
+\end{tikzpicture}
+\shortans{12}
+\saithuong{40}{Số 40 trên hình quạt là phần trăm. Hãy lấy tỉ lệ đó của 30 bạn.}
+\loigiai{Cầu lông chiếm $40\%$ nên có $30\cdot40\%=12$ bạn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(16, 20)
+Trong ${{a}}$ cuốn sách của tủ sách lớp, sách khoa học chiếm $25\%$. Điền số cuốn sách khoa học. \dien{${{a/4}}$}.
+\thenhieu{$25$}{${{a*3/4}}$}
+\loigiai{Số sách khoa học bằng một phần tư tổng số sách.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 30)
+Có ${{a}}$ bạn chọn nơi tham quan. Theo biểu đồ, có bao nhiêu bạn chọn vườn thực vật?
+\begin{tikzpicture}[font=\small]
+\node[font=\small\bfseries] at (.92,1.74) {Nơi tham quan được chọn};
+\fill[blue!25] (0,0)--(canvas polar cs:angle=90,radius=1.38cm) arc[start angle=90,end angle=270,radius=1.38]--cycle;
+\fill[orange!32] (0,0)--(canvas polar cs:angle=270,radius=1.38cm) arc[start angle=270,end angle=414,radius=1.38]--cycle;
+\fill[teal!25] (0,0)--(canvas polar cs:angle=414,radius=1.38cm) arc[start angle=414,end angle=450,radius=1.38]--cycle;
+\draw[white] (0,0)--(canvas polar cs:angle=90,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=270,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=414,radius=1.38cm);
+\node at (canvas polar cs:angle=180.00,radius=.90cm) {50\%};
+\node at (canvas polar cs:angle=342.00,radius=.90cm) {40\%};
+\node at (canvas polar cs:angle=432.00,radius=.90cm) {10\%};
+\fill[blue!25] (1.68,0.65) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.77) {Vườn thực vật};
+\fill[orange!32] (1.68,0.03) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.15) {Sân vận động};
+\fill[teal!25] (1.68,-0.59) rectangle +(0.24,0.24);
+\node[right] at (1.96,-0.47) {Bảo tàng};
+\end{tikzpicture}
+\choice{\True ${{a/2}}$}{${{a/10}}$ \sai{Đây là số bạn chọn bảo tàng.}}{$50$ \sai{Số trên hình quạt là tỉ lệ phần trăm.}}
+\loigiai{Vườn thực vật chiếm một nửa, nên có ${{a/2}}$ bạn chọn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30, 40)
+Đội tình nguyện nhận ${{a}}$ món đồ, trong đó vở chiếm $60\%$. Có bao nhiêu quyển vở?
+\shortans{{{0.6*a}}}
+\saithuong{{{0.4*a}}}{Em vừa tính số món đồ thuộc các loại còn lại.}
+\loigiai{Lấy tổng số món đồ nhân với tỉ lệ vở, được ${{0.6*a}}$ quyển.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(35, 40)
+Có ${{a}}$ lượt chọn hoạt động. Nối mỗi hoạt động với số lượt chọn tương ứng.
+\pair{Vẽ ($20\%$)}{${{a/5}}$}
+\pair{Kịch ($80\%$)}{${{4*a/5}}$}
+\loigiai{Nhân tổng số lượt với tỉ lệ của từng hoạt động.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(50, 60)
+Có ${{a}}$ bạn đăng kí dự hội thao. Chạm vào dòng đổi tỉ lệ sang số bạn sai.
+\dong{$50\%$ đăng kí chạy, tương ứng ${{a/2}}$ bạn.}
+\dongsai{$40\%$ đăng kí nhảy dây, tương ứng 40 bạn.}{Số 40 là phần trăm của tổng số bạn.}
+\dong{$10\%$ đăng kí đá cầu, tương ứng ${{a/10}}$ bạn.}
+\loigiai{Nhóm nhảy dây chiếm $40\%$ nên có ${{0.4*a}}$ bạn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Cửa hàng có 50 đơn giao trong ngày, trong đó $90\%$ đơn giao bằng xe máy. Có bao nhiêu đơn giao bằng xe máy?
+\shortans{45}
+\saithuong{5}{Số 5 chỉ ứng với một phần mười tổng số đơn.}
+\loigiai{Mười phần trăm của 50 là 5, nên chín phần mười của 50 là 45.}
+\end{exfb}
+
+\mannho{Giá trị còn thiếu}
+\begin{exfb}
+\muc{3}
+%@ a = chon(16, 18)
+Đội trực nhật thu gom ${{a}}$ vỏ chai trong ba ngày. Biểu đồ còn thiếu cột thứ Tư. Thứ Tư thu được bao nhiêu vỏ chai?
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,3);
+\draw[->] (0,0)--(0,4.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,4.68) {Số vỏ chai};
+\node[below] at (1.24,0) {Hai};
+\node[below] at (2.48,0) {Ba};
+\node[below] at (3.72,0) {Tư};
+\end{tikzpicture}
+\shortans{{{a-10}}}
+\saithuong{{{a-6}}}{Cần trừ số vỏ chai của cả hai ngày đã có cột.}
+\loigiai{Hai ngày đầu thu được 4 và 6 vỏ chai. Lấy tổng trừ 10, còn ${{a-10}}$ vỏ chai.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(14, 15)
+Có ${{a}}$ bạn đăng kí một trong ba môn. Đọc biểu đồ rồi điền số bạn đăng kí bơi. \dien{${{a-5}}$}.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6,7,8,9,10} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*1}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,2);
+\fill[blue!52] (2.19,0) rectangle (2.77,3);
+\draw[->] (0,0)--(0,10.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,10.68) {Số bạn};
+\node[below] at (1.24,0) {Đá cầu};
+\node[below] at (2.48,0) {Chạy};
+\node[below] at (3.72,0) {Bơi};
+\end{tikzpicture}
+\thenhieu{${{a-3}}$}{${{a-2}}$}
+\loigiai{Đọc được 2 bạn đá cầu và 3 bạn chạy. Lấy tổng trừ 5.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(19, 20)
+Giải đấu có ${{a}}$ trận. Biểu đồ còn thiếu cột số trận chơi vào Chủ nhật. Chủ nhật có bao nhiêu trận?
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6,7,8,9,10,11,12} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*1}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,5);
+\draw[->] (0,0)--(0,12.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,12.68) {Số trận};
+\node[below] at (1.24,0) {Thứ Sáu};
+\node[below] at (2.48,0) {Thứ Bảy};
+\node[below] at (3.72,0) {Chủ nhật};
+\end{tikzpicture}
+\shortans{{{a-8}}}
+\saithuong{{{a-5}}}{Hãy trừ cả số trận thứ Sáu và số trận thứ Bảy.}
+\loigiai{Thứ Sáu và thứ Bảy có tất cả 8 trận. Lấy tổng trừ 8, còn ${{a-8}}$ trận.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(50, 60)
+Có ${{a}}$ học sinh đến trường bằng một trong ba cách trên biểu đồ. Biểu đồ chưa ghi tỉ lệ đi xe buýt. Có bao nhiêu bạn đi xe buýt?
+\begin{tikzpicture}[font=\small]
+\node[font=\small\bfseries] at (.92,1.74) {Cách đến trường};
+\fill[blue!25] (0,0)--(canvas polar cs:angle=90,radius=1.38cm) arc[start angle=90,end angle=162,radius=1.38]--cycle;
+\fill[orange!32] (0,0)--(canvas polar cs:angle=162,radius=1.38cm) arc[start angle=162,end angle=342,radius=1.38]--cycle;
+\fill[teal!25] (0,0)--(canvas polar cs:angle=342,radius=1.38cm) arc[start angle=342,end angle=450,radius=1.38]--cycle;
+\draw[white] (0,0)--(canvas polar cs:angle=90,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=162,radius=1.38cm);
+\draw[white] (0,0)--(canvas polar cs:angle=342,radius=1.38cm);
+\node at (canvas polar cs:angle=126.00,radius=.90cm) {20\%};
+\node at (canvas polar cs:angle=252.00,radius=.90cm) {50\%};
+\node at (canvas polar cs:angle=396.00,radius=.90cm) {};
+\fill[blue!25] (1.68,0.65) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.77) {Đi bộ};
+\fill[orange!32] (1.68,0.03) rectangle +(0.24,0.24);
+\node[right] at (1.96,0.15) {Xe đạp};
+\fill[teal!25] (1.68,-0.59) rectangle +(0.24,0.24);
+\node[right] at (1.96,-0.47) {Xe buýt};
+\end{tikzpicture}
+\shortans{{{0.3*a}}}
+\saithuong{{{0.7*a}}}{Em đã tính số bạn đi bộ hoặc đi xe đạp.}
+\loigiai{Hai cách kia chiếm $70\%$. Xe buýt chiếm $30\%$, ứng với ${{0.3*a}}$ bạn.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b19:1}
+%@ a = chon(3, 4, 5)
+Nối mục đích trình bày số liệu của thư viện với biểu đồ phù hợp nhất.
+\pair{So sánh số lượt mượn của ${{a}}$ lớp}{Biểu đồ cột}
+\pair{Theo dõi số lượt mượn theo từng tháng}{Biểu đồ đoạn thẳng}
+\loigiai{Các cột giúp so sánh các lớp, còn các đoạn thẳng giúp theo dõi sự thay đổi theo thời gian.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+\kn{k8-b19:3}
+Điền số phút tập đàn vào thứ Hai và thứ Tư.
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*10}
+  \node[left] at (0,\y) {\nhan};
+}
+\draw[->] (0,0)--(0,3.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,3.68) {Thời gian (phút)};
+\node[below] at (1.24,0) {Hai};
+\node[below] at (2.48,0) {Ba};
+\node[below] at (3.72,0) {Tư};
+\draw[blue!75!black,thick] (1.24,2)--(2.48,1)--(3.72,3);
+\fill[blue!75!black] (1.24,2) circle (2pt);
+\fill[blue!75!black] (2.48,1) circle (2pt);
+\fill[blue!75!black] (3.72,3) circle (2pt);
+\end{tikzpicture}
+\oso{Thứ Hai}{20}
+\oso{Thứ Tư}{30}
+\loigiai{Đọc mỗi điểm theo vạch ngang cùng độ cao.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b19:2}
+%@ a = chon(14, 16, 18)
+Bảng ghi số lượt khách đến thư viện. Khi vẽ biểu đồ cột, đỉnh cột của chiều thứ Ba ứng với giá trị \dien{${{a}}$}.
+$$\begin{array}{l|ccc}\text{Buổi chiều} & \text{Thứ Hai} & \text{Thứ Ba} & \text{Thứ Tư}\\ \hline \text{Số lượt} & 12 & {{a}} & 15\end{array}$$
+\thenhieu{$12$}{$15$}
+\loigiai{Dùng đúng số lượt khách ở chiều thứ Ba.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b19:1}
+%@ a = chon(30, 40)
+Mỗi bạn trong ${{a}}$ bạn dự hội sách chỉ chọn một thể loại yêu thích. Cần thể hiện phần trăm của từng thể loại. Biểu đồ nào phù hợp nhất?
+\choice{\True Biểu đồ quạt tròn}{Biểu đồ đoạn thẳng \sai{Các thể loại không có thứ tự thời gian.}}
+\loigiai{Mỗi thể loại chiếm một phần trong tổng số lượt chọn, phù hợp với biểu đồ quạt tròn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b19:3}
+%@ a = chon(25, 35, 45)
+Có ${{a}}$ phiếu chọn loại quả yêu thích. Nhãn chiếm $20\%$ số phiếu. Có bao nhiêu phiếu chọn nhãn?
+\shortans{{{a/5}}}
+\saithuong{20}{Đây là tỉ lệ phần trăm, hãy nhân với số phiếu.}
+\loigiai{Một phần năm tổng số phiếu là ${{a/5}}$ phiếu.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b19:2}
+%@ a = chon(20, 30, 40)
+Khi biểu diễn ${{a}}\%$ số bình nước bằng một hình quạt, chạm vào dòng ghi sai.
+\dong{Cả hình tròn ứng với $100\%$.}
+\dong{Mỗi $10\%$ ứng với $36^\circ$.}
+\dongsai{Góc ở tâm của hình quạt bằng ${{1.8*a}}^\circ$.}{Kết quả này tính theo nửa hình tròn. Hãy tính theo cả hình tròn.}
+\loigiai{Tổng số bình ứng với 360 độ. Góc ở tâm của hình quạt bằng ${{3.6*a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b19:3}
+%@ a = chon(24, 26)
+Trong ${{a}}$ lượt đăng kí, mỗi lượt chọn đúng một hoạt động. Biểu đồ còn thiếu cột Đá cầu. Có bao nhiêu lượt chọn đá cầu?
+\begin{tikzpicture}[x=1.4cm,y=.45cm,font=\small]
+\foreach \y in {1,2,3,4,5,6} {
+  \draw[gray!26] (0,\y)--(4.27,\y);
+  \pgfmathtruncatemacro{\nhan}{\y*2}
+  \node[left] at (0,\y) {\nhan};
+}
+\fill[blue!52] (0.95,0) rectangle (1.53,3);
+\fill[blue!52] (2.19,0) rectangle (2.77,4);
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.39,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số lượt};
+\node[below] at (1.24,0) {Chạy};
+\node[below] at (2.48,0) {Bơi};
+\node[below] at (3.72,0) {Đá cầu};
+\end{tikzpicture}
+\shortans{{{a-14}}}
+\saithuong{{{a-8}}}{Cần trừ số lượt của cả hai hoạt động đã có cột.}
+\loigiai{Chạy và bơi có tất cả 14 lượt. Lấy tổng trừ 14, còn ${{a-14}}$ lượt.}
+\end{exfb}
+
+\end{tram}

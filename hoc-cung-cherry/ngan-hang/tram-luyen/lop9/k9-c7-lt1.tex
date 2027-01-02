@@ -1,0 +1,465 @@
+% =====================================================================
+% Toán 9 · Chương VII. Tần số và tần số tương đối · Luyện tập chung · Bản nháp
+% Mã bài: k9-c7-lt1 · phan: thong-ke
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Đổi và so sánh số liệu}
+\muctieu{Đổi giữa tần số và tần số tương đối, rồi dùng tần số tương đối để so sánh hai mẫu.}
+\yccd{Xác định được tần số của một giá trị. Xác định được tần số tương đối của một giá trị. Giải thích được ý nghĩa và vai trò của tần số tương đối trong thực tiễn.}
+\kinang{k9-c7-lt1:1}
+
+\mannho{Từ số lần xuất hiện đến phần trăm}
+\begin{exfb}
+\muc{1}
+Số kiện hàng giao trong sáu chuyến là $4; 6; 5; 4; 7; 5$. Có bao nhiêu chuyến giao $6$ kiện?
+\shortans{1}
+\saithuong{6}{Hãy đếm số lần thấy giá trị được hỏi trong dãy.}
+\loigiai{Chỉ có $1$ chuyến giao $6$ kiện.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(8,12)
+Bảng ghi số đơn của quầy bánh, mỗi đơn chỉ đặt một loại bánh. Cỡ mẫu dùng để tính tần số tương đối là bao nhiêu?
+$\begin{array}{l|ccc}\text{Loại bánh}&\text{Mì}&\text{Bao}&\text{Ngọt}\\\hline \text{Số đơn}&9&7&{{n}}\end{array}$
+\choice{\True ${{16+n}}$}{${{n+9}}$ \sai{Hãy tính cả đơn bánh bao vào cỡ mẫu.}}{$3$ \sai{Đó là số loại bánh. Cỡ mẫu là tổng số đơn.}}
+\loigiai{Cỡ mẫu là $9+7+{{n}}={{16+n}}$ đơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2,3)
+Trong $20$ bình nước được kiểm tra, có ${{n}}$ bình bị rò. Điền tần số tương đối của bình bị rò. \dien{${{5*n}}\%$}
+\thenhieu{${{n}}\%$}{${{100-5*n}}\%$}
+\loigiai{Lấy số bình bị rò chia cho tổng số bình, được $\dfrac{{{n}}}{20}={{5*n}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(8,9)
+Trong $25$ ngày theo dõi vườn rau có ${{n}}$ ngày mưa. Có bao nhiêu phần trăm số ngày theo dõi có mưa?
+\shortans{{{4*n}}}
+\saithuong{{{n}}}{Hãy chia số ngày mưa cho tổng số ngày theo dõi rồi đổi sang phần trăm.}
+\loigiai{Có $\dfrac{{{n}}}{25}={{4*n}}\%$ số ngày theo dõi có mưa.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(4,5)
+Trong $10$ lượt mượn sách, có ${{n}}$ lượt mượn truyện và ${{n-2}}$ lượt mượn sách khoa học. Nối mỗi loại sách với tần số tương đối.
+\pair{Truyện}{${{10*n}}\%$}
+\pair{Sách khoa học}{${{10*(n-2)}}\%$}
+\loigiai{Chia tần số của từng loại sách cho $10$ rồi viết dưới dạng phần trăm.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(7,8)
+Đội bảo trì kiểm tra $50$ xe đạp, có ${{n}}$ xe cần bơm lốp. Chạm vào dòng sai trong ghi chép của Mai.
+\dong{Số xe cần bơm lốp là ${{n}}$.}
+\dong{Cỡ mẫu là $50$ xe.}
+\dongsai{Tần số tương đối của xe cần bơm lốp là ${{n}}\%$.}{Số xe là tần số. Hãy chia số xe cần bơm lốp cho số xe đã kiểm tra.}
+\loigiai{Tần số tương đối là $\dfrac{{{n}}}{50}={{2*n}}\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(13,14)
+Trong $20$ lần nhận hàng, cửa hàng có ${{20-n}}$ lần nhận muộn, còn lại nhận đúng giờ. Có bao nhiêu phần trăm số lần nhận đúng giờ?
+\shortans{{{5*n}}}
+\saithuong{{{100-5*n}}}{Tỉ lệ vừa tính ứng với số lần nhận muộn. Hãy lấy phần bù đến một trăm phần trăm.}
+\loigiai{Có ${{n}}$ lần nhận đúng giờ, chiếm $\dfrac{{{n}}}{20}={{5*n}}\%$.}
+\end{exfb}
+
+\mannho{Từ phần trăm về số lượng}
+\begin{ex}
+\muc{2}
+Một đội dọn rác thu được $15$ túi rác, trong đó $20\%$ là túi đựng rác tái chế. Chọn phép tính số túi đựng rác tái chế.
+\choice{\True $15\cdot\dfrac{20}{100}$}{$15\cdot\dfrac{80}{100}$ \sai{Tỉ lệ này thuộc về các túi rác còn lại.}}{$15:\dfrac{20}{100}$ \sai{Cần tìm một phần của tổng số túi nên hãy nhân tổng số túi với tỉ lệ.}}
+\loigiai{Lấy tổng số túi nhân với tỉ lệ túi đựng rác tái chế.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(20,30)
+Có ${{n}}\%$ trong số $20$ bạn ở sân đang chơi đá cầu. Điền số bạn đang chơi đá cầu. \dien{${{n/5}}$}
+\thenhieu{$20$}{${{(100-n)/5}}$}
+\loigiai{Số bạn đang chơi đá cầu là $20\cdot\dfrac{{{n}}}{100}={{n/5}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(40,45)
+Trong $20$ chậu cây giống, ${{n}}\%$ là chậu húng quế. Có bao nhiêu chậu húng quế?
+\shortans{{{n/5}}}
+\saithuong{{{n}}}{Số phần trăm chỉ cho biết tỉ lệ. Hãy nhân tổng số chậu với tỉ lệ đó.}
+\loigiai{Có $20\cdot\dfrac{{{n}}}{100}={{n/5}}$ chậu húng quế.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(30,35)
+Trong $40$ cốc nước bán ở hội chợ có ${{n}}\%$ là nước cam và ${{n+10}}\%$ là nước chanh. Nối mỗi loại nước với số cốc đã bán.
+\pair{Nước cam}{${{2*n/5}}$ cốc}
+\pair{Nước chanh}{${{2*(n+10)/5}}$ cốc}
+\loigiai{Lấy $40$ nhân với tỉ lệ của từng loại nước.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Biểu đồ cho biết cách $20$ bạn đến nhà văn hóa. Có bao nhiêu bạn đến bằng xe đạp?
+\begin{tikzpicture}[scale=1.05]
+\fill[teal!18] (0,0) -- (1.35,0) arc[start angle=0,end angle=180,radius=1.35] -- cycle;
+\fill[orange!22] (0,0) -- (-1.35,0) arc[start angle=180,end angle=270,radius=1.35] -- cycle;
+\fill[blue!15] (0,0) -- (0,-1.35) arc[start angle=270,end angle=360,radius=1.35] -- cycle;
+\draw (0,0) circle (1.35);
+\draw (-1.35,0) -- (1.35,0);
+\draw (0,0) -- (0,-1.35);
+\node at (0,.63) {Xe đạp};
+\node[align=center,font=\small] at (-.53,-.47) {Đi\\bộ};
+\node[align=center,font=\small] at (.53,-.47) {Xe\\buýt};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{20}{Phần xe đạp chiếm một nửa hình tròn. Hãy lấy một nửa số bạn được hỏi.}
+\loigiai{Xe đạp chiếm nửa hình tròn nên có $20:2=10$ bạn đi xe đạp.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(55,65)
+Trong $40$ hộp bút kiểm tra tại cửa hàng có ${{n}}\%$ hộp thiếu bút. Chạm vào dòng sai trong ghi chép của Hà.
+\dong{Cỡ mẫu là $40$ hộp.}
+\dong{Tần số tương đối của hộp thiếu bút là ${{n}}\%$.}
+\dongsai{Có ${{n}}$ hộp thiếu bút.}{Hãy dùng tỉ lệ hộp thiếu bút để tính một phần của tổng số hộp đã kiểm tra.}
+\loigiai{Có $40\cdot\dfrac{{{n}}}{100}={{2*n/5}}$ hộp thiếu bút.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(20,30)
+Trong $30$ học sinh đăng kí tham quan, ${{n}}\%$ chọn ca sáng, còn lại chọn ca chiều. Có bao nhiêu học sinh chọn ca chiều?
+\shortans{{{3*(100-n)/10}}}
+\saithuong{{{3*n/10}}}{Đó là số học sinh chọn ca sáng. Hãy tính số bạn ứng với tỉ lệ còn lại.}
+\loigiai{Ca chiều chiếm ${{100-n}}\%$, tương ứng $30\cdot\dfrac{{{100-n}}}{100}={{3*(100-n)/10}}$ học sinh.}
+\end{exfb}
+
+\mannho{So sánh số lượng và tỉ lệ}
+\begin{ex}
+\muc{2}
+%@ n = chon(1,2)
+Hai tổ kiểm tra, mỗi tổ $20$ bóng đèn. Tổ $1$ thấy ${{9+2*n}}$ bóng còn tốt, tổ $2$ thấy ${{15-2*n}}$ bóng còn tốt. Tổ nào có tỉ lệ bóng còn tốt cao hơn?
+\choice{\True Tổ ${{3-n}}$}{Tổ ${{n}}$ \sai{Hai tổ kiểm tra cùng số bóng. Hãy so sánh số bóng còn tốt.}}{Hai tổ có tỉ lệ bằng nhau. \sai{Cùng cỡ mẫu nhưng số bóng còn tốt của hai tổ khác nhau.}}
+\loigiai{Hai tổ kiểm tra cùng số bóng và tổ ${{3-n}}$ có nhiều bóng còn tốt hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(40,50)
+Hai nhóm tình nguyện đều có $4$ bạn đi xe đạp đến điểm hẹn. Tỉ lệ đi xe đạp của nhóm A là ${{n}}\%$, của nhóm B là $25\%$. Điền mức chênh lệch giữa hai tỉ lệ. \dien{${{n-25}}$ điểm phần trăm}
+\thenhieu{${{n+25}}$ điểm phần trăm}{$4$ điểm phần trăm}
+\loigiai{Hai tỉ lệ chênh nhau ${{n}}-25={{n-25}}$ điểm phần trăm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(3,4)
+Quầy A bán ${{n}}$ vé học sinh trong $10$ vé, quầy B bán ${{2*n}}$ vé học sinh trong $20$ vé. So sánh tỉ lệ vé học sinh của hai quầy.
+\choice{\True Hai quầy có cùng tỉ lệ.}{Quầy A có tỉ lệ cao hơn. \sai{Cần xét cả số vé học sinh và tổng số vé của từng quầy.}}{Quầy B có tỉ lệ cao hơn. \sai{Quầy B có nhiều vé học sinh hơn nhưng tổng số vé cũng nhiều hơn.}}
+\loigiai{$\dfrac{{{n}}}{10}=\dfrac{{{2*n}}}{20}$ nên hai tỉ lệ bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(12,14)
+Đợt sáng có ${{n}}$ trong $40$ người chọn tư vấn trực tiếp. Đợt chiều có $10$ trong $20$ người chọn tư vấn trực tiếp. Nối mỗi tiêu chí với đợt có kết quả cao hơn.
+\pair{Số người chọn tư vấn trực tiếp}{Đợt sáng}
+\pair{Tỉ lệ chọn tư vấn trực tiếp}{Đợt chiều}
+\loigiai{Buổi sáng có nhiều người chọn hơn, nhưng chưa đến một nửa. Buổi chiều có đúng một nửa chọn tư vấn trực tiếp.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(30,36)
+Hai lớp có một nửa số bạn tham gia chạy tiếp sức. Lớp 9A có ${{n}}$ bạn, lớp 9B có $20$ bạn. Lớp 9A có nhiều hơn lớp 9B bao nhiêu bạn tham gia?
+\shortans{{{(n-20)/2}}}
+\saithuong{{{n-20}}}{Chỉ một nửa số bạn ở mỗi lớp tham gia. Hãy lấy một nửa phần chênh lệch sĩ số.}
+\loigiai{Số bạn tham gia chênh nhau $({{n}}-20):2={{(n-20)/2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(16,18)
+Đội A nhặt được ${{n}}$ lon trong $40$ món rác. Đội B nhặt được $12$ lon trong $20$ món rác. Chạm vào dòng sai trong nhận xét của Nam.
+\dong{Đội A nhặt được nhiều lon hơn đội B.}
+\dong{Đội A thu gom nhiều món rác hơn đội B.}
+\dongsai{Vì đội A nhặt được nhiều lon hơn nên tỉ lệ lon của đội A cao hơn.}{Cỡ mẫu của hai đội khác nhau. Hãy chia số lon cho tổng số món rác của từng đội.}
+\loigiai{Lon chiếm ${{5*n/2}}\%$ số món đội A thu gom và $60\%$ số món đội B thu gom.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(9,11)
+Có ${{n}}$ trong $20$ lượt xe giao đúng giờ ở kho A và $9$ trong $10$ lượt giao đúng giờ ở kho B. Tỉ lệ giao đúng giờ ở kho B cao hơn kho A bao nhiêu điểm phần trăm?
+\shortans{{{90-5*n}}}
+\saithuong{{{n}}}{Hãy so sánh hai tỉ lệ. Một tần số riêng lẻ không cho biết mức chênh lệch tỉ lệ.}
+\loigiai{Tỉ lệ của kho B là $90\%$, của kho A là ${{5*n}}\%$. Mức chênh lệch là ${{90-5*n}}$ điểm phần trăm.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Chuyển đổi giữa các biểu đồ}
+\muctieu{Đọc số liệu từ biểu đồ tần số, biểu đồ tần số tương đối và đổi giữa số lượng, phần trăm, góc ở tâm.}
+\yccd{Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác. Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối (biểu diễn các giá trị và tần số tương đối của chúng ở dạng biểu đồ cột hoặc biểu đồ hình quạt tròn).}
+\kinang{k9-c7-lt1:2}
+
+\mannho{Từ cột tần số đến cột phần trăm}
+\begin{ex}
+\muc{1}
+Biểu đồ tần số ghi số ngăn của mỗi chiếc ba lô đã bán. Khi vẽ biểu đồ tần số tương đối cho cùng số liệu, cột nào cao nhất?
+\begin{tikzpicture}[x=1.03cm,y=.24cm]
+\foreach \v in {2,4,6,8} {
+  \draw[gray!28] (0,\v) -- (3.45,\v);
+  \draw (0,\v) -- (-.06,\v) node[left] {$\v$};
+}
+\fill[teal!32] (.73,0) rectangle (1.27,2);
+\fill[teal!32] (1.73,0) rectangle (2.27,8);
+\fill[teal!32] (2.73,0) rectangle (3.27,6);
+\draw[->] (0,0) -- (3.6,0) node[right] {Số ngăn};
+\draw[->] (0,0) -- (0,9) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\foreach \v in {1,2,3} \node[below] at (\v,0) {$\v$};
+\end{tikzpicture}
+\choice{\True Cột ba lô hai ngăn.}{Cột ba lô ba ngăn. \sai{Số ngăn nằm ở trục ngang. Hãy so sánh chiều cao các cột.}}
+\loigiai{Ba lô hai ngăn có tần số lớn nhất. Khi chia các tần số cho cùng cỡ mẫu, thứ tự chiều cao các cột được giữ nguyên.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(5,6)
+Bảng ghi cỡ áo của $25$ chiếc áo đã đặt. Điền chiều cao cột cỡ nhỏ trên biểu đồ tần số tương đối. \dien{${{4*n}}\%$}
+$\begin{array}{l|ccc}\text{Cỡ áo}&\text{Nhỏ}&\text{Vừa}&\text{Lớn}\\\hline \text{Số áo}&{{n}}&13&{{12-n}}\end{array}$
+\thenhieu{${{n}}\%$}{${{100-4*n}}\%$}
+\loigiai{Cột cần vẽ cao tới vạch $\dfrac{{{n}}}{25}={{4*n}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(8,9)
+Biểu đồ tần số về $25$ lượt khách đăng kí xem phim có cột suất tối cao ${{n}}$ đơn vị. Cột suất tối trên biểu đồ tần số tương đối cao tới vạch bao nhiêu phần trăm?
+\shortans{{{4*n}}}
+\saithuong{{{n}}}{Chiều cao cột tần số là số lượt. Hãy chia số lượt ấy cho cỡ mẫu để tính tỉ lệ.}
+\loigiai{Cột suất tối cao tới vạch $\dfrac{{{n}}}{25}={{4*n}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2,3)
+Biểu đồ tần số của $20$ phiếu đăng kí câu lạc bộ có cột Nhiếp ảnh cao ${{n}}$ và cột Âm nhạc cao ${{n+6}}$. Nối mỗi câu lạc bộ với chiều cao cột trên biểu đồ tần số tương đối.
+\pair{Nhiếp ảnh}{${{5*n}}\%$}
+\pair{Âm nhạc}{${{5*(n+6)}}\%$}
+\loigiai{Chia chiều cao mỗi cột tần số cho $20$ rồi viết kết quả dưới dạng phần trăm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Biểu đồ ghi số lần máy đóng gói dừng trong mỗi ca, qua $10$ ca. Bao nhiêu phần trăm số ca máy dừng đúng một lần?
+\begin{tikzpicture}[x=1.03cm,y=.29cm]
+\foreach \v in {1,...,7} {
+  \draw[gray!28] (0,\v) -- (3.45,\v);
+  \draw (0,\v) -- (-.06,\v) node[left] {$\v$};
+}
+\fill[teal!32] (.73,0) rectangle (1.27,2);
+\fill[teal!32] (1.73,0) rectangle (2.27,7);
+\fill[teal!32] (2.73,0) rectangle (3.27,1);
+\draw[->] (0,0) -- (3.6,0) node[right] {Số lần dừng};
+\draw[->] (0,0) -- (0,8) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\end{tikzpicture}
+\shortans{70}
+\saithuong{7}{Đó là số ca máy dừng đúng một lần. Hãy tính tỉ lệ so với tổng số ca.}
+\loigiai{Cột một lần dừng có tần số $7$, chiếm $\dfrac{7}{10}=70\%$ số ca.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(12,13)
+Trong $20$ suất ăn đã bán có ${{n}}$ suất cơm. Trang chuyển cột suất cơm sang biểu đồ tần số tương đối. Chạm vào dòng sai.
+\dong{Trên biểu đồ tần số, cột suất cơm cao ${{n}}$ đơn vị.}
+\dong{Trên biểu đồ tần số tương đối, trục đứng ghi theo phần trăm.}
+\dongsai{Trên biểu đồ tần số tương đối, cột suất cơm cao tới vạch ${{n}}\%$.}{Hãy chia chiều cao đọc từ biểu đồ tần số cho tổng số suất ăn rồi đổi sang phần trăm.}
+\loigiai{Cột suất cơm phải cao tới vạch $\dfrac{{{n}}}{20}={{5*n}}\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(10,11)
+Biểu đồ tần số về phương thức thanh toán của $20$ đơn hàng có cột Tiền mặt cao ${{n}}$ và cột Thẻ cao $5$. Hai phương thức này chiếm bao nhiêu phần trăm số đơn?
+\shortans{{{5*(n+5)}}}
+\saithuong{{{n+5}}}{Đó là số đơn thanh toán bằng tiền mặt hoặc thẻ. Hãy chia cho tổng số đơn để tính tỉ lệ.}
+\loigiai{Hai phương thức chiếm $\dfrac{{{n+5}}}{20}={{5*(n+5)}}\%$ số đơn hàng.}
+\end{exfb}
+
+\mannho{Từ chiều cao phần trăm về tần số}
+\begin{exfb}
+\muc{2}
+Biểu đồ đoạn thẳng ghi số bữa sáng mỗi tuần một số bạn ăn ở trường. Bao nhiêu phần trăm số bạn ăn đúng hai bữa sáng ở trường?
+\begin{tikzpicture}[x=.92cm,y=.046cm]
+\foreach \v in {10,20,30,40} {
+  \draw[gray!28] (0,\v) -- (4.37,\v);
+  \draw (0,\v) -- (-.07,\v) node[left] {$\v$};
+}
+\draw[->] (0,0) -- (4.49,0) node[right] {Số bữa};
+\draw[->] (0,0) -- (0,45) node[above right] {Tần số tương đối (\%)};
+\draw[teal!78!black,thick] (1,20) -- (2,30) -- (3,40) -- (4,10);
+\foreach \a/\b in {1/20,2/30,3/40,4/10} {
+  \fill[teal!78!black] (\a,\b) circle[radius=1.6pt];
+  \node[below] at (\a,0) {$\a$};
+}
+\node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{40}{Hãy đọc tung độ của điểm nằm phía trên giá trị hai trên trục ngang.}
+\loigiai{Điểm ứng với hai bữa nằm ngang vạch $30\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(20,30)
+Trên biểu đồ tần số tương đối về cỡ mũ của $30$ bạn, cột cỡ nhỏ cao tới vạch ${{n}}\%$. Điền tần số của cỡ nhỏ. \dien{${{3*n/10}}$}
+\thenhieu{${{n}}\%$}{${{30-3*n/10}}$}
+\loigiai{Có $30\cdot\dfrac{{{n}}}{100}={{3*n/10}}$ bạn đội mũ cỡ nhỏ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(35,40)
+Trên biểu đồ tần số tương đối về số người trong $40$ gia đình, điểm ứng với ba người có tung độ ${{n}}\%$. Có bao nhiêu gia đình có ba người?
+\shortans{{{2*n/5}}}
+\saithuong{{{n}}}{Tung độ là tỉ lệ phần trăm. Hãy nhân số gia đình được hỏi với tỉ lệ ấy.}
+\loigiai{Có $40\cdot\dfrac{{{n}}}{100}={{2*n/5}}$ gia đình có ba người.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(5,7)
+Biểu đồ tần số tương đối về thể loại của $100$ lượt mượn sách có cột Thơ cao tới vạch ${{n}}\%$, cột Lịch sử cao tới vạch ${{20+n}}\%$. Nối mỗi thể loại với số lượt mượn.
+\pair{Thơ}{${{n}}$ lượt}
+\pair{Lịch sử}{${{20+n}}$ lượt}
+\loigiai{Trong cỡ mẫu $100$ lượt, mỗi phần trăm ứng với một lượt.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Biểu đồ ghi cách $40$ khách đặt vé. Theo biểu đồ, có bao nhiêu khách đặt vé qua mạng?
+\begin{tikzpicture}[x=1.38cm,y=.046cm]
+\foreach \v in {10,20,30,40,50} {
+  \draw[gray!28] (0,\v) -- (3.39,\v);
+  \draw (0,\v) -- (-.05,\v) node[left] {$\v$};
+}
+\fill[teal!32] (.76,0) rectangle (1.24,30);
+\fill[teal!32] (1.76,0) rectangle (2.24,50);
+\fill[teal!32] (2.76,0) rectangle (3.24,20);
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,55) node[above right] {Tần số tương đối (\%)};
+\node[below left] at (0,0) {$0$};
+\node[below,align=center] at (1,0) {Tại\\quầy};
+\node[below,align=center] at (2,0) {Qua\\mạng};
+\node[below,align=center] at (3,0) {Điện\\thoại};
+\end{tikzpicture}
+\choice{\True $20$}{$12$ \sai{Hãy đọc cột Qua mạng để lấy tỉ lệ trước khi tính.}}{$50$ \sai{Số trên trục đứng thể hiện phần trăm. Hãy quy đổi ra số khách.}}
+\loigiai{Qua mạng chiếm $50\%$, tức một nửa của $40$ khách.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(18,22)
+Biểu đồ tần số tương đối về $50$ đơn giao hàng có cột Giao muộn cao tới vạch ${{n}}\%$. Chạm vào dòng sai trong cách đọc của An.
+\dong{Có $50$ đơn hàng được theo dõi.}
+\dong{Tỉ lệ giao muộn là ${{n}}\%$.}
+\dongsai{Có ${{n}}$ đơn giao muộn.}{Hãy lấy tổng số đơn nhân với tỉ lệ đọc được trên biểu đồ.}
+\loigiai{Số đơn giao muộn là $50\cdot\dfrac{{{n}}}{100}={{n/2}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(15,20)
+Biểu đồ tần số tương đối của $40$ lượt gửi xe có cột Ô tô cao tới vạch ${{n}}\%$, các lượt còn lại đều là xe máy. Có bao nhiêu lượt gửi xe máy?
+\shortans{{{2*(100-n)/5}}}
+\saithuong{{{2*n/5}}}{Đó là số lượt gửi ô tô. Hãy tính số lượt ứng với tỉ lệ còn lại.}
+\loigiai{Xe máy chiếm ${{100-n}}\%$, tức $40\cdot\dfrac{{{100-n}}}{100}={{2*(100-n)/5}}$ lượt.}
+\end{exfb}
+
+\mannho{Đổi giữa số lượng và góc quạt}
+\begin{ex}
+\muc{2}
+Trong $18$ quyển vở đã bán có $9$ quyển vở ô li. Trên biểu đồ hình quạt tròn, góc ở tâm của phần vở ô li bằng bao nhiêu?
+\choice{\True $180^\circ$}{$90^\circ$ \sai{Vở ô li chiếm một nửa số vở. Hãy lấy một nửa số đo của cả vòng tròn.}}{$50^\circ$ \sai{Năm mươi là số phần trăm, cần đổi tỉ lệ đó thành số đo góc.}}
+\loigiai{Phần vở ô li chiếm nửa hình tròn nên góc ở tâm bằng $180^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Trong $10$ bạn tham gia buổi đọc sách có ${{n}}$ bạn chọn truyện trinh thám. Điền số đo góc ở tâm của phần này trên biểu đồ hình quạt tròn. \dien{${{36*n}}^\circ$}
+\thenhieu{${{10*n}}^\circ$}{${{360-36*n}}^\circ$}
+\loigiai{Góc ở tâm bằng $\dfrac{{{n}}}{10}\cdot 360^\circ={{36*n}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Trong $20$ đơn đặt đồ ăn có ${{n}}$ đơn nhận tại quầy. Tính số đo theo độ của góc ở tâm dành cho các đơn nhận tại quầy trên biểu đồ hình quạt tròn.
+\shortans{{{18*n}}}
+\saithuong{{{5*n}}}{Đó là số phần trăm. Để tính số đo góc, hãy nhân tỉ lệ với số đo cả vòng tròn.}
+\loigiai{Góc ở tâm bằng $\dfrac{{{n}}}{20}\cdot 360^\circ={{18*n}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(3,4)
+Trong $12$ lẵng hoa đã bán có ${{n}}$ lẵng hoa cúc và ${{2*n-1}}$ lẵng hoa hồng. Nối mỗi loại hoa với góc ở tâm của phần tương ứng trên biểu đồ hình quạt tròn.
+\pair{Hoa cúc}{${{30*n}}^\circ$}
+\pair{Hoa hồng}{${{30*(2*n-1)}}^\circ$}
+\loigiai{Mỗi lẵng ứng với $360^\circ:12=30^\circ$. Nhân số lẵng của từng loại với $30^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Biểu đồ ghi loại kem mà mỗi khách trong $30$ khách chọn. Có bao nhiêu khách chọn kem dâu?
+\begin{tikzpicture}[scale=1.08]
+\foreach \shade/\start/\finish in {orange!20/0/72,red!15/72/192,blue!16/192/360} {
+  \fill[\shade] (0,0) -- ({1.4*cos(\start)},{1.4*sin(\start)}) arc[start angle=\start,end angle=\finish,radius=1.4] -- cycle;
+}
+\draw (0,0) circle (1.4);
+\foreach \v in {0,72,192} \draw (0,0) -- ({1.4*cos(\v)},{1.4*sin(\v)});
+\node[align=center,font=\small] at (.70,.53) {Vani\\$72^\circ$};
+\node[align=center,font=\small] at (-.60,.60) {Dâu\\$120^\circ$};
+\node[align=center,font=\small] at (.10,-.70) {Sô cô la\\$168^\circ$};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{120}{Đó là số đo góc. Hãy lấy phần tương ứng của tổng số khách.}
+\loigiai{Phần kem dâu có góc ở tâm bằng một phần ba của $360^\circ$. Vậy có $30:3=10$ khách chọn kem dâu.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(8,9)
+Trong $20$ suất ăn đặt trước có ${{n}}$ suất chay. Huy chuẩn bị vẽ biểu đồ hình quạt tròn. Chạm vào dòng sai trong cách tính của Huy.
+\dong{Tần số của suất chay là ${{n}}$.}
+\dong{Tần số tương đối của suất chay là ${{5*n}}\%$.}
+\dongsai{Góc ở tâm của phần suất chay bằng ${{5*n}}^\circ$.}{Số phần trăm cho biết phần chiếm trong hình tròn. Hãy nhân tỉ lệ với số đo của cả vòng.}
+\loigiai{Góc ở tâm của phần suất chay bằng $\dfrac{{{n}}}{20}\cdot360^\circ={{18*n}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(144,162)
+Câu lạc bộ mua $20$ quả bóng. Phần biểu đồ hình quạt tròn dành cho bóng chuyền có góc ở tâm ${{n}}^\circ$. Câu lạc bộ mua bao nhiêu quả bóng chuyền?
+\shortans{{{n/18}}}
+\saithuong{{{20-n/18}}}{Số này ứng với các loại bóng còn lại. Hãy lấy tỉ lệ của phần bóng chuyền.}
+\loigiai{Mỗi quả bóng ứng với $360^\circ:20=18^\circ$. Số quả bóng chuyền là ${{n}}:18={{n/18}}$.}
+\end{exfb}
+\end{tram}

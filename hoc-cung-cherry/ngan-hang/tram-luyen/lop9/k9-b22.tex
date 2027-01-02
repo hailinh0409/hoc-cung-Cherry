@@ -1,0 +1,1331 @@
+% =====================================================================
+% Toán 9 · Chương VII. Tần số và tần số tương đối · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b22 · phan: thong-ke
+% =====================================================================
+\chude{Bảng tần số và biểu đồ tần số}
+
+\begin{tram}{Lập bảng tần số}
+\muctieu{Đếm số lần xuất hiện của từng giá trị và điền bảng tần số.}
+\yccd{Lập được bảng tần số và xác định được cỡ mẫu từ các tần số.}
+\kinang{k9-b22:1}
+
+\mannho{Đếm tần số}
+\begin{exfb}
+\muc{1}
+Hình ghi số bàn thắng của đội lớp 9A trong $10$ trận. Số $2$ xuất hiện bao nhiêu lần?
+\begin{tikzpicture}[x=.66cm,y=.51cm]
+\draw[gray] (0,0) grid (5,2);
+\node at (0.5,1.5) {$0$};
+\node at (1.5,1.5) {$2$};
+\node at (2.5,1.5) {$1$};
+\node at (3.5,1.5) {$3$};
+\node at (4.5,1.5) {$0$};
+\node at (0.5,0.5) {$2$};
+\node at (1.5,0.5) {$1$};
+\node at (2.5,0.5) {$0$};
+\node at (3.5,0.5) {$2$};
+\node at (4.5,0.5) {$1$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{2}{Số bàn thắng là giá trị. Hãy đếm số ô ghi giá trị đó.}
+\loigiai{Có $3$ ô ghi số $2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hình ghi số cây mỗi bạn trồng được. Tần số của giá trị $3$ bằng bao nhiêu?
+\begin{tikzpicture}[x=.66cm,y=.51cm]
+\draw[gray] (0,0) grid (5,2);
+\node at (0.5,1.5) {$3$};
+\node at (1.5,1.5) {$2$};
+\node at (2.5,1.5) {$1$};
+\node at (3.5,1.5) {$3$};
+\node at (4.5,1.5) {$2$};
+\node at (0.5,0.5) {$3$};
+\node at (1.5,0.5) {$1$};
+\node at (2.5,0.5) {$2$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$2$};
+\end{tikzpicture}
+\choice{\True $4$}{$3$ \sai{Số cây trồng được là giá trị. Tần số cho biết có bao nhiêu bạn đạt giá trị ấy.}}
+\loigiai{Có $4$ ô ghi số $3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1, 2)
+Bảng ghi số cây từng bạn trồng. Điền tần số của giá trị $2$. \dien{${{n}}$}
+$\begin{array}{l|ccccc}\text{Số cây}&2&1&1&{{n}}&1\\\hline &1&1&1&1&1\end{array}$
+\thenhieu{$10$}
+\loigiai{Đếm các ô ghi số $2$, được ${{n}}$ ô.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ x = chon(6, 7)
+Bảng ghi số điểm của $10$ bạn. Tần số của điểm ${{x}}$ bằng bao nhiêu?
+$\begin{array}{l|ccccc}\text{Điểm}&{{x}}&5&{{x}}&9&{{x}}\\\hline &5&{{x}}&8&{{x}}&6\end{array}$
+\shortans{{{12-x}}}
+\saithuong{10}{Đếm số ô ghi mức điểm được hỏi. Mức điểm là giá trị, còn tần số là số lần xuất hiện.}
+\loigiai{Đếm được ${{12-x}}$ ô ghi điểm ${{x}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ x = chon(2, 3, 4)
+Bảng ghi số sách mỗi bạn mượn. Chạm vào dòng ghi sai tần số.
+$\begin{array}{l|ccccc}\text{Số sách}&0&{{x}}&1&1&0\\\hline &1&{{x}}&1&1&1\end{array}$
+\dong{Tần số của $0$ là $2$.}
+\dongsai{Tần số của $1$ là $4$.}{Đếm các ô ghi số $1$ ở cả hai hàng.}
+\dong{Tần số của ${{x}}$ là $2$.}
+\loigiai{Số $1$ xuất hiện $6$ lần.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ x = chon(4, 5, 6)
+Bảng ghi số điểm của từng bạn. Nối mỗi điểm với tần số.
+$\begin{array}{l|ccccc}\text{Điểm}&{{x}}&8&8&{{x}}&8\\\hline &8&8&8&8&8\end{array}$
+\pair{${{x}}$}{$2$}
+\pair{$8$}{$8$}
+\loigiai{Điểm ${{x}}$ xuất hiện $2$ lần và điểm $8$ xuất hiện $8$ lần.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Hình ghi số nhãn vở từng bạn dùng. Tần số của giá trị $1$ bằng bao nhiêu?
+\begin{tikzpicture}[x=.66cm,y=.51cm]
+\draw[gray] (0,0) grid (5,2);
+\node at (0.5,1.5) {$1$};
+\node at (1.5,1.5) {$0$};
+\node at (2.5,1.5) {$1$};
+\node at (3.5,1.5) {$1$};
+\node at (4.5,1.5) {$2$};
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$1$};
+\node at (2.5,0.5) {$0$};
+\node at (3.5,0.5) {$1$};
+\node at (4.5,0.5) {$1$};
+\end{tikzpicture}
+\shortans{7}
+\saithuong{1}{Đếm số ô ghi giá trị $1$ ở cả hai hàng.}
+\loigiai{Số $1$ xuất hiện $7$ lần.}
+\end{exfb}
+
+\mannho{Điền bảng}
+\begin{exfbs}
+\muc{2}
+%@ x = chon(4, 5, 6)
+Điền hai tần số từ mẫu điểm và bảng tần số dưới đây.
+$\begin{array}{l|ccccc}\text{Điểm}&9&9&{{x}}&9&7\\\hline &9&9&9&9&9\end{array}$
+$\begin{array}{l|ccc}\text{Điểm}&{{x}}&7&9\\\hline \text{Tần số}&?&?&8\end{array}$
+\oso{Điểm ${{x}}$}{1}
+\oso{Điểm $7$}{1}
+\loigiai{Mỗi mức điểm còn thiếu xuất hiện $1$ lần.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+Điền tần số còn thiếu. Điểm của $10$ bạn là $5;7;8;7;8;8;7;8;7;8$. \dien{$4$}
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Điểm};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$5$};
+\node at (2.41,.5) {$1$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$7$};
+\node at (3.23,.5) {$?$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$8$};
+\node at (4.05,.5) {$5$};
+\end{tikzpicture}
+\thenhieu{$5$}{$7$}
+\loigiai{Điểm $7$ xuất hiện $4$ lần.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ x = chon(2, 3, 4)
+Mẫu ghi số cuốn truyện từng bạn đọc. Điền hai tần số còn thiếu.
+$\begin{array}{l|ccccc}\text{Số cuốn}&{{x}}&5&5&{{x}}&5\\\hline &5&{{x}}&5&5&5\end{array}$
+$\begin{array}{l|cc}\text{Số cuốn}&{{x}}&5\\\hline \text{Tần số}&?&?\end{array}$
+\oso{${{x}}$ cuốn}{3}
+\oso{$5$ cuốn}{7}
+\loigiai{Có $3$ ô ghi số ${{x}}$ và $7$ ô ghi số $5$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ x = chon(2, 3, 4)
+Bảng ghi số lượt mượn sách của $10$ bạn. Chạm vào dòng ghi sai khi lập bảng tần số.
+$\begin{array}{l|ccccc}\text{Số lượt}&0&0&{{x}}&{{x}}&0\\\hline &1&0&{{x}}&{{x}}&{{x}}\end{array}$
+\dong{Tần số của $0$ là $4$.}
+\dong{Tần số của $1$ là $1$.}
+\dongsai{Tần số của ${{x}}$ là $3$.}{Đếm số lần giá trị đó xuất hiện ở cả hai hàng.}
+\loigiai{Giá trị ${{x}}$ xuất hiện $5$ lần.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(1, 2, 3)
+Có $20$ bạn tham gia khảo sát. Điền tần số còn thiếu.
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số}&{{n}}&?&10\end{array}$
+\shortans{{{10-n}}}
+\saithuong{{{20-n}}}{Trừ cả hai tần số đã biết khỏi cỡ mẫu.}
+\loigiai{Tần số còn thiếu là $20-{{n}}-10={{10-n}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+Mẫu số bàn thắng trong $10$ trận là $0;1;1;3;1;0;1;3;1;1$. Điền hai tần số còn thiếu.
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Số bàn};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$0$};
+\node at (2.41,.5) {$?$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$1$};
+\node at (3.23,.5) {$6$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$3$};
+\node at (4.05,.5) {$?$};
+\end{tikzpicture}
+\oso{$0$ bàn}{2}
+\oso{$3$ bàn}{2}
+\loigiai{Giá trị $0$ và giá trị $3$ đều xuất hiện $2$ lần.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+Bảng ghi số bàn thắng trong $20$ trận. Điền tần số còn thiếu.
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Số bàn};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$0$};
+\node at (2.41,.5) {$3$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$1$};
+\node at (3.23,.5) {$7$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$2$};
+\node at (4.05,.5) {$?$};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{17}{Cỡ mẫu là tổng của tất cả các tần số, nên phải trừ cả hai tần số đã biết.}
+\loigiai{Tần số còn thiếu là $20-3-7=10$.}
+\end{exfb}
+
+\mannho{Tổng tần số}
+\begin{ex}
+\muc{2}
+%@ n = chon(3, 4, 5)
+Theo bảng số buổi tập, nhận xét «Cỡ mẫu bằng $3$» đúng hay sai?
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&4\\\hline \text{Tần số}&{{n}}&10&{{10-n}}\end{array}$
+\choice{\True Sai.}{Đúng. \sai{Ba là số giá trị khác nhau. Hãy cộng các tần số để tìm cỡ mẫu.}}
+\loigiai{Cộng các tần số được ${{n}}+10+{{10-n}}=20$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(3, 4, 5)
+Điền cỡ mẫu của bảng điểm. \dien{$25$}
+$\begin{array}{l|ccc}\text{Điểm}&6&7&9\\\hline \text{Tần số}&10&{{n}}&{{15-n}}\end{array}$
+\thenhieu{$22$}{$3$}
+\loigiai{Tổng tần số là $10+{{n}}+{{15-n}}=25$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Bảng ghi số lượt đến thư viện. Bảng có thể mô tả đủ $12$ bạn, mỗi bạn được ghi một lần, hay không?
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Số lượt};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$1$};
+\node at (2.41,.5) {$3$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$2$};
+\node at (3.23,.5) {$5$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$3$};
+\node at (4.05,.5) {$2$};
+\end{tikzpicture}
+\choice{\True Không thể.}{Có thể. \sai{Hãy cộng tất cả các tần số rồi so với số bạn đã nêu.}}
+\loigiai{Tổng tần số là $10$, trong khi có $12$ bạn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(10, 20)
+Tính cỡ mẫu từ bảng số lượt mượn sách.
+$\begin{array}{l|ccc}\text{Số lượt}&1&2&3\\\hline \text{Tần số}&5&{{n}}&5\end{array}$
+\shortans{{{10+n}}}
+\saithuong{3}{Ba cột ứng với ba giá trị khác nhau. Cỡ mẫu là tổng của các tần số.}
+\loigiai{Cộng các tần số được $5+{{n}}+5={{10+n}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(4, 5, 6)
+Chạm vào dòng sai khi đọc bảng số lần tham gia trực nhật.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&10&{{n}}&{{40-n}}\end{array}$
+\dong{Bảng ghi $3$ giá trị khác nhau.}
+\dong{Giá trị $1$ có tần số $10$.}
+\dongsai{Cỡ mẫu bằng $40$.}{Cộng tần số của cả ba giá trị.}
+\loigiai{Cộng ba tần số được $10+{{n}}+{{40-n}}=50$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Mỗi học sinh chọn một môn thể thao. Bảng có ghi đủ lựa chọn của $20$ học sinh không?
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (6.2,2);
+\draw (0,1) -- (6.2,1);
+\node at (1,1.5) {Môn};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.7,1.5) {Bơi};
+\node at (2.7,.5) {$5$};
+\draw (3.40,0) -- (3.40,2);
+\node at (4.1,1.5) {Bóng rổ};
+\node at (4.1,.5) {$7$};
+\draw (4.80,0) -- (4.80,2);
+\node at (5.5,1.5) {Cờ vua};
+\node at (5.5,.5) {$8$};
+\end{tikzpicture}
+\choice{\True Ghi đủ.}{Ghi thiếu. \sai{Cộng cả ba tần số rồi đối chiếu với số học sinh.}}
+\loigiai{Tổng tần số là $5+7+8=20$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Bảng ghi số buổi đọc sách của từng bạn. Tính cỡ mẫu.
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Số buổi};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$1$};
+\node at (2.41,.5) {$10$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$2$};
+\node at (3.23,.5) {$12$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$3$};
+\node at (4.05,.5) {$18$};
+\end{tikzpicture}
+\shortans{40}
+\saithuong{10}{Cỡ mẫu gồm cả các bạn ở hai cột còn lại.}
+\loigiai{Cộng các tần số được $10+12+18=40$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Vẽ biểu đồ tần số}
+\muctieu{Đối chiếu bảng tần số với độ cao cột hoặc tung độ của điểm.}
+\yccd{Biểu diễn được bảng tần số bằng biểu đồ cột và biểu đồ đoạn thẳng.}
+\kinang{k9-b22:2}
+
+\mannho{Bảng ↔ cột}
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị số bàn thắng với chiều cao cột tương ứng.
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\node[below=13pt] at (2,0) {Số bàn thắng};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,1);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,5);
+\end{tikzpicture}
+\pair{$0$ bàn}{$1$ đơn vị}
+\pair{$1$ bàn}{$4$ đơn vị}
+\pair{$2$ bàn}{$5$ đơn vị}
+\loigiai{Chiều cao cột bằng tần số của giá trị ở chân cột.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(6, 7, 9)
+Điền giá trị ứng với cột cao ${{n}}$ đơn vị trên biểu đồ. \dien{${{n+4}}$}
+$\begin{array}{l|ccc}\text{Số trang}&9&{{n+4}}&13\\\hline \text{Tần số}&4&{{n}}&{{16-n}}\end{array}$
+\thenhieu{$9$}{$13$}
+\loigiai{Dò từ tần số ${{n}}$ lên hàng giá trị, được ${{n+4}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Nối số lần đến thư viện với chiều cao cột cần vẽ.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&{{n}}&{{9-n}}&11\end{array}$
+\pair{$1$ lần}{${{n}}$ đơn vị}
+\pair{$2$ lần}{${{9-n}}$ đơn vị}
+\pair{$3$ lần}{$11$ đơn vị}
+\loigiai{Lấy tần số ở đúng cột trong bảng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(7, 8, 9)
+Cột ứng với $2$ buổi tập phải cao bao nhiêu đơn vị theo bảng?
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số}&2&{{n}}&{{18-n}}\end{array}$
+\shortans{{{n}}}
+\saithuong{2}{Số buổi là giá trị ở chân cột. Chiều cao lấy từ hàng tần số.}
+\loigiai{Tần số của giá trị $2$ là ${{n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Giá trị nào ứng với cột cao $6$ đơn vị trong biểu đồ số cuốn truyện từng bạn đọc?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4,5,6} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,6.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below] at (4,0) {$4$};
+\node[below=13pt] at (2.5,0) {Số cuốn};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,1);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,1);
+\end{tikzpicture}
+\choice{\True $3$ cuốn}{$2$ cuốn \sai{Dò từ vạch tần số sang đỉnh cột và đọc số ở chân cột.}}{$6$ cuốn \sai{Số trên trục đứng là tần số, không phải số cuốn truyện.}}
+\loigiai{Cột cao $6$ đơn vị ứng với $3$ cuốn.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Nối mỗi tần số với giá trị ở chân cột cần vẽ.
+$\begin{array}{l|ccc}\text{Điểm}&6&7&8\\\hline \text{Tần số}&{{n}}&{{11-n}}&9\end{array}$
+\pair{${{n}}$}{$6$ điểm}
+\pair{${{11-n}}$}{$7$ điểm}
+\pair{$9$}{$8$ điểm}
+\loigiai{Mỗi tần số nằm ngay dưới điểm tương ứng trong bảng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Một bạn đọc chiều cao các cột trong biểu đồ số lần đi bơi. Chạm vào dòng sai.
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số lần};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,5);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,3);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,2);
+\end{tikzpicture}
+\dong{Cột ứng với $1$ lần cao $5$ đơn vị.}
+\dong{Cột ứng với $2$ lần cao $3$ đơn vị.}
+\dongsai{Cột ứng với $3$ lần cao $3$ đơn vị.}{Đọc chiều cao trên trục tần số ở đỉnh cột thứ ba.}
+\loigiai{Cột ứng với $3$ lần cao $2$ đơn vị.}
+\end{exloi}
+
+\mannho{Chọn biểu đồ đúng}
+\begin{ex}
+\muc{2}
+Chọn biểu đồ cột khớp với bảng số lần đi bơi.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&2&5&3\end{array}$
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số lần (A)};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,5);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,3);
+\begin{scope}[xshift=4.9cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số lần (B)};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,3);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,5);
+\end{scope}
+\end{tikzpicture}
+\choice{\True Biểu đồ A}{Biểu đồ B \sai{Đối chiếu tần số của giá trị ở giữa với độ cao của cột giữa.}}
+\loigiai{Biểu đồ A có các cột cao lần lượt $2$, $5$, $3$ đơn vị.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(1, 2)
+Chọn dãy chiều cao các cột theo thứ tự điểm $6$, $7$, $8$. \dien{${{n}};{{7-n}};3$}
+$\begin{array}{l|ccc}\text{Điểm}&6&7&8\\\hline \text{Tần số}&{{n}}&{{7-n}}&3\end{array}$
+\thenhieu{$6;7;8$}{$3;{{7-n}};{{n}}$}
+\loigiai{Đọc hàng tần số từ trái sang phải.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(6, 7, 8)
+Chọn dãy chiều cao các cột theo thứ tự $1$, $2$, $4$ lần.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&4\\\hline \text{Tần số}&{{n}}&10&{{10-n}}\end{array}$
+\choice{\True ${{n}};10;{{10-n}}$}{${{10-n}};10;{{n}}$ \sai{Đối chiếu chiều cao cột đầu với tần số của giá trị $1$.}}{$1;2;4$ \sai{Các giá trị này ghi ở chân cột. Chiều cao lấy từ hàng tần số.}}
+\loigiai{Đọc lần lượt các tần số ứng với $1$, $2$, $4$ lần.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2, 3, 4)
+Khi vẽ biểu đồ đoạn thẳng cho bảng số lỗi chính tả, tung độ điểm có hoành độ $4$ bằng bao nhiêu?
+$\begin{array}{l|ccc}\text{Số lỗi}&2&3&4\\\hline \text{Tần số}&3&{{7-n}}&{{n}}\end{array}$
+\shortans{{{n}}}
+\saithuong{10}{Tung độ là tần số riêng của giá trị đang xét, không phải tổng tần số.}
+\loigiai{Tại hoành độ $4$, lấy tung độ bằng tần số ${{n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chọn biểu đồ đoạn thẳng khớp với bảng số sách từng bạn đọc.
+$\begin{array}{l|ccc}\text{Số cuốn}&1&2&3\\\hline \text{Tần số}&7&4&9\end{array}$
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\foreach \t in {1,2,3,4,5,6,7,8,9} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,9.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số cuốn (A)};
+\draw[teal!75!black,thick] (1,7) -- (2,9) -- (3,4);
+\fill[teal!75!black] (1,7) circle[radius=1.45pt];
+\fill[teal!75!black] (2,9) circle[radius=1.45pt];
+\fill[teal!75!black] (3,4) circle[radius=1.45pt];
+\begin{scope}[xshift=4.9cm]
+\foreach \t in {1,2,3,4,5,6,7,8,9} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,9.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số cuốn (B)};
+\draw[teal!75!black,thick] (1,7) -- (2,4) -- (3,9);
+\fill[teal!75!black] (1,7) circle[radius=1.45pt];
+\fill[teal!75!black] (2,4) circle[radius=1.45pt];
+\fill[teal!75!black] (3,9) circle[radius=1.45pt];
+\end{scope}
+\end{tikzpicture}
+\choice{\True Biểu đồ B}{Biểu đồ A \sai{So sánh điểm ứng với $2$ cuốn với tần số tương ứng trong bảng.}}
+\loigiai{Biểu đồ B có các tung độ từ trái sang phải là $7$, $4$, $9$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(2, 3, 4)
+Nối mỗi điểm số với tọa độ điểm tương ứng trên biểu đồ đoạn thẳng.
+$\begin{array}{l|ccc}\text{Điểm}&5&6&8\\\hline \text{Tần số}&{{n}}&{{9-n}}&11\end{array}$
+\pair{$5$}{$(5;{{n}})$}
+\pair{$6$}{$(6;{{9-n}})$}
+\pair{$8$}{$(8;11)$}
+\loigiai{Viết giá trị trước và tần số sau khi ghi tọa độ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Chọn biểu đồ cột khớp với bảng số cuốn vở từng bạn mang đến lớp.
+$\begin{array}{l|ccc}\text{Số cuốn}&1&2&3\\\hline \text{Tần số}&4&6&10\end{array}$
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\foreach \t in {2,4,6,8,10} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,10.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số cuốn (I)};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,10);
+\begin{scope}[xshift=4.9cm]
+\foreach \t in {2,4,6,8,10} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,10.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số cuốn (II)};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,10);
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình II}{Hình I \sai{So sánh độ cao hai cột đầu với tần số của $1$ cuốn và $2$ cuốn.}}
+\loigiai{Hình II có các cột cao $4$, $6$, $10$ đơn vị.}
+\end{ex}
+
+\mannho{Cột sai}
+\begin{exloi}
+\muc{2}
+Đối chiếu biểu đồ với bảng số bàn thắng. Chạm vào tên cột vẽ sai.
+$\begin{array}{l|ccc}\text{Số bàn}&0&1&2\\\hline \text{Tần số}&2&5&3\end{array}$
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,4.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\node[below=13pt] at (2,0) {Số bàn thắng};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,3);
+\end{tikzpicture}
+\dong{Cột ứng với $0$ bàn.}
+\dongsai{Cột ứng với $1$ bàn.}{So sánh chiều cao cột với tần số ở cùng giá trị trong bảng.}
+\dong{Cột ứng với $2$ bàn.}
+\loigiai{Cột ứng với $1$ bàn cao $4$ đơn vị, trong khi tần số là $5$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(4, 5, 6)
+Một bạn vẽ hai cột đúng theo bảng số buổi học đàn, riêng cột $2$ buổi chỉ cao $3$ đơn vị. Điền chiều cao đúng. \dien{${{n}}$}
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số}&2&{{n}}&{{18-n}}\end{array}$
+\thenhieu{$3$}{$2$}
+\loigiai{Chiều cao đúng bằng tần số ${{n}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2, 3, 4)
+Một bạn ghi chiều cao dự định vẽ cho từng cột. Đối chiếu bảng số lần chơi cầu lông và chạm vào dòng sai.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&{{n}}&{{8-n}}&12\end{array}$
+\dong{Cột $1$ lần cao ${{n}}$ đơn vị.}
+\dong{Cột $2$ lần cao ${{8-n}}$ đơn vị.}
+\dongsai{Cột $3$ lần cao $3$ đơn vị.}{Lấy chiều cao từ hàng tần số, ở ngay dưới giá trị $3$.}
+\loigiai{Cột ứng với $3$ lần cần cao $12$ đơn vị.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(7, 8, 9)
+Cột $3$ cuốn đang cao $5$ đơn vị. Cột đó phải cao bao nhiêu đơn vị theo bảng số sách mượn?
+$\begin{array}{l|ccc}\text{Số cuốn}&1&2&3\\\hline \text{Tần số}&4&{{16-n}}&{{n}}\end{array}$
+\shortans{{{n}}}
+\saithuong{5}{Đọc tần số của giá trị $3$ trong bảng để sửa chiều cao.}
+\loigiai{Phải vẽ cao ${{n}}$ đơn vị.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Đối chiếu biểu đồ với bảng số lần tưới cây. Chạm vào tên cột vẽ sai.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&4&6&10\end{array}$
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\foreach \t in {2,4,6,8,10} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,10.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số lần};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,10);
+\end{tikzpicture}
+\dongsai{Cột ứng với $1$ lần.}{So sánh chiều cao cột với tần số ở cùng giá trị trong bảng.}
+\dong{Cột ứng với $2$ lần.}
+\dong{Cột ứng với $3$ lần.}
+\loigiai{Cột ứng với $1$ lần cao $6$ đơn vị, trong khi tần số là $4$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(3, 4)
+Cột ứng với $4$ lần được vẽ cao ${{n}}$ đơn vị. Chọn cách sửa theo bảng.
+$\begin{array}{l|ccc}\text{Số lần}&2&4&5\\\hline \text{Tần số}&{{n}}&{{10-n}}&10\end{array}$
+\choice{\True Tăng chiều cao lên ${{10-n}}$ đơn vị.}{Giữ chiều cao như cũ. \sai{Tần số ở cột giá trị $4$ mới là chiều cao cần vẽ.}}{Vẽ cao $5$ đơn vị. \sai{Giá trị ở chân cột và tần số ở trục đứng có vai trò khác nhau.}}
+\loigiai{Tần số của giá trị $4$ là ${{10-n}}$, lớn hơn chiều cao hiện tại.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Đối chiếu biểu đồ với bảng số lần ném trúng rổ. Chạm vào tên cột vẽ sai.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&5&2&3\end{array}$
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số lần};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,5);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,4);
+\end{tikzpicture}
+\dong{Cột ứng với $1$ lần.}
+\dong{Cột ứng với $2$ lần.}
+\dongsai{Cột ứng với $3$ lần.}{So sánh chiều cao cột với tần số ở cùng giá trị trong bảng.}
+\loigiai{Cột ứng với $3$ lần phải cao $3$ đơn vị.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Đọc và nhận xét biểu đồ tần số}
+\muctieu{Đọc tần số theo giá trị và kiểm tra nhận xét dựa trên dữ liệu.}
+\yccd{Đọc được biểu đồ tần số và rút ra nhận xét đơn giản về mẫu số liệu.}
+\kinang{k9-b22:3}
+
+\mannho{Giá trị nhiều nhất}
+\begin{ex}
+\muc{1}
+Điểm nào có nhiều bạn đạt nhất theo biểu đồ?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,4.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$6$};
+\node[below] at (2,0) {$7$};
+\node[below] at (3,0) {$8$};
+\node[below] at (4,0) {$9$};
+\node[below=13pt] at (2.5,0) {Điểm};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,3);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,1);
+\end{tikzpicture}
+\choice{\True $8$ điểm}{$9$ điểm \sai{Điểm cao nhất nằm ngoài cùng bên phải. Hãy tìm đỉnh cột cao nhất.}}{$7$ điểm \sai{Đọc giá trị nằm ngay dưới cột cao nhất.}}
+\loigiai{Đỉnh cột cao nhất nằm ở giá trị $8$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ d = chon(5, 6, 7)
+Điền điểm có nhiều bạn đạt nhất. \dien{${{d}}$}
+$\begin{array}{l|ccc}\text{Điểm}&{{d}}&8&9\\\hline \text{Tần số}&11&5&4\end{array}$
+\thenhieu{$8$}{$9$}
+\loigiai{Tần số lớn nhất là $11$, ứng với điểm ${{d}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Số buổi tập nào có tần số lớn nhất?
+$\begin{array}{l|ccc}\text{Số buổi}&1&{{a}}&5\\\hline \text{Tần số}&3&12&5\end{array}$
+\shortans{{{a}}}
+\saithuong{5}{Dò theo hàng tần số để tìm giá trị xuất hiện nhiều nhất.}
+\loigiai{Tần số cao nhất là $12$, ứng với ${{a}}$ buổi.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(11, 12, 13)
+Nối mỗi nhóm với số trang được nhiều bạn đọc nhất trong nhóm đó.
+$\begin{array}{l|ccc}\text{Số trang}&10&{{a}}&15\\\hline \text{Tần số nhóm A}&2&3&5\\\hline \text{Tần số nhóm B}&3&5&2\end{array}$
+\pair{Nhóm A}{$15$ trang}
+\pair{Nhóm B}{${{a}}$ trang}
+\loigiai{Ở mỗi hàng, tìm tần số lớn nhất rồi đọc số trang ở phía trên.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Theo biểu đồ đoạn thẳng, nhiều bạn nhất ghi được bao nhiêu bàn thắng?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\node[below] at (4,0) {$3$};
+\node[below=13pt] at (2.5,0) {Số bàn thắng};
+\draw[teal!75!black,thick] (1,1) -- (2,5) -- (3,3) -- (4,1);
+\fill[teal!75!black] (1,1) circle[radius=1.45pt];
+\fill[teal!75!black] (2,5) circle[radius=1.45pt];
+\fill[teal!75!black] (3,3) circle[radius=1.45pt];
+\fill[teal!75!black] (4,1) circle[radius=1.45pt];
+\end{tikzpicture}
+\choice{\True $1$}{$3$ \sai{Số bàn thắng lớn nhất nằm ngoài cùng bên phải. Hãy tìm điểm cao nhất trên biểu đồ.}}{$5$ \sai{Đây là tần số. Đọc số bàn thắng trên trục ngang.}}
+\loigiai{Điểm cao nhất nằm trên giá trị $1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(2, 3)
+Chạm vào nhận xét sai về bảng số bài toán từng bạn giải được.
+$\begin{array}{l|ccc}\text{Số bài}&4&5&6\\\hline \text{Tần số}&{{n}}&{{12-n}}&8\end{array}$
+\dong{Có $8$ bạn giải được $6$ bài.}
+\dongsai{Giá trị $6$ có tần số lớn nhất.}{So sánh tất cả các tần số trước khi kết luận.}
+\dong{Có ${{n}}$ bạn giải được $4$ bài.}
+\loigiai{Tần số của $5$ bài là ${{12-n}}$, lớn hơn tần số của $6$ bài.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Theo biểu đồ, số phút hoàn thành nào có tần số lớn nhất?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4,5,6,7} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,7.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$7$};
+\node[below] at (2,0) {$8$};
+\node[below] at (3,0) {$9$};
+\node[below] at (4,0) {$10$};
+\node[below=13pt] at (2.5,0) {Thời gian (phút)};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,1);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,1);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,7);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,1);
+\end{tikzpicture}
+\shortans{9}
+\saithuong{7}{Đọc số phút ở chân cột cao nhất. Số trên trục đứng là tần số.}
+\loigiai{Cột cao nhất ứng với $9$ phút.}
+\end{exfb}
+
+\mannho{Đọc số}
+\begin{exfb}
+\muc{2}
+Theo biểu đồ, có bao nhiêu bạn đạt trên $8$ điểm?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,4.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$7$};
+\node[below] at (2,0) {$8$};
+\node[below] at (3,0) {$9$};
+\node[below] at (4,0) {$10$};
+\node[below=13pt] at (2.5,0) {Điểm};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,3);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,1);
+\end{tikzpicture}
+\shortans{3}
+\saithuong{7}{Trên $8$ điểm chỉ gồm điểm lớn hơn $8$.}
+\loigiai{Cộng tần số của điểm $9$ và $10$, được $2+1=3$ bạn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(4, 5, 6)
+Điền số bạn đạt dưới $8$ điểm. \dien{${{n}}$}
+$\begin{array}{l|ccc}\text{Điểm}&7&8&9\\\hline \text{Tần số}&{{n}}&9&{{11-n}}\end{array}$
+\thenhieu{${{n+9}}$}{$9$}
+\loigiai{Chỉ lấy tần số của điểm $7$ vì $7<8$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(7, 8, 9)
+Có bao nhiêu bạn dành đúng $15$ phút đọc sách?
+$\begin{array}{l|ccc}\text{Số phút}&10&15&20\\\hline \text{Tần số}&2&{{n}}&{{18-n}}\end{array}$
+\shortans{{{n}}}
+\saithuong{15}{Mười lăm là thời gian. Số bạn nằm ở hàng tần số.}
+\loigiai{Đọc tần số dưới giá trị $15$, được ${{n}}$ bạn.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(10, 11, 12)
+Nối mỗi mức điểm được mô tả với số bạn tương ứng.
+$\begin{array}{l|ccc}\text{Điểm}&6&7&8\\\hline \text{Tần số}&{{n}}&{{19-n}}&1\end{array}$
+\pair{Dưới $7$ điểm}{${{n}}$}
+\pair{Trên $7$ điểm}{$1$}
+\loigiai{Dưới $7$ chỉ gồm điểm $6$, còn trên $7$ chỉ gồm điểm $8$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Theo biểu đồ đoạn thẳng, có bao nhiêu bạn hoàn thành trong đúng $8$ phút?
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$7$};
+\node[below] at (2,0) {$8$};
+\node[below] at (3,0) {$9$};
+\node[below=13pt] at (2,0) {Thời gian (phút)};
+\draw[teal!75!black,thick] (1,5) -- (2,2) -- (3,3);
+\fill[teal!75!black] (1,5) circle[radius=1.45pt];
+\fill[teal!75!black] (2,2) circle[radius=1.45pt];
+\fill[teal!75!black] (3,3) circle[radius=1.45pt];
+\end{tikzpicture}
+\choice{\True $2$ bạn}{$8$ bạn \sai{Tám là số phút. Tần số lấy trên trục đứng.}}{$5$ bạn \sai{Dò đúng điểm nằm trên giá trị $8$ phút.}}
+\loigiai{Điểm ứng với $8$ phút có tung độ $2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3, 4, 5)
+Một bạn đọc bảng điểm như dưới đây. Chạm vào dòng sai.
+$\begin{array}{l|cccc}\text{Điểm}&6&7&8&9\\\hline \text{Tần số}&1&2&{{n}}&{{17-n}}\end{array}$
+\dong{Có $1$ bạn đạt đúng $6$ điểm.}
+\dong{Có $2$ bạn đạt đúng $7$ điểm.}
+\dongsai{Có $2$ bạn đạt từ $7$ điểm trở lên.}{Tính cả các bạn đạt $8$ hoặc $9$ điểm.}
+\loigiai{Có $2+{{n}}+{{17-n}}=19$ bạn đạt từ $7$ điểm trở lên.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Theo biểu đồ, có bao nhiêu bạn mượn ít nhất $2$ cuốn sách?
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\foreach \t in {2,4,6,8} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,8.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số cuốn};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,8);
+\end{tikzpicture}
+\shortans{14}
+\saithuong{6}{Ít nhất $2$ cuốn gồm cả $2$ và $3$ cuốn.}
+\loigiai{Cộng tần số của $2$ và $3$ cuốn, được $6+8=14$ bạn.}
+\end{exfb}
+
+\mannho{Nhận xét đúng sai}
+\begin{ex}
+\muc{2}
+Theo biểu đồ, nhận xét «Hơn nửa số bạn đạt từ $7$ điểm trở lên» đúng hay sai?
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$6$};
+\node[below] at (2,0) {$7$};
+\node[below] at (3,0) {$8$};
+\node[below=13pt] at (2,0) {Điểm};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,3);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,5);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,2);
+\end{tikzpicture}
+\choice{\True Đúng.}{Sai. \sai{Tính cả hai cột ứng với điểm $7$ và điểm $8$.}}
+\loigiai{Có $7$ trong $10$ bạn đạt từ $7$ điểm trở lên.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2, 3, 4)
+Điền số bạn để nhận xét đúng. Có \dien{${{n+10}}$} bạn đọc từ $2$ cuốn trở lên.
+$\begin{array}{l|ccc}\text{Số cuốn}&1&2&3\\\hline \text{Tần số}&{{10-n}}&10&{{n}}\end{array}$
+\thenhieu{${{n}}$}{$10$}
+\loigiai{Cộng tần số ứng với $2$ và $3$ cuốn.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(10, 11, 12)
+Theo bảng, nhận xét «Hơn một nửa trong $25$ bạn đi bộ đến trường» đúng hay sai?
+$\begin{array}{l|ccc}\text{Cách đi}&\text{Đi bộ}&\text{Xe đạp}&\text{Xe buýt}\\\hline \text{Tần số}&{{n}}&{{20-n}}&5\end{array}$
+\choice{\True Sai.}{Đúng. \sai{So sánh số bạn đi bộ với một nửa cỡ mẫu.}}
+\loigiai{Một nửa của $25$ là $12{,}5$. Số bạn đi bộ là ${{n}}$, ít hơn một nửa.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ n = chon(7, 8, 9)
+Kéo mỗi nhận xét về bảng số lần đi bơi vào nhóm thích hợp.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&{{n}}&10&{{10-n}}\end{array}$
+\nhom{Đúng}{Đúng một nửa số bạn đi bơi $2$ lần.}{Có ít bạn đi bơi $3$ lần hơn $1$ lần.}
+\nhom{Sai}{Có nhiều bạn đi bơi $1$ lần hơn $2$ lần. \sai{So sánh hai tần số đầu tiên.}}
+\loigiai{Có $20$ bạn. Tần số của $2$ lần là $10$ và tần số của $3$ lần thấp hơn tần số của $1$ lần.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai về biểu đồ điểm.
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {2,4,6} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,6.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$6$};
+\node[below] at (2,0) {$7$};
+\node[below] at (3,0) {$8$};
+\node[below] at (4,0) {$9$};
+\node[below=13pt] at (2.5,0) {Điểm};
+\draw[teal!75!black,thick] (1,4) -- (2,6) -- (3,6) -- (4,4);
+\fill[teal!75!black] (1,4) circle[radius=1.45pt];
+\fill[teal!75!black] (2,6) circle[radius=1.45pt];
+\fill[teal!75!black] (3,6) circle[radius=1.45pt];
+\fill[teal!75!black] (4,4) circle[radius=1.45pt];
+\end{tikzpicture}
+\dong{Có $20$ bạn được khảo sát.}
+\dongsai{Hơn nửa số bạn đạt trên $7$ điểm.}{Chỉ cộng tần số ứng với điểm lớn hơn $7$, rồi so với một nửa cỡ mẫu.}
+\dong{Số bạn đạt $7$ điểm bằng số bạn đạt $8$ điểm.}
+\loigiai{Có đúng $10$ trong $20$ bạn đạt trên $7$ điểm.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(8, 9, 10)
+Chọn nhận xét đúng về bảng số buổi trực nhật.
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số}&5&{{n}}&{{15-n}}\end{array}$
+\choice{\True Nhiều bạn trực nhật $2$ buổi hơn $3$ buổi.}{Hơn nửa số bạn trực nhật $2$ buổi. \sai{So sánh tần số của $2$ buổi với một nửa cỡ mẫu.}}{Có $3$ bạn trực nhật $1$ buổi. \sai{Đọc số bạn ở hàng tần số.}}
+\loigiai{Tần số của $2$ buổi lớn hơn tần số của $3$ buổi.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền từ thích hợp. Số bạn đạt dưới $8$ điểm \dien{bằng} số bạn đạt từ $8$ điểm trở lên.
+\begin{tikzpicture}[x=.75cm,y=.22cm]
+\foreach \t in {2,4,6,8} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,8.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$6$};
+\node[below] at (2,0) {$7$};
+\node[below] at (3,0) {$8$};
+\node[below] at (4,0) {$9$};
+\node[below=13pt] at (2.5,0) {Điểm};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,4);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,8);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,2);
+\end{tikzpicture}
+\thenhieu{nhiều hơn}{ít hơn}
+\loigiai{Mỗi phía có $10$ bạn.}
+\end{exdien}
+
+\mannho{Số giá trị khác nhau}
+\begin{exfb}
+\muc{2}
+Bảng thời gian giải một bài toán có bao nhiêu giá trị khác nhau?
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (4.46,2);
+\draw (0,1) -- (4.46,1);
+\node at (1,1.5) {Số phút};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$5$};
+\node at (2.41,.5) {$2$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$6$};
+\node at (3.23,.5) {$5$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$8$};
+\node at (4.05,.5) {$3$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{10}{Mỗi cột số liệu ứng với một giá trị. Cộng tần số sẽ cho cỡ mẫu.}
+\loigiai{Mẫu có ba giá trị là $5$, $6$ và $8$ phút.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(7, 8, 9)
+Điền số giá trị khác nhau trong bảng thời gian giải bài. \dien{$4$}
+$\begin{array}{l|cccc}\text{Số phút}&5&6&{{n}}&10\\\hline \text{Tần số}&4&{{n}}&3&{{13-n}}\end{array}$
+\thenhieu{$20$}{$5$}
+\loigiai{Đếm bốn số khác nhau ở hàng số phút.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3, 4, 5)
+Chạm vào dòng sai khi đọc bảng số trang từng bạn đọc.
+$\begin{array}{l|ccccc}\text{Số trang}&5&6&7&8&9\\\hline \text{Tần số}&{{n}}&{{6-n}}&2&1&1\end{array}$
+\dong{Có đúng $1$ bạn đọc $9$ trang.}
+\dongsai{Bảng có $10$ giá trị khác nhau.}{Đếm các giá trị ở hàng số trang, không cộng các tần số.}
+\dong{Có đúng $2$ bạn đọc $7$ trang.}
+\loigiai{Có năm giá trị từ $5$ đến $9$ trang.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Bảng ghi thời gian chạy của $10$ bạn. Có bao nhiêu giá trị khác nhau?
+$\begin{array}{l|ccccc}\text{Số giây}&{{a}}&{{a+1}}&9&10&10\\\hline &11&12&9&10&{{a}}\end{array}$
+\shortans{6}
+\saithuong{10}{Mỗi số chỉ được đếm một lần, dù xuất hiện lặp lại.}
+\loigiai{Có sáu số khác nhau. Đó là ${{a}}$, ${{a+1}}$, $9$, $10$, $11$ và $12$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(4, 5, 6)
+Bảng ghi thời gian giải bài của hai nhóm. Nối mỗi nhóm với số giá trị khác nhau.
+$\begin{array}{l|ccccc}\text{Nhóm A}&{{n}}&{{n}}&{{n}}&{{n}}&{{n}}\\\hline \text{Nhóm B}&{{n}}&8&{{n}}&8&{{n}}\end{array}$
+\pair{Nhóm A}{$1$ giá trị}
+\pair{Nhóm B}{$2$ giá trị}
+\loigiai{Nhóm A chỉ có ${{n}}$ phút. Nhóm B có cả ${{n}}$ phút và $8$ phút.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Bảng tần số ghi điểm của $20$ bạn. Bảng có bao nhiêu mức điểm khác nhau?
+\begin{tikzpicture}[x=1cm,y=.55cm]
+\draw (0,0) rectangle (6.1,2);
+\draw (0,1) -- (6.1,1);
+\node at (1,1.5) {Điểm};
+\node at (1,.5) {Tần số};
+\draw (2.00,0) -- (2.00,2);
+\node at (2.41,1.5) {$5$};
+\node at (2.41,.5) {$2$};
+\draw (2.82,0) -- (2.82,2);
+\node at (3.23,1.5) {$6$};
+\node at (3.23,.5) {$3$};
+\draw (3.64,0) -- (3.64,2);
+\node at (4.05,1.5) {$7$};
+\node at (4.05,.5) {$4$};
+\draw (4.46,0) -- (4.46,2);
+\node at (4.87,1.5) {$8$};
+\node at (4.87,.5) {$5$};
+\draw (5.28,0) -- (5.28,2);
+\node at (5.69,1.5) {$9$};
+\node at (5.69,.5) {$6$};
+\end{tikzpicture}
+\choice{\True $5$}{$20$ \sai{Hai mươi là cỡ mẫu. Mỗi mức điểm chỉ tính một lần.}}{$6$ \sai{Không tính ô nhãn của hàng điểm.}}
+\loigiai{Hàng điểm có năm giá trị khác nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền số giá trị khác nhau trong mẫu số phút hoàn thành bài, ghi ở hình. \dien{$7$}
+\begin{tikzpicture}[x=.66cm,y=.51cm]
+\draw[gray] (0,0) grid (5,2);
+\node at (0.5,1.5) {$4$};
+\node at (1.5,1.5) {$5$};
+\node at (2.5,1.5) {$6$};
+\node at (3.5,1.5) {$7$};
+\node at (4.5,1.5) {$8$};
+\node at (0.5,0.5) {$9$};
+\node at (1.5,0.5) {$10$};
+\node at (2.5,0.5) {$5$};
+\node at (3.5,0.5) {$7$};
+\node at (4.5,0.5) {$9$};
+\end{tikzpicture}
+\thenhieu{$10$}{$9$}
+\loigiai{Có bảy giá trị khác nhau, từ $4$ đến $10$ phút.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b22:2}
+%@ n = chon(4, 5, 6)
+Bảng ghi số cây từng bạn trồng. Cột biểu diễn giá trị $3$ cần cao bao nhiêu đơn vị?
+$\begin{array}{l|ccc}\text{Số cây}&1&2&3\\\hline \text{Tần số}&2&{{8-n}}&{{n}}\end{array}$
+\shortans{{{n}}}
+\saithuong{3}{Chiều cao lấy ở hàng tần số, ngay dưới số cây đang xét.}
+\loigiai{Cột ứng với $3$ cây cao ${{n}}$ đơn vị.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k9-b22:3}
+Biểu đồ ghi số lượt tập ném rổ của mỗi bạn. Giá trị nào có tần số cao nhất?
+\begin{tikzpicture}[x=.75cm,y=.31cm]
+\foreach \t in {1,2,3,4,5,6} {
+  \draw[gray!35] (0,\t) -- (4.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.52,0);
+\draw[->] (0,0) -- (0,6.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$2$};
+\node[below] at (2,0) {$3$};
+\node[below] at (3,0) {$4$};
+\node[below] at (4,0) {$5$};
+\node[below=13pt] at (2.5,0) {Số lượt};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,1);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,2);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (3.74,0) rectangle (4.26,1);
+\end{tikzpicture}
+\choice{\True $4$ lượt}{$3$ lượt \sai{Tìm cột cao nhất trước khi đọc giá trị trên trục ngang.}}{$6$ lượt \sai{Đây là tần số, nằm trên trục đứng.}}
+\loigiai{Cột cao nhất ứng với $4$ lượt.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b22:1}
+%@ n = chon(4, 5, 6)
+Bảng ghi số trận từng bạn tham gia. Điền tần số còn thiếu, biết có $25$ bạn. \dien{${{15-n}}$}
+$\begin{array}{l|ccc}\text{Số trận}&1&2&3\\\hline \text{Tần số}&{{n}}&10&?\end{array}$
+\thenhieu{$15$}{${{25-n}}$}
+\loigiai{Lấy cỡ mẫu trừ hai tần số đã biết, được $25-{{n}}-10={{15-n}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b22:2}
+Đối chiếu biểu đồ với bảng số buổi tập. Chạm vào tên cột vẽ sai.
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số}&6&8&6\end{array}$
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\foreach \t in {2,4,6,8} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,8.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\node[below=13pt] at (2,0) {Số buổi};
+\filldraw[fill=teal!30,draw=teal!75!black] (0.74,0) rectangle (1.26,6);
+\filldraw[fill=teal!30,draw=teal!75!black] (1.74,0) rectangle (2.26,8);
+\filldraw[fill=teal!30,draw=teal!75!black] (2.74,0) rectangle (3.26,4);
+\end{tikzpicture}
+\dong{Cột ứng với $1$ buổi.}
+\dong{Cột ứng với $2$ buổi.}
+\dongsai{Cột ứng với $3$ buổi.}{So sánh chiều cao cột với tần số ở cùng giá trị trong bảng.}
+\loigiai{Cột ứng với $3$ buổi phải cao $6$ đơn vị.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b22:3}
+%@ n = chon(6, 7, 8)
+Có bao nhiêu bạn đạt từ $8$ điểm trở lên?
+$\begin{array}{l|ccc}\text{Điểm}&7&8&9\\\hline \text{Tần số}&{{n}}&10&{{10-n}}\end{array}$
+\shortans{{{20-n}}}
+\saithuong{10}{Tính cả các bạn đạt $9$ điểm.}
+\loigiai{Cộng tần số của điểm $8$ và $9$, được $10+{{10-n}}={{20-n}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b22:1}
+%@ n = chon(3, 4, 5)
+Bảng ghi số lần mượn sách của từng bạn. Điền cỡ mẫu.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&{{n}}&{{10-n}}&15\end{array}$
+\shortans{25}
+\saithuong{3}{Ba là số giá trị khác nhau. Cỡ mẫu là tổng của các tần số.}
+\loigiai{Cộng các tần số được ${{n}}+{{10-n}}+15=25$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b22:3}
+Biểu đồ ghi thời gian dọn bàn của mỗi bạn. Có hơn một nửa số bạn dọn bàn trong ít nhất $5$ phút không?
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \t in {1,2,3,4,5} {
+  \draw[gray!35] (0,\t) -- (3.38,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.52,0);
+\draw[->] (0,0) -- (0,5.6) node[above right] {Tần số};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$4$};
+\node[below] at (2,0) {$5$};
+\node[below] at (3,0) {$6$};
+\node[below=13pt] at (2,0) {Thời gian (phút)};
+\draw[teal!75!black,thick] (1,3) -- (2,5) -- (3,2);
+\fill[teal!75!black] (1,3) circle[radius=1.45pt];
+\fill[teal!75!black] (2,5) circle[radius=1.45pt];
+\fill[teal!75!black] (3,2) circle[radius=1.45pt];
+\end{tikzpicture}
+\choice{\True Có.}{Không. \sai{Ít nhất $5$ phút gồm cả hai giá trị $5$ và $6$ phút.}}
+\loigiai{Có $7$ trong $10$ bạn dọn bàn trong ít nhất $5$ phút.}
+\end{ex}
+
+\end{tram}

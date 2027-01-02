@@ -1,0 +1,565 @@
+% =====================================================================
+% Toán 8 · Chương VIII. Mở đầu về tính xác suất của biến cố · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b32 · phan: thong-ke
+% =====================================================================
+\chude{Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng}
+
+\begin{tram}{Tính xác suất thực nghiệm}
+\muctieu{Lấy số lần biến cố xảy ra chia cho tổng số lần thử.}
+\yccd{8.S5 · Nhận biết được mối liên hệ giữa xác suất thực nghiệm của một biến cố với xác suất của biến cố đó thông qua một số ví dụ đơn giản.}
+\kinang{k8-b32:1}
+
+\mannho{Tỉ số}
+\begin{ex}
+\muc{1}
+Tung đồng xu $50$ lần, được $27$ lần sấp. Xác suất thực nghiệm xuất hiện mặt sấp là bao nhiêu?
+\choice{\True $\dfrac{27}{50}$}{$\dfrac{23}{50}$ \sai{Em đã đếm số lần xuất hiện mặt ngửa.}}{$\dfrac{27}{23}$ \sai{Mẫu số phải đếm tất cả các lần tung.}}
+\loigiai{Mặt sấp xuất hiện $27$ lần trong $50$ lần tung, nên xác suất thực nghiệm là $\dfrac{27}{50}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Gieo xúc xắc $10$ lần, được ${{a}}$ lần mặt $6$ chấm. Tính xác suất thực nghiệm xuất hiện mặt $6$ chấm.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Em đã đếm những lần xuất hiện mặt khác mặt sáu chấm.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(13,14)
+Nam ném bóng $20$ lần, trúng rổ ${{a}}$ lần. Xác suất thực nghiệm ném trúng rổ là \dien{$\dfrac{{{a}}}{20}$}.
+\thenhieu{$\dfrac{{{20-a}}}{20}$}{$\dfrac{{{a}}}{{{20-a}}}$}
+\loigiai{Chia số lần ném trúng cho tổng số lần ném.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2)
+Gieo xúc xắc $20$ lần, được ${{a}}$ lần mặt $1$ chấm. Tính xác suất thực nghiệm xuất hiện mặt $1$ chấm.
+\shortans{{{a/20}}}
+\saithuong{{{(20-a)/20}}}{Em đã đếm số lần xuất hiện mặt khác mặt một chấm.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{{{a}}}{20}={{a/20}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8,9)
+Mai giao cầu $10$ lần, có ${{a}}$ lần cầu qua lưới. Nối tử số và mẫu số của tỉ số tính xác suất thực nghiệm cầu qua lưới với số tương ứng.
+\pair{Tử số}{${{a}}$}
+\pair{Mẫu số}{$10$}
+\loigiai{Có ${{a}}$ lần cầu qua lưới trong $10$ lần giao cầu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Kiểm tra $25$ hạt đậu, có $6$ hạt không nảy mầm. Tính xác suất thực nghiệm hạt đậu không nảy mầm.
+\shortans{0,24}
+\saithuong{0,76}{Em đã dùng số hạt nảy mầm làm tử số.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{6}{25}=0{,}24$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(45,55)
+Quay vòng quay $100$ lần, kim chỉ vào ô xanh ${{a}}$ lần. Chọn tỉ số tính xác suất thực nghiệm kim chỉ vào ô xanh.
+\choice{\True $\dfrac{{{a}}}{100}$}{$\dfrac{{{100-a}}}{100}$ \sai{Em đã đếm số lần kim chỉ vào ô khác màu xanh.}}{$\dfrac{{{a}}}{{{100-a}}}$ \sai{Mẫu số phải đếm tất cả các lần quay.}}
+\loigiai{Chia số lần kim chỉ vào ô xanh cho tổng số lần quay.}
+\end{ex}
+
+\mannho{Đọc từ bảng}
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2)
+Gieo xúc xắc $20$ lần, số lần xuất hiện mỗi mặt ghi trong bảng. Tính xác suất thực nghiệm xuất hiện mặt ${{a}}$ chấm.
+\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw (0,0) rectangle (8,2);
+\draw (0,1) -- (8,1);
+\foreach \cot in {2,3,...,7}{\draw (\cot,0) -- (\cot,2);}
+\node at (1,1.5) {Số chấm};
+\node at (2.5,1.5) {$1$};
+\node at (3.5,1.5) {$2$};
+\node at (4.5,1.5) {$3$};
+\node at (5.5,1.5) {$4$};
+\node at (6.5,1.5) {$5$};
+\node at (7.5,1.5) {$6$};
+\node at (1,.5) {Số lần};
+\node at (2.5,.5) {$2$};
+\node at (3.5,.5) {$3$};
+\node at (4.5,.5) {$4$};
+\node at (5.5,.5) {$5$};
+\node at (6.5,.5) {$4$};
+\node at (7.5,.5) {$2$};
+\end{tikzpicture}
+\shortans{{{(a+1)/20}}}
+\saithuong{{{a+1}}}{Em đã đọc số lần xuất hiện. Hãy chia số đó cho tổng số lần gieo.}
+\loigiai{Mặt ${{a}}$ chấm xuất hiện ${{a+1}}$ lần, nên xác suất thực nghiệm là $\dfrac{{{a+1}}}{20}={{(a+1)/20}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2)
+Quay vòng quay $20$ lần, số lần kim chỉ vào mỗi ô ghi trong bảng. Xác suất thực nghiệm kim chỉ ô ${{a}}$ là \dien{$\dfrac{{{a+3}}}{20}$}.
+\begin{tikzpicture}[x=1.65cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (0.5,1.5) {Ô số};
+\node at (1.5,1.5) {$1$};
+\node at (2.5,1.5) {$2$};
+\node at (3.5,1.5) {$3$};
+\node at (0.5,.5) {Số lần};
+\node at (1.5,.5) {$4$};
+\node at (2.5,.5) {$5$};
+\node at (3.5,.5) {$11$};
+\end{tikzpicture}
+\thenhieu{$\dfrac{11}{20}$}{$\dfrac{{{a}}}{20}$}
+\loigiai{Lấy số lần trong cột ô ${{a}}$ chia cho $20$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2)
+Bảng ghi điểm của $20$ lượt ném bóng vào các ô điểm. Tính xác suất thực nghiệm ghi được ${{a}}$ điểm.
+\begin{tikzpicture}[x=1.65cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (0.5,1.5) {Điểm};
+\node at (1.5,1.5) {$0$};
+\node at (2.5,1.5) {$1$};
+\node at (3.5,1.5) {$2$};
+\node at (0.5,.5) {Số lượt};
+\node at (1.5,.5) {$7$};
+\node at (2.5,.5) {$6$};
+\node at (3.5,.5) {$7$};
+\end{tikzpicture}
+\shortans{{{(a+5)/20}}}
+\saithuong{{{a/20}}}{Tử số là số lượt ghi được mức điểm đó.}
+\loigiai{Mức ${{a}}$ điểm có ${{a+5}}$ lượt, nên xác suất thực nghiệm là $\dfrac{{{a+5}}}{20}={{(a+5)/20}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Quay vòng quay $20$ lần, số lần kim chỉ vào mỗi ô ghi trong bảng. Tính xác suất thực nghiệm kim chỉ ô ${{a}}$.
+\begin{tikzpicture}[x=1.65cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (0.5,1.5) {Ô số};
+\node at (1.5,1.5) {$1$};
+\node at (2.5,1.5) {$2$};
+\node at (3.5,1.5) {$3$};
+\node at (0.5,.5) {Số lần};
+\node at (1.5,.5) {$3$};
+\node at (2.5,.5) {$8$};
+\node at (3.5,.5) {$9$};
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a+6}}}{20}$}{$\dfrac{{{a}}}{20}$ \sai{Hãy dùng số lần ở hàng dưới làm tử số.}}{$\dfrac{{{14-a}}}{20}$ \sai{Em đã đếm số lần kim chỉ vào các ô còn lại.}}
+\loigiai{Ở cột ô ${{a}}$, hàng số lần ghi ${{a+6}}$. Chia số này cho $20$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Bảng ghi kết quả tung đồng xu. Tính xác suất thực nghiệm xuất hiện mặt ngửa.
+\begin{tikzpicture}[x=2.2cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (0.5,1.5) {Kết quả};
+\node at (1.5,1.5) {Mặt sấp};
+\node at (2.5,1.5) {Mặt ngửa};
+\node at (3.5,1.5) {Tổng};
+\node at (0.5,.5) {Số lần};
+\node at (1.5,.5) {$25$};
+\node at (2.5,.5) {$25$};
+\node at (3.5,.5) {$50$};
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{1}{Mẫu số là số lần tung ghi ở cột Tổng.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{25}{50}=0{,}5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Bảng ghi kết quả sút phạt của Lan. Xác suất thực nghiệm sút vào lưới là \dien{$\dfrac{12}{20}$}.
+\begin{tikzpicture}[x=2.2cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (0.5,1.5) {Kết quả};
+\node at (1.5,1.5) {Vào lưới};
+\node at (2.5,1.5) {Không vào};
+\node at (3.5,1.5) {Tổng};
+\node at (0.5,.5) {Số lần};
+\node at (1.5,.5) {$12$};
+\node at (2.5,.5) {$8$};
+\node at (3.5,.5) {$20$};
+\end{tikzpicture}
+\thenhieu{$\dfrac{8}{20}$}{$\dfrac{12}{8}$}
+\loigiai{Lấy số lần sút vào lưới chia cho tổng số lần sút.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Bảng ghi kết quả kiểm tra $20$ hạt cải. Tính xác suất thực nghiệm hạt cải nảy mầm.
+\begin{tikzpicture}[x=2.9cm,y=.62cm]
+\draw[step=1] (0,0) grid (3,2);
+\node at (0.5,1.5) {Kết quả};
+\node at (1.5,1.5) {Nảy mầm};
+\node at (2.5,1.5) {Không nảy mầm};
+\node at (0.5,.5) {Số hạt};
+\node at (1.5,.5) {$14$};
+\node at (2.5,.5) {$6$};
+\end{tikzpicture}
+\shortans{0,7}
+\saithuong{0,3}{Em đã đếm số hạt không nảy mầm.}
+\loigiai{Có $14$ hạt nảy mầm, nên xác suất thực nghiệm là $\dfrac{14}{20}=0{,}7$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(7,8)
+Quay vòng quay $20$ lần, kim chỉ ô đỏ ${{a}}$ lần. Chạm vào dòng sai về xác suất thực nghiệm kim chỉ ô đỏ.
+\dong{Tử số đếm số lần kim chỉ ô đỏ.}
+\dongsai{Mẫu số là ${{20-a}}$.}{Đó là số lần kim chỉ ô khác. Hãy đếm tất cả các lần quay.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{{{a}}}{20}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(11,12)
+Hà ném trúng rổ ${{a}}$ lần trong $30$ lần ném và viết xác suất thực nghiệm là $\dfrac{{{a}}}{{{30-a}}}$. Sửa mẫu số thành \dien{$30$}.
+\thenhieu{${{30-a}}$}{${{a}}$}
+\loigiai{Mẫu số gồm cả lần trúng rổ lẫn lần trượt.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(14,16)
+Gieo xúc xắc $50$ lần, được ${{a}}$ lần mặt $2$ chấm. Chạm vào dòng sai khi tính xác suất thực nghiệm xuất hiện mặt $2$ chấm.
+\dong{Có ${{50-a}}$ lần xuất hiện mặt khác mặt hai chấm.}
+\dong{Tử số là ${{a}}$.}
+\dongsai{Lấy số lần được mặt hai chấm chia cho số lần được mặt khác.}{Mẫu số phải tính cả các lần được mặt hai chấm.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{{{a}}}{50}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(11,13)
+Trong $20$ lần đá phạt, Bình ghi bàn ${{a}}$ lần. Bình chia cho số lần sút trượt. Hãy điền xác suất thực nghiệm ghi bàn đúng.
+\shortans{{{a/20}}}
+\saithuong{{{(20-a)/20}}}{Em đã tính xác suất thực nghiệm sút trượt.}
+\loigiai{Chia cho tổng số lần đá phạt, được $\dfrac{{{a}}}{20}={{a/20}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tung đồng xu $40$ lần, được $23$ lần mặt ngửa. An viết xác suất thực nghiệm xuất hiện mặt ngửa là $\dfrac{23}{17}$. Sửa mẫu số thành \dien{$40$}.
+\thenhieu{$17$}{$23$}
+\loigiai{Phải chia cho số lần tung, gồm $23$ lần ngửa và $17$ lần sấp.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(62,64)
+Trong $100$ hạt đậu, có ${{a}}$ hạt nảy mầm. Chạm vào dòng sai khi tính xác suất thực nghiệm hạt đậu nảy mầm.
+\dong{Số hạt nảy mầm là ${{a}}$.}
+\dongsai{Lấy ${{a}}$ chia cho ${{100-a}}$.}{Em đã chia cho số hạt không nảy mầm. Hãy dùng tổng số hạt.}
+\loigiai{Xác suất thực nghiệm là $\dfrac{{{a}}}{100}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Kiểm tra $25$ chiếc bút, có $2$ chiếc không viết được. Mai lấy $2$ chia cho $23$. Chọn cách tính đúng xác suất thực nghiệm bút không viết được.
+\choice{\True $\dfrac{2}{25}$}{$\dfrac{23}{25}$ \sai{Em đã tính theo số bút viết được.}}{$\dfrac{25}{2}$ \sai{Em đã đảo tử số và mẫu số.}}
+\loigiai{Có $2$ chiếc không viết được trên tổng số $25$ chiếc.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{So sánh xác suất thực nghiệm và xác suất}
+\muctieu{So sánh hai giá trị và nhận ra xác suất thực nghiệm thường gần xác suất hơn khi số lần thử lớn.}
+\yccd{8.S5 · Nhận biết được mối liên hệ giữa xác suất thực nghiệm của một biến cố với xác suất của biến cố đó thông qua một số ví dụ đơn giản.}
+\kinang{k8-b32:2}
+
+\mannho{Gần nhau khi nào}
+\begin{ex}
+\muc{1}
+%@ a = chon(400,600)
+Tung một đồng xu cân đối $20$ lần hoặc ${{a}}$ lần. Chọn số lần tung giúp xác suất thực nghiệm xuất hiện mặt sấp thường gần xác suất hơn.
+\choice{\True ${{a}}$ lần}{$20$ lần \sai{Kết quả sau ít lần tung dễ dao động hơn.}}
+\loigiai{Tung càng nhiều lần, xác suất thực nghiệm thường càng gần xác suất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(300,500)
+Gieo cùng một xúc xắc ${{a}}$ lần và $15$ lần. Để ước lượng xác suất xuất hiện mặt sáu chấm, chọn kết quả của \dien{${{a}}$ lần gieo}.
+\thenhieu{$15$ lần gieo}
+\loigiai{Kết quả của nhiều lần gieo hơn thường cho ước lượng sát hơn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Bảng ghi kết quả tung đồng xu cân đối. Lần ghi nào cho xác suất thực nghiệm mặt ngửa gần $0{,}5$ hơn?
+\begin{tikzpicture}[x=3cm,y=.66cm]
+\draw[step=1] (0,0) grid (2,3);
+\node at (.5,2.5) {Số lần tung};
+\node at (1.5,2.5) {Tỉ số mặt ngửa};
+\node at (.5,1.5) {$10$};
+\node at (1.5,1.5) {$0{,}7$};
+\node at (.5,.5) {$100$};
+\node at (1.5,.5) {$0{,}53$};
+\end{tikzpicture}
+\choice{\True Sau $100$ lần tung}{Sau $10$ lần tung \sai{Tỉ số sau mười lần tung lệch nhiều hơn so với xác suất xuất hiện mặt ngửa.}}
+\loigiai{Trong bảng này, $0{,}53$ gần $0{,}5$ hơn $0{,}7$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2000,3000)
+Tung đồng xu cân đối ${{a}}$ lần. Chạm vào dòng sai về xác suất thực nghiệm xuất hiện mặt sấp.
+\dong{Xác suất xuất hiện mặt sấp là $0{,}5$.}
+\dongsai{Chắc chắn có ${{a/2}}$ lần xuất hiện mặt sấp.}{Số lần thử lớn giúp tỉ số thường gần xác suất hơn.}
+\loigiai{Sau nhiều lần tung, xác suất thực nghiệm có thể vẫn khác $0{,}5$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(800,900)
+Với cùng một vòng quay, tỉ số kim chỉ ô đỏ thường ít dao động hơn sau \dien{${{a}}$ lần quay}.
+\thenhieu{$25$ lần quay}
+\loigiai{Nhiều lần quay hơn thường cho xác suất thực nghiệm ổn định hơn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(30,40)
+Tung đồng xu cân đối ${{a}}$ lần mà xác suất thực nghiệm mặt ngửa khác $0{,}5$. Chọn nhận xét đúng.
+\choice{\True Kết quả này có thể xảy ra.}{Phải sửa tỉ số thành $0{,}5$. \sai{Xác suất thực nghiệm lấy từ số lần quan sát được.}}
+\loigiai{Số lần xuất hiện mặt ngửa có thể khác một nửa số lần tung.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Gieo cùng một xúc xắc nhiều lần hơn. Xác suất thực nghiệm được mặt một chấm \dien{thường gần xác suất hơn}.
+\thenhieu{luôn bằng xác suất}{luôn tăng}
+\loigiai{Kết quả từng lần gieo có thể khác nhau. Sau nhiều lần gieo, tỉ số thường gần xác suất hơn.}
+\end{exdien}
+
+\mannho{So sánh}
+\begin{ex}
+\muc{2}
+Khi tung đồng xu cân đối, xác suất thực nghiệm xuất hiện mặt sấp là $0{,}48$ và xác suất là $0{,}5$. Chọn so sánh đúng.
+\choice{\True $0{,}48<0{,}5$}{$0{,}48>0{,}5$ \sai{Viết xác suất với hai chữ số ở phần thập phân rồi so sánh.}}
+\loigiai{Vì $0{,}5=0{,}50$ nên xác suất thực nghiệm nhỏ hơn xác suất.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(51,52)
+Xác suất thực nghiệm xuất hiện mặt ngửa là ${{a/100}}$, còn xác suất là $0{,}5$. Điền so sánh đúng. \dien{${{a/100}}>0{,}5$}
+\thenhieu{${{a/100}}<0{,}5$}{${{a/100}}=0{,}5$}
+\loigiai{Viết $0{,}5=0{,}50$ rồi so sánh hai số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(46,47)
+Khi tung đồng xu cân đối, xác suất thực nghiệm xuất hiện mặt ngửa là ${{a/100}}$. Giá trị này kém xác suất $0{,}5$ bao nhiêu?
+\shortans{{{(50-a)/100}}}
+\saithuong{{{(a-50)/100}}}{Hỏi kém bao nhiêu thì lấy số lớn trừ số bé.}
+\loigiai{Hiệu cần tìm là $0{,}5-{{a/100}}={{(50-a)/100}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(59,61)
+Xác suất kim chỉ ô xanh là $0{,}6$. Trong hai xác suất thực nghiệm ${{a/100}}$ và $0{,}65$, số nào gần xác suất hơn?
+\choice{\True ${{a/100}}$}{$0{,}65$ \sai{Hãy so sánh khoảng cách từ mỗi số đến xác suất đã cho.}}
+\loigiai{Hai giá trị lần lượt cách $0{,}6$ một khoảng $0{,}01$ và $0{,}05$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30,31)
+Xác suất kim chỉ ô vàng là $0{,}25$. Xác suất thực nghiệm ${{a/100}}$ lớn hơn xác suất bao nhiêu?
+\shortans{{{(a-25)/100}}}
+\saithuong{{{(25-a)/100}}}{Lấy xác suất thực nghiệm trừ xác suất theo thứ tự đã hỏi.}
+\loigiai{Hiệu là ${{a/100}}-0{,}25={{(a-25)/100}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(73,74)
+Xác suất lấy được bi xanh là $0{,}75$, xác suất thực nghiệm là ${{a/100}}$. Chạm vào dòng sai.
+\dong{Hai số có cùng chữ số hàng phần mười.}
+\dongsai{Hai số bằng nhau.}{Hãy kiểm tra thêm chữ số hàng phần trăm.}
+\loigiai{Chữ số hàng phần trăm của xác suất thực nghiệm nhỏ hơn.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Xác suất kim chỉ ô đỏ là $0{,}4$. Nối mỗi xác suất thực nghiệm với nhận xét tương ứng.
+\pair{$0{,}38$}{Thấp hơn xác suất}
+\pair{$0{,}40$}{Bằng xác suất}
+\pair{$0{,}42$}{Cao hơn xác suất}
+\loigiai{So sánh từng giá trị với $0{,}40$.}
+\end{exmatch}
+\end{tram}
+
+\begin{tram}{Ước lượng số lượng nhờ xác suất thực nghiệm}
+\muctieu{Dùng xác suất thực nghiệm để ước lượng số bi và số sản phẩm lỗi.}
+\yccd{8.S5 · Nhận biết được mối liên hệ giữa xác suất thực nghiệm của một biến cố với xác suất của biến cố đó thông qua một số ví dụ đơn giản.}
+\kinang{k8-b32:3}
+
+\mannho{Ước lượng số bi}
+\begin{exfb}
+\muc{1}
+Hộp có $20$ viên bi cùng kích thước. Lấy ngẫu nhiên $40$ lần, mỗi lần một viên rồi trả lại, được $10$ lần bi đỏ. Ước lượng số bi đỏ trong hộp.
+\shortans{5}
+\saithuong{10}{Đó là số lần lấy được bi đỏ. Hộp có số viên bằng một nửa số lần lấy.}
+\loigiai{Tỉ số lấy được bi đỏ là $\dfrac{10}{40}$. Nhân tỉ số này với $20$, được khoảng $5$ viên.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,10)
+Túi có ${{2*a}}$ viên bi. Biết xác suất thực nghiệm lấy được bi xanh là $0{,}5$. Ước lượng túi có \dien{${{a}}$ viên bi xanh}.
+\thenhieu{${{2*a}}$ viên}{${{a/2}}$ viên}
+\loigiai{Lấy một nửa số bi trong túi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7)
+Hộp có ${{5*a}}$ viên bi. Biết xác suất thực nghiệm lấy được bi vàng là $0{,}2$. Ước lượng số bi vàng trong hộp.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Em đã ước lượng theo tỉ lệ bi không phải màu vàng.}
+\loigiai{Ước lượng số bi vàng là $0{,}2\cdot {{5*a}}={{a}}$ viên.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Túi có ${{4*a}}$ viên bi. Biết xác suất thực nghiệm lấy được bi đen là $0{,}75$. Ước lượng số bi đen trong túi.
+\choice{\True ${{3*a}}$ viên}{${{a}}$ viên \sai{Một phần tư là tỉ lệ ước lượng của bi khác màu đen.}}{${{4*a}}$ viên \sai{Cần nhân số bi trong túi với xác suất thực nghiệm.}}
+\loigiai{Lấy ba phần tư số bi trong túi, được khoảng ${{3*a}}$ viên.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Túi có $30$ viên bi. Biết xác suất thực nghiệm lấy được bi cam là $0{,}1$. Ước lượng số bi cam trong túi.
+\shortans{3}
+\saithuong{27}{Em đã ước lượng số bi khác màu cam.}
+\loigiai{Ước lượng số bi cam là $0{,}1\cdot 30=3$ viên.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10,11)
+Hộp có ${{2*a}}$ viên bi cùng kích thước. Sau $100$ lần lấy ngẫu nhiên một viên rồi trả lại, có $50$ lần được bi trắng. Ước lượng hộp có \dien{${{a}}$ viên bi trắng}.
+\thenhieu{$50$ viên}{${{2*a}}$ viên}
+\loigiai{Một nửa số lần lấy được bi trắng, nên ước lượng số bi trắng bằng một nửa số bi trong hộp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,8)
+Túi có $20$ viên bi cùng kích thước. Sau $40$ lần lấy ngẫu nhiên một viên rồi trả lại, có ${{a}}$ lần được bi tím. Ước lượng số bi tím trong túi.
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Số bi trong túi bằng một nửa số lần lấy.}
+\loigiai{Nhân tỉ số $\dfrac{{{a}}}{40}$ với $20$, được khoảng ${{a/2}}$ viên.}
+\end{exfb}
+
+\mannho{Ước lượng sản phẩm lỗi}
+\begin{exfb}
+\muc{2}
+Kiểm tra ngẫu nhiên $100$ sản phẩm trong lô $5\,000$ sản phẩm, phát hiện $2$ sản phẩm lỗi. Ước lượng số sản phẩm lỗi trong lô.
+\shortans{100}
+\saithuong{2}{Đó là số sản phẩm lỗi trong mẫu. Hãy áp dụng tỉ lệ quan sát được cho cả lô.}
+\loigiai{Lô lớn gấp $50$ lần mẫu, nên ước lượng có $2\cdot 50=100$ sản phẩm lỗi.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Trong $100$ chiếc cốc lấy ngẫu nhiên từ lô $1\,000$ chiếc, có ${{a}}$ chiếc nứt. Ước lượng lô có \dien{${{10*a}}$ chiếc cốc nứt}.
+\thenhieu{${{a}}$ chiếc}{${{100*a}}$ chiếc}
+\loigiai{Lô lớn gấp $10$ lần mẫu, nên nhân số cốc nứt trong mẫu với $10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Xác suất thực nghiệm lấy được bút lỗi từ một lô là ${{a/100}}$. Lô có $500$ chiếc bút. Ước lượng số bút lỗi.
+\shortans{{{5*a}}}
+\saithuong{{{a}}}{Số đó ứng với một trăm chiếc bút. Hãy ước lượng cho cả lô.}
+\loigiai{Ước lượng số bút lỗi là ${{a/100}}\cdot 500={{5*a}}$ chiếc.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Bảng ghi kết quả kiểm tra mẫu lấy ngẫu nhiên từ lô $400$ chai. Ước lượng lô có \dien{$24$ chai hở nắp}.
+\begin{tikzpicture}[x=2.1cm,y=.62cm]
+\draw[step=1] (0,0) grid (4,2);
+\node at (.5,1.5) {Kết quả};
+\node at (1.5,1.5) {Hở nắp};
+\node at (2.5,1.5) {Kín nắp};
+\node at (3.5,1.5) {Tổng};
+\node at (.5,.5) {Số chai};
+\node at (1.5,.5) {$6$};
+\node at (2.5,.5) {$94$};
+\node at (3.5,.5) {$100$};
+\end{tikzpicture}
+\thenhieu{$6$ chai}{$376$ chai}
+\loigiai{Lô có số chai gấp $4$ lần mẫu, nên ước lượng có $6\cdot 4=24$ chai hở nắp.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Một lô có $1\,000$ bóng đèn. Xác suất thực nghiệm lấy được bóng đèn lỗi là ${{a/100}}$. Ước lượng số bóng đèn lỗi trong lô.
+\choice{\True ${{10*a}}$ bóng}{${{a}}$ bóng \sai{Em đã tính cho một trăm bóng.}}{${{100*a}}$ bóng \sai{Em đã tính cho mười nghìn bóng.}}
+\loigiai{Nhân xác suất thực nghiệm với số bóng trong lô, được khoảng ${{10*a}}$ bóng lỗi.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Mẫu ngẫu nhiên $100$ hộp sữa có ${{a}}$ hộp móp. Chạm vào dòng sai khi ước lượng số hộp móp trong lô $3\,000$ hộp.
+\dong{Tỉ số hộp móp trong mẫu là $\dfrac{{{a}}}{100}$.}
+\dong{Số hộp trong lô gấp $30$ lần số hộp trong mẫu.}
+\dongsai{Ước lượng lô có ${{a}}$ hộp móp.}{Đó là số hộp móp trong mẫu. Cần dùng tỉ số để ước lượng cho cả lô.}
+\loigiai{Ước lượng có ${{a}}\cdot 30={{30*a}}$ hộp móp.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một lô có $10\,000$ túi giấy. Xác suất thực nghiệm lấy được túi rách là $0{,}02$. Ước lượng số túi rách trong lô.
+\shortans{200}
+\saithuong{20}{Em đã tính cho một nghìn túi. Hãy dùng số túi của cả lô.}
+\loigiai{Ước lượng số túi rách là $0{,}02\cdot 10\,000=200$.}
+\end{exfb}
+
+\mannho{Bài thực tế}
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Ở một xã, trạm quan trắc ghi nhận ${{a}}$ ngày mưa trong $10$ ngày. Dùng tỉ lệ đó để dự đoán số ngày mưa trong $20$ ngày cùng mùa.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Khoảng thời gian cần dự đoán dài gấp đôi mười ngày.}
+\loigiai{Ước lượng có $\dfrac{{{a}}}{10}\cdot 20={{2*a}}$ ngày mưa.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,4)
+Một trạm ghi nhận ${{3*a}}$ ngày mưa trong $30$ ngày. Theo tỉ lệ đó, dự đoán trong $50$ ngày cùng mùa có \dien{${{5*a}}$ ngày mưa}.
+\thenhieu{${{3*a}}$ ngày}{${{a}}$ ngày}
+\loigiai{Tỉ lệ ngày mưa là $\dfrac{{{3*a}}}{30}=\dfrac{{{a}}}{10}$, nên dự đoán có ${{5*a}}$ ngày mưa.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Ở một thị trấn, xác suất thực nghiệm một ngày có mưa trong mùa mưa là $0{,}5$. Dựa vào đó, dự đoán số ngày mưa trong ${{4*a}}$ ngày của mùa mưa.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Xác suất thực nghiệm đã cho ứng với một nửa số ngày.}
+\loigiai{Một nửa của ${{4*a}}$ là ${{2*a}}$, nên dự đoán có khoảng ${{2*a}}$ ngày mưa.}
+\end{exfb}
+\end{tram}

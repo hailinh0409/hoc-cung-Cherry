@@ -1,0 +1,938 @@
+% =====================================================================
+% Toán 9 · Chương X. Một số hình khối trong thực tiễn · Luyện tập chung · Bản nháp
+% Mã bài: k9-c10-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Tính diện tích mặt ngoài}
+\muctieu{Ghép diện tích xung quanh của hình trụ hoặc hình nón với diện tích phần mặt cầu lộ ra ngoài.}
+\yccd{Tính được diện tích xung quanh của hình trụ, hình nón, diện tích mặt cầu.}
+\kinang{k9-c10-lt1:1}
+
+\mannho{Chọn các mặt cần tính}
+
+\begin{exmatch}
+\muc{1}
+Một phao gồm thân hình trụ và hai đầu nửa hình cầu cùng bán kính $r$. Thân trụ cao $h$. Nối mỗi phần mặt ngoài với diện tích tương ứng.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (D) arc[start angle=180,end angle=360,radius=1];
+\end{tikzpicture}
+\pair{Thân phao}{$2\pi rh$}
+\pair{Hai đầu phao}{$4\pi r^2$}
+\loigiai{Hai mặt cong nửa hình cầu có tổng diện tích bằng diện tích mặt cầu bán kính $r$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Một mô hình kem gồm hình nón ghép khít với nửa hình cầu ở đáy. Chọn phần cần bỏ qua khi tính diện tích mặt ngoài.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\choice{\True Hai mặt tròn tiếp giáp}{Mặt cong của nửa hình cầu \sai{Mặt cong nằm ngoài mô hình.}}{Mặt xung quanh của hình nón \sai{Mặt bên hình nón lộ ra ngoài.}}
+\loigiai{Hai mặt tròn áp khít nằm bên trong mô hình.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4)
+Một cọc trang trí gồm thân trụ gắn khít với đầu nửa hình cầu bán kính ${{a}}\,\text{cm}$. Chân cọc áp sát nền. Thân trụ có diện tích xung quanh $S$ xentimét vuông. Điền biểu thức tính diện tích cần sơn. \dien{$S+{{2*a*a}}\pi$}
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\thenhieu{$S+{{4*a*a}}\pi$}{$S+{{3*a*a}}\pi$}
+\loigiai{Phần cong của đầu cọc chiếm nửa mặt cầu. Chân cọc và mặt tròn tiếp giáp đều được che kín.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5)
+Một mô hình kem gồm hình nón ghép khít với nửa hình cầu bán kính ${{a}}\,\text{cm}$. Đã tính diện tích xung quanh phần nón. Điền hệ số của $\pi$ trong diện tích phần mặt cong còn phải cộng, tính theo xentimét vuông.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\shortans{{{2*a*a}}}
+\saithuong{{{4*a*a}}}{Chỉ tính một nửa diện tích mặt cầu.}
+\loigiai{Phần còn phải cộng có diện tích $2\pi\cdot {{a}}^2\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,5)
+Một chụp đèn gồm thân trụ và đầu nửa hình cầu áp khít, bán kính chung ${{a}}\,\text{cm}$. Nối mỗi kích thước với phần mặt cong cần kích thước đó để tính diện tích.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\pair{Chiều cao thân trụ}{Chỉ mặt cong của thân}
+\pair{Bán kính ${{a}}\,\text{cm}$}{Mặt cong của cả thân và đầu chụp}
+\loigiai{Hai phần có cùng bán kính. Chiều cao thân chỉ dùng để tính diện tích xung quanh hình trụ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Một viên nang mô hình có thân trụ bán kính $r$, cao $h$ và hai đầu nửa hình cầu vừa khít. Chạm dòng sai khi tính diện tích mặt ngoài.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (D) arc[start angle=180,end angle=360,radius=1];
+\end{tikzpicture}
+\dong{Hai đầu cong có tổng diện tích bằng diện tích mặt cầu bán kính $r$.}
+\dongsai{Phải cộng thêm diện tích hai đáy hình trụ.}{Hai đáy nằm ở chỗ tiếp giáp, bên trong viên nang.}
+\dong{Diện tích xung quanh thân trụ là $2\pi rh$.}
+\loigiai{Mặt ngoài chỉ gồm các mặt cong của thân và hai đầu.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6)
+Một mô hình kem gồm phần nón có đường sinh ${{a}}\,\text{cm}$ và nửa hình cầu gắn khít đáy nón, cùng bán kính $r$ xentimét. Chọn biểu thức tính diện tích mặt ngoài theo xentimét vuông.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\choice{\True $\pi r({{a}}+2r)$}{$\pi r({{a}}+3r)$ \sai{Đã tính thêm mặt tròn ở chỗ ghép.}}{$\pi r({{a}}+4r)$ \sai{Phần cong trên đỉnh chỉ là nửa mặt cầu.}}
+\loigiai{Cộng diện tích xung quanh hình nón với diện tích nửa mặt cầu.}
+\end{ex}
+
+\mannho{Tính diện tích mặt ngoài}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6)
+Hai phần của mô hình kem ghép khít ở đáy. Phần nón có diện tích xung quanh ${{a}}\pi\,\text{cm}^2$, phần nửa cầu có diện tích mặt cong $8\pi\,\text{cm}^2$. Chọn diện tích mặt ngoài.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\choice{\True ${{a+8}}\pi\,\text{cm}^2$}{${{a+16}}\pi\,\text{cm}^2$ \sai{Phần cong của nửa cầu đã được tính sẵn.}}
+\loigiai{Cộng diện tích hai phần mặt cong lộ ra ngoài.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Một phao có thân trụ cao ${{a}}\,\text{cm}$ và hai đầu nửa hình cầu áp khít. Bán kính chung là $2\,\text{cm}$. Điền diện tích mặt ngoài. \dien{${{4*a+16}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (D) arc[start angle=180,end angle=360,radius=1];
+\end{tikzpicture}
+\thenhieu{${{4*a+8}}\pi\,\text{cm}^2$}{${{4*a+24}}\pi\,\text{cm}^2$}
+\loigiai{Thân có diện tích xung quanh $4\pi\cdot {{a}}$, hai đầu có tổng diện tích mặt cong $16\pi$, tính theo xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Thân cọc dạng hình trụ cao ${{a}}\,\text{cm}$ gắn khít với đầu nửa hình cầu bán kính $3\,\text{cm}$. Điền hệ số của $\pi$ trong diện tích mặt cong bên ngoài, tính theo xentimét vuông.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\shortans{{{6*a+18}}}
+\saithuong{{{6*a+36}}}{Chỉ có một đầu nửa hình cầu.}
+\loigiai{$S=2\pi\cdot 3\cdot {{a}}+2\pi\cdot 3^2={{6*a+18}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Hai mô hình kem đều gồm hình nón ghép khít với nửa hình cầu. Bán kính chung của mỗi mô hình là $4\,\text{cm}$. Nối đường sinh hình nón với diện tích mặt ngoài.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\pair{$5\,\text{cm}$}{$52\pi\,\text{cm}^2$}
+\pair{$6\,\text{cm}$}{$56\pi\,\text{cm}^2$}
+\loigiai{Mỗi phần nửa cầu góp $32\pi\,\text{cm}^2$. Cộng lần lượt $20\pi$ và $24\pi$ từ phần nón.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Một chụp đèn gồm thân trụ và chỏm nửa hình cầu ghép khít, đáy dưới để hở. Thân trụ cao ${{a}}\,\text{cm}$, bán kính chung là $5\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\dong{Diện tích xung quanh thân trụ là ${{10*a}}\pi\,\text{cm}^2$.}
+\dong{Diện tích mặt cong của chỏm là $50\pi\,\text{cm}^2$.}
+\dongsai{Diện tích mặt ngoài là ${{10*a+75}}\pi\,\text{cm}^2$.}{Đã cộng thêm diện tích một đáy.}
+\loigiai{Cộng hai phần mặt cong, được ${{10*a+50}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một phao hình trụ có hai đầu nửa hình cầu ghép khít. Bán kính chung là $3\,\text{cm}$, chiều cao thân trụ là $4\,\text{cm}$. Điền hệ số của $\pi$ trong diện tích mặt ngoài, tính theo xentimét vuông.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (D) arc[start angle=180,end angle=360,radius=1];
+\end{tikzpicture}
+\shortans{60}
+\saithuong{42}{Cần tính cả hai đầu cong.}
+\loigiai{$S=2\pi\cdot 3\cdot 4+4\pi\cdot 3^2=60\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(9,10)
+Một mô hình kem gồm phần nón có đường sinh ${{a}}\,\text{cm}$ và phần nửa cầu ghép khít. Bán kính chung là $4\,\text{cm}$. Chọn diện tích mặt ngoài.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\choice{\True ${{4*a+32}}\pi\,\text{cm}^2$}{${{4*a+64}}\pi\,\text{cm}^2$ \sai{Đã cộng diện tích cả mặt cầu.}}{${{4*a+48}}\pi\,\text{cm}^2$ \sai{Mặt tròn ở chỗ ghép nằm bên trong.}}
+\loigiai{$S=\pi\cdot 4\cdot {{a}}+2\pi\cdot 4^2={{4*a+32}}\pi\,\text{cm}^2$.}
+\end{ex}
+
+\mannho{Chọn kích thước phù hợp}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,5)
+Một mô hình kem gồm hình nón và nửa hình cầu ghép khít, bán kính chung ${{a}}\,\text{cm}$. Chọn điều kiện của đường sinh để phần nón có chiều cao dương.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\choice{\True Lớn hơn ${{a}}\,\text{cm}$}{Chỉ cần bằng ${{a}}\,\text{cm}$ \sai{Khi đó chiều cao sẽ bằng không.}}
+\loigiai{Đường sinh là cạnh huyền nên dài hơn bán kính đáy.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Một mô hình kem ghép từ hình nón và nửa hình cầu bán kính chung $4\,\text{cm}$. Từ diện tích mặt ngoài đã có $4l+32={{4*a+32}}$, với $l$ là đường sinh hình nón theo xentimét. Điền $l$. \dien{${{a}}$}
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\thenhieu{${{a+8}}$}{$4$}
+\loigiai{Trừ $32$ rồi chia cho $4$. Kết quả $l={{a}}$ lớn hơn bán kính đáy nên hình nón có chiều cao dương.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Thân trụ của một chụp đèn có bán kính đáy $2\,\text{cm}$, gắn khít với nửa hình cầu. Để phủ mặt cong ngoài cần ${{4*a+8}}\pi\,\text{cm}^2$. Biết chỏm chiếm $8\pi\,\text{cm}^2$. Điền chiều cao thân trụ theo xentimét.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{Trừ diện tích phần chỏm trước khi chia cho chu vi đáy.}
+\loigiai{Diện tích xung quanh thân là ${{4*a}}\pi\,\text{cm}^2$. Chia cho $4\pi$ được chiều cao dương ${{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Một mô hình kem ghép khít từ hình nón và nửa hình cầu, bán kính chung $4\,\text{cm}$. Nối mỗi đường sinh dự kiến với nhận xét.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\end{tikzpicture}
+\pair{$3\,\text{cm}$}{Ngắn hơn bán kính đáy}
+\pair{$4\,\text{cm}$}{Cho chiều cao bằng không}
+\pair{$9\,\text{cm}$}{Cho chiều cao dương}
+\loigiai{Đường sinh phải lớn hơn bán kính đáy vì là cạnh huyền.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,7)
+Một phao gồm thân trụ và hai đầu nửa hình cầu ghép khít, bán kính chung ${{a}}\,\text{cm}$. Chạm dòng sai khi kiểm tra phương án làm phao.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (D) arc[start angle=180,end angle=360,radius=1];
+\end{tikzpicture}
+\dong{Hai đầu phao có tổng diện tích mặt cong ${{4*a*a}}\pi\,\text{cm}^2$.}
+\dongsai{Đúng ${{4*a*a}}\pi\,\text{cm}^2$ vật liệu đủ phủ cả phao.}{Diện tích này mới đủ phủ hai đầu.}
+\dong{Thân trụ phải có chiều cao dương.}
+\loigiai{Diện tích phủ cả phao phải lớn hơn diện tích mặt cong hai đầu.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Một cọc có thân trụ gắn khít với đầu nửa hình cầu bán kính $3\,\text{cm}$. Chọn lượng vật liệu có thể phủ vừa đủ toàn bộ mặt cong ngoài của cọc.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\choice{\True $30\pi\,\text{cm}^2$}{$18\pi\,\text{cm}^2$ \sai{Lượng này chỉ vừa đủ phủ đầu cọc.}}{$12\pi\,\text{cm}^2$ \sai{Lượng này còn chưa đủ phủ đầu cọc.}}
+\loigiai{Đầu cọc cần $18\pi\,\text{cm}^2$. Phải còn diện tích để phủ thân trụ có chiều cao dương.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một cọc gồm thân trụ và đầu nửa hình cầu ghép khít, bán kính chung $2\,\text{cm}$. Phủ mặt cong ngoài cần đúng $52\pi\,\text{cm}^2$, trong đó chỏm dùng $8\pi\,\text{cm}^2$. Điền chiều cao thân trụ theo xentimét.
+\begin{tikzpicture}
+\draw (-1,0) arc[start angle=180,end angle=0,radius=1];
+\draw (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\end{tikzpicture}
+\shortans{11}
+\saithuong{13}{Trừ diện tích phần chỏm trước khi chia cho chu vi đáy.}
+\loigiai{Thân trụ có diện tích xung quanh $44\pi\,\text{cm}^2$, chu vi đáy $4\pi\,\text{cm}$. Chiều cao là $11\,\text{cm}$, thỏa mãn điều kiện dương.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Đổi hình khối, giữ thể tích}
+\muctieu{Dùng thể tích hình trụ, hình nón và hình cầu để tính kích thước hoặc số vật đúc được khi không hao hụt.}
+\yccd{Tính được thể tích của hình trụ, hình nón, hình cầu.}
+\kinang{k9-c10-lt1:2}
+
+\mannho{Lập hệ thức thể tích}
+
+\begin{ex}
+\muc{1}
+Nấu chảy một viên sáp hình cầu để đúc thành một khối hình nón, không hao hụt. Chọn quan hệ giữa thể tích khối nón và thể tích viên cầu.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hai thể tích bằng nhau}{Khối nón có thể tích bằng một phần ba thể tích viên cầu \sai{Hệ số một phần ba thuộc công thức thể tích hình nón.}}
+\loigiai{Đúc lại không hao hụt nên thể tích sáp được giữ nguyên.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,5)
+Một viên sáp hình cầu bán kính ${{a}}\,\text{cm}$ được đúc thành khối trụ có diện tích đáy $6\pi\,\text{cm}^2$ và chiều cao $h$ xentimét. Nối mỗi vật với biểu thức tính thể tích theo xentimét khối.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\pair{Viên sáp}{$\frac43\pi\cdot {{a}}^3$}
+\pair{Khối trụ}{$6\pi h$}
+\loigiai{Thể tích khối trụ bằng diện tích đáy nhân với chiều cao. Thể tích viên sáp tính theo bán kính hình cầu.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,12)
+Một khối sáp hình nón có thể tích ${{a}}\pi\,\text{cm}^3$ được đúc hết thành một viên hình cầu bán kính $r$ xentimét. Điền phương trình thể tích. \dien{$\frac43\pi r^3={{a}}\pi$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\thenhieu{$4\pi r^2={{a}}\pi$}{$\frac43\pi r^3={{a/2}}\pi$}
+\loigiai{Thể tích viên cầu bằng thể tích toàn bộ khối sáp ban đầu.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Một khối sáp hình trụ được đúc hết thành ${{a}}$ viên cầu giống nhau, mỗi viên có thể tích $36\pi\,\text{cm}^3$. Điền hệ số của $\pi$ trong thể tích khối trụ, tính theo xentimét khối.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\shortans{{{36*a}}}
+\saithuong{36}{Khối trụ cung cấp sáp cho tất cả các viên.}
+\loigiai{Thể tích khối trụ bằng tổng thể tích ${{a}}$ viên, tức ${{36*a}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,6)
+Một viên sáp hình cầu được đúc hết thành khối nón có bán kính đáy ${{a}}\,\text{cm}$ và chiều cao $h$ xentimét. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\dong{Thể tích hai khối bằng nhau.}
+\dongsai{Thể tích khối nón là ${{a*a}}\pi h$ xentimét khối.}{Biểu thức này tính thể tích hình trụ cùng đáy và chiều cao.}
+\dong{Cần dùng chiều cao, không dùng đường sinh, để tính thể tích khối nón.}
+\loigiai{Phải lấy một phần ba tích của diện tích đáy và chiều cao.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4)
+Một viên sáp hình cầu được đúc hết thành khối trụ có bán kính đáy ${{a}}\,\text{cm}$, cao $9\,\text{cm}$. Chọn thể tích viên sáp trước khi đúc.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True ${{9*a*a}}\pi\,\text{cm}^3$}{${{3*a*a}}\pi\,\text{cm}^3$ \sai{Đã dùng công thức thể tích hình nón.}}{${{9*a}}\pi\,\text{cm}^3$ \sai{Cần bình phương bán kính khi tính diện tích đáy.}}
+\loigiai{Viên sáp có thể tích bằng thể tích khối trụ sau khi đúc.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Một khối sáp hình nón bán kính đáy $3\,\text{cm}$, chiều cao $h$ xentimét được đúc hết thành hai viên hình cầu giống nhau. Gọi $V$ là thể tích một viên theo xentimét khối. Điền hệ thức đúng. \dien{$3\pi h=2V$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\thenhieu{$3\pi h=V$}{$9\pi h=2V$}
+\loigiai{Thể tích sáp ban đầu là $3\pi h$. Sau khi đúc, tổng thể tích là $2V$.}
+\end{exdien}
+
+\mannho{Tìm kích thước sau khi đúc}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Một viên sáp hình cầu có thể tích ${{9*a}}\pi\,\text{cm}^3$ được đúc hết thành khối trụ có bán kính đáy $3\,\text{cm}$. Chọn chiều cao khối trụ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True ${{a}}\,\text{cm}$}{${{3*a}}\,\text{cm}$ \sai{Đã chia thể tích cho $3\pi$. Phải chia cho diện tích đáy $9\pi\,\text{cm}^2$.}}
+\loigiai{Chia thể tích viên sáp cho diện tích đáy khuôn là $9\pi\,\text{cm}^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Một viên sáp hình cầu có thể tích ${{3*a}}\pi\,\text{cm}^3$ được đúc hết thành khối nón có bán kính đáy $3\,\text{cm}$. Điền chiều cao khối nón. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\thenhieu{${{3*a}}\,\text{cm}$}{${{9*a}}\,\text{cm}$}
+\loigiai{Khối nón cao $h$ xentimét có thể tích $3\pi h$ xentimét khối. Chia thể tích cho $3\pi$ để tìm $h$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Một viên sáp hình cầu được đúc hết thành khối trụ có diện tích đáy $4\pi\,\text{cm}^2$. Viên sáp có thể tích ${{4*a}}\pi\,\text{cm}^3$. Điền chiều cao khối trụ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Chia thể tích cho diện tích đáy đã cho.}
+\loigiai{Chiều cao là ${{4*a}}\pi$ chia cho $4\pi$, bằng ${{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Mỗi viên sáp hình cầu được đúc hết thành một khối nón có bán kính đáy $6\,\text{cm}$. Nối thể tích viên sáp với chiều cao khối nón.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\pair{$108\pi\,\text{cm}^3$}{$9\,\text{cm}$}
+\pair{$120\pi\,\text{cm}^3$}{$10\,\text{cm}$}
+\loigiai{Thể tích khối nón bằng $12\pi$ nhân với chiều cao, khi chiều cao đo bằng xentimét.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(11,12)
+Một viên sáp hình cầu có thể tích ${{4*a}}\pi\,\text{cm}^3$ được đúc hết thành một khối trụ có bán kính đáy $2\,\text{cm}$. Chạm dòng sai trong bài tính chiều cao $h$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\dong{Thể tích khối trụ bằng thể tích viên sáp.}
+\dongsai{Diện tích đáy khối trụ là $2\pi\,\text{cm}^2$.}{Bán kính đáy phải được bình phương.}
+\dong{Muốn tìm $h$, chia thể tích khối trụ cho diện tích đáy.}
+\loigiai{Đáy có diện tích $4\pi\,\text{cm}^2$, cho chiều cao ${{a}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một khối nón bằng sáp được đúc hết thành một viên hình cầu. Thể tích cho phương trình $r^3=8$ với $r$ là bán kính viên cầu theo xentimét. Điền $r$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Tìm số dương có lập phương bằng thể tích sau khi đã chia hệ số.}
+\loigiai{Lấy căn bậc ba của $8$ được $2$. Bán kính này dương.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Một khối trụ bằng sáp được đúc hết thành một viên hình cầu. Phương trình thể tích rút gọn là $r^3=27$, với $r$ là bán kính viên cầu theo xentimét. Chọn bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True $3\,\text{cm}$}{$9\,\text{cm}$ \sai{Đã chia $27$ cho $3$. Cần số có lập phương bằng $27$.}}
+\loigiai{Vì $3^3=27$ nên căn bậc ba của $27$ là $3$. Bán kính là $3\,\text{cm}$.}
+\end{ex}
+
+\mannho{Kiểm tra lượng sáp}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(25,26)
+Một khối sáp hình trụ có thể tích ${{a}}\pi\,\text{cm}^3$. Mỗi viên cầu nhỏ cần $12\pi\,\text{cm}^3$ sáp. Chọn số viên nguyên vẹn đúc được nhiều nhất.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True $2$}{$3$ \sai{Lượng sáp cần cho ba viên vượt thể tích khối trụ.}}
+\loigiai{Hai viên cần $24\pi\,\text{cm}^3$, còn ba viên cần $36\pi\,\text{cm}^3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Nấu chảy ${{a}}$ viên sáp hình cầu để đúc khối nón, mỗi viên có thể tích $8\pi\,\text{cm}^3$. Mỗi khối nón cần $16\pi\,\text{cm}^3$. Điền lượng sáp còn lại sau khi đúc một khối nón. \dien{${{8*a-16}}\pi\,\text{cm}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\thenhieu{${{8*a}}\pi\,\text{cm}^3$}{${{8*a-8}}\pi\,\text{cm}^3$}
+\loigiai{Tổng thể tích ban đầu là ${{8*a}}\pi\,\text{cm}^3$, đủ đúc một khối nón. Phần dư bằng thể tích ban đầu trừ $16\pi\,\text{cm}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(61,71)
+Một khối nón bằng sáp có thể tích ${{a}}\pi\,\text{cm}^3$. Một viên cầu cần $10\pi\,\text{cm}^3$ sáp. Điền số viên nguyên vẹn nhiều nhất có thể đúc.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\shortans{{{(a-1)/10}}}
+\saithuong{{{(a-1)/10+1}}}{Phần sáp dư chưa đủ cho thêm một viên.}
+\loigiai{Đúc được ${{(a-1)/10}}$ viên và còn $\pi\,\text{cm}^3$ sáp, ít hơn lượng cần cho một viên.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Muốn đúc một khối trụ đầy khuôn cần $20\pi\,\text{cm}^3$ sáp. Nối tổng thể tích sáp từ các viên cầu với nhận xét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\pair{$18\pi\,\text{cm}^3$}{Thiếu sáp}
+\pair{$20\pi\,\text{cm}^3$}{Vừa đủ một khuôn}
+\pair{$22\pi\,\text{cm}^3$}{Còn dư sau khi đúc một khuôn}
+\loigiai{So thể tích sáp có được với thể tích khuôn trụ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(49,50)
+Khối sáp hình trụ có thể tích ${{a}}\pi\,\text{cm}^3$. Một khuôn hình cầu cần $16\pi\,\text{cm}^3$ sáp. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\dong{Ba viên cầu cần $48\pi\,\text{cm}^3$ sáp.}
+\dongsai{Có thể đúc đầy khuôn lần thứ tư.}{Bốn viên cần $64\pi\,\text{cm}^3$, vượt lượng sáp ban đầu.}
+\dong{Sau khi đúc ba viên vẫn còn sáp.}
+\loigiai{Thể tích đủ cho ba viên, còn dư ${{a-48}}\pi\,\text{cm}^3$, chưa đủ cho viên thứ tư.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(22,23)
+Mỗi viên sáp hình cầu có thể tích ${{a}}\pi\,\text{cm}^3$. Cần ít nhất bao nhiêu viên để đúc một khối nón có thể tích $90\pi\,\text{cm}^3$?
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(0,-1.65){S}
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDrawSegments(A,S S,B)
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\choice{\True ${{27-a}}$}{${{26-a}}$ \sai{Lượng sáp này còn thiếu để làm đầy khuôn.}}{${{28-a}}$ \sai{Bớt một viên vẫn đủ sáp.}}
+\loigiai{Với ${{26-a}}$ viên chỉ có ${{a*(26-a)}}\pi\,\text{cm}^3$. Thêm một viên thì có ${{a*(27-a)}}\pi\,\text{cm}^3$, đủ đầy khuôn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một khối trụ bằng sáp có thể tích $81\pi\,\text{cm}^3$. Mỗi viên cầu cần $9\pi\,\text{cm}^3$ sáp. Điền số viên nguyên vẹn nhiều nhất có thể đúc.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,-.66){O}
+\tkzDefPoint(-.85,-.66){R}
+\tkzDrawCircle(O,R)
+\draw (R) arc[start angle=0,end angle=-180,x radius=.8,y radius=.18];
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=.8,y radius=.18];
+\begin{scope}[xshift=1.2cm]
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(1,0){B}
+\tkzDefPoint(-1,-1.38){D}
+\tkzDefPoint(1,-1.38){E}
+\tkzDrawSegments(A,D B,E)
+\draw (D) arc[start angle=180,end angle=360,x radius=1,y radius=.22];
+\draw[dashed] (E) arc[start angle=0,end angle=180,x radius=1,y radius=.22];
+\draw (0,0) ellipse [x radius=1,y radius=.22];
+\end{scope}
+\end{tikzpicture}
+\shortans{9}
+\saithuong{8}{Kiểm tra xem phần sáp còn lại có đủ đúc thêm một viên hay không.}
+\loigiai{Chín viên dùng vừa hết sáp. Viên thứ mười sẽ cần thêm sáp.}
+\end{exfb}
+\end{tram}

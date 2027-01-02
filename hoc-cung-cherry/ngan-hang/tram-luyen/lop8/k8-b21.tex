@@ -1,0 +1,719 @@
+% =====================================================================
+% Toán 8 · Chương VI. Phân thức đại số · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b21 · phan: dai-so
+% =====================================================================
+\chude{Phân thức đại số}
+
+\begin{tram}{Tìm điều kiện xác định}
+\muctieu{Chỉ ra tử thức, mẫu thức và tìm các giá trị làm mẫu thức bằng $0$.}
+\yccd{8.A5 · Nhận biết được tử thức, mẫu thức và điều kiện xác định của phân thức đại số.}
+\kinang{k8-b21:1}
+
+\mannho{Tử và mẫu}
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối tử thức và mẫu thức của $\dfrac{x+1}{x-{{a}}}$ với đa thức tương ứng.
+\pair{Tử thức}{$x+1$}
+\pair{Mẫu thức}{$x-{{a}}$}
+\loigiai{Tử thức là $x+1$, mẫu thức là $x-{{a}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn tử thức của $\dfrac{{{a}}x}{x+4}$.
+\choice{\True ${{a}}x$}{$x+4$ \sai{Đa thức dưới gạch phân thức là mẫu thức.}}
+\loigiai{Đơn thức ${{a}}x$ nằm trên gạch phân thức.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5)
+Nối tử thức và mẫu thức của $\dfrac{y-{{a}}}{y^2+1}$ với đa thức tương ứng.
+\pair{Tử thức}{$y-{{a}}$}
+\pair{Mẫu thức}{$y^2+1$}
+\loigiai{Tử thức là $y-{{a}}$, mẫu thức là $y^2+1$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Mẫu thức của $\dfrac{z+2}{{{a}}z^2}$ là \dien{${{a}}z^2$}.
+\thenhieu{$z+2$}{$z^2$}
+\loigiai{Mẫu thức là cả đơn thức ${{a}}z^2$, gồm hệ số và phần biến.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tấm bìa hình chữ nhật có diện tích $24$ xentimét vuông và chiều rộng $x+1$ xentimét. Chọn tử thức của phân thức biểu thị chiều dài.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,1.4){C}
+\tkzDefPoint(0,1.4){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1.9,.7) {$24$};
+\node[left] at (0,.7) {$x+1$};
+\end{tikzpicture}
+\choice{\True $24$}{$x+1$ \sai{Khi chia diện tích cho chiều rộng, viết đại lượng bị chia ở tử thức.}}
+\loigiai{Chiều dài là $\dfrac{24}{x+1}$ xentimét nên tử thức là $24$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối tử thức và mẫu thức của $\dfrac{-{{a}}}{u-1}$ với đa thức tương ứng.
+\pair{Tử thức}{$-{{a}}$}
+\pair{Mẫu thức}{$u-1$}
+\loigiai{Tử thức là $-{{a}}$, mẫu thức là $u-1$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Tử thức của $\dfrac{v(v+2)}{2v-1}$ là \dien{$v(v+2)$}.
+\thenhieu{$v+2$}{$2v-1$}
+\loigiai{Tử thức là cả tích $v(v+2)$.}
+\end{exdien}
+
+\mannho{Mẫu khác 0}
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Phân thức $\dfrac{3}{x-{{a}}}$ không xác định tại giá trị nào của $x$?
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Tìm giá trị làm mẫu thức bằng không.}
+\loigiai{Mẫu thức bằng $0$ tại $x={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Điền giá trị của $x$ phải loại khi xét phân thức $\dfrac{2x}{x-{{a}}}$. \dien{${{a}}$}.
+\thenhieu{$0$}
+\loigiai{Mẫu thức bằng $0$ tại $x={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Phân thức $\dfrac{5}{x+{{a}}}$ không xác định tại giá trị nào của $x$?
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Tìm giá trị làm mẫu thức bằng không.}
+\loigiai{Mẫu thức bằng $0$ tại $x={{-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Phân thức $\dfrac{x}{x+{{a}}}$ không xác định tại giá trị nào của $x$?
+\choice{\True ${{-a}}$}{${{a}}$ \sai{Hãy đổi dấu khi chuyển số hạng tự do sang vế kia.}}
+\loigiai{Mẫu thức bằng $0$ tại $x={{-a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Phân thức $\dfrac{x-6}{3x}$ không xác định tại giá trị nào của $x$?
+\shortans{0}
+\saithuong{6}{Tìm giá trị làm mẫu thức bằng không.}
+\loigiai{Mẫu thức bằng $0$ tại $x=0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Điền giá trị của $x$ phải loại khi xét phân thức $\dfrac{7}{1-x}$. \dien{$1$}.
+\thenhieu{$-1$}
+\loigiai{Mẫu thức bằng $0$ tại $x=1$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Phân thức $\dfrac{x-2}{2x+2}$ không xác định tại giá trị nào của $x$?
+\shortans{-1}
+\saithuong{1}{Tìm giá trị làm mẫu thức bằng không.}
+\loigiai{Mẫu thức bằng $0$ tại $x=-1$.}
+\end{exfb}
+
+\mannho{Mẫu là tích}
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Điền điều kiện xác định của $\dfrac{1}{x(x+{{a}})}$. \dien{$x\ne 0$ và $x\ne -{{a}}$}.
+\thenhieu{$x\ne 0$ và $x\ne {{a}}$}{$x\ne 0$}
+\loigiai{Cả $x$ và $x+{{a}}$ đều phải khác $0$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(4,5)
+Điền hai giá trị làm $\dfrac{2}{x(x-{{a}})}$ không xác định theo thứ tự từ bé đến lớn.
+\oso{Giá trị bé hơn}{0}
+\oso{Giá trị lớn hơn}{{{a}}}
+\loigiai{$x(x-{{a}})=0$ khi $x=0$ hoặc $x={{a}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn điều kiện xác định của $\dfrac{3}{(x-1)(x-{{a}})}$.
+\choice{\True $x\ne 1$ và $x\ne {{a}}$}{$x\ne {{a}}$ \sai{Hãy xét cả thừa số thứ nhất.}}{$x\ne -1$ và $x\ne -{{a}}$ \sai{Giữ đúng dấu khi tìm giá trị làm từng thừa số bằng không.}}
+\loigiai{Loại $1$ và ${{a}}$ vì mỗi giá trị làm một thừa số của mẫu thức bằng $0$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(4,5)
+Điền hai giá trị làm $\dfrac{x+2}{(x+1)(x+{{a}})}$ không xác định theo thứ tự từ bé đến lớn.
+\oso{Giá trị bé hơn}{{{-a}}}
+\oso{Giá trị lớn hơn}{-1}
+\loigiai{Hai giá trị làm từng thừa số bằng $0$ là $-{{a}}$ và $-1$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Điền điều kiện xác định của $\dfrac{4}{(x+{{a}})(x-6)}$. \dien{$x\ne -{{a}}$ và $x\ne 6$}.
+\thenhieu{$x\ne {{a}}$ và $x\ne 6$}{$x\ne -{{a}}$ và $x\ne -6$}
+\loigiai{$x+{{a}}$ và $x-6$ phải đồng thời khác $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn điều kiện xác định của $\dfrac{1}{(x-7)^2}$.
+\choice{\True $x\ne 7$}{$x\ne -7$ \sai{Xét giá trị làm biểu thức trong ngoặc bằng không.}}{$x\ne 7$ và $x\ne -7$ \sai{Hai thừa số ở mẫu thức giống hệt nhau.}}
+\loigiai{$(x-7)^2$ chỉ bằng $0$ tại $x=7$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+Điền hai giá trị làm $\dfrac{3}{(2x-16)(2x+16)}$ không xác định theo thứ tự từ bé đến lớn.
+\oso{Giá trị bé hơn}{-8}
+\oso{Giá trị lớn hơn}{8}
+\loigiai{$2x+16=0$ khi $x=-8$ và $2x-16=0$ khi $x=8$.}
+\end{exfbs}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi xét phân thức $\dfrac{x-{{a}}}{x+4}$.
+\dong{Mẫu thức là $x+4$.}
+\dongsai{Phải có $x-{{a}}\ne 0$.}{Chỉ mẫu thức cần khác không.}
+\loigiai{Chỉ cần $x+4\ne 0$, tức là $x\ne -4$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Bạn An ghi $y+{{a}}\ne 0$ là điều kiện xác định của $\dfrac{y+{{a}}}{y-1}$. Chọn điều kiện thay cho dòng sai.
+\choice{\True $y\ne 1$}{$y\ne -{{a}}$ \sai{Đây là điều kiện đặt cho tử thức.}}{$y\ne -1$ \sai{Hãy kiểm tra giá trị làm mẫu thức bằng không.}}
+\loigiai{Điều kiện xác định là $y\ne 1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi xét phân thức $\dfrac{z}{{{a}}z+{{a}}}$.
+\dong{Cần có ${{a}}z+{{a}}\ne 0$.}
+\dong{Mẫu thức bằng $0$ tại $z=-1$.}
+\dongsai{Còn phải loại $z=0$ vì tử thức bằng $0$.}{Tử thức được phép bằng không khi mẫu thức khác không.}
+\loigiai{Tại $z=0$, mẫu thức bằng ${{a}}$ nên phân thức xác định.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi xét phân thức $\dfrac{u-{{a}}}{u(u+1)}$.
+\dong{Mẫu thức là $u(u+1)$.}
+\dongsai{Chỉ cần $u+1\ne 0$.}{Mỗi thừa số ở mẫu thức đều phải khác không.}
+\dong{Mẫu thức bằng $0$ tại $u=0$.}
+\loigiai{Cần đồng thời $u\ne 0$ và $u\ne -1$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Chạm vào dòng sai khi xét phân thức $\dfrac{v+2}{v-{{a}}}$.
+\dongsai{Mẫu thức bằng $0$ tại $v=-{{a}}$.}{Bạn đã nhầm dấu khi giải phương trình mẫu thức bằng không.}
+\dong{Mẫu thức phải khác $0$.}
+\dong{Tử thức bằng $0$ tại $v=-2$.}
+\loigiai{Giải $v-{{a}}=0$ được $v={{a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Bạn An viết “Phân thức $\dfrac{t-5}{2}$ không xác định tại $t=5$”. Kéo câu đúng để sửa. \dien{Phân thức xác định với mọi $t$.}
+\thenhieu{Phân thức chỉ xác định khi $t\ne 5$.}{Phân thức chỉ xác định khi $t=5$.}
+\loigiai{Phân thức xác định với mọi $t$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi xét phân thức $\dfrac{x+6}{(x-2)(x-3)}$.
+\dong{Tại $x=2$, thừa số $x-2$ bằng $0$.}
+\dongsai{Phải có cả hai thừa số bằng $0$ thì mẫu thức mới bằng $0$.}{Chỉ cần một thừa số bằng không thì tích bằng không.}
+\dong{Tại $x=3$, mẫu thức bằng $0$.}
+\loigiai{Mẫu thức bằng $0$ tại $x=2$ hoặc $x=3$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị của phân thức}
+\muctieu{Thay giá trị của biến khi điều kiện xác định được thỏa mãn.}
+\yccd{8.A5 · Tính được giá trị của phân thức đại số tại những giá trị của biến thỏa mãn điều kiện xác định.}
+\kinang{k8-b21:2}
+
+\mannho{Thay số}
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Tính giá trị của $\dfrac{x+{{2*a-3}}}{x-1}$ tại $x=3$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Sau khi thay số, còn phải chia tử thức cho mẫu thức.}
+\loigiai{Tại $x=3$, tử thức bằng ${{2*a}}$, mẫu thức bằng $2$ nên phân thức có giá trị ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,6)
+Điền giá trị của $\dfrac{{{a}}x}{x}$ tại $x=2$. \dien{${{a}}$}.
+\thenhieu{${{2*a}}$}{${{a/2}}$}
+\loigiai{Tại $x=2$, phân thức bằng $\dfrac{{{2*a}}}{2}={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Tính giá trị của $\dfrac{{{2*a}}}{x-3}$ tại $x=1$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Chú ý dấu của hiệu ở mẫu thức.}
+\loigiai{Mẫu thức tại $x=1$ bằng $-2$ nên phân thức có giá trị $-{{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6)
+Chọn giá trị của $\dfrac{{{a}}x}{x+2}$ tại $x=-1$.
+\choice{\True $-{{a}}$}{${{a}}$ \sai{Hãy giữ dấu âm khi thay vào tử thức.}}{$-{{a/2}}$ \sai{Hãy thay giá trị của biến ở cả mẫu thức.}}
+\loigiai{Tử thức bằng $-{{a}}$, mẫu thức bằng $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tấm bìa hình chữ nhật có chiều rộng $x$ xentimét, diện tích $20$ xentimét vuông. Tính chiều dài theo xentimét khi $x=4$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(2.8,2.24){C}
+\tkzDefPoint(0,2.24){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1.4,1.12) {$20$};
+\node[left] at (0,1.12) {$x$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{80}{Lấy diện tích chia cho chiều rộng.}
+\loigiai{Thay $x=4$ vào $\dfrac{20}{x}$ được chiều dài $5$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tính giá trị của $\dfrac{x-5}{x+1}$ tại $x=5$.
+\shortans{0}
+\saithuong{6}{Sau khi thay số, hãy tính cả tử thức.}
+\loigiai{Phân thức có giá trị $\dfrac{0}{6}=0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tính giá trị của $\dfrac{x}{x-3}$ tại $x=6$.
+\shortans{2}
+\saithuong{6}{Hãy thay số vào mẫu thức rồi chia.}
+\loigiai{Thay $x=6$ được $\dfrac{6}{3}=2$.}
+\end{exfb}
+
+\mannho{Giá trị làm phân thức không xác định}
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn giá trị của $x$ mà tại đó phân thức $\dfrac{x}{x-{{a}}}$ không xác định.
+\choice{\True ${{a}}$}{$0$ \sai{Thay vào mẫu thức để kiểm tra xem mẫu thức có bằng không hay không.}}
+\loigiai{Tại $x={{a}}$, mẫu thức bằng $0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Thay $x=-{{a}}$ vào $\dfrac{6}{x+{{a}}}$ được mẫu thức bằng \dien{$0$}.
+\thenhieu{$-{{a}}$}{${{2*a}}$}
+\loigiai{$-{{a}}+{{a}}=0$ nên phân thức không xác định tại giá trị đã cho.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Chọn giá trị của $x$ mà tại đó phân thức $\dfrac{x+1}{x+{{a}}}$ không xác định.
+\choice{\True $-{{a}}$}{$-1$ \sai{Thay vào mẫu thức để kiểm tra xem mẫu thức có bằng không hay không.}}
+\loigiai{Tại $x=-{{a}}$, mẫu thức bằng $0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4,5)
+Nối mỗi giá trị của $x$ với kết quả khi thay vào $\dfrac{1}{x(x-{{a}})}$.
+\pair{${{a}}$}{Phân thức không xác định.}
+\pair{${{a+1}}$}{Phân thức có giá trị $\dfrac{1}{{{a+1}}}$.}
+\loigiai{Tại $x={{a}}$, mẫu thức bằng $0$. Tại $x={{a+1}}$, mẫu thức bằng ${{a+1}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi xét $\dfrac{x+{{a}}}{x^2-1}$ tại $x=-1$.
+\dong{Tử thức bằng ${{a-1}}$.}
+\dong{Mẫu thức bằng $0$.}
+\dongsai{Giá trị của phân thức là ${{a-1}}$.}{Mẫu thức bằng không nên phép chia không thực hiện được.}
+\loigiai{$(-1)^2-1=0$ nên phân thức không xác định tại $x=-1$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Điền lí do $\dfrac{3}{x^2+2}$ vẫn xác định tại $x=0$. \dien{Mẫu thức bằng $2$.}
+\thenhieu{Tử thức bằng $3$.}{Biến $x$ bằng $0$.}
+\loigiai{Thay $x=0$ được mẫu thức $0^2+2=2$, khác $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn giá trị của $x$ mà tại đó phân thức $\dfrac{4}{2x-2}$ không xác định.
+\choice{\True $1$}{$2$ \sai{Thay vào mẫu thức để kiểm tra xem mẫu thức có bằng không hay không.}}
+\loigiai{Tại $x=1$, mẫu thức bằng $2\cdot1-2=0$.}
+\end{ex}
+
+\mannho{Rút gọn rồi tính}
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Tính giá trị của $\dfrac{x^2-1}{x-1}$ tại $x={{a}}$.
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Phân tích hiệu hai bình phương rồi chia cho nhân tử chung.}
+\loigiai{Vì $x\ne 1$, phân thức bằng $x+1$. Thay $x={{a}}$ được ${{a+1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2,3)
+Điền giá trị của $\dfrac{x^2-4}{x+2}$ tại $x={{a+12}}$. \dien{${{a+10}}$}.
+\thenhieu{${{a+14}}$}{${{a+12}}$}
+\loigiai{Vì $x\ne -2$, phân thức bằng $x-2$. Thay $x={{a+12}}$ được ${{a+10}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Tính giá trị của $\dfrac{x(x-1)}{x}$ tại $x={{-a}}$.
+\shortans{{{-a-1}}}
+\saithuong{{{1-a}}}{Giữ dấu trừ trong nhân tử còn lại sau khi rút gọn.}
+\loigiai{Vì $x\ne 0$, phân thức bằng $x-1$. Thay $x=-{{a}}$ được ${{-a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Tính giá trị của $\dfrac{(x+1)(x+2)}{x+2}$ tại $x={{-a-1}}$.
+\shortans{{{-a}}}
+\saithuong{{{-a+1}}}{Giữ nhân tử còn lại sau khi rút gọn và kiểm tra dấu khi thay số.}
+\loigiai{Vì $x\ne -2$, phân thức bằng $x+1$. Thay $x={{-a-1}}$ được $-{{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Tính giá trị của $\dfrac{(x-3)(x-2)}{x-3}$ tại $x={{a+2}}$.
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Giữ nhân tử còn lại trên tử thức.}
+\loigiai{Vì $x\ne 3$, phân thức bằng $x-2$. Thay $x={{a+2}}$ được ${{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Tính giá trị của $\dfrac{(x+4)(x-5)}{x-5}$ tại $x=0$.
+\shortans{4}
+\saithuong{-5}{Tìm nhân tử còn lại sau khi chia cho nhân tử chung.}
+\loigiai{Vì $x\ne 5$, phân thức bằng $x+4$. Thay $x=0$ được $4$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Tính giá trị của $\dfrac{x^2-9}{x-3}$ tại $x=12$.
+\shortans{15}
+\saithuong{9}{Phân tích hiệu hai bình phương rồi giữ nhân tử còn lại.}
+\loigiai{Vì $x\ne 3$, phân thức bằng $x+3$. Thay $x=12$ được $15$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Kiểm tra hai phân thức bằng nhau}
+\muctieu{Dùng $A\cdot D=B\cdot C$ để so sánh hai phân thức.}
+\yccd{8.A5 · Nhận biết được hai phân thức bằng nhau bằng cách so sánh hai tích chéo.}
+\kinang{k8-b21:3}
+
+\mannho{Nhân chéo}
+\begin{exdien}
+\muc{1}
+Điền tích còn thiếu để $\dfrac{A}{B}=\dfrac{C}{D}$ khi $B,D$ là các đa thức khác đa thức không. Tích $A\cdot D$ bằng \dien{$B\cdot C$}.
+\thenhieu{$B\cdot D$}{$A\cdot C$}
+\loigiai{Nhân tử thức của phân thức thứ hai với mẫu thức của phân thức thứ nhất được $B\cdot C$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Khi nhân chéo $\dfrac{x}{4}$ và $\dfrac{x+{{a}}}{5}$, điền tích ghép với $x\cdot5$. \dien{$4\cdot(x+{{a}})$}.
+\thenhieu{$5\cdot(x+{{a}})$}
+\loigiai{Ghép mẫu thức $4$ với tử thức $x+{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Khi nhân chéo $\dfrac{y+{{a}}}{y-1}$ và $\dfrac{2}{7}$, tích nào ghép với $(y+{{a}})\cdot 7$?
+\choice{\True $2\cdot(y-1)$}{$2\cdot7$ \sai{Ghép tử thức thứ hai với mẫu thức thứ nhất.}}
+\loigiai{Tử thức thứ hai là $2$, mẫu thức thứ nhất là $y-1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Khi nhân chéo $\dfrac{z-{{a}}}{6}$ và $\dfrac{3}{z+2}$, điền tích ghép với $6\cdot3$. \dien{$(z-{{a}})\cdot(z+2)$}.
+\thenhieu{$(z-{{a}})\cdot6$}
+\loigiai{Ghép tử thức $z-{{a}}$ với mẫu thức $z+2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hai tấm bìa hình chữ nhật có diện tích lần lượt là $12$ và $18$ xentimét vuông, chiều dài lần lượt là $4$ và $6$ xentimét. Chọn cặp tích chéo để so sánh hai chiều rộng $\dfrac{12}{4}$ và $\dfrac{18}{6}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDefPoint(1.45,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDefPoint(2.65,0){E}
+\tkzDefPoint(4.1,0){F}
+\tkzDefPoint(4.1,2.7){G}
+\tkzDefPoint(2.65,2.7){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (.725,.9) {$12$};
+\node[left] at (0,.9) {$4$};
+\node at (3.375,1.35) {$18$};
+\node[left] at (2.65,1.35) {$6$};
+\end{tikzpicture}
+\choice{\True $12\cdot6$ và $4\cdot18$}{$12\cdot4$ và $18\cdot6$ \sai{Mỗi tích ghép tử thức và mẫu thức của hai phân thức khác nhau.}}{$12\cdot18$ và $4\cdot6$ \sai{Mỗi tích ghép một diện tích với một chiều dài.}}
+\loigiai{Tích chéo thứ nhất ghép $12$ với $6$, tích chéo thứ hai ghép $18$ với $4$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5)
+Nối mỗi tử thức với mẫu thức dùng để nhân chéo hai phân thức $\dfrac{u+{{a}}}{u-2}$ và $\dfrac{u}{u+1}$.
+\pair{$u+{{a}}$}{$u+1$}
+\pair{$u$}{$u-2$}
+\loigiai{Mỗi tử thức nhân với mẫu thức của phân thức kia.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi lập hai tích chéo của $\dfrac{2v}{v-{{a}}}$ và $\dfrac{v+1}{3}$.
+\dongsai{Ghép tử thức $2v$ với mẫu thức $v-{{a}}$.}{Hãy chọn mẫu thức của phân thức kia.}
+\dong{Ghép tử thức $v+1$ với mẫu thức $v-{{a}}$.}
+\loigiai{Hai tích chéo là $2v\cdot3$ và $(v+1)\cdot(v-{{a}})$.}
+\end{exloi}
+
+\mannho{Bằng nhau không}
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Hai phân thức $\dfrac{x}{2}$ và $\dfrac{x^2}{{{a}}x}$ có bằng nhau không?
+\choice{\True Không, vì hai tích chéo có hệ số khác nhau.}{Có, vì hai tích có cùng phần biến. \sai{Hãy nhân chéo rồi so sánh hệ số của hai tích.}}
+\loigiai{Hai tích chéo là ${{a}}x^2$ và $2x^2$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Xếp các phân thức theo quan hệ với $\dfrac{y}{{{a}}}$.
+\nhom{Bằng phân thức đã cho}{$\dfrac{2y}{{{2*a}}}$}{$\dfrac{y^2}{{{a}}y}$}
+\nhom{Không bằng phân thức đã cho}{$\dfrac{2y}{{{a}}}$ \sai{Chỉ nhân tử thức với hai sẽ làm đổi phân thức.}}
+\loigiai{Ở hai phân thức bằng phân thức đã cho, các tích chéo lần lượt cùng bằng ${{2*a}}y$ và ${{a}}y^2$. Với phân thức còn lại, hai tích là ${{2*a}}y$ và ${{a}}y$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Hai phân thức $\dfrac{-1}{z-{{a}}}$ và $\dfrac{1}{{{a}}-z}$ có bằng nhau không?
+\choice{\True Có, vì hai tích chéo đều bằng $z-{{a}}$.}{Không, vì hai mẫu thức trái dấu. \sai{Hãy xét cả dấu của hai tử thức khi nhân chéo.}}
+\loigiai{$(-1)\cdot({{a}}-z)=z-{{a}}$, bằng tích chéo còn lại.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi so sánh $\dfrac{u+{{a}}}{3}$ và $\dfrac{2u+{{2*a}}}{6}$.
+\dong{Tích chéo thứ nhất là $6u+{{6*a}}$.}
+\dongsai{Tích chéo thứ hai là $6u+{{2*a}}$.}{Khi nhân với ba, nhân cả hai hạng tử trong tử thức.}
+\dong{Hai phân thức bằng nhau.}
+\loigiai{Tích chéo thứ hai là $3\cdot(2u+{{2*a}})=6u+{{6*a}}$, bằng tích chéo thứ nhất.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Hai phân thức $\dfrac{v^2}{{{a}}}$ và $\dfrac{v}{{{a}}}$ có bằng nhau không?
+\choice{\True Không, vì hai tích chéo có bậc khác nhau.}{Có, vì hai mẫu thức bằng nhau. \sai{Khi mẫu thức giống nhau, vẫn cần so sánh hai tử thức.}}
+\loigiai{Hai tích chéo ${{a}}v^2$ và ${{a}}v$ có bậc lần lượt là $2$ và $1$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Xếp các phân thức theo quan hệ với $\dfrac{w+2}{w}$.
+\nhom{Bằng phân thức đã cho}{$\dfrac{2w+4}{2w}$}
+\nhom{Không bằng phân thức đã cho}{$\dfrac{w+4}{2w}$}{$\dfrac{2w+2}{2w}$}
+\loigiai{Tích chéo $2w\cdot(w+2)$ bằng $w\cdot(2w+4)$. Hai tử thức còn lại cho tích khác.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Hai phân thức $\dfrac{t}{t+2}$ và $\dfrac{t+1}{t+3}$ có bằng nhau không?
+\choice{\True Không, vì hai tích chéo có hạng tử tự do khác nhau.}{Có, vì cả tử thức và mẫu thức cùng tăng thêm $1$. \sai{Cộng cùng một số vào tử thức và mẫu thức chưa đủ để kết luận.}}
+\loigiai{Hai tích chéo là $t^2+3t$ và $t^2+3t+2$.}
+\end{ex}
+
+\mannho{Tìm đa thức còn thiếu}
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Tìm tử thức còn thiếu để $\dfrac{x}{x+{{a}}}=\dfrac{\square}{x^2+{{a}}x}$. \dien{$x^2$}.
+\thenhieu{$x$}
+\loigiai{Mẫu thức mới là $x\cdot(x+{{a}})$ nên tử thức mới là $x\cdot x=x^2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Tìm tử thức còn thiếu để $\dfrac{2}{y-1}=\dfrac{\square}{{{a}}(y-1)}$.
+\choice{\True ${{2*a}}$}{$2$ \sai{Tử thức cũng phải được nhân với thừa số như mẫu thức.}}
+\loigiai{Mẫu thức đã nhân với ${{a}}$ nên tử thức mới là $2\cdot{{a}}={{2*a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Tìm tử thức còn thiếu để $\dfrac{z+1}{z}=\dfrac{\square}{{{a}}z}$. \dien{${{a}}z+{{a}}$}.
+\thenhieu{${{a}}z+1$}
+\loigiai{Nhân cả hai hạng tử của $z+1$ với ${{a}}$ được ${{a}}z+{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Tìm tử thức còn thiếu để $\dfrac{u-{{a}}}{u+1}=\dfrac{\square}{2(u+1)}$.
+\choice{\True $2u-{{2*a}}$}{$2u-{{a}}$ \sai{Hãy nhân cả hai hạng tử của tử thức với hai.}}
+\loigiai{Tử thức cần điền là $2\cdot(u-{{a}})=2u-{{2*a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Tìm tử thức còn thiếu để $\dfrac{v+{{a}}}{v-1}=\dfrac{\square}{1-v}$. \dien{$-v-{{a}}$}.
+\thenhieu{$-v+{{a}}$}
+\loigiai{Mẫu thức đổi dấu nên tử thức cũng đổi dấu, được $-v-{{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+Tìm mẫu thức còn thiếu để $\dfrac{w}{w+3}=\dfrac{w^2}{\square}$. \dien{$w^2+3w$}.
+\thenhieu{$w^2+3$}
+\loigiai{Tử thức mới là $w\cdot w$ nên mẫu thức mới là $w\cdot(w+3)=w^2+3w$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tìm tử thức còn thiếu để $\dfrac{t-1}{t+1}=\dfrac{\square}{t^2-1}$.
+\choice{\True $(t-1)^2$}{$t^2-1$ \sai{So sánh mẫu thức mới với mẫu thức cũ để tìm nhân tử cần nhân.}}
+\loigiai{$t^2-1=(t+1)(t-1)$ nên tử thức mới là $(t-1)\cdot(t-1)$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b21:1}
+%@ a = chon(3,4)
+Tại giá trị nào của $x$ thì $\dfrac{5}{x+{{a}}}$ không xác định?
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Giải phương trình mẫu thức bằng không và chú ý dấu.}
+\loigiai{Mẫu thức $x+{{a}}$ bằng $0$ tại $x=-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b21:3}
+%@ a = chon(3,4)
+Khi nhân chéo $\dfrac{x-1}{{{a}}}$ và $\dfrac{2}{x+1}$, tích ghép với $(x-1)\cdot(x+1)$ là \dien{${{a}}\cdot2$}.
+\thenhieu{${{a}}\cdot(x-1)$}{$2\cdot(x+1)$}
+\loigiai{Ghép mẫu thức ${{a}}$ với tử thức $2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b21:2}
+%@ a = chon(6,7)
+Một tổ chia đều ${{4*a}}$ cây giống cho $x$ nhóm. Tính số cây mỗi nhóm nhận được khi $x=4$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Chia tổng số cây cho số nhóm.}
+\loigiai{Thay $x=4$ vào $\dfrac{{{4*a}}}{x}$ được ${{a}}$ cây.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b21:1}
+%@ a = chon(2,3)
+Điền điều kiện xác định của $\dfrac{x+4}{(x+{{a}})(x-5)}$. \dien{$x\ne -{{a}}$ và $x\ne 5$}.
+\thenhieu{$x\ne {{a}}$ và $x\ne 5$}{$x\ne -{{a}}$}
+\loigiai{Cả hai thừa số ở mẫu thức phải khác $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b21:3}
+%@ a = chon(2,3)
+Hai phân thức $\dfrac{y+1}{y-{{a}}}$ và $\dfrac{2y+1}{2y-{{2*a}}}$ có bằng nhau không?
+\choice{\True Không, vì hai tích chéo là hai đa thức khác nhau.}{Có, vì mẫu thức thứ hai gấp đôi mẫu thức thứ nhất. \sai{So sánh cả các tử thức khi mẫu thức đã được nhân với hai.}}
+\loigiai{Tử thức tương ứng với mẫu thức $2(y-{{a}})$ phải là $2(y+1)=2y+2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b21:2}
+Chạm vào dòng sai khi tính $\dfrac{x+2}{x-4}$ tại $x=2$.
+\dong{Tử thức bằng $4$.}
+\dong{Mẫu thức bằng $-2$.}
+\dongsai{Phân thức có giá trị $2$.}{Chia một số dương cho một số âm được thương âm.}
+\loigiai{Phân thức có giá trị $\dfrac{4}{-2}=-2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{3}
+\kn{k8-b21:2}
+%@ a = chon(7,8)
+Điền giá trị của $\dfrac{x^2-4}{2-x}$ tại $x={{a}}$. \dien{${{-a-2}}$}.
+\thenhieu{${{a+2}}$}{${{2-a}}$}
+\loigiai{Vì $x\ne 2$, phân thức bằng $-(x+2)$. Thay $x={{a}}$ được ${{-a-2}}$.}
+\end{exdien}
+
+\end{tram}

@@ -1,0 +1,926 @@
+% =====================================================================
+% Toán 8 · Chương II. Hằng đẳng thức đáng nhớ và ứng dụng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b9 · phan: dai-so
+% =====================================================================
+\chude{Phân tích đa thức thành nhân tử}
+
+\begin{tram}{Đặt nhân tử chung}
+\muctieu{Tìm nhân tử chung lớn nhất của các hạng tử và viết đa thức thành tích.}
+\yccd{8.A4 · Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử trực tiếp hoặc thông qua nhóm hạng tử và đặt nhân tử chung.}
+\kinang{k8-b9:1}
+
+\mannho{Nhân tử chung lớn nhất}
+\begin{ex}
+\muc{1}
+Chọn nhân tử chung lớn nhất của $6x^2$ và $9x$.
+\choice{\True $3x$}{$3x^2$ \sai{Lấy số mũ nhỏ hơn của biến chung.}}{$3$ \sai{Hai hạng tử còn có phần biến chung.}}
+\loigiai{Ước chung lớn nhất của $6$ và $9$ là $3$. Phần biến chung là $x$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Điền hệ số của nhân tử chung lớn nhất của ${{2*a}}y^2$ và ${{6*a}}y$.
+\shortans{{{2*a}}}
+\saithuong{{{6*a}}}{Hệ số chung phải là ước của cả hai hệ số đã cho.}
+\loigiai{Vì ${{6*a}}={{2*a}}\cdot3$, hệ số chung lớn nhất là ${{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Điền nhân tử chung lớn nhất của ${{a}}z^3$ và ${{2*a}}z^2$. \dien{${{a}}z^2$}
+\thenhieu{${{a}}z^3$}{${{a}}z$}
+\loigiai{Hệ số chung lớn nhất là ${{a}}$, số mũ nhỏ hơn của $z$ là $2$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối mỗi cặp hạng tử với nhân tử chung lớn nhất có hệ số dương.
+\pair{${{a}}u^2v$ và ${{2*a}}uv^2$}{${{a}}uv$}
+\pair{${{a}}u^2v$ và ${{3*a}}u^3$}{${{a}}u^2$}
+\loigiai{Một biến chỉ xuất hiện trong nhân tử chung nếu có mặt ở cả hai hạng tử.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(3,4)
+Chọn nhân tử chung lớn nhất có hệ số dương của $-8t^{{{n+1}}}$ và $12t^{{{n}}}$.
+\choice{\True $4t^{{{n}}}$}{$4t^{{{n+1}}}$ \sai{Dùng số mũ nhỏ hơn của biến chung.}}
+\loigiai{Ước chung lớn nhất của $8$ và $12$ là $4$, còn số mũ nhỏ hơn là ${{n}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(2,3)
+Chạm vào dòng sai khi tìm nhân tử chung lớn nhất của $10w^{{{n}}}$ và $15w^{{{n+2}}}$.
+\dong{Hệ số chung lớn nhất là $5$.}
+\dongsai{Phần biến chung là $w^{{{2*n+2}}}$.}{Khi tìm phần biến chung, không cộng hai số mũ.}
+\loigiai{Lấy số mũ nhỏ hơn, được nhân tử chung lớn nhất là $5w^{{{n}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Điền số mũ của $v$ trong nhân tử chung lớn nhất của $14uv^5$ và $21v^7$.
+\shortans{5}
+\saithuong{12}{Lấy số mũ nhỏ hơn, không cộng hai số mũ.}
+\loigiai{Phần biến chung là $v^5$ nên số mũ cần điền là $5$.}
+\end{exfb}
+
+\mannho{Điền ngoặc}
+\begin{exdien}
+\muc{1}
+Hai mảnh bìa ghép như hình có chiều rộng $x$ xentimét và chiều dài lần lượt là $x$ và $3$ xentimét. Điền nhân tử còn lại của tổng diện tích khi đặt $x$ làm nhân tử chung. \dien{$x+3$}
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDefPoint(4.2,2.4){D}
+\tkzDefPoint(2.4,2.4){E}
+\tkzDefPoint(0,2.4){F}
+\tkzDrawPolygon(A,C,D,F)
+\tkzDrawSegment(B,E)
+\node[below] at (1.2,0) {$x$};
+\node[below] at (3.3,0) {$3$};
+\node[left] at (0,1.2) {$x$};
+\end{tikzpicture}
+\thenhieu{$x^2+3x$}{$x-3$}
+\loigiai{Tổng diện tích là $x^2+3x=x\cdot(x+3)$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Điền số còn thiếu trong $4x^2-{{4*a}}x=4x\cdot(x-\square)$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Chia cả hạng tử thứ hai cho nhân tử chung.}
+\loigiai{Chia đơn thức ${{4*a}}x$ cho $4x$ được ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Đặt ${{a}}y^2$ làm nhân tử chung của ${{a}}y^3-{{a*a}}y^2$. Điền nhân tử còn lại. \dien{$y-{{a}}$}
+\thenhieu{$y+{{a}}$}{$y^2-{{a}}$}
+\loigiai{Chia từng hạng tử cho ${{a}}y^2$ được $y$ và $-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn biểu thức trong ngoặc khi đặt nhân tử chung ${{a}}z$ ở ${{2*a}}z^2+{{3*a}}z$.
+\choice{\True $2z+3$}{$2z+3z$ \sai{Chia cả phần biến của mỗi hạng tử cho phần biến chung.}}{$2z-3$ \sai{Chia hạng tử dương cho nhân tử có hệ số dương thì giữ dấu cộng.}}
+\loigiai{Chia lần lượt hai hạng tử cho ${{a}}z$ được $2z$ và $3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Điền số còn thiếu trong $2u^3+{{2*a}}u^2=2u^2\cdot(u+\square)$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Chia hệ số của hạng tử thứ hai cho hệ số chung.}
+\loigiai{Chia đơn thức ${{2*a}}u^2$ cho $2u^2$ được ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Đặt $-{{a}}v$ làm nhân tử chung của $-{{a}}v^2+{{a*(a+3)}}v$. Điền nhân tử còn lại. \dien{$v-{{a+3}}$}
+\thenhieu{$v+{{a+3}}$}{$-v+{{a+3}}$}
+\loigiai{Chia từng hạng tử cho $-{{a}}v$ được $v$ và $-{{a+3}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+Điền hai số còn thiếu trong $21t^3-24t=3t\cdot(\square t^2-\square)$.
+\oso{Hệ số của $t^2$}{7}
+\oso{Số đứng sau dấu trừ}{8}
+\loigiai{Lần lượt chia $21$ và $24$ cho $3$ được $7$ và $8$.}
+\end{exfbs}
+
+\mannho{Đổi dấu để có nhân tử chung}
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn cách viết ${{a}}-x$ để xuất hiện nhân tử $x-{{a}}$.
+\choice{\True $-(x-{{a}})$}{$x-{{a}}$ \sai{Hai hiệu đổi chỗ có dấu đối nhau.}}
+\loigiai{Khi bỏ ngoặc có dấu trừ phía trước, đổi dấu cả hai hạng tử.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Điền biểu thức bằng ${{a}}\cdot(2-y)$ và chứa nhân tử $y-2$. \dien{$-{{a}}\cdot(y-2)$}
+\thenhieu{${{a}}\cdot(y-2)$}{$-{{a}}\cdot(y+2)$}
+\loigiai{Đổi $2-y$ thành $-(y-2)$ và chuyển dấu trừ ra trước hệ số.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi làm xuất hiện nhân tử $u-4$ trong ${{a}}u\cdot(4-u)$.
+\dong{Hai hiệu $4-u$ và $u-4$ đối nhau.}
+\dongsai{${{a}}u\cdot(4-u)={{a}}u\cdot(u-4)$}{Khi đảo thứ tự trong hiệu, thêm dấu trừ trước tích.}
+\loigiai{Cách viết đúng là $-{{a}}u\cdot(u-4)$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Điền $c$ để ${{a}}\cdot(1-z)=c\cdot(z-1)$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đảo thứ tự hai hạng tử của hiệu thì phải đổi dấu hệ số trước ngoặc.}
+\loigiai{$1-z=-(z-1)$ nên $c={{-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Chọn cách viết $-{{a}}\cdot(5-v)$ để xuất hiện nhân tử $v-5$.
+\choice{\True ${{a}}\cdot(v-5)$}{$-{{a}}\cdot(v-5)$ \sai{Nhân hệ số âm với dấu trừ do đổi thứ tự trong hiệu.}}
+\loigiai{Vì $5-v=-(v-5)$ nên dấu trừ trước ngoặc được khử.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức với cách viết tương đương có nhân tử $w-3$.
+\pair{$2\cdot(3-w)$}{$-2\cdot(w-3)$}
+\pair{$-5\cdot(3-w)$}{$5\cdot(w-3)$}
+\loigiai{Mỗi lần đổi $3-w$ thành $w-3$, đổi dấu hệ số trước ngoặc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Điền nhân tử còn lại trong $t\cdot(t-2)+3\cdot(2-t)=(t-2)\cdot$ \dien{$t-3$}.
+\thenhieu{$t+3$}
+\loigiai{Đổi $3\cdot(2-t)$ thành $-3\cdot(t-2)$ rồi đặt nhân tử chung $t-2$.}
+\end{exdien}
+
+\mannho{Nhân tử chung là đa thức}
+\begin{ex}
+\muc{3}
+%@ a = chon(2,3)
+Phân tích $(x+1)^2+{{a}}\cdot(x+1)$ thành nhân tử.
+\choice{\True $(x+1)\cdot(x+{{a+1}})$}{$(x+1)\cdot(x+{{a}})$ \sai{Chia hạng tử bình phương cho nhân tử chung, giữ cả hai hạng tử trong thương.}}
+\loigiai{Đặt $x+1$ ra ngoài, phần còn lại là $(x+1)+{{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,4)
+Phân tích $(y-2)^2-{{a}}\cdot(y-2)$ thành nhân tử. \dien{$(y-2)\cdot(y-{{a+2}})$}
+\thenhieu{$(y-2)\cdot(y-{{a}})$}{$(y-2)\cdot(y+{{a-2}})$}
+\loigiai{Đặt $y-2$ ra ngoài, phần còn lại là $(y-2)-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(3,4)
+Phân tích $(z+2)^2+{{a}}\cdot(-z-2)$ thành nhân tử.
+\choice{\True $(z+2)\cdot(z-{{a-2}})$}{$(z+2)\cdot(z+{{a+2}})$ \sai{Đổi dấu của hạng tử thứ hai khi viết theo nhân tử chung.}}
+\loigiai{Vì $-z-2=-(z+2)$, phần còn lại là $(z+2)-{{a}}$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Dùng hằng đẳng thức}
+\muctieu{Nhận ra dạng hằng đẳng thức để phân tích đa thức thành nhân tử.}
+\yccd{8.A4 · Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử trực tiếp hoặc thông qua nhóm hạng tử và đặt nhân tử chung.}
+\kinang{k8-b9:2}
+
+\mannho{Nhận dạng}
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Chọn hằng đẳng thức để phân tích $x^2-{{a*a}}$.
+\choice{\True Hiệu hai bình phương}{Bình phương của một hiệu \sai{Bình phương của một hiệu còn có hạng tử chứa tích của hai biểu thức.}}
+\loigiai{Hai hạng tử đều là bình phương và giữa chúng có dấu trừ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3)
+Kéo mỗi đa thức vào nhóm hằng đẳng thức phù hợp.
+\nhom{Bình phương của một tổng}{$y^2+{{2*a}}y+{{a*a}}$}{$4y^2+{{4*a}}y+{{a*a}}$}
+\nhom{Bình phương của một hiệu}{$y^2-{{2*a}}y+{{a*a}}$}
+\loigiai{Hạng tử chứa tích của hai biểu thức mang dấu cộng trong bình phương của một tổng và dấu trừ trong bình phương của một hiệu.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối mỗi hằng đẳng thức với đa thức phân tích được bằng hằng đẳng thức đó.
+\pair{Hiệu hai lập phương}{$z^3-{{a^3}}$}
+\pair{Tổng hai lập phương}{$z^3+{{a^3}}$}
+\loigiai{Số ${{a^3}}$ là lập phương của ${{a}}$. Dựa vào dấu giữa hai lập phương để chọn hằng đẳng thức.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Trong hiệu hai bình phương $u^2-{{a*a}}$, điền số dương được đem bình phương ở hạng tử thứ hai. \dien{${{a}}$}
+\thenhieu{${{a*a}}$}
+\loigiai{Ta viết ${{a*a}}={{a}}^2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Trong ${{a*a}}v^2-{{2*a}}v+1$, hạng tử nào là hai lần tích mang dấu trừ?
+\choice{\True $-{{2*a}}v$}{${{a*a}}v^2$ \sai{Hạng tử bậc hai là bình phương của biểu thức thứ nhất.}}{$1$ \sai{Hạng tử tự do là bình phương của biểu thức thứ hai.}}
+\loigiai{Hai biểu thức đem bình phương là ${{a}}v$ và $1$. Hai lần tích mang dấu trừ là $-2\cdot{{a}}v\cdot1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đa thức với hai biểu thức được đem bình phương.
+\pair{$9t^2-25$}{$3t$ và $5$}
+\pair{$w^2+12w+36$}{$w$ và $6$}
+\loigiai{Ta có $9t^2=(3t)^2$, $25=5^2$ và $36=6^2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đa thức nào là bình phương của một hiệu?
+\choice{\True $p^2-10p+25$}{$p^2-25$ \sai{Biểu thức này chỉ có hai bình phương trừ nhau.}}{$p^2+10p+25$ \sai{Xét dấu của hạng tử bậc nhất.}}
+\loigiai{Bình phương của $p-5$ có hạng tử bậc nhất là $-2\cdot p\cdot5=-10p$.}
+\end{ex}
+
+\mannho{Viết thành tích}
+\begin{exdien}
+\muc{1}
+Từ tấm bìa hình vuông cạnh $x$, cắt bỏ một hình vuông góc cạnh $2$ xentimét. Viết diện tích phần còn lại $x^2-4$ thành tích. \dien{$(x-2)\cdot(x+2)$}
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(3.4,3.4){C}
+\tkzDefPoint(0,3.4){D}
+\tkzDefPoint(2.2,3.4){E}
+\tkzDefPoint(2.2,2.2){F}
+\tkzDefPoint(3.4,2.2){G}
+\fill[teal!15] (A)--(B)--(G)--(F)--(E)--(D)--cycle;
+\tkzDrawPolygon(A,B,C,D)
+\draw[dashed] (E)--(F)--(G);
+\node[below] at (1.7,0) {$x$};
+\node[above] at (2.8,3.4) {$2$};
+\end{tikzpicture}
+\thenhieu{$(x-2)^2$}{$x\cdot(x-4)$}
+\loigiai{Diện tích phần còn lại là $x^2-2^2=(x-2)\cdot(x+2)$ xentimét vuông.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Điền nhân tử còn thiếu trong ${{a*a}}y^2-1=({{a}}y-1)\cdot$ \dien{${{a}}y+1$}.
+\thenhieu{${{a}}y-1$}{${{a*a}}y+1$}
+\loigiai{Hai bình phương là $({{a}}y)^2$ và $1^2$. Nhân tử còn thiếu là tổng của ${{a}}y$ và $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Viết $z^2+{{2*a}}z+{{a*a}}$ thành bình phương của một tổng.
+\choice{\True $(z+{{a}})^2$}{$(z+{{2*a}})^2$ \sai{Hệ số của hạng tử bậc nhất là hai lần số trong ngoặc.}}{$(z-{{a}})^2$ \sai{Hạng tử bậc nhất dương nên trong ngoặc dùng dấu cộng.}}
+\loigiai{Dùng bình phương của tổng $z+{{a}}$ vì ${{2*a}}z=2\cdot z\cdot{{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Điền số còn thiếu trong $u^2-{{a*a}}=(u-{{a}})\cdot(u+\square)$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Hai nhân tử dùng số đem bình phương, không dùng bình phương của số đó.}
+\loigiai{Số đem bình phương ở hạng tử thứ hai là ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền nhân tử bậc hai trong $v^3-{{a^3}}=(v-{{a}})\cdot$ \dien{$v^2+{{a}}v+{{a*a}}$}.
+\thenhieu{$v^2-{{a}}v+{{a*a}}$}{$v^2+{{2*a}}v+{{a*a}}$}
+\loigiai{Hiệu hai lập phương có nhân tử bậc hai là tổng của hai bình phương và tích.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Phân tích $t^2-{{2*a}}t+{{a*a}}$ thành nhân tử.
+\choice{\True $(t-{{a}})^2$}{$(t-{{2*a}})^2$ \sai{Hệ số của hạng tử bậc nhất gấp đôi số đối của hạng tử tự do trong ngoặc.}}
+\loigiai{Hạng tử bậc nhất là $-2\cdot t\cdot{{a}}$, nên dùng bình phương của hiệu $t-{{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đa thức với nhân tử bậc nhất của nó.
+\pair{$8w^3+1$}{$2w+1$}
+\pair{$27w^3-1$}{$3w-1$}
+\loigiai{Hai lập phương của biến là $(2w)^3$ và $(3w)^3$. Giữ dấu cộng hoặc trừ ở nhân tử bậc nhất.}
+\end{exmatch}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai về $x^2+{{a*a}}$.
+\dong{${{a*a}}$ là bình phương của ${{a}}$.}
+\dongsai{$x^2+{{a*a}}=(x+{{a}})^2$.}{Bình phương của một tổng còn có hai lần tích của hai biểu thức.}
+\loigiai{Khai triển $(x+{{a}})^2$ được $x^2+{{2*a}}x+{{a*a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Chạm vào dòng sai khi phân tích $y^2-{{a*a}}$.
+\dong{$y^2-{{a*a}}=y^2-{{a}}^2$.}
+\dongsai{$y^2-{{a}}^2=(y-{{a}})^2$.}{Hiệu hai bình phương là tích của một hiệu và một tổng.}
+\loigiai{Tích đúng là $(y-{{a}})\cdot(y+{{a}})$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Bạn viết $z^2-{{2*a}}z+{{a*a}}=(z+{{a}})^2$. Kéo biểu thức thay cho vế phải để sửa lỗi. \dien{$(z-{{a}})^2$}
+\thenhieu{$(z-{{a}})\cdot(z+{{a}})$}
+\loigiai{Hạng tử bậc nhất âm nên trong ngoặc là một hiệu.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi phân tích $u^3+{{a^3}}$.
+\dong{$u^3+{{a^3}}=u^3+{{a}}^3$.}
+\dong{Nhân tử bậc nhất là $u+{{a}}$.}
+\dongsai{Nhân tử bậc hai là $u^2+{{a}}u+{{a*a}}$.}{Tổng hai lập phương dùng dấu trừ trước tích trong nhân tử bậc hai.}
+\loigiai{Nhân tử bậc hai là $u^2-{{a}}u+{{a*a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Bạn phân tích ${{a*a}}v^2-4$ thành $({{a}}v-4)\cdot({{a}}v+4)$. Bạn đã nhầm ở đâu?
+\choice{\True Dùng bình phương thay cho số được bình phương}{Dùng sai dấu giữa hai bình phương \sai{Biểu thức ban đầu có dấu trừ, phù hợp với hiệu hai bình phương.}}
+\loigiai{Vì $4=2^2$ nên tích đúng là $({{a}}v-2)\cdot({{a}}v+2)$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi phân tích $8t^3-27$.
+\dong{$8t^3=(2t)^3$.}
+\dongsai{$27=9^3$.}{Kiểm tra lại số nhân với chính nó ba lần bằng số đã cho.}
+\loigiai{Vì $27=3^3$, nhân tử bậc nhất là $2t-3$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Bạn cho rằng $w^2-6w+9=(w-6)^2$. Kéo biểu thức thay cho vế phải để sửa lỗi. \dien{$(w-3)^2$}
+\thenhieu{$(w-9)^2$}{$(w+3)^2$}
+\loigiai{Số đem bình phương là $3$ và hạng tử bậc nhất là $-2\cdot w\cdot3$.}
+\end{exdien}
+
+\mannho{Hiệu hai bình phương của biểu thức}
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Điền nhân tử còn thiếu trong $(x+1)^2-{{a*a}}=(x+{{a+1}})\cdot$ \dien{$x-{{a-1}}$}.
+\thenhieu{$x+{{a-1}}$}{$x-{{a}}$}
+\loigiai{Lấy $x+1$ trừ ${{a}}$ được $x-{{a-1}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Chọn tích bằng $(y-1)^2-{{a*a}}$.
+\choice{\True $(y-{{a+1}})\cdot(y+{{a-1}})$}{$(y-{{a-1}})\cdot(y+{{a+1}})$ \sai{Giữ dấu trừ trước số trong biểu thức được đem bình phương.}}
+\loigiai{Hai nhân tử là $y-1-{{a}}$ và $y-1+{{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Điền số còn thiếu trong $(z+2)^2-{{a*a}}=(z-{{a-2}})\cdot(z+\square)$.
+\shortans{{{a+2}}}
+\saithuong{{{a}}}{Nhân tử thứ hai còn có hạng tử tự do của biểu thức trong bình phương thứ nhất.}
+\loigiai{Nhân tử thứ hai là $(z+2)+{{a}}=z+{{a+2}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Nối mỗi biểu thức với nhân tử bằng hiệu của hai biểu thức được đem bình phương.
+\pair{$(u+{{a}})^2-v^2$}{$u+{{a}}-v$}
+\pair{$u^2-(v+{{a}})^2$}{$u-v-{{a}}$}
+\loigiai{Khi trừ một tổng, đổi dấu cả hai hạng tử của tổng đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Phân tích $(2t+1)^2-{{(2*a+1)^2}}$ thành nhân tử theo hiệu hai bình phương.
+\choice{\True $(2t-{{2*a}})\cdot(2t+{{2*a+2}})$}{$(2t-{{2*a+1}})\cdot(2t+{{2*a+1}})$ \sai{Hai nhân tử đều phải giữ hạng tử tự do trong biểu thức bình phương thứ nhất.}}
+\loigiai{Hai nhân tử là $2t+1-{{2*a+1}}$ và $2t+1+{{2*a+1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền nhân tử bằng hiệu của hai biểu thức được đem bình phương trong $(w+4)^2-(w-1)^2$. \dien{$5$}
+\thenhieu{$3$}{$2w+3$}
+\loigiai{Hiệu cần tìm là $w+4-(w-1)=5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Điền số còn thiếu trong $(p-2)^2-(p+1)^2=-3\cdot(2p+\square)$.
+\shortans{-1}
+\saithuong{1}{Trong nhân tử là tổng, cộng hạng tử âm với hạng tử dương theo đúng dấu.}
+\loigiai{Nhân tử là tổng bằng $(p-2)+(p+1)=2p-1$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhóm hạng tử, phối hợp nhiều cách}
+\muctieu{Nhóm hợp lí để xuất hiện nhân tử chung và phân tích đa thức thành nhân tử bằng nhiều cách phối hợp.}
+\yccd{8.A4 · Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử trực tiếp hoặc thông qua nhóm hạng tử và đặt nhân tử chung.}
+\kinang{k8-b9:3}
+
+\mannho{Nhóm nào hợp lí}
+\begin{ex}
+\muc{1}
+Hình chữ nhật được chia như hình. Cách nhóm nào ghép diện tích hai phần có cùng chiều cao?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.4,0){B}
+\tkzDefPoint(4.4,3.7){C}
+\tkzDefPoint(0,3.7){D}
+\tkzDefPoint(2.4,0){E}
+\tkzDefPoint(2.4,3.7){F}
+\tkzDefPoint(0,2.4){G}
+\tkzDefPoint(4.4,2.4){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(E,F G,H)
+\node[below] at (1.2,0) {$x$};
+\node[below] at (3.4,0) {$y$};
+\node[left] at (0,1.2) {$x$};
+\node[left] at (0,3.05) {$3$};
+\end{tikzpicture}
+\choice{\True $(x^2+xy)+(3x+3y)$}{$(x^2+3x)+(xy+3y)$ \sai{Cách này ghép theo cột. Hãy ghép hai phần nằm cùng hàng.}}{$(x^2+3y)+(xy+3x)$ \sai{Hai phần chéo nhau thuộc hai hàng khác nhau.}}
+\loigiai{Hàng dưới có chiều cao $x$, hàng trên có chiều cao $3$. Nhóm theo hàng sẽ có nhân tử chung $x+y$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối mỗi nhóm hạng tử với tích bằng nó.
+\pair{$y^2+yz$}{$y\cdot(y+z)$}
+\pair{${{a}}y+{{a}}z$}{${{a}}\cdot(y+z)$}
+\loigiai{Đặt nhân tử chung của từng nhóm, cả hai tích đều có nhân tử $y+z$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Trong $u^2+uv-{{a}}u-{{a}}v$, nhóm nào ghép với $u^2+uv$ để cùng có nhân tử $u+v$?
+\choice{\True $-{{a}}u-{{a}}v$}{$-{{a}}u+{{a}}v$ \sai{Hai hạng tử bậc nhất trong đa thức ban đầu cùng mang dấu trừ.}}
+\loigiai{Nhóm còn lại là $-{{a}}\cdot(u+v)$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền nhóm chứa $t^2$ trong $t^2+{{a}}t-tw-{{a}}w$ để nhóm đó có nhân tử $t+{{a}}$. \dien{$t^2+{{a}}t$}
+\thenhieu{$t^2-tw$}{$t^2-{{a}}w$}
+\loigiai{Nhóm chứa $t^2$ cần thêm ${{a}}t$ để đặt $t$ ra ngoài và còn $t+{{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4)
+Nối mỗi đa thức với nhóm ba hạng tử tạo thành một bình phương.
+\pair{$x^2+{{2*a}}x-y^2+{{a*a}}$}{$x^2+{{2*a}}x+{{a*a}}$}
+\pair{$z^2-w^2-{{2*a}}z+{{a*a}}$}{$z^2-{{2*a}}z+{{a*a}}$}
+\loigiai{Lấy hai bình phương và hạng tử chứa hai lần tích của hai biểu thức.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Để nhóm thành hiệu hai bình phương, chọn nhóm là bình phương của một hiệu trong $p^2-{{2*a}}p+{{a*a}}-q^2$.
+\choice{\True $p^2-{{2*a}}p+{{a*a}}$}{$p^2-q^2$ \sai{Hai bình phương trừ nhau tạo thành một hiệu hai bình phương.}}
+\loigiai{Ba hạng tử đầu tạo thành $(p-{{a}})^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền nhóm chứa $r^3$ trong $r^3+2r^2-r-2$ để nhóm đó có nhân tử $r+2$. \dien{$r^3+2r^2$}
+\thenhieu{$r^3-r$}{$r^3-2$}
+\loigiai{Đặt $r^2$ của hai hạng tử đầu ra ngoài, còn lại $r+2$.}
+\end{exdien}
+
+\mannho{Bước tiếp theo}
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền nhân tử còn lại trong $y\cdot(y+z)+{{a}}\cdot(y+z)=(y+z)\cdot$ \dien{$y+{{a}}$}.
+\thenhieu{$y-{{a}}$}{${{a}}y$}
+\loigiai{Hai thương khi chia cho $y+z$ là $y$ và ${{a}}$. Cộng hai thương.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Chọn bước tiếp theo để viết $u^2-v^2-{{a}}u+{{a}}v$ thành tích từ nhóm $(u^2-v^2)-{{a}}\cdot(u-v)$.
+\choice{\True $(u-v)\cdot(u+v)-{{a}}\cdot(u-v)$}{$(u-v)^2-{{a}}\cdot(u-v)$ \sai{Hiệu hai bình phương có hai nhân tử khác nhau.}}
+\loigiai{Dùng hiệu hai bình phương cho nhóm đầu để hai nhóm cùng có nhân tử $u-v$.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3)
+Xếp ba dòng biến đổi $t^2+tw+{{a}}t+{{a}}w$ thành tích.
+\buoc{$(t^2+tw)+({{a}}t+{{a}}w)$}
+\buoc{$t\cdot(t+w)+{{a}}\cdot(t+w)$}
+\buoc{$(t+w)\cdot(t+{{a}})$}
+\loigiai{Nhóm hạng tử, đặt nhân tử chung ở từng nhóm rồi đặt nhân tử chung của cả hai nhóm.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Sau khi nhóm $(v^2-{{2*a}}v+{{a*a}})-x^2$, kéo thẻ thay nhóm trong ngoặc. \dien{$(v-{{a}})^2$}
+\thenhieu{$(v+{{a}})^2$}{$v^2-{{a*a}}$}
+\loigiai{Hạng tử bậc nhất mang dấu trừ, phù hợp với bình phương của hiệu.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Xếp ba dòng biến đổi $3p^2-3q^2+5p-5q$ thành tích.
+\buoc{$3\cdot(p^2-q^2)+5\cdot(p-q)$}
+\buoc{$3\cdot(p-q)\cdot(p+q)+5\cdot(p-q)$}
+\buoc{$(p-q)\cdot(3p+3q+5)$}
+\loigiai{Dùng hiệu hai bình phương, sau đó đặt nhân tử chung $p-q$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Điền nhân tử còn lại trong $(r-2)\cdot(r+2)-{{a}}\cdot(r-2)=(r-2)\cdot$ \dien{$r-{{a-2}}$}.
+\thenhieu{$r+{{a+2}}$}{$r-{{a}}$}
+\loigiai{Sau khi đặt $r-2$, thu gọn $(r+2)-{{a}}$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Xếp ba dòng biến đổi $x^2+6x+9-z^2$ thành tích.
+\buoc{$(x^2+6x+9)-z^2$}
+\buoc{$(x+3)^2-z^2$}
+\buoc{$(x+3-z)\cdot(x+3+z)$}
+\loigiai{Nhận ra bình phương của một tổng rồi dùng hiệu hai bình phương.}
+\end{exsx}
+
+\mannho{Phân tích triệt để}
+\begin{ex}
+\muc{2}
+Chọn cách phân tích $x^3-x$ thành tích các nhân tử bậc nhất.
+\choice{\True $x\cdot(x-1)\cdot(x+1)$}{$x\cdot(x^2-1)$ \sai{Nhân tử bậc hai còn là hiệu hai bình phương.}}
+\loigiai{Sau khi đặt $x$, phân tích tiếp $x^2-1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Sau khi viết $y^3-{{a*a}}y=y\cdot(y^2-{{a*a}})$, thay nhân tử trong ngoặc bằng tích nào? \dien{$(y-{{a}})\cdot(y+{{a}})$}
+\thenhieu{$(y-{{a}})^2$}{$(y-{{a*a}})\cdot(y+{{a*a}})$}
+\loigiai{Trong ngoặc là hiệu hai bình phương $y^2-{{a}}^2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Chạm vào dòng sai khi phân tích ${{a}}u^2-{{a}}v^2$.
+\dong{Đặt nhân tử chung ${{a}}$ được ${{a}}\cdot(u^2-v^2)$.}
+\dongsai{Không thể viết tiếp $u^2-v^2$ thành tích.}{Trong ngoặc là hiệu hai bình phương.}
+\loigiai{Ta còn viết được $u^2-v^2=(u-v)\cdot(u+v)$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn cách phân tích ${{a}}t^3+{{2*a}}t^2+{{a}}t$ có bình phương của một nhân tử bậc nhất.
+\choice{\True ${{a}}t\cdot(t+1)^2$}{${{a}}t\cdot(t^2+2t+1)$ \sai{Nhận ra bình phương của một tổng trong ngoặc.}}{${{a}}t\cdot(t-1)^2$ \sai{Dấu của hạng tử bậc nhất trong ngoặc là dấu cộng.}}
+\loigiai{Đặt ${{a}}t$ được nhân tử còn lại $t^2+2t+1=(t+1)^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Điền tích của hai nhân tử bậc nhất thay cho ngoặc trong $2\cdot({{a*a}}w^2-1)$. \dien{$({{a}}w-1)\cdot({{a}}w+1)$}
+\thenhieu{$({{a*a}}w-1)\cdot({{a*a}}w+1)$}{$({{a}}w-1)^2$}
+\loigiai{Hai bình phương là $({{a}}w)^2$ và $1^2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi phân tích ${{a}}z^3-{{2*a}}z^2+{{a}}z$.
+\dong{Đặt ${{a}}z$ ra ngoài được ${{a}}z\cdot(z^2-2z+1)$.}
+\dongsai{Kết quả là ${{a}}z\cdot(z+1)^2$.}{Xét dấu của hạng tử bậc nhất trước khi chọn tổng hay hiệu.}
+\loigiai{Nhân tử bậc hai là $(z-1)^2$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Chọn cách phân tích $4p^3-16p$ thành tích có ba nhân tử bậc nhất.
+\choice{\True $4p\cdot(p-2)\cdot(p+2)$}{$4p\cdot(p^2-4)$ \sai{Phân tích tiếp hiệu hai bình phương còn trong ngoặc.}}{$4p\cdot(p-4)\cdot(p+4)$ \sai{Dùng số đem bình phương ở hạng tử tự do trong ngoặc.}}
+\loigiai{Đặt $4p$ rồi viết $p^2-4=(p-2)\cdot(p+2)$.}
+\end{ex}
+
+\mannho{Phân tích trọn}
+\begin{ex}
+\muc{3}
+%@ a = chon(2,3)
+Phân tích $x^2-{{2*a}}x+{{a*a}}-y^2$ thành nhân tử.
+\choice{\True $(x-{{a}}-y)\cdot(x-{{a}}+y)$}{$(x-{{a}}-y)^2$ \sai{Sau khi nhóm ba hạng tử đầu, dùng hiệu hai bình phương.}}
+\loigiai{Ba hạng tử đầu là $(x-{{a}})^2$. Lấy hiệu và tổng của $x-{{a}}$ với $y$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(3,4)
+Điền hai số còn thiếu trong $z^2+{{2*a}}z+{{a*a}}-1=(z+\square)\cdot(z+\square)$ theo thứ tự tăng dần.
+\oso{Số ở nhân tử thứ nhất}{{{a-1}}}
+\oso{Số ở nhân tử thứ hai}{{{a+1}}}
+\loigiai{Ba hạng tử đầu tạo thành $(z+{{a}})^2$, nên hai nhân tử là $z+{{a}}-1$ và $z+{{a}}+1$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2,3)
+Phân tích $u^2+2uv+v^2-{{a*a}}$ thành nhân tử. \dien{$(u+v-{{a}})\cdot(u+v+{{a}})$}
+\thenhieu{$(u-v-{{a}})\cdot(u-v+{{a}})$}{$(u+v-{{a}})^2$}
+\loigiai{Nhóm ba hạng tử đầu thành $(u+v)^2$ rồi dùng hiệu hai bình phương.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tìm x nhờ phân tích nhân tử}
+\muctieu{Đưa biểu thức về tích bằng không rồi tìm các giá trị của ẩn làm từng nhân tử bằng không.}
+\yccd{8.A4 · Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử trực tiếp hoặc thông qua nhóm hạng tử và đặt nhân tử chung.}
+\kinang{k8-b9:4}
+
+\mannho{A · B = 0}
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Từ $x\cdot(x-{{a}})=0$, kết luận nào đúng?
+\choice{\True $x=0$ hoặc $x={{a}}$}{$x={{a}}$ là giá trị duy nhất \sai{Nhân tử đứng ngoài ngoặc cũng có thể bằng không.}}
+\loigiai{Tích bằng không khi $x=0$ hoặc $x-{{a}}=0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Từ $(x+1)\cdot(x-{{a}})=0$, suy ra $x+1=0$ hoặc \dien{$x-{{a}}=0$}.
+\thenhieu{$x+{{a}}=0$}{$x-{{a}}=1$}
+\loigiai{Giữ nguyên từng nhân tử rồi cho từng nhân tử bằng không.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Điểm nào trên trục số biểu diễn một giá trị của $x$ thỏa mãn $(x+2)\cdot(x-1)=0$?
+\begin{tikzpicture}[scale=.72]
+\draw[->] (-2.6,0)--(.7,0);
+\foreach \t in {-2,-1,0}{\draw (\t,-.08)--(\t,.08) node[below=4pt] {$\t$};}
+\tkzDefPoint(-2,0){A}
+\tkzDefPoint(-1,0){B}
+\tkzDefPoint(0,0){C}
+\tkzDrawPoints[blue,size=4](A,B,C)
+\tkzLabelPoints[above](A,B,C)
+\end{tikzpicture}
+\choice{\True Điểm $A$}{Điểm $B$ \sai{Thay hoành độ của điểm vào từng nhân tử.}}{Điểm $C$ \sai{Tích chỉ bằng không khi có ít nhất một nhân tử bằng không.}}
+\loigiai{Điểm $A$ biểu diễn số $-2$, làm nhân tử $x+2$ bằng không.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5)
+Nối mỗi nhân tử của $(x+{{a}})\cdot(x-2)=0$ với giá trị làm nó bằng không.
+\pair{$x+{{a}}$}{$x=-{{a}}$}
+\pair{$x-2$}{$x=2$}
+\loigiai{Thay số đối của hạng tử tự do vào $x$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Chọn giá trị còn lại của $x$ thỏa mãn $(x-1)\cdot(x+{{a}})=0$ khi đã biết $x=1$. \dien{$-{{a}}$}
+\thenhieu{${{a}}$}{$0$}
+\loigiai{Nhân tử còn lại là $x+{{a}}$. Cho nó bằng không được $x=-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Tích $2\cdot(x-{{a}})=0$ khi nào?
+\choice{\True Khi $x={{a}}$}{Khi $x=0$ \sai{Số $2$ là một nhân tử khác không. Hãy cho nhân tử còn lại bằng không.}}
+\loigiai{Vì $2\ne0$, tích bằng không đúng khi $x-{{a}}=0$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Khẳng định “$(x-6)^2=0$ chỉ khi $x=6$” đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Hai nhân tử giống nhau nên chỉ cần xét một nhân tử.}}
+\loigiai{Bình phương bằng không khi biểu thức được đem bình phương bằng không.}
+\end{ex}
+
+\mannho{Thiếu nghiệm}
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Chạm vào dòng làm mất nghiệm khi tìm $x$ thỏa mãn $x^2={{a}}x$.
+\dong{$x^2-{{a}}x=0$.}
+\dong{$x\cdot(x-{{a}})=0$.}
+\dongsai{Chia hai vế cho $x$ và chỉ nhận $x={{a}}$.}{Chưa được chia cho $x$ khi chưa xét trường hợp $x=0$.}
+\loigiai{Tích bằng không khi $x=0$ hoặc $x={{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4)
+Bạn tìm được $x={{a}}$ từ $x^2={{a*a}}$. Điền nghiệm còn thiếu.
+\shortans{{{-a}}}
+\saithuong{0}{Hai số đối nhau có cùng bình phương.}
+\loigiai{Ta có $(x-{{a}})\cdot(x+{{a}})=0$, nên còn nghiệm $x=-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Bạn chỉ ghi $x=-1$ khi giải $(x+1)\cdot(x-{{a+3}})=0$. Điền nghiệm còn thiếu. \dien{${{a+3}}$}
+\thenhieu{$-{{a+3}}$}{$0$}
+\loigiai{Cho nhân tử thứ hai bằng không được $x={{a+3}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5)
+Chạm vào dòng làm mất nghiệm khi tìm $x$ thỏa mãn $x^2+{{a}}x=0$.
+\dong{Đặt nhân tử chung được $x\cdot(x+{{a}})=0$.}
+\dongsai{Chỉ cần xét $x+{{a}}=0$.}{Phải xét cả nhân tử đứng ngoài ngoặc.}
+\loigiai{Có thể $x=0$ hoặc $x=-{{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Khi giải $(x-{{a}})\cdot(x+6)=0$, bạn chỉ xét $x-{{a}}=0$. Chọn phương trình còn thiếu.
+\choice{\True $x+6=0$}{$x-6=0$ \sai{Giữ nguyên dấu cộng trong nhân tử thứ hai.}}
+\loigiai{Cho nhân tử $x+6$ bằng không để được nghiệm còn lại.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Bạn ghi $x=-2$ từ $x^2=4$. Điền nghiệm còn thiếu.
+\shortans{2}
+\saithuong{-4}{Tìm số dương có bình phương bằng vế phải.}
+\loigiai{Nghiệm còn thiếu là $2$ vì $2^2=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Bạn chỉ ghi $x=-7$ khi giải $(x+7)\cdot(x-1)=0$. Điền nghiệm còn thiếu. \dien{$1$}
+\thenhieu{$-1$}{$7$}
+\loigiai{Cho $x-1=0$ thì $x=1$.}
+\end{exdien}
+
+\mannho{Phân tích rồi tìm x}
+\begin{exfbs}
+\muc{2}
+%@ a = chon(2,3)
+Điền hai nghiệm của $x^2-{{a}}x=0$ theo thứ tự tăng dần.
+\oso{Nghiệm bé}{0}
+\oso{Nghiệm lớn}{{{a}}}
+\loigiai{Đặt nhân tử chung được $x\cdot(x-{{a}})=0$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,7)
+Điền nghiệm dương của $x^2-{{a*a}}=0$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Tìm số dương được đem bình phương ở hạng tử tự do.}
+\loigiai{Phân tích thành $(x-{{a}})\cdot(x+{{a}})=0$, nghiệm dương là ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Điền các nghiệm của $x^2+{{a}}x=0$. \dien{$x=-{{a}}$ hoặc $x=0$}
+\thenhieu{$x={{a}}$ hoặc $x=0$}{$x=-{{a}}$}
+\loigiai{Đặt nhân tử chung được $x\cdot(x+{{a}})=0$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+Điền hai nghiệm của $x^2-1=0$ theo thứ tự tăng dần.
+\oso{Nghiệm bé}{-1}
+\oso{Nghiệm lớn}{1}
+\loigiai{Ta có $(x-1)\cdot(x+1)=0$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Điền nghiệm âm của $4x^2-{{4*a*a}}=0$.
+\shortans{{{-a}}}
+\saithuong{{{-2*a}}}{Sau khi viết hai bình phương, nhớ hệ số của $x$ trong nhân tử bậc nhất.}
+\loigiai{Ta có $(2x-{{2*a}})\cdot(2x+{{2*a}})=0$. Nhân tử thứ hai cho nghiệm âm $x=-{{a}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3,4)
+Điền hai nghiệm của $x^2-{{a*a}}=0$ theo thứ tự tăng dần.
+\oso{Nghiệm bé}{{{-a}}}
+\oso{Nghiệm lớn}{{{a}}}
+\loigiai{Ta có $(x-{{a}})\cdot(x+{{a}})=0$, nên hai nghiệm đối nhau.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+Điền nghiệm khác không của $2x^2-12x=0$.
+\shortans{6}
+\saithuong{12}{Khi đặt nhân tử chung, chia hệ số bậc nhất cho hệ số chung.}
+\loigiai{Ta có $2x\cdot(x-6)=0$. Nhân tử thứ hai cho nghiệm khác không là $6$.}
+\end{exfb}
+
+\mannho{Tìm x}
+\begin{exfbs}
+\muc{3}
+%@ a = chon(2,3)
+Điền ba nghiệm của $x^3-{{a*a}}x=0$ theo thứ tự tăng dần.
+\oso{Nghiệm bé nhất}{{{-a}}}
+\oso{Nghiệm ở giữa}{0}
+\oso{Nghiệm lớn nhất}{{{a}}}
+\loigiai{Phân tích thành $x\cdot(x-{{a}})\cdot(x+{{a}})=0$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4,5)
+Điền các nghiệm của $x^3+{{a}}x^2=0$. \dien{$x=-{{a}}$ hoặc $x=0$}
+\thenhieu{$x={{a}}$ hoặc $x=0$}{$x=-{{a}}$}
+\loigiai{Phân tích thành $x^2\cdot(x+{{a}})=0$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(3,4)
+Điền ba nghiệm của $x^3-x-{{a}}x^2+{{a}}=0$ theo thứ tự tăng dần.
+\oso{Nghiệm bé nhất}{-1}
+\oso{Nghiệm ở giữa}{1}
+\oso{Nghiệm lớn nhất}{{{a}}}
+\loigiai{Nhóm thành $x\cdot(x^2-1)-{{a}}\cdot(x^2-1)$, được $(x-{{a}})\cdot(x-1)\cdot(x+1)=0$.}
+\end{exfbs}
+
+\end{tram}

@@ -1,0 +1,1006 @@
+% =====================================================================
+% Toán 8 · Chương X. Một số hình khối trong thực tiễn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b38 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chóp tam giác đều}
+
+\begin{tram}{Mô tả hình chóp tam giác đều và hình khai triển}
+\muctieu{Chỉ ra các yếu tố, đếm số mặt và số cạnh, nhận ra hình khai triển của hình chóp tam giác đều.}
+\yccd{8.H10 · Mô tả được đỉnh, mặt đáy, mặt bên, cạnh bên và trung đoạn của hình chóp tam giác đều.}
+\kinang{k8-b38:1}
+
+\mannho{Các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi yếu tố của hình chóp tam giác đều $S.ABC$ với kí hiệu tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\end{tikzpicture}
+\pair{Đỉnh}{$S$}
+\pair{Mặt đáy}{$ABC$}
+\pair{Một mặt bên}{$SAB$}
+\loigiai{Đỉnh là $S$, mặt đáy là $ABC$ và $SAB$ là mặt bên đi qua cạnh đáy $AB$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Hình chóp tam giác đều $P.DEF$ có $DE={{a}}$ xentimét. Cạnh đáy đi qua $F$ và $E$ là \dien{$EF$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){P}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(.68,.75){F}
+\tkzDrawPolygon(P,D,E)
+\tkzDrawSegments[dashed](D,F F,E P,F)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\thenhieu{$PF$}
+\loigiai{Hai đầu mút của cạnh $EF$ cùng nằm trên mặt đáy $DEF$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6)
+Hình chóp tam giác đều $Q.GHK$ có $QG={{a}}$ xentimét. Nối mỗi đoạn với loại cạnh tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){Q}
+\tkzDefPoint(0,0){G}
+\tkzDefPoint(2.8,0){H}
+\tkzDefPoint(.68,.75){K}
+\tkzDrawPolygon(Q,G,H)
+\tkzDrawSegments[dashed](G,K K,H Q,K)
+\tkzLabelPoint[above](Q){$Q$}
+\tkzLabelPoint[below left](G){$G$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[left](K){$K$}
+\end{tikzpicture}
+\pair{$QH$}{Cạnh bên}
+\pair{$GH$}{Cạnh đáy}
+\loigiai{Cạnh bên nối đỉnh $Q$ với một đỉnh của đáy. Cạnh đáy nối hai đỉnh của tam giác $GHK$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,7)
+Hình chóp tam giác đều $T.LNP$ có $TP={{a}}$ xentimét. Cạnh bên nào nối đỉnh hình chóp với $N$?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){T}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(.68,.75){P}
+\tkzDrawPolygon(T,L,N)
+\tkzDrawSegments[dashed](L,P P,N T,P)
+\tkzLabelPoint[above](T){$T$}
+\tkzLabelPoint[below left](L){$L$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\end{tikzpicture}
+\choice{\True $TN$}{$PN$ \sai{Đoạn $PN$ nằm trên mặt đáy.}}
+\loigiai{Cạnh bên cần tìm nối đỉnh $T$ với đỉnh đáy $N$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,7)
+Hình chóp tam giác đều $U.RVW$ có $UV={{a}}$ xentimét. Mặt bên chứa cạnh đáy $RW$ là \dien{$URW$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){U}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2.8,0){V}
+\tkzDefPoint(.68,.75){W}
+\tkzDrawPolygon(U,R,V)
+\tkzDrawSegments[dashed](R,W W,V U,W)
+\tkzLabelPoint[above](U){$U$}
+\tkzLabelPoint[below left](R){$R$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[left](W){$W$}
+\end{tikzpicture}
+\thenhieu{$URV$}
+\loigiai{Thêm đỉnh $U$ vào hai đầu mút $R$, $W$ của cạnh đáy.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Cho hình chóp tam giác đều $X.DEF$. Chạm vào dòng gọi sai tên yếu tố.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){X}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(.68,.75){F}
+\tkzDrawPolygon(X,D,E)
+\tkzDrawSegments[dashed](D,F F,E X,F)
+\tkzLabelPoint[above](X){$X$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\dong{$XDE$ là một mặt bên.}
+\dongsai{$XD$ là một cạnh đáy.}{$XD$ nối đỉnh $X$ với một đỉnh của đáy.}
+\dong{$DEF$ là mặt đáy.}
+\loigiai{$XD$ là một cạnh bên.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Cho hình chóp tam giác đều $S.ABC$ với $M$ là trung điểm của $AB$. Chọn trung đoạn thuộc mặt $SAB$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzDefPoint(1.4,0){M}
+\tkzDrawSegment(S,M)
+\tkzLabelPoint[below](M){$M$}
+\end{tikzpicture}
+\choice{\True $SM$}{$SA$ \sai{$SA$ đi đến đỉnh $A$ của mặt đáy.}}
+\loigiai{Trung đoạn thuộc mặt $SAB$ đi từ $S$ đến trung điểm $M$ của $AB$.}
+\end{ex}
+
+\mannho{Đếm}
+
+\begin{exfb}
+\muc{1}
+Hình chóp tam giác đều $S.ABC$ có tất cả bao nhiêu mặt?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{3}{Hãy tính cả mặt đáy.}
+\loigiai{Có ba mặt bên và một mặt đáy.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình chóp tam giác đều $P.DEF$ có tất cả \dien{$6$} cạnh.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){P}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(.68,.75){F}
+\tkzDrawPolygon(P,D,E)
+\tkzDrawSegments[dashed](D,F F,E P,F)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\thenhieu{$5$}
+\loigiai{Ba cạnh đáy và ba cạnh bên tạo thành sáu cạnh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hình chóp tam giác đều $Q.GHK$ có bao nhiêu mặt bên?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){Q}
+\tkzDefPoint(0,0){G}
+\tkzDefPoint(2.8,0){H}
+\tkzDefPoint(.68,.75){K}
+\tkzDrawPolygon(Q,G,H)
+\tkzDrawSegments[dashed](G,K K,H Q,K)
+\tkzLabelPoint[above](Q){$Q$}
+\tkzLabelPoint[below left](G){$G$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[left](K){$K$}
+\end{tikzpicture}
+\choice{\True $3$}{$1$ \sai{Tam giác ở đáy là mặt đáy. Hãy đếm các mặt đi qua đỉnh $Q$.}}
+\loigiai{Mỗi cạnh đáy ứng với một mặt bên nên có ba mặt bên.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Một bộ đồ chơi có ${{a}}$ khối riêng biệt cùng dạng như hình. Các khối có tổng cộng bao nhiêu mặt?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){T}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(.68,.75){P}
+\tkzDrawPolygon(T,L,N)
+\tkzDrawSegments[dashed](L,P P,N T,P)
+\tkzLabelPoint[above](T){$T$}
+\tkzLabelPoint[below left](L){$L$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[left](P){$P$}
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{3*a}}}{Mỗi khối còn có một mặt đáy.}
+\loigiai{Mỗi khối có bốn mặt nên có tất cả $4\cdot {{a}}={{4*a}}$ mặt.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Có ${{a}}$ khung rời như hình, mỗi cạnh làm bằng một que. Điền tổng số que. \dien{${{6*a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){U}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2.8,0){V}
+\tkzDefPoint(.68,.75){W}
+\tkzDrawPolygon(U,R,V)
+\tkzDrawSegments[dashed](R,W W,V U,W)
+\tkzLabelPoint[above](U){$U$}
+\tkzLabelPoint[below left](R){$R$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[left](W){$W$}
+\end{tikzpicture}
+\thenhieu{${{3*a}}$}
+\loigiai{Mỗi khung có sáu cạnh nên cần $6\cdot {{a}}={{6*a}}$ que.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,7)
+Có ${{a}}$ khung rời như hình. Mỗi cạnh bên gắn một dải giấy. Cần bao nhiêu dải giấy?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){X}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(.68,.75){F}
+\tkzDrawPolygon(X,D,E)
+\tkzDrawSegments[dashed](D,F F,E X,F)
+\tkzLabelPoint[above](X){$X$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{Hãy chỉ đếm các cạnh đi qua đỉnh hình chóp.}
+\loigiai{Mỗi khung có ba cạnh bên nên cần $3\cdot {{a}}={{3*a}}$ dải giấy.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,6)
+Có ${{a}}$ hộp quà dạng như hình. Mỗi cạnh đáy dán một đoạn ruy băng. Cần bao nhiêu đoạn?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Mỗi tam giác đáy có ba cạnh cần dán.}
+\loigiai{Mỗi hộp cần ba đoạn ruy băng nên dùng $3\cdot {{a}}={{3*a}}$ đoạn.}
+\end{exfb}
+
+\mannho{Hình khai triển đúng}
+
+\begin{ex}
+\muc{1}
+Chọn hình khai triển gấp được thành hình chóp tam giác đều.
+\begin{tikzpicture}[scale=.85]
+\begin{scope}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\node at (.675,-1.55) {Hình 1};
+\end{scope}
+\begin{scope}[xshift=3.25cm]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.60){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\node at (.675,-1.55) {Hình 2};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình 1}{Hình 2 \sai{Hai mép phải gặp nhau ở một cạnh bên nhưng có độ dài khác nhau.}}
+\loigiai{Ở Hình 1, ba mặt bên bằng nhau và các mép tự do khớp nhau khi gấp.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Gấp theo cạnh của đáy $ABC$. Để mép $AD$ dài ${{a}}$ xentimét khớp với mép $AE$, điền độ dài $AE$ theo xentimét. \dien{${{a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\tkzLabelPoints[above](C,E,F)
+\tkzLabelPoints[below](D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Hai mép $AD$ và $AE$ tạo thành cùng một cạnh bên nên phải dài bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,6)
+Gấp theo cạnh của đáy $ABC$. Mép $BD$ dài ${{a}}$ xentimét. Chọn điều kiện để $BD$ và $BF$ khớp nhau.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\tkzLabelPoints[above](C,E,F)
+\tkzLabelPoints[below](D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\end{tikzpicture}
+\choice{\True $BF={{a}}$ xentimét.}{$BF={{a+1}}$ xentimét. \sai{Hai mép gặp nhau ở cùng một cạnh bên phải dài bằng nhau.}}
+\loigiai{$BD$ và $BF$ cùng tạo thành cạnh bên đi qua $B$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8)
+Khi gấp theo cạnh của đáy $ABC$, mép $CE$ dài ${{a}}$ xentimét. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\tkzLabelPoints[above](C,E,F)
+\tkzLabelPoints[below](D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\end{tikzpicture}
+\dong{Hai mặt $ACE$ và $BCF$ đều gấp lên từ đáy.}
+\dongsai{Để khớp với $CE$, mép $CF$ phải dài ${{a+2}}$ xentimét.}{Hai mép $CE$ và $CF$ phải dài bằng nhau.}
+\loigiai{Mép $CF$ phải dài ${{a}}$ xentimét để khớp với $CE$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(9,10)
+Gấp theo cạnh của đáy $ABC$. Mép $AD$ dài ${{a}}$ xentimét. Nối mỗi yêu cầu với điều kiện để gấp khít.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\tkzLabelPoints[above](C,E,F)
+\tkzLabelPoints[below](D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\end{tikzpicture}
+\pair{Mép $AE$ khớp với $AD$}{$AE$ dài ${{a}}$ xentimét}
+\pair{Đầu mút $D$ và $F$ khớp nhau}{$D$ và $F$ gặp nhau ở đỉnh hình chóp}
+\loigiai{Hai mép tạo thành cùng một cạnh bên có độ dài bằng nhau. Các đỉnh $D$, $E$, $F$ trùng nhau sau khi gấp.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Gấp theo cạnh của đáy $ABC$. Mép $CE$ phải khớp với mép \dien{$CF$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\tkzLabelPoints[above](C,E,F)
+\tkzLabelPoints[below](D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\end{tikzpicture}
+\thenhieu{$BF$}
+\loigiai{Hai mép khớp nhau tại cạnh bên qua $C$ nên đều có đầu mút $C$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chọn hình khai triển có ba mặt bên khớp nhau khi gấp theo cạnh của tam giác ở giữa.
+\begin{tikzpicture}[scale=.85]
+\begin{scope}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.60){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\node at (.675,-1.55) {Hình 1};
+\end{scope}
+\begin{scope}[xshift=3.25cm]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(.675,1.169){C}
+\tkzDefPoint(.675,-1.169){D}
+\tkzDefPoint(-.675,1.169){E}
+\tkzDefPoint(2.025,1.169){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D D,B A,E E,C B,F F,C)
+\node at (.675,-1.55) {Hình 2};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình 2}{Hình 1 \sai{Một mặt bên có mép dài hơn mép mà nó phải khớp khi gấp.}}
+\loigiai{Ở Hình 2, ba cặp mép tự do có độ dài bằng nhau theo từng cặp.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích xung quanh}
+\muctieu{Dùng nửa chu vi đáy và trung đoạn để tính diện tích xung quanh.}
+\yccd{8.H10 · Tính được diện tích xung quanh của hình chóp tam giác đều.}
+\kinang{k8-b38:2}
+
+\mannho{Công thức}
+
+\begin{exdien}
+\muc{1}
+Gọi $p$ là nửa chu vi đáy và $d$ là trung đoạn. Điền công thức. $S_{xq}=$ \dien{$p\cdot d$}.
+\thenhieu{$2\cdot p\cdot d$}
+\loigiai{Diện tích xung quanh bằng nửa chu vi đáy nhân với trung đoạn.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối kí hiệu với đại lượng trong công thức $S_{xq}=p\cdot d$.
+\pair{$p$}{Nửa chu vi đáy}
+\pair{$d$}{Độ dài trung đoạn}
+\pair{$S_{xq}$}{Diện tích xung quanh}
+\loigiai{Lấy nửa chu vi đáy nhân với độ dài trung đoạn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét. Điền số thay cho $p$ trong $S_{xq}=p\cdot d$. \dien{${{a}}$}.
+\thenhieu{${{2*a}}$}
+\loigiai{$p$ là nửa chu vi đáy nên bằng ${{2*a}}:2={{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,9)
+Hình chóp tam giác đều có nửa chu vi đáy $5$ xentimét và trung đoạn ${{a}}$ xentimét. Chọn phép tính diện tích xung quanh.
+\choice{\True $5\cdot {{a}}$}{$10\cdot {{a}}$ \sai{Số $10$ là cả chu vi đáy.}}
+\loigiai{Thay $p=5$ và $d={{a}}$ vào $S_{xq}=p\cdot d$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(11,12)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét và trung đoạn $5$ xentimét. Chạm vào dòng thay số sai.
+\dong{$d=5$.}
+\dongsai{$S_{xq}={{2*a}}\cdot 5$.}{Chia chu vi đáy cho $2$ trước khi nhân với trung đoạn.}
+\dong{$p={{a}}$.}
+\loigiai{Phép tính đúng là $S_{xq}={{a}}\cdot 5$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(13,15)
+Hình chóp tam giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $4$ xentimét. Chọn công thức đã thay số đúng.
+\choice{\True $S_{xq}={{a}}\cdot 4$}{$S_{xq}=\dfrac{{{a}}\cdot 4}{2}$ \sai{Nửa chu vi đáy đã được cho nên không cần chia đôi thêm.}}
+\loigiai{Thay $p={{a}}$ và $d=4$ vào công thức.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Gọi $C$ là chu vi đáy và $d$ là trung đoạn của hình chóp tam giác đều. Chạm vào dòng viết sai.
+\dong{$p=\dfrac{C}{2}$.}
+\dongsai{$S_{xq}=C\cdot d$.}{Hệ số nhân với $d$ là nửa chu vi đáy.}
+\dong{$S_{xq}=\dfrac{C\cdot d}{2}$.}
+\loigiai{Chia chu vi đáy cho $2$ rồi nhân với trung đoạn.}
+\end{exloi}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tam giác đều $S.ABC$ có $AB=6$ xentimét và trung đoạn $SM=5$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzDefPoint(1.4,0){M}
+\tkzDrawSegment(S,M)
+\tkzLabelPoint[below](M){$M$}
+\node[below] at (.65,-.21) {$6$};
+\node[right] at (1.36,1.2) {$5$};
+\end{tikzpicture}
+\shortans{45}
+\saithuong{90}{Hãy dùng nửa chu vi đáy là $9$ xentimét.}
+\loigiai{Diện tích xung quanh là $\dfrac{3\cdot 6}{2}\cdot 5=45$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Hình chóp tam giác đều có nửa chu vi đáy $5$ xentimét và trung đoạn ${{a}}$ xentimét. Điền diện tích xung quanh theo xentimét vuông. \dien{${{5*a}}$}.
+\thenhieu{${{10*a}}$}
+\loigiai{Diện tích xung quanh là $5\cdot {{a}}={{5*a}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Hình chóp tam giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $3$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{Số đã cho là nửa chu vi đáy.}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 3={{3*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6)
+Hình chóp tam giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $7$ xentimét. Chọn diện tích xung quanh theo xentimét vuông.
+\choice{\True ${{7*a}}$}{${{14*a}}$ \sai{Em đã dùng cả chu vi đáy.}}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 7={{7*a}}$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9,10)
+Hình chóp tam giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $4$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Không chia đôi thêm vì số đã cho là nửa chu vi đáy.}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 4={{4*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Mô hình hình chóp tam giác đều $S.ABC$ có chu vi đáy $24$ xentimét và trung đoạn $SM=5$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDefPoint(1.4,0){M}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzDrawSegment(S,M)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzLabelPoint[below](M){$M$}
+\node[right] at (1.36,1.2) {$5$};
+\end{tikzpicture}
+\shortans{60}
+\saithuong{120}{Lấy nửa chu vi đáy nhân với trung đoạn.}
+\loigiai{Diện tích xung quanh là $(24:2)\cdot 5=60$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Mái chóp tam giác đều có cạnh đáy $8$ mét và trung đoạn $6$ mét. Điền diện tích xung quanh theo mét vuông. \dien{$72$}.
+\thenhieu{$144$}
+\loigiai{Diện tích xung quanh là $\dfrac{3\cdot 8}{2}\cdot 6=72$ mét vuông.}
+\end{exdien}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét và trung đoạn $5$ xentimét. Chạm vào dòng tính sai.
+\dong{Trung đoạn dài $5$ xentimét.}
+\dongsai{$S_{xq}={{2*a}}\cdot 5$.}{Lấy nửa chu vi đáy nhân với trung đoạn.}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 5={{5*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Bạn An dùng chu vi đáy ${{2*a}}$ xentimét nhân với trung đoạn $4$ xentimét. Kéo phép tính đúng để thay. \dien{${{a}}\cdot 4$}.
+\thenhieu{${{2*a}}\cdot 4$}
+\loigiai{${{a}}$ là nửa chu vi đáy nên phải nhân số đó với $4$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(7,8)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét và trung đoạn $3$ xentimét. Chạm vào dòng tính sai.
+\dong{Trung đoạn dài $3$ xentimét.}
+\dongsai{Nửa chu vi đáy là ${{2*a}}$ xentimét.}{Số đã cho là cả chu vi đáy.}
+\dong{$S_{xq}=p\cdot d$.}
+\loigiai{Nửa chu vi đáy là ${{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(9,10)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét và trung đoạn $4$ xentimét. Chạm vào dòng tính sai.
+\dong{Nửa chu vi đáy là ${{a}}$ xentimét.}
+\dongsai{Diện tích xung quanh là ${{8*a}}$ xentimét vuông.}{Kết quả này dùng cả chu vi đáy.}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 4={{4*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(11,12)
+Hình chóp tam giác đều có chu vi đáy ${{2*a}}$ xentimét và trung đoạn $5$ xentimét. Phép tính nào dùng nhầm cả chu vi đáy?
+\choice{\True ${{2*a}}\cdot 5$}{${{a}}\cdot 5$ \sai{Số này đã là nửa chu vi đáy.}}
+\loigiai{Phải thay ${{2*a}}$ bằng ${{a}}$ trước khi nhân với $5$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Một mái chóp tam giác đều có cạnh đáy $8$ mét và trung đoạn $6$ mét. Chạm vào dòng tính sai.
+\dong{Chu vi đáy là $3\cdot 8=24$ mét.}
+\dongsai{Nửa chu vi đáy là $24$ mét.}{$24$ mét là chu vi đáy.}
+\dong{Diện tích xung quanh là $12\cdot 6=72$ mét vuông.}
+\loigiai{Nửa chu vi đáy là $24:2=12$ mét.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Một mái chóp tam giác đều có chu vi đáy $30$ mét và trung đoạn $5$ mét. Chạm vào dòng tính sai.
+\dong{Nửa chu vi đáy là $15$ mét.}
+\dongsai{$S_{xq}=30\cdot 5$.}{Dùng nửa chu vi đáy $15$ mét.}
+\dong{Diện tích xung quanh tính theo mét vuông.}
+\loigiai{Diện tích xung quanh là $15\cdot 5=75$ mét vuông.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính thể tích}
+\muctieu{Dùng diện tích đáy và chiều cao để tính thể tích của hình chóp tam giác đều.}
+\yccd{8.H10 · Tính được thể tích của hình chóp tam giác đều và vận dụng vào bài toán thực tế.}
+\kinang{k8-b38:3}
+
+\mannho{Công thức}
+
+\begin{exdien}
+\muc{1}
+Gọi $S$ là diện tích đáy và $h$ là chiều cao. Điền công thức tính thể tích. $V=$ \dien{$\dfrac{1}{3}S\cdot h$}.
+\thenhieu{$S\cdot h$}
+\loigiai{Thể tích bằng một phần ba tích của diện tích đáy và chiều cao.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối kí hiệu với đại lượng trong công thức $V=\dfrac{1}{3}S\cdot h$.
+\pair{$V$}{Thể tích}
+\pair{$S$}{Diện tích đáy}
+\pair{$h$}{Chiều cao}
+\loigiai{Nhân diện tích đáy với chiều cao rồi chia cho $3$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,6)
+Hình chóp tam giác đều có diện tích đáy $9$ xentimét vuông và chiều cao ${{a}}$ xentimét. Kéo phép tính thể tích. \dien{$9\cdot {{a}}:3$}.
+\thenhieu{$9\cdot {{a}}$}
+\loigiai{Sau khi nhân diện tích đáy với chiều cao, cần chia cho $3$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Hình chóp tam giác đều có diện tích đáy $6$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chọn phép tính thể tích.
+\choice{\True $6\cdot {{a}}:3$}{$6\cdot {{a}}:2$ \sai{Công thức thể tích của hình chóp dùng hệ số $\dfrac{1}{3}$.}}
+\loigiai{Lấy diện tích đáy nhân với chiều cao rồi chia cho $3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8)
+Hình chóp tam giác đều có diện tích đáy $12$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chạm vào dòng thay số sai.
+\dong{$S=12$.}
+\dongsai{$V=12\cdot {{a}}$.}{Cần chia tích của diện tích đáy và chiều cao cho $3$.}
+\dong{$h={{a}}$.}
+\loigiai{Phép tính đúng là $V=12\cdot {{a}}:3$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(15,18)
+Hình chóp tam giác đều có diện tích đáy ${{a}}$ xentimét vuông và chiều cao $4$ xentimét. Điền phép tính thể tích. \dien{${{a}}\cdot 4:3$}.
+\thenhieu{${{a}}\cdot 4:2$}
+\loigiai{Thay $S={{a}}$ và $h=4$ vào $V=\dfrac{1}{3}S\cdot h$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Công thức nào tính thể tích hình chóp tam giác đều từ diện tích đáy $S$ và chiều cao $h$?
+\choice{\True $V=\dfrac{S\cdot h}{3}$}{$V=\dfrac{S+h}{3}$ \sai{Cần nhân diện tích đáy với chiều cao.}}
+\loigiai{Thể tích bằng một phần ba tích $S\cdot h$.}
+\end{ex}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tam giác đều $S.ABC$ có diện tích đáy $12$ xentimét vuông và chiều cao $SO=5$ xentimét. Tính thể tích theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzDefPoint(1.16,.25){O}
+\tkzDrawSegment[dashed](S,O)
+\tkzLabelPoint[right](O){$O$}
+\node[left] at (1.12,1.22) {$5$};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{60}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $12\cdot 5:3=20$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Hình chóp tam giác đều có diện tích đáy $6$ xentimét vuông và chiều cao ${{a}}$ xentimét. Điền thể tích theo xentimét khối. \dien{${{2*a}}$}.
+\thenhieu{${{6*a}}$}
+\loigiai{Thể tích là $6\cdot {{a}}:3={{2*a}}$ xentimét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Hình chóp tam giác đều có diện tích đáy $9$ xentimét vuông và chiều cao ${{a}}$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{{{3*a}}}
+\saithuong{{{9*a}}}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $9\cdot {{a}}:3={{3*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,9)
+Hình chóp tam giác đều có diện tích đáy $12$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chọn thể tích theo xentimét khối.
+\choice{\True ${{4*a}}$}{${{6*a}}$ \sai{Thể tích bằng một phần ba tích, không phải một nửa tích.}}
+\loigiai{Thể tích là $12\cdot {{a}}:3={{4*a}}$ xentimét khối.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,7)
+Hình chóp tam giác đều có diện tích đáy $15$ xentimét vuông và chiều cao ${{a}}$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{{{5*a}}}
+\saithuong{{{15*a}}}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $15\cdot {{a}}:3={{5*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hình chóp tam giác đều có diện tích đáy $18$ xentimét vuông và chiều cao $4$ xentimét. Chạm vào dòng tính sai.
+\dong{Tích của diện tích đáy và chiều cao là $18\cdot 4=72$.}
+\dongsai{Thể tích là $72$ xentimét khối.}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $72:3=24$ xentimét khối.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hình chóp tam giác đều có diện tích đáy $21$ xentimét vuông và chiều cao $6$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{42}
+\saithuong{126}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $21\cdot 6:3=42$ xentimét khối.}
+\end{exfb}
+
+\mannho{Bài thực tế}
+
+\begin{exfb}
+\muc{3}
+Hộp quà dạng hình chóp tam giác đều như hình có diện tích đáy $18$ xentimét vuông. Chiều cao $SO$ đo bên trong hộp là $5$ xentimét. Tính dung tích hộp theo xentimét khối.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){S}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(.68,.75){C}
+\tkzDrawPolygon(S,A,B)
+\tkzDrawSegments[dashed](A,C C,B S,C)
+\tkzLabelPoint[above](S){$S$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[left](C){$C$}
+\tkzDefPoint(1.16,.25){O}
+\tkzDrawSegment[dashed](S,O)
+\tkzLabelPoint[right](O){$O$}
+\node[left] at (1.12,1.22) {$5$};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{90}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Dung tích hộp là $18\cdot 5:3=30$ xentimét khối.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,4)
+Hộp quà dạng hình chóp tam giác đều có diện tích đáy $9$ xentimét vuông. Chiều cao là ${{a}}$ xentimét. Điền thể tích theo xentimét khối. \dien{${{3*a}}$}.
+\thenhieu{${{9*a}}$}
+\loigiai{Lấy chiều cao nhân với diện tích đáy rồi chia cho $3$. Kết quả là ${{3*a}}$ xentimét khối.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4,5)
+Hộp quà hình chóp tam giác đều có diện tích đáy $6$ xentimét vuông và thể tích ${{2*a}}$ xentimét khối. Tính chiều cao theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{a/3}}}{Hãy nhân thể tích với $3$ rồi chia cho diện tích đáy.}
+\loigiai{Chiều cao là ${{2*a}}\cdot 3:6={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(7,8)
+Một hộp quà hình chóp tam giác đều có thể tích ${{2*a}}$ xentimét khối và chiều cao $6$ xentimét. Chọn diện tích đáy theo xentimét vuông.
+\choice{\True ${{a}}$}{${{3*a}}$ \sai{Phải nhân thể tích với $3$ rồi chia cho chiều cao.}}
+\loigiai{Diện tích đáy là ${{2*a}}\cdot 3:6={{a}}$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Hộp quà hình chóp tam giác đều có diện tích đáy $12$ xentimét vuông. Khi thay nắp để chiều cao tăng ${{a}}$ xentimét, thể tích tăng bao nhiêu xentimét khối?
+\shortans{{{4*a}}}
+\saithuong{{{12*a}}}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Phần thể tích tăng thêm là $12\cdot {{a}}:3={{4*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+Hộp quà hình chóp tam giác đều có diện tích đáy $21$ xentimét vuông, chiều cao $5$ xentimét và trung đoạn khoảng $5{,}4$ xentimét. Chạm vào dòng tính sai.
+\dong{Diện tích đáy là $21$ xentimét vuông.}
+\dongsai{Thể tích là $21\cdot 5{,}4:3$ xentimét khối.}{Số $5{,}4$ là trung đoạn. Hãy dùng chiều cao $5$ xentimét.}
+\dong{Thể tích tính theo xentimét khối.}
+\loigiai{Thể tích hộp là $21\cdot 5:3=35$ xentimét khối.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(7,9)
+Một hộp quà hình chóp tam giác đều có diện tích đáy $18$ xentimét vuông. Hộp thấp hơn mẫu trưng bày cùng đáy ${{a}}$ xentimét. Thể tích giảm bao nhiêu xentimét khối?
+\shortans{{{6*a}}}
+\saithuong{{{18*a}}}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích giảm $18\cdot {{a}}:3={{6*a}}$ xentimét khối.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b38:1}
+Nối yếu tố của hình chóp tam giác đều $P.DEF$ với kí hiệu tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(1.16,2.45){P}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(.68,.75){F}
+\tkzDrawPolygon(P,D,E)
+\tkzDrawSegments[dashed](D,F F,E P,F)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[left](F){$F$}
+\end{tikzpicture}
+\pair{Mặt đáy}{$DEF$}
+\pair{Cạnh bên đi qua $E$}{$PE$}
+\loigiai{Tam giác $DEF$ là đáy. Đỉnh $P$ nối với $E$ tạo thành cạnh bên $PE$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b38:2}
+%@ a = chon(7,8)
+Chu vi đáy hình chóp tam giác đều là ${{2*a}}$ xentimét. Điền $p$ trong $S_{xq}=p\cdot d$ theo xentimét. \dien{${{a}}$}.
+\thenhieu{${{2*a}}$}
+\loigiai{$p$ là nửa chu vi đáy nên bằng ${{2*a}}:2={{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b38:3}
+%@ a = chon(4,6)
+Hình chóp tam giác đều có diện tích đáy $12$ xentimét vuông và chiều cao ${{a}}$ xentimét. Chọn phép tính thể tích.
+\choice{\True $12\cdot {{a}}:3$}{$12\cdot {{a}}$ \sai{Hãy chia tích cho $3$.}}
+\loigiai{Thể tích bằng một phần ba tích của diện tích đáy và chiều cao.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b38:1}
+%@ a = chon(3,5)
+Có ${{a}}$ khung hình chóp tam giác đều rời nhau. Mỗi cạnh dùng một que. Cần tổng cộng bao nhiêu que?
+\shortans{{{6*a}}}
+\saithuong{{{3*a}}}{Hãy đếm cả ba cạnh bên lẫn ba cạnh đáy.}
+\loigiai{Mỗi khung có sáu cạnh nên cần $6\cdot {{a}}={{6*a}}$ que.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b38:3}
+%@ a = chon(7,8)
+Hình chóp tam giác đều có diện tích đáy $15$ xentimét vuông và chiều cao ${{a}}$ xentimét. Tính thể tích theo xentimét khối.
+\shortans{{{5*a}}}
+\saithuong{{{15*a}}}{Hãy chia tích của diện tích đáy và chiều cao cho $3$.}
+\loigiai{Thể tích là $15\cdot {{a}}:3={{5*a}}$ xentimét khối.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b38:2}
+%@ a = chon(9,11)
+Một mô hình chóp tam giác đều có nửa chu vi đáy ${{a}}$ xentimét và trung đoạn $6$ xentimét. Tính diện tích xung quanh theo xentimét vuông.
+\shortans{{{6*a}}}
+\saithuong{{{12*a}}}{Lấy nửa chu vi đáy nhân với trung đoạn.}
+\loigiai{Diện tích xung quanh là ${{a}}\cdot 6={{6*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b38:3}
+%@ a = chon(5,6)
+Một hộp hình chóp tam giác đều có thể tích ${{7*a}}$ xentimét khối và diện tích đáy $21$ xentimét vuông. Tính chiều cao theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{a/3}}}{Hãy nhân thể tích với $3$ rồi chia cho diện tích đáy.}
+\loigiai{Chiều cao hộp là ${{7*a}}\cdot 3:21={{a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}

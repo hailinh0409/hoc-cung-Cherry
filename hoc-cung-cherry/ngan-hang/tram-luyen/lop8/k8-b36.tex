@@ -1,0 +1,1571 @@
+% =====================================================================
+% Toán 8 · Chương IX. Tam giác đồng dạng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b36 · phan: hinh-hoc
+% =====================================================================
+\chude{Các trường hợp đồng dạng của hai tam giác vuông}
+
+\begin{tram}{Dùng một góc nhọn bằng nhau}
+\muctieu{Nhận ra hai tam giác vuông đồng dạng, ghép góc và tìm cạnh tương ứng.}
+\yccd{8.H7 · Nhận biết và vận dụng trường hợp đồng dạng theo góc nhọn.}
+\kinang{k8-b36:1}
+
+\mannho{Đủ điều kiện chưa}
+
+\begin{ex}
+\muc{1}
+Dựa vào hình, chọn căn cứ để kết luận hai tam giác vuông $ADE$ và $ABC$ đồng dạng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\choice{\True Có góc nhọn chung tại $A$.}{Cùng có một góc vuông. \sai{Hai góc vuông bằng nhau chưa đủ để kết luận đồng dạng.}}
+\loigiai{Hai tam giác vuông có góc nhọn tại $A$ bằng nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(32,36)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}={{a}}^\circ$. Chọn nhận xét đúng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True Hai tam giác đồng dạng.}{Hai góc bằng nhau đã cho là góc vuông. \sai{Các góc đã cho đều nhỏ hơn $90^\circ$.}}
+\loigiai{Mỗi tam giác có một góc vuông và hai góc nhọn đã cho bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(39,41)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}={{a}}^\circ$. Điền góc nhọn của tam giác $DEF$ bằng $\widehat{B}$. \dien{$\widehat{E}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{$\widehat{F}$}
+\loigiai{Theo giả thiết, $\widehat{B}=\widehat{E}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(28,33)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}={{a}}^\circ$ và $\widehat{E}={{a+10}}^\circ$. Chọn nhận xét đúng.
+\choice{\True Hai tam giác không đồng dạng.}{Hai tam giác đồng dạng. \sai{Hai góc vuông bằng nhau chưa đủ, và hai góc nhọn đã cho cũng không bằng nhau hay phụ nhau.}}
+\loigiai{Hai góc nhọn đã cho khác nhau và tổng của chúng khác $90^\circ$, nên hai tam giác không đồng dạng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(34,37)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{C}=\widehat{F}={{a}}^\circ$. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\dong{$\triangle ABC\backsim\triangle DEF$.}
+\dongsai{$\widehat{C}=\widehat{D}$.}{Đỉnh $D$ là đỉnh góc vuông, còn $C$ là đỉnh góc nhọn.}
+\loigiai{Cặp góc nhọn bằng nhau là $\widehat{C}$ và $\widehat{F}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hai tam giác vuông cùng có một góc nhọn $45^\circ$. Chọn nhận xét đúng.
+\choice{\True Hai tam giác đồng dạng theo trường hợp góc nhọn.}{Phải biết độ dài cạnh huyền mới kết luận được đồng dạng. \sai{Một cặp góc nhọn bằng nhau đã đủ cho hai tam giác vuông.}}
+\loigiai{Hai tam giác đều có góc nhọn $45^\circ$ nên đồng dạng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Dựa vào hình, điền góc nhọn chung của hai tam giác vuông $ADE$ và $ABC$. \dien{$\widehat{A}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\thenhieu{$\widehat{C}$}
+\loigiai{Tia $AD$ trùng tia $AB$ và tia $AE$ trùng tia $AC$, nên góc tại $A$ là góc chung.}
+\end{exdien}
+
+\mannho{Góc nhọn tương ứng}
+
+\begin{exmatch}
+\muc{1}
+Dựa vào hình, nối mỗi góc nhọn của tam giác $ADE$ với góc tương ứng của tam giác $ABC$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\pair{$\widehat{DAE}$}{$\widehat{BAC}$}
+\pair{$\widehat{AED}$}{$\widehat{ACB}$}
+\loigiai{Hai tam giác vuông có góc nhọn chung tại $A$, nên hai góc nhọn còn lại tương ứng với nhau.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(27,29)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}={{a}}^\circ$. Nối mỗi số đo với góc của tam giác $DEF$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\pair{${{a}}^\circ$}{$\widehat{E}$}
+\pair{${{90-a}}^\circ$}{$\widehat{F}$}
+\loigiai{Hai góc nhọn trong một tam giác vuông có tổng số đo bằng $90^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(31,33)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}={{a}}^\circ$. Tính số đo $\widehat{F}$ theo độ.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Góc tại $F$ phụ với góc tại $E$.}
+\loigiai{$\widehat{F}=90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(35,38)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{C}=\widehat{F}={{a}}^\circ$. Góc tương ứng với $\widehat{B}$ là \dien{$\widehat{E}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{$\widehat{F}$}
+\loigiai{Góc tại $C$ tương ứng với góc tại $F$, nên hai góc nhọn còn lại tại $B$ và $E$ tương ứng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(40,42)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}={{a}}^\circ$. Chọn góc bằng $\widehat{C}$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True $\widehat{F}$}{$\widehat{D}$ \sai{Góc tại $D$ là góc vuông.}}
+\loigiai{$\widehat{C}$ và $\widehat{F}$ lần lượt phụ với hai góc bằng nhau $\widehat{B}$ và $\widehat{E}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Biết $\triangle ABC\backsim\triangle DEF$ và hai tam giác vuông tại $A$ và $D$. Nối các góc nhọn tương ứng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.1){B}
+\tkzDefPoint(2.7,0){C}
+\tkzDefPoint(3.5,0){D}
+\tkzDefPoint(3.5,1.4){E}
+\tkzDefPoint(5.3,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\pair{$\widehat{ABC}$}{$\widehat{DEF}$}
+\pair{$\widehat{ACB}$}{$\widehat{DFE}$}
+\loigiai{Hai góc tương ứng có đỉnh đứng cùng vị trí trong kí hiệu đồng dạng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Trên hình, biết $\widehat{ACB}=37^\circ$. Tính số đo $\widehat{AED}$ theo độ.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\shortans{37}
+\saithuong{53}{Hai góc được hỏi là hai góc tương ứng.}
+\loigiai{Do $\triangle ADE\backsim\triangle ABC$, ta có $\widehat{AED}=\widehat{ACB}=37^\circ$.}
+\end{exfb}
+
+\mannho{Tìm cạnh}
+
+\begin{exfb}
+\muc{2}
+Trên hình, $AB=6$, $AD=3$ và $BC=8$. Tính $DE$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{16}{Tam giác $ADE$ nhỏ hơn tam giác $ABC$.}
+\loigiai{$DE=BC\cdot\dfrac{AD}{AB}=8\cdot\dfrac{3}{6}=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Trên hình, biết $AC=10$, $AE=5$ và $DE=4$. Điền độ dài $BC$. \dien{$8$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\thenhieu{$2$}
+\loigiai{$BC=DE\cdot\dfrac{AC}{AE}=4\cdot 2=8$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,5)
+Trên hình, $AB={{6*a}}$, $AD={{3*a}}$ và $AC={{10*a}}$. Tính $AE$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{20*a}}}{Cạnh huyền của tam giác nhỏ bằng một nửa cạnh huyền của tam giác lớn.}
+\loigiai{$AE=AC\cdot\dfrac{AD}{AB}={{5*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Trên hình, $AD={{3*a}}$, $AB={{6*a}}$ và $BC={{8*a}}$. Chọn độ dài $DE$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\choice{\True ${{4*a}}$}{${{16*a}}$ \sai{Hãy dùng tỉ số cạnh của tam giác nhỏ so với tam giác lớn.}}
+\loigiai{$DE=BC\cdot\dfrac{AD}{AB}={{4*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}$, $AB={{3*a}}$, $DE={{9*a}}$ và $AC={{4*a}}$. Tính $DF$.
+\shortans{{{12*a}}}
+\saithuong{{{7*a}}}{Hãy nhân cạnh $AC$ với $3$, là tỉ số hai cạnh tương ứng $DE$ và $AB$.}
+\loigiai{$DF=AC\cdot\dfrac{DE}{AB}={{12*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Hai tam giác $ABC$ và $DEF$ vuông tại $A$ và $D$, có $\widehat{B}=\widehat{E}$, $AC={{4*a}}$, $DF={{12*a}}$ và $BC={{5*a}}$. Tính $EF$.
+\shortans{{{15*a}}}
+\saithuong{{{5*a+8*a}}}{Hãy nhân cạnh $BC$ với $3$, là tỉ số hai cạnh tương ứng $DF$ và $AC$.}
+\loigiai{$EF=BC\cdot\dfrac{DF}{AC}={{15*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Trên hình, đặt $x=AD$. Biết $DE=12$, $BC=24$ và $AB=18$. Tính $x$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\shortans{9}
+\saithuong{36}{Độ dài $AD$ bằng một nửa độ dài $AB$.}
+\loigiai{$x=AB\cdot\dfrac{DE}{BC}=18\cdot\dfrac{12}{24}=9$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng cạnh tỉ lệ}
+\muctieu{So sánh tỉ số các cạnh tương ứng để nhận biết hai tam giác vuông đồng dạng.}
+\yccd{8.H7 · Nhận biết hai trường hợp đồng dạng của hai tam giác vuông theo cạnh.}
+\kinang{k8-b36:2}
+
+\mannho{Hai cạnh góc vuông tỉ lệ}
+
+\begin{ex}
+\muc{1}
+Trên hình, $AB=3$, $AC=4$, $DE=6$ và $DF=8$. Chọn nhận xét đúng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.2){B}
+\tkzDefPoint(1.6,0){C}
+\tkzDefPoint(2.5,0){D}
+\tkzDefPoint(2.5,2.4){E}
+\tkzDefPoint(5.7,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.17](B,A,C)
+\tkzMarkRightAngle[size=.17](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True Hai tam giác đồng dạng vì hai cặp cạnh góc vuông tỉ lệ.}{Phải biết thêm hai cạnh huyền mới kết luận được đồng dạng. \sai{Hai cặp cạnh góc vuông tỉ lệ đã đủ để kết luận.}}
+\loigiai{$\dfrac{3}{6}=\dfrac{4}{8}$, nên hai tam giác đồng dạng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối mỗi cặp độ dài cạnh góc vuông với nhận xét khi so với cặp ${{a}}$, ${{2*a}}$.
+\pair{${{3*a}}$ và ${{6*a}}$}{Tạo thành hai tam giác vuông đồng dạng.}
+\pair{${{4*a}}$ và ${{6*a}}$}{Tạo thành hai tam giác vuông không đồng dạng.}
+\loigiai{Cặp thứ nhất có mỗi cạnh gấp ba cạnh tương ứng. Cặp thứ hai có hai hệ số khác nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Hai tam giác vuông có cặp cạnh góc vuông ${{a}}$, ${{3*a}}$ và ${{4*a}}$, $x$ theo thứ tự tương ứng. Tính $x$ để hai tam giác đồng dạng.
+\shortans{{{12*a}}}
+\saithuong{{{7*a}}}{Hai cạnh tương ứng cùng gấp bốn lần, nên nhân cạnh còn lại với $4$.}
+\loigiai{$x=4\cdot {{3*a}}={{12*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Một tam giác vuông có hai cạnh góc vuông dài ${{2*a}}$ và ${{3*a}}$. Chọn cặp cạnh góc vuông của một tam giác đồng dạng.
+\choice{\True ${{4*a}}$ và ${{6*a}}$}{${{4*a}}$ và ${{5*a}}$ \sai{Cùng cộng một số vào hai cạnh không giữ nguyên tỉ số.}}
+\loigiai{Cả hai cạnh tương ứng đều gấp hai lần.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Hai tam giác vuông đồng dạng có cặp cạnh góc vuông ${{2*a}}$, ${{5*a}}$ và $x$, ${{15*a}}$ theo thứ tự tương ứng. Điền $x$. \dien{${{6*a}}$}.
+\thenhieu{${{12*a}}$}
+\loigiai{Cạnh thứ hai gấp ba lần, nên cạnh thứ nhất cũng gấp ba lần.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Hai tam giác vuông có các cặp cạnh góc vuông $4$, $7$ và $8$, $15$. Chạm vào dòng viết sai.
+\dong{$\dfrac{4}{8}=\dfrac{1}{2}$.}
+\dongsai{$\dfrac{7}{15}=\dfrac{1}{2}$.}{Gấp đôi $7$ được $14$.}
+\loigiai{$\dfrac{4}{8}\ne\dfrac{7}{15}$, nên hai tam giác không đồng dạng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Hai tam giác vuông đồng dạng có cặp cạnh góc vuông $5$, $8$ và $10$, $x$ theo thứ tự tương ứng. Tính $x$.
+\shortans{16}
+\saithuong{13}{Hai cạnh tương ứng gấp đôi về độ dài, nên lấy $8$ nhân với $2$.}
+\loigiai{Cạnh tương ứng với $8$ dài $8\cdot 2=16$.}
+\end{exfb}
+
+\mannho{Cạnh huyền và cạnh góc vuông tỉ lệ}
+
+\begin{ex}
+\muc{2}
+Trên hình, $BC=5$, $EF=15$, $AB=3$ và $DE=9$. Chọn tỉ lệ dùng để kết luận đồng dạng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,0.9){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(2,0){D}
+\tkzDefPoint(2,2.7){E}
+\tkzDefPoint(5.6,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.17](B,A,C)
+\tkzMarkRightAngle[size=.17](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True $\dfrac{5}{15}=\dfrac{3}{9}$}{$\dfrac{5}{9}=\dfrac{3}{15}$ \sai{Hãy ghép cạnh huyền với cạnh huyền và cạnh góc vuông với cạnh góc vuông.}}
+\loigiai{Mỗi cạnh đã cho của tam giác thứ nhất bằng một phần ba cạnh tương ứng của tam giác thứ hai.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác vuông có cạnh huyền $5$ và ${{5*a}}$, một cặp cạnh góc vuông tương ứng là $3$ và $x$. Tính $x$ để hai tam giác đồng dạng.
+\shortans{{{3*a}}}
+\saithuong{{{5*a-2}}}{Cạnh góc vuông tăng theo cùng tỉ số với cạnh huyền.}
+\loigiai{$x=3\cdot {{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Hai tam giác vuông đồng dạng có cạnh huyền $5$ và $x$, một cặp cạnh góc vuông tương ứng là $3$ và ${{3*a}}$. Điền $x$. \dien{${{5*a}}$}.
+\thenhieu{${{3*a+2}}$}
+\loigiai{Cạnh góc vuông gấp bao nhiêu lần thì cạnh huyền cũng gấp bấy nhiêu lần.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Một tam giác vuông có cạnh huyền ${{5*a}}$ và cạnh góc vuông ${{4*a}}$. Tam giác đồng dạng có cạnh huyền $MN$ và cạnh góc vuông tương ứng $MP$. Nối mỗi loại cạnh với tỉ số tương ứng.
+\pair{Cạnh huyền}{$\dfrac{MN}{{{5*a}}}$}
+\pair{Cạnh góc vuông đã cho}{$\dfrac{MP}{{{4*a}}}$}
+\loigiai{Ghép hai cạnh huyền với nhau và hai cạnh góc vuông tương ứng với nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,6)
+Hai tam giác vuông đồng dạng có cạnh huyền $13$ và ${{13*a}}$, một cặp cạnh góc vuông tương ứng là $5$ và $x$. Tính $x$.
+\shortans{{{5*a}}}
+\saithuong{{{13*a-8}}}{Cạnh góc vuông tăng theo cùng tỉ số với cạnh huyền.}
+\loigiai{Tỉ số hai cạnh huyền là $\dfrac{{{13*a}}}{13}={{a}}$, nên $x={{5*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hai tam giác vuông đồng dạng có cạnh huyền $10$ và $5$, một cặp cạnh góc vuông tương ứng là $8$ và $x$. Chọn $x$.
+\choice{\True $4$}{$3$ \sai{Cạnh $8$ tương ứng với cạnh bằng một nửa nó.}}
+\loigiai{Cạnh huyền giảm một nửa, nên $x=8:2=4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hai tam giác vuông đồng dạng có cạnh huyền $17$ và $34$, một cặp cạnh góc vuông tương ứng là $8$ và $x$. Tính $x$.
+\shortans{16}
+\saithuong{4}{Cạnh huyền của tam giác thứ hai gấp đôi cạnh huyền của tam giác thứ nhất.}
+\loigiai{Do $34:17=2$ nên $x=8\cdot 2=16$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Đo chiều cao nhờ bóng nắng}
+\muctieu{Lập tỉ lệ giữa chiều cao và độ dài bóng để tính chiều cao.}
+\yccd{8.H7 · Vận dụng tam giác vuông đồng dạng để giải quyết vấn đề thực tiễn.}
+\kinang{k8-b36:3}
+
+\mannho{Lập tỉ lệ}
+
+\begin{exdien}
+\muc{1}
+Trên hình, $AB$ và $DE$ là hai vật thẳng đứng, $AC$ và $DF$ là bóng của chúng trên mặt đất. Điền mẫu số còn thiếu trong tỉ lệ $\dfrac{AB}{AC}=\dfrac{DE}{\square}$. \dien{$DF$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{$AC$}
+\loigiai{Chiều cao của mỗi vật chia cho độ dài bóng của chính vật ấy.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Ở cùng thời điểm trên mặt đất phẳng, bóng của một cọc cao $1$ mét dài ${{a}}$ mét và bóng cây dài ${{4*a}}$ mét. Gọi $x$ là chiều cao cây theo mét. Điền phân số bằng tỉ số chiều cao cây trên độ dài bóng cây. \dien{$\dfrac{x}{{{4*a}}}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{$\dfrac{x}{{{a}}}$}
+\loigiai{Mẫu số là độ dài bóng cây.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Ở cùng thời điểm trên mặt đất phẳng, một cột cao $2$ mét có bóng dài ${{a}}$ mét. Bóng của cột đèn dài ${{3*a}}$ mét. Biết cột đèn cao $x$ mét. Chọn tỉ lệ đúng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True $\dfrac{2}{{{a}}}=\dfrac{x}{{{3*a}}}$}{$\dfrac{2}{{{a}}}=\dfrac{{{3*a}}}{x}$ \sai{Hai vế phải cùng lấy chiều cao chia cho độ dài bóng.}}
+\loigiai{Hai tam giác vuông tạo bởi vật và bóng đồng dạng, nên tỉ số chiều cao trên độ dài bóng bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Ở cùng thời điểm trên mặt đất phẳng, bóng cọc dài ${{a}}$ mét và bóng cột cờ dài ${{5*a}}$ mét. Cọc cao $1$ mét, cột cờ cao $x$ mét. Nối mỗi chiều cao với độ dài bóng tương ứng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\pair{$1$ mét}{${{a}}$ mét}
+\pair{$x$ mét}{${{5*a}}$ mét}
+\loigiai{Ghép chiều cao của mỗi vật với bóng của vật ấy.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Ở cùng thời điểm trên mặt đất phẳng, một cọc cao $2$ mét có bóng ${{a}}$ mét. Một cây cao $x$ mét có bóng ${{4*a}}$ mét. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\dong{$\dfrac{x}{2}=\dfrac{{{4*a}}}{{{a}}}$.}
+\dongsai{$\dfrac{x}{2}=\dfrac{{{a}}}{{{4*a}}}$.}{Nếu lấy chiều cao cây chia cho chiều cao cọc thì lấy bóng cây chia cho bóng cọc.}
+\loigiai{Thứ tự cây rồi cọc phải giống nhau ở hai vế.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Trên hình, $AB$ và $DE$ là hai vật thẳng đứng, $AC$ và $DF$ là bóng của chúng trên mặt đất. Nối mỗi cạnh của tam giác $ABC$ với cạnh tương ứng của tam giác $DEF$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\pair{$AB$}{$DE$}
+\pair{$AC$}{$DF$}
+\loigiai{Hai cạnh thẳng đứng tương ứng với nhau, hai cạnh nằm trên mặt đất tương ứng với nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Trên hình, $AB$ và $DE$ là hai vật thẳng đứng, $AC$ và $DF$ là bóng của chúng trên mặt đất. Chọn tỉ lệ giữa hai chiều cao và hai độ dài bóng khi đo cùng lúc.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True $\dfrac{AB}{DE}=\dfrac{AC}{DF}$}{$\dfrac{AB}{DE}=\dfrac{DF}{AC}$ \sai{Hai vế phải theo cùng thứ tự hai tam giác.}}
+\loigiai{Viết cạnh của tam giác $ABC$ ở tử số và cạnh tương ứng của tam giác $DEF$ ở mẫu số.}
+\end{ex}
+
+\mannho{Tính chiều cao}
+
+\begin{exfb}
+\muc{2}
+Ở cùng thời điểm trên mặt đất phẳng, một người cao $1{,}5$ mét có bóng dài $2$ mét, bóng cây dài $8$ mét. Tính chiều cao của cây theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{12}{Bóng cây dài gấp $8:2=4$ lần bóng người.}
+\loigiai{Cây cao $1{,}5\cdot 4=6$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Ở cùng thời điểm trên mặt đất phẳng, một cọc cao $2$ mét có bóng dài $3$ mét, bóng cột đèn dài ${{3*a}}$ mét. Điền chiều cao của cột đèn theo mét. \dien{${{2*a}}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{${{3*a}}$}
+\loigiai{Nhân chiều cao của cọc với tỉ số độ dài hai bóng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Ở cùng thời điểm trên mặt đất phẳng, một cọc cao $3$ mét có bóng dài $2$ mét, bóng cột cờ dài ${{2*a}}$ mét. Tính chiều cao của cột cờ theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Tỉ số độ dài hai bóng nhân với chiều cao cọc cho chiều cao cột cờ.}
+\loigiai{Bóng cột cờ dài gấp ${{a}}$ lần bóng cọc, nên cột cờ cao ${{3*a}}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Ở cùng thời điểm trên mặt đất phẳng, một cột cao $4$ mét có bóng dài $3$ mét, bóng tòa nhà dài ${{3*a}}$ mét. Chọn chiều cao của tòa nhà.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\choice{\True ${{4*a}}$ mét}{${{3*a+1}}$ mét \sai{Chiều cao và độ dài bóng tăng theo cùng một tỉ số.}}
+\loigiai{Nhân chiều cao của cột với tỉ số bóng tòa nhà trên bóng cột.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,10)
+Ở cùng thời điểm trên mặt đất phẳng, một bạn cao $1{,}5$ mét có bóng dài $3$ mét, bóng cây dài ${{a}}$ mét. Tính chiều cao của cây theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{2*a}}}{Chiều cao của bạn bằng một nửa độ dài bóng.}
+\loigiai{Cây cao một nửa độ dài bóng của nó, tức $\dfrac{{{a}}}{2}$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Ở cùng thời điểm trên mặt đất phẳng, một cọc cao $2$ mét có bóng dài $1$ mét, bóng cây dài $3{,}5$ mét. Tính chiều cao của cây theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{7}
+\saithuong{5,5}{Chiều cao gấp đôi độ dài bóng.}
+\loigiai{Cây cao $2\cdot 3{,}5=7$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Ở cùng thời điểm trên mặt đất phẳng, một cột cao $5$ mét có bóng dài $4$ mét, bóng tòa nhà dài $24$ mét. Tính chiều cao của tòa nhà theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{30}
+\saithuong{25}{Chiều cao tăng theo cùng tỉ số với độ dài bóng.}
+\loigiai{Bóng tòa nhà dài gấp $24:4=6$ lần bóng cột, nên tòa nhà cao $5\cdot 6=30$ mét.}
+\end{exfb}
+
+\mannho{Bài thực tế}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,10)
+Ở cùng thời điểm trên mặt đất phẳng, một người cao $1{,}5$ mét có bóng dài $2$ mét, bóng một tòa nhà dài gấp ${{a}}$ lần bóng người. Tính chiều cao của tòa nhà theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{3*a/2}}}
+\saithuong{{{2*a}}}{Lấy chiều cao của người nhân với số lần độ dài bóng tăng lên.}
+\loigiai{Tòa nhà cao $1{,}5\cdot {{a}}=\dfrac{{{3*a}}}{2}$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(6,7)
+Ở cùng thời điểm trên mặt đất phẳng, bóng của một tòa nhà dài ${{3*a}}$ mét, còn bóng của một cột thẳng đứng cao $2$ mét dài $3$ mét. Điền chiều cao của tòa nhà theo mét. \dien{${{2*a}}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{${{3*a}}$}
+\loigiai{Chiều cao tòa nhà gấp chiều cao cột theo tỉ số độ dài hai bóng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Ở cùng thời điểm trên mặt đất phẳng, một cột thẳng đứng cao $4$ mét có bóng dài $3$ mét. Bóng của một tòa nhà dài hơn bóng cột ${{3*a}}$ mét. Tính chiều cao của tòa nhà theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{4*(a+1)}}}
+\saithuong{{{4*a}}}{Cần cộng thêm $3$ mét để có độ dài cả bóng tòa nhà.}
+\loigiai{Bóng tòa nhà dài gấp ${{a+1}}$ lần bóng cột, nên tòa nhà cao ${{4*(a+1)}}$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(9,10)
+Ở cùng thời điểm trên mặt đất phẳng, cứ $2$ mét chiều cao thì bóng nắng dài $3$ mét. Bóng của một tòa nhà dài ${{6*a}}$ mét. Tính chiều cao của tòa nhà theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{9*a}}}{Mỗi $3$ mét bóng ứng với $2$ mét chiều cao.}
+\loigiai{Tòa nhà cao ${{6*a}}\cdot\dfrac{2}{3}={{4*a}}$ mét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính đường cao ứng với cạnh huyền}
+\muctieu{Dùng hệ thức giữa đường cao và hai hình chiếu để tìm độ dài.}
+\yccd{8.H7 · Dùng tam giác vuông đồng dạng để giải thích và vận dụng hệ thức đường cao.}
+\kinang{k8-b36:4}
+
+\mannho{Hệ thức}
+
+\begin{exmatch}
+\muc{1}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Nối mỗi đoạn thẳng với vai trò của nó.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\pair{$AH$}{Đường cao ứng với cạnh huyền}
+\pair{$BH$}{Hình chiếu của $AB$ trên $BC$}
+\pair{$CH$}{Hình chiếu của $AC$ trên $BC$}
+\loigiai{Điểm $H$ là hình chiếu của $A$ trên $BC$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{a}}$. Điền đoạn thẳng còn thiếu trong hệ thức $AH^2={{a}}\cdot\square$. \dien{$CH$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\thenhieu{$BC$}
+\loigiai{Vì $AH^2=BH\cdot CH$ nên thừa số còn lại là $CH$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $CH={{a}}$. Chọn biểu thức bằng $AH^2$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot BH$}{${{a}}\cdot BC$ \sai{Chỉ dùng hai đoạn hình chiếu trên cạnh huyền.}}
+\loigiai{Bình phương đường cao bằng tích hai hình chiếu.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6,7)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH={{a}}$. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\dong{$BH\cdot CH={{a*a}}$.}
+\dongsai{$BH+CH={{a*a}}$.}{Đường cao liên hệ với tích hai hình chiếu.}
+\loigiai{Từ $AH^2=BH\cdot CH$, ta có $BH\cdot CH={{a*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{a}}$ và $CH={{4*a}}$. Tính $AH^2$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{4*a*a}}}
+\saithuong{{{5*a}}}{Hãy nhân hai hình chiếu.}
+\loigiai{$AH^2={{a}}\cdot {{4*a}}={{4*a*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Chọn tỉ lệ suy ra được hệ thức $AH^2=BH\cdot CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\choice{\True $\dfrac{BH}{AH}=\dfrac{AH}{CH}$}{$\dfrac{BH}{AH}=\dfrac{CH}{AH}$ \sai{Hai thừa số ở hai vế phải cho tích $AH\cdot AH$ và $BH\cdot CH$.}}
+\loigiai{Nhân chéo ở tỉ lệ đúng cho tích hai hình chiếu bằng bình phương đường cao.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Điền đoạn thẳng cần bình phương trong hệ thức $\square^2=BH\cdot CH$. \dien{$AH$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\thenhieu{$AB$}
+\loigiai{Đoạn cần bình phương là đường cao $AH$.}
+\end{exdien}
+
+\mannho{Tính đường cao}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH=4$ và $CH=9$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{36}{Tích hai hình chiếu bằng bình phương đường cao.}
+\loigiai{$AH^2=4\cdot 9=36$, nên $AH=6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{a}}$ và $CH={{4*a}}$. Điền độ dài $AH$. \dien{${{2*a}}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}
+\loigiai{$AH=\sqrt{{{a}}\cdot {{4*a}}}={{2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH=1$ và $CH={{a*a}}$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Hãy lấy căn bậc hai của tích hai hình chiếu.}
+\loigiai{$AH=\sqrt{1\cdot {{a*a}}}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{a}}$ và $CH={{9*a}}$. Chọn độ dài $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\choice{\True ${{3*a}}$}{${{9*a}}$ \sai{Cần lấy căn bậc hai của tích hai hình chiếu.}}
+\loigiai{$AH=\sqrt{{{a}}\cdot {{9*a}}}={{3*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{2*a}}$ và $CH={{8*a}}$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{8*a}}}{Cần lấy căn bậc hai của tích hai hình chiếu.}
+\loigiai{$AH=\sqrt{{{2*a}}\cdot {{8*a}}}={{4*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH=3$ và $CH=27$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{9}
+\saithuong{81}{Tích $3\cdot 27$ cho $AH^2$.}
+\loigiai{$AH=\sqrt{3\cdot 27}=9$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH=2$ và $CH=8$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{16}{Tích $2\cdot 8$ cho $AH^2$.}
+\loigiai{$AH=\sqrt{2\cdot 8}=4$.}
+\end{exfb}
+
+\mannho{Tính hình chiếu}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH=6$ và $BH=4$. Tính $CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{9}
+\saithuong{1,5}{Chia bình phương đường cao cho hình chiếu đã biết.}
+\loigiai{$CH=\dfrac{6^2}{4}=9$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH={{2*a}}$ và $CH={{4*a}}$. Điền độ dài $BH$. \dien{${{a}}$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\thenhieu{${{4*a*a}}$}
+\loigiai{$BH=\dfrac{AH^2}{CH}={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH={{3*a}}$ và $BH={{a}}$. Tính $CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{9*a}}}
+\saithuong{3}{Hãy chia bình phương của $AH$ cho $BH$.}
+\loigiai{$CH=\dfrac{AH^2}{BH}={{9*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH={{2*a}}$ và $BH={{a}}$. Chọn độ dài $CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\choice{\True ${{4*a}}$}{$2$ \sai{Lấy bình phương đường cao chia cho hình chiếu đã biết.}}
+\loigiai{$CH=\dfrac{AH^2}{BH}={{4*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH={{2*a}}$ và $CH={{4*a}}$. Tính hình chiếu của $AB$ trên $BC$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Hình chiếu của $AB$ là $BH$.}
+\loigiai{$BH=\dfrac{AH^2}{CH}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH=6$ và $BH=3$. Tính $CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{12}
+\saithuong{2}{Hãy chia $6^2$ cho $3$.}
+\loigiai{$CH=\dfrac{6^2}{3}=12$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AH=7$ và $BH=1$. Tính $CH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{49}
+\saithuong{7}{Hãy chia $7^2$ cho $1$.}
+\loigiai{$CH=\dfrac{7^2}{1}=49$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b36:1}
+Dựa vào hình, nối mỗi đỉnh của tam giác $ADE$ với đỉnh tương ứng của tam giác $ABC$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\pair{$A$}{$A$}
+\pair{$D$}{$B$}
+\pair{$E$}{$C$}
+\loigiai{Hai tam giác vuông có góc nhọn chung tại $A$ và cặp đỉnh góc vuông là $D$ và $B$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b36:2}
+%@ a = chon(2,3)
+Một tam giác vuông có các cạnh góc vuông $4$, $5$. Chọn cặp cạnh góc vuông của một tam giác đồng dạng.
+\choice{\True ${{4*a}}$ và ${{5*a}}$}{${{4+a}}$ và ${{5+a}}$ \sai{Cùng cộng một số vào hai cạnh không giữ nguyên tỉ số.}}
+\loigiai{Cả hai cạnh phải được nhân với cùng một số.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b36:3}
+Trên hình, $AB$ và $DE$ là hai vật thẳng đứng, $AC$ và $DF$ là bóng của chúng trên mặt đất. Điền mẫu số còn thiếu trong tỉ lệ $\dfrac{DE}{AB}=\dfrac{DF}{\square}$. \dien{$AC$}.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\thenhieu{$AB$}
+\loigiai{Tỉ số bóng của vật thứ hai trên bóng của vật thứ nhất bằng tỉ số hai chiều cao theo cùng thứ tự.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b36:1}
+Trên hình, $DE=8$, $BC=16$ và $AC=20$. Tính $AE$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(2,1.5){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzMarkRightAngle[size=.19](A,B,C)
+\tkzMarkRightAngle[size=.19](A,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B,D)
+\tkzLabelPoints[right](C,E)
+\end{tikzpicture}
+\shortans{10}
+\saithuong{40}{Tỉ số tam giác nhỏ so với tam giác lớn bằng một nửa.}
+\loigiai{$AE=20\cdot\dfrac{8}{16}=10$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b36:2}
+%@ a = chon(2,3)
+Hai tam giác vuông đồng dạng có cạnh huyền $13$ và ${{13*a}}$, một cặp cạnh góc vuông tương ứng là $12$ và $x$. Tính $x$.
+\shortans{{{12*a}}}
+\saithuong{{{13*a-1}}}{Hãy nhân cạnh góc vuông với cùng tỉ số như cạnh huyền.}
+\loigiai{Cạnh huyền gấp ${{a}}$ lần, nên $x=12\cdot {{a}}={{12*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b36:4}
+%@ a = chon(3,4)
+Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $BH={{a}}$ và $CH={{4*a}}$. Tính $AH$.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}
+\tkzDefPoint(-2,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,H)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](A,H,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,H,C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{4*a*a}}}{Tích hai hình chiếu cho bình phương đường cao.}
+\loigiai{$AH=\sqrt{{{a}}\cdot {{4*a}}}={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b36:3}
+%@ a = chon(4,5)
+Ở cùng thời điểm trên mặt đất phẳng, một cột cao $3$ mét có bóng dài $2$ mét. Bóng của tòa nhà dài hơn bóng cột ${{2*a}}$ mét. Tính chiều cao của tòa nhà theo mét.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.25){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(2.25,0){D}
+\tkzDefPoint(2.25,2.5){E}
+\tkzDefPoint(5.25,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.19](B,A,C)
+\tkzMarkRightAngle[size=.19](E,D,F)
+\tkzLabelPoints[below](A,C,D,F)
+\tkzLabelPoints[above](B,E)
+\end{tikzpicture}
+\shortans{{{3*(a+1)}}}
+\saithuong{{{3*a}}}{Hãy cộng thêm độ dài bóng cột để tìm độ dài bóng tòa nhà.}
+\loigiai{Bóng tòa nhà dài gấp ${{a+1}}$ lần bóng cột, nên tòa nhà cao ${{3*(a+1)}}$ mét.}
+\end{exfb}
+
+\end{tram}

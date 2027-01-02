@@ -1,0 +1,591 @@
+% =====================================================================
+% Toán 8 · Chương VI. Phân thức đại số · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b24 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân và phép chia phân thức đại số}
+
+\begin{tram}{Nhân hai phân thức}
+\muctieu{Nhân tử thức với tử thức, mẫu thức với mẫu thức và rút gọn tích.}
+\yccd{8.A6 · Thực hiện được phép nhân hai phân thức đại số.}
+\kinang{k8-b24:1}
+
+\mannho{Nhân tử, nhân mẫu}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Tử thức của tích $\dfrac{{{a}}x}{5}\cdot\dfrac{2}{y}$ trước khi rút gọn là gì?
+\choice{\True ${{2*a}}x$}{${{a}}x$ \sai{Cần nhân hệ số của tử thức thứ nhất với tử thức thứ hai.}}
+\loigiai{Tích hai tử thức là ${{a}}x\cdot 2={{2*a}}x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền mẫu thức của tích $\dfrac{1}{{{a}}y}\cdot\dfrac{z}{y}$ trước khi rút gọn. \dien{${{a}}y^2$}
+\thenhieu{${{a+1}}y$}
+\loigiai{Tích hai mẫu thức là ${{a}}y\cdot y={{a}}y^2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chọn tích $\dfrac{3x}{{{a}}}\cdot\dfrac{y}{z}$.
+\choice{\True $\dfrac{3xy}{{{a}}z}$}{$\dfrac{3xz}{{{a}}y}$ \sai{Khi nhân, giữ nguyên tử thức và mẫu thức của phân thức thứ hai.}}
+\loigiai{Nhân $3x$ với $y$ và nhân ${{a}}$ với $z$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Một mảnh bìa hình chữ nhật có hai cạnh $\dfrac{x}{3}$ và $\dfrac{6}{x^2}$ xentimét ($x>0$). Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(3.5,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=4pt] at (1.75,0) {$\dfrac{x}{3}$};
+\node[right=4pt] at (3.5,.75) {$\dfrac{6}{x^2}$};
+\end{tikzpicture}
+\choice{\True $\dfrac{2}{x}$}{$2x$ \sai{Sau khi chia cả tử thức và mẫu thức cho nhân tử chung chứa biến, biến còn ở mẫu thức.}}
+\loigiai{Diện tích là $\dfrac{x}{3}\cdot\dfrac{6}{x^2}=\dfrac{2}{x}$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3)
+Tử thức của tích $\dfrac{u^{ {{n}} }}{3}\cdot\dfrac{u^2}{v}$ là $u^m$. Điền $m$.
+\shortans{{{n+2}}}
+\saithuong{{{n}}}{Khi nhân hai lũy thừa cùng cơ số, cần tính cả số mũ của lũy thừa thứ hai.}
+\loigiai{Hai tử thức có tích $u^{ {{n}} }\cdot u^2=u^{ {{n+2}} }$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3,4)
+Nối mỗi tích với tử thức của nó trước khi rút gọn.
+\pair{$\dfrac{x}{2}\cdot\dfrac{x}{7}$}{$x^2$}
+\pair{$\dfrac{-{{a}}z}{5}\cdot\dfrac{3}{8}$}{${{-3*a}}z$}
+\loigiai{Hai tích ở tử thức là $x\cdot x$ và $(-{{a}}z)\cdot 3$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền mẫu thức của tích $\dfrac{1}{v-{{a}}}\cdot\dfrac{2}{v-{{a}}}$.
+\dien{$(v-{{a}})^2$}
+\thenhieu{$2(v-{{a}})$}
+\loigiai{Hai mẫu thức bằng nhau, nên tích của chúng là bình phương của $v-{{a}}$.}
+\end{exdien}
+
+\mannho{Rút gọn trước khi nhân}
+
+\begin{ex}
+\muc{1}
+Rút gọn $\dfrac{x-1}{x}\cdot\dfrac{x^2}{x-1}$ với $x\ne 0$ và $x\ne 1$.
+\choice{\True $x$}{$x^2$ \sai{Sau khi bỏ nhân tử chung ở hai phân thức, vẫn cần chia tử thức còn lại cho mẫu thức còn lại.}}
+\loigiai{Chia cả tử thức và mẫu thức của tích cho $x-1$ rồi cho $x$, được $x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền kết quả rút gọn của $\dfrac{y+1}{y}\cdot\dfrac{y^{ {{a+1}} }}{y+1}$ với $y\ne 0$ và $y\ne -1$.
+\dien{$y^{ {{a}} }$}
+\thenhieu{$y^{ {{a+1}} }$}
+\loigiai{Sau khi rút gọn nhân tử $y+1$, còn $\dfrac{y^{ {{a+1}} }}{y}=y^{ {{a}} }$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4)
+Rút gọn $\dfrac{{{2*a}}z}{5}\cdot\dfrac{5}{2z}$ với $z\ne 0$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Cần chia hệ số ở tử thức cho hệ số của mẫu thức sau khi rút gọn biến.}
+\loigiai{Rút gọn nhân tử $5$ và $2z$, được ${{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Rút gọn $\dfrac{u+1}{u^2}\cdot\dfrac{{{a}}u}{u+1}$ với $u\ne 0$ và $u\ne -1$.
+\choice{\True $\dfrac{{{a}}}{u}$}{${{a}}u$ \sai{Chia cả tử thức và mẫu thức cho biến thì biến vẫn còn ở mẫu thức.}}
+\loigiai{Chia cả tử thức và mẫu thức của tích cho $u+1$ rồi cho $u$, được $\dfrac{{{a}}}{u}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền kết quả rút gọn của $\dfrac{{{2*a}}v^2}{7}\cdot\dfrac{7}{2v}$ với $v\ne 0$.
+\dien{${{a}}v$}
+\thenhieu{${{a}}v^2$}
+\loigiai{Rút gọn nhân tử $7$ rồi chia cả tử thức và mẫu thức cho $2v$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Rút gọn $\dfrac{-5w}{3}\cdot\dfrac{3}{w^2}$ với $w\ne 0$.
+\choice{\True $-\dfrac{5}{w}$}{$\dfrac{5}{w}$ \sai{Dấu âm ở tử thức vẫn được giữ sau khi rút gọn.}}
+\loigiai{Chia cả tử thức và mẫu thức của tích cho $3w$, được $-\dfrac{5}{w}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Rút gọn $\dfrac{b+{{a}}}{2b}\cdot\dfrac{-{{2*(a+2)}}b}{b+{{a}}}$ với $b\ne 0$ và $b\ne -{{a}}$.
+\shortans{{{-a-2}}}
+\saithuong{{{a+2}}}{Giữ dấu âm của hệ số ở tử thức khi rút gọn.}
+\loigiai{Chia cả tử thức và mẫu thức của tích cho $b+{{a}}$ rồi cho $2b$, được ${{-a-2}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhân $\dfrac{x+{{a}}}{x}\cdot\dfrac{3}{y}$.
+\dong{Tử thức của tích là $3(x+{{a}})$.}
+\dong{Mẫu thức của tích là $xy$.}
+\dongsai{Rút gọn $x$, được $\dfrac{3\cdot {{a}}}{y}$.}{Không thể rút gọn một hạng tử trong tổng ở tử thức.}
+\loigiai{Trong tử thức $3(x+{{a}})$, biến $x$ không phải là nhân tử chung.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền nhân tử chung có thể rút gọn trong $\dfrac{x(y+{{a}})}{xy}$.
+\dien{$x$}
+\thenhieu{$y$}
+\loigiai{Biến $x$ là nhân tử của cả tử thức và mẫu thức. Biến $y$ chỉ là một hạng tử trong tổng $y+{{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhân $\dfrac{2}{z-{{a}}}\cdot\dfrac{z}{5}$.
+\dong{Nhân các tử thức, được $2z$.}
+\dong{Nhân các mẫu thức, được $5(z-{{a}})$.}
+\dongsai{Rút gọn $z$, được $\dfrac{2}{-{{5*a}}}$.}{Ở mẫu thức, $z$ là một hạng tử trong hiệu.}
+\loigiai{Mẫu thức $5(z-{{a}})$ không có nhân tử chung $z$ với tử thức.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Chọn lí do bước rút gọn $\dfrac{u+4}{u+2}=\dfrac{4}{2}$ là sai.
+\choice{\True $u$ chỉ là hạng tử trong mỗi tổng.}{Chỉ được rút gọn khi tử thức và mẫu thức bằng nhau. \sai{Có thể rút gọn khi tử thức và mẫu thức có nhân tử chung khác không.}}
+\loigiai{Phải chia cả tử thức và mẫu thức cho một nhân tử chung.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhân $\dfrac{v-1}{2}\cdot\dfrac{{{a+1}}}{v-1}$.
+\dong{Viết tích thành $\dfrac{{{a+1}}(v-1)}{2(v-1)}$.}
+\dong{Chia cả tử thức và mẫu thức cho $v-1$.}
+\dongsai{Kết quả rút gọn bằng $\dfrac{2}{{{a+1}}}$.}{Rút gọn nhân tử chung không làm đổi chỗ tử thức và mẫu thức.}
+\loigiai{Sau khi rút gọn, ở tử thức còn ${{a+1}}$ và ở mẫu thức còn $2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Bạn Mai rút gọn $\dfrac{w^2-{{a}}w}{w}$ thành $w^2-{{a}}$. Kéo kết quả đúng.
+\dien{$w-{{a}}$}
+\thenhieu{$w^2-{{a}}w$}
+\loigiai{Đặt $w$ làm nhân tử chung ở tử thức rồi chia cả tử thức và mẫu thức cho $w$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhân $\dfrac{t-{{a}}}{t+{{a}}}\cdot\dfrac{2}{t-{{a}}}$.
+\dong{Viết tích thành $\dfrac{2(t-{{a}})}{(t+{{a}})(t-{{a}})}$.}
+\dong{Chia cả tử thức và mẫu thức cho $t-{{a}}$.}
+\dongsai{Kết quả rút gọn là $\dfrac{2}{t-{{a}}}$.}{Nhân tử còn lại ở mẫu thức là tổng.}
+\loigiai{Sau khi bỏ nhân tử chung $t-{{a}}$, mẫu thức còn $t+{{a}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Chia hai phân thức}
+\muctieu{Viết phân thức nghịch đảo của một phân thức khác không và đổi phép chia thành phép nhân.}
+\yccd{8.A6 · Thực hiện được phép chia hai phân thức đại số.}
+\kinang{k8-b24:2}
+
+\mannho{Phân thức nghịch đảo}
+
+\begin{ex}
+\muc{1}
+Chọn phân thức nghịch đảo của $\dfrac{x+1}{x}$ với $x\ne 0$ và $x\ne -1$.
+\choice{\True $\dfrac{x}{x+1}$}{$-\dfrac{x+1}{x}$ \sai{Đổi chỗ tử thức và mẫu thức, không đổi dấu phân thức.}}
+\loigiai{Tích của phân thức đã cho với $\dfrac{x}{x+1}$ bằng $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3,4)
+Nối mỗi phân thức với phân thức nghịch đảo của nó, biết $y\ne 0$.
+\pair{$\dfrac{y}{{{a}}}$}{$\dfrac{{{a}}}{y}$}
+\pair{$\dfrac{5}{y^2}$}{$\dfrac{y^2}{5}$}
+\loigiai{Đổi chỗ tử thức và mẫu thức của mỗi phân thức.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền phân thức nghịch đảo của $\dfrac{{{a}}}{z-1}$ với $z\ne 1$.
+\dien{$\dfrac{z-1}{{{a}}}$}
+\thenhieu{$\dfrac{1-z}{{{a}}}$}
+\loigiai{Tử thức mới là $z-1$, giữ nguyên dấu trừ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4)
+Phân thức nghịch đảo của $\dfrac{5}{{{a}}u}$ với $u\ne 0$ có mẫu thức $5$. Điền hệ số của $u$ ở tử thức.
+\shortans{{{a}}}
+\saithuong{5}{Sau khi đổi chỗ, mẫu thức cũ trở thành tử thức mới.}
+\loigiai{Phân thức nghịch đảo là $\dfrac{{{a}}u}{5}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Với giá trị nào của $v$ thì $\dfrac{v-{{a}}}{v+1}$ xác định nhưng không có nghịch đảo?
+\choice{\True $v={{a}}$}{$v=-1$ \sai{Giá trị làm mẫu thức bằng không khiến phân thức ban đầu không xác định.}}
+\loigiai{Phân thức đã cho xác định và bằng không khi tử thức bằng không và mẫu thức khác không.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phân thức với nghịch đảo của nó, biết $w\ne 0$.
+\pair{$\dfrac{-2}{w}$}{$-\dfrac{w}{2}$}
+\pair{$\dfrac{3w^2}{2}$}{$\dfrac{2}{3w^2}$}
+\loigiai{Đổi chỗ tử thức và mẫu thức, đồng thời giữ nguyên dấu của từng phân thức.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền nghịch đảo của $\dfrac{1}{t+{{a}}}$ với $t\ne -{{a}}$.
+\dien{$t+{{a}}$}
+\thenhieu{$-t-{{a}}$}
+\loigiai{Đổi chỗ được $\dfrac{t+{{a}}}{1}=t+{{a}}$.}
+\end{exdien}
+
+\mannho{Chia thành nhân}
+
+\begin{ex}
+\muc{1}
+Đổi $\dfrac{A}{B}:\dfrac{C}{D}$ thành phép nhân, biết $B$, $C$ và $D$ khác không.
+\choice{\True $\dfrac{A}{B}\cdot\dfrac{D}{C}$}{$\dfrac{B}{A}\cdot\dfrac{C}{D}$ \sai{Chỉ lấy nghịch đảo của phân thức đứng sau dấu chia.}}
+\loigiai{Giữ nguyên số bị chia và nhân với nghịch đảo của số chia.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền thừa số còn thiếu khi đổi $\dfrac{x}{5}:\dfrac{y}{{{a}}}=\dfrac{x}{5}\cdot\square$ với $y\ne 0$.
+\dien{$\dfrac{{{a}}}{y}$}
+\thenhieu{$\dfrac{y}{{{a}}}$}
+\loigiai{Thừa số thứ hai là nghịch đảo của số chia.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Viết $\dfrac{3}{z}:\dfrac{z-{{a}}}{2}$ dưới dạng tích với $z\ne 0$ và $z\ne {{a}}$.
+\choice{\True $\dfrac{3}{z}\cdot\dfrac{2}{z-{{a}}}$}{$\dfrac{z}{3}\cdot\dfrac{2}{z-{{a}}}$ \sai{Giữ nguyên số bị chia khi đổi phép chia thành phép nhân.}}
+\loigiai{Đổi chỗ tử thức và mẫu thức của phân thức đứng sau dấu chia.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền thừa số thứ nhất khi đổi $\dfrac{u+{{a}}}{3}:\dfrac{u}{5}=\square\cdot\dfrac{5}{u}$ với $u\ne 0$.
+\dien{$\dfrac{u+{{a}}}{3}$}
+\thenhieu{$\dfrac{3}{u+{{a}}}$}
+\loigiai{Thừa số thứ nhất chính là số bị chia.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi viết $\dfrac{v}{7}:\dfrac{2}{v+1}$ thành tích, với $v\ne -1$.
+\dong{Giữ số bị chia $\dfrac{v}{7}$.}
+\dong{Đổi dấu chia thành dấu nhân.}
+\dongsai{Lấy thừa số thứ hai là $\dfrac{2}{v+1}$.}{Thừa số thứ hai phải là nghịch đảo của số chia.}
+\loigiai{Tích cần viết là $\dfrac{v}{7}\cdot\dfrac{v+1}{2}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Viết $\dfrac{2}{w}:{{a}}w$ dưới dạng tích với $w\ne 0$.
+\choice{\True $\dfrac{2}{w}\cdot\dfrac{1}{{{a}}w}$}{$\dfrac{2}{w}\cdot\dfrac{w}{{{a}}}$ \sai{Cần lấy nghịch đảo của toàn bộ số chia, kể cả phần biến.}}
+\loigiai{Viết số chia thành $\dfrac{{{a}}w}{1}$ rồi đổi chỗ tử thức và mẫu thức.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền thừa số còn thiếu khi đổi $\dfrac{t}{2}:\left(-\dfrac{t}{{{a}}}\right)=\dfrac{t}{2}\cdot\square$ với $t\ne 0$.
+\dien{$-\dfrac{{{a}}}{t}$}
+\thenhieu{$\dfrac{{{a}}}{t}$}
+\loigiai{Khi lấy nghịch đảo của số chia, giữ nguyên dấu âm.}
+\end{exdien}
+
+\mannho{Kết quả}
+
+\begin{ex}
+\muc{2}
+Tính $\dfrac{x^2}{4}:\dfrac{x}{2}$ với $x\ne 0$.
+\choice{\True $\dfrac{x}{2}$}{$\dfrac{x^3}{8}$ \sai{Cần lấy nghịch đảo của số chia trước khi nhân.}}
+\loigiai{Ta có $\dfrac{x^2}{4}\cdot\dfrac{2}{x}=\dfrac{x}{2}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền kết quả của $\dfrac{y^{ {{a+1}} }}{3}:\dfrac{y}{3}$ với $y\ne 0$.
+\dien{$y^{ {{a}} }$}
+\thenhieu{$y^{ {{a+1}} }$}
+\loigiai{Nhân $\dfrac{y^{ {{a+1}} }}{3}$ với $\dfrac{3}{y}$ rồi rút gọn.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Một tấm kính hình chữ nhật có diện tích $\dfrac{12}{z^2}$ xentimét vuông và chiều dài $\dfrac{4}{z}$ xentimét ($z>0$). Tính chiều rộng theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(3.6,2.1){C}
+\tkzDefPoint(0,2.1){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=4pt] at (1.8,0) {$\dfrac{4}{z}$};
+\node at (1.8,1.05) {$\dfrac{12}{z^2}$};
+\end{tikzpicture}
+\choice{\True $\dfrac{3}{z}$}{$\dfrac{48}{z^3}$ \sai{Chiều rộng bằng diện tích chia cho chiều dài.}}
+\loigiai{Chiều rộng là $\dfrac{12}{z^2}\cdot\dfrac{z}{4}=\dfrac{3}{z}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Tính $\dfrac{{{a}}u}{3}:\dfrac{u}{3}$ với $u\ne 0$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Sau khi đổi sang phép nhân, hệ số ở mẫu thức cũng được rút gọn.}
+\loigiai{Nhân với $\dfrac{3}{u}$ rồi rút gọn nhân tử $3$ và $u$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Tính $\dfrac{{{a}}v}{v+1}:\dfrac{1}{v+1}$ với $v\ne -1$.
+\choice{\True ${{a}}v$}{$\dfrac{{{a}}v}{(v+1)^2}$ \sai{Cần đổi chỗ tử thức và mẫu thức của số chia.}}
+\loigiai{Nhân với $v+1$ rồi rút gọn nhân tử chung.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền kết quả của $\dfrac{w-1}{7}:\dfrac{w-1}{7(w+{{a}})}$ với $w\ne 1$ và $w\ne -{{a}}$.
+\dien{$w+{{a}}$}
+\thenhieu{$\dfrac{1}{w+{{a}}}$}
+\loigiai{Nhân với $\dfrac{7(w+{{a}})}{w-1}$ rồi chia cả tử thức và mẫu thức của tích cho $7(w-1)$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Tính $\dfrac{-{{2*a}}t}{5}:\dfrac{2t}{5}$ với $t\ne 0$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Thương của hai phân thức cùng mẫu giữ dấu của thương hai hệ số ở tử thức.}
+\loigiai{Đổi thành $\dfrac{-{{2*a}}t}{5}\cdot\dfrac{5}{2t}={{-a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rút gọn biểu thức phân thức}
+\muctieu{Thực hiện các phép tính theo đúng thứ tự để rút gọn biểu thức phân thức.}
+\yccd{8.A6 · Phối hợp được các phép tính với phân thức đại số.}
+\kinang{k8-b24:3}
+
+\mannho{Thứ tự phép tính}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp thứ tự thực hiện các phép tính trong $\left(\dfrac{1}{x}+{{a}}\right)\cdot x-1$.
+\buoc{Tính $\dfrac{1}{x}+{{a}}$.}
+\buoc{Nhân kết quả với $x$.}
+\buoc{Trừ $1$.}
+\loigiai{Tính trong ngoặc trước, sau đó nhân rồi trừ.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chọn phép tính làm trước trong $5-\dfrac{y}{{{a}}}:\dfrac{2}{y}$.
+\choice{\True Phép chia $\dfrac{y}{{{a}}}:\dfrac{2}{y}$.}{Phép trừ $5-\dfrac{y}{{{a}}}$. \sai{Phép chia được thực hiện trước phép trừ.}}
+\loigiai{Thực hiện phép chia rồi mới lấy $5$ trừ đi kết quả.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp thứ tự thực hiện các phép tính từ trái sang phải trong $\dfrac{z}{5}:\dfrac{z}{{{a}}}\cdot 10$.
+\buoc{Chia $\dfrac{z}{5}$ cho $\dfrac{z}{{{a}}}$.}
+\buoc{Nhân thương vừa tìm được với $10$.}
+\loigiai{Phép nhân và phép chia cùng mức ưu tiên. Theo thứ tự từ trái sang phải, phép chia đứng trước.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền phép tính cần làm trước trong $\dfrac{u}{5}\cdot\left(\dfrac{1}{u}-{{a}}\right)$.
+\dien{$\dfrac{1}{u}-{{a}}$}
+\thenhieu{$\dfrac{u}{5}\cdot\dfrac{1}{u}$}
+\loigiai{Theo thứ tự thực hiện các phép tính, làm phép trừ trong ngoặc trước.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp thứ tự thực hiện các phép tính trong $1+\dfrac{v}{2}\cdot\left({{a}}-\dfrac{2}{v}\right)$.
+\buoc{Tính ${{a}}-\dfrac{2}{v}$.}
+\buoc{Nhân $\dfrac{v}{2}$ với hiệu vừa tìm được.}
+\buoc{Cộng $1$ với tích vừa tìm được.}
+\loigiai{Tính hiệu trong ngoặc trước, sau đó nhân rồi cộng.}
+\end{exsx}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi xác định thứ tự tính $\dfrac{w}{2}+3\cdot\left(\dfrac{1}{w}+2\right)$.
+\dong{Trong ngoặc có phép cộng $\dfrac{1}{w}+2$.}
+\dong{Ngoài ngoặc có một phép cộng và một phép nhân.}
+\dongsai{Phép cộng ngoài ngoặc được làm trước phép nhân.}{Phép nhân được thực hiện trước phép cộng ngoài ngoặc.}
+\loigiai{Tính tổng trong ngoặc, nhân với $3$ rồi cộng với $\dfrac{w}{2}$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2,3,4)
+Xếp thứ tự thực hiện các phép tính trong $\left[\left(\dfrac{t}{3}+1\right):{{a}}\right]\cdot 2$.
+\buoc{Tính $\dfrac{t}{3}+1$.}
+\buoc{Chia tổng vừa tìm được cho ${{a}}$.}
+\buoc{Nhân thương vừa tìm được với $2$.}
+\loigiai{Tính trong ngoặc tròn, rồi tính phép chia trong ngoặc vuông, cuối cùng thực hiện phép nhân.}
+\end{exsx}
+
+\mannho{Rút gọn}
+
+\begin{ex}
+\muc{2}
+Rút gọn $\left(\dfrac{1}{x}+1\right)\cdot\dfrac{x}{x+1}$ với $x\ne 0$ và $x\ne -1$.
+\choice{\True $1$}{$\dfrac{1}{x+1}$ \sai{Khi nhân, cần tính đủ cả hai số hạng trong ngoặc.}}
+\loigiai{Trong ngoặc được $\dfrac{x+1}{x}$. Hai thừa số nghịch đảo nên tích bằng $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền kết quả rút gọn của $\left(2+\dfrac{{{a}}}{y}\right)\cdot y$ với $y\ne 0$.
+\dien{$2y+{{a}}$}
+\thenhieu{$2+{{a}}$}
+\loigiai{Nhân $y$ với từng số hạng trong ngoặc.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Một mảnh bìa hình chữ nhật gồm hai phần kề nhau dài $1$ và $\dfrac{1}{z}$ xentimét, cùng rộng $\dfrac{2z}{z+1}$ xentimét ($z>1$). Tính diện tích mảnh bìa theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(2.7,0){E}
+\tkzDefPoint(2.7,1.7){F}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(E,F)
+\node[below=4pt] at (1.35,0) {$1$};
+\node[below=4pt] at (3.35,0) {$\dfrac{1}{z}$};
+\node[left=4pt] at (0,.85) {$\dfrac{2z}{z+1}$};
+\end{tikzpicture}
+\choice{\True $2$}{$\dfrac{2}{z+1}$ \sai{Chiều dài mảnh bìa là tổng chiều dài của cả hai phần.}}
+\loigiai{Diện tích là $\left(1+\dfrac{1}{z}\right)\cdot\dfrac{2z}{z+1}=\dfrac{z+1}{z}\cdot\dfrac{2z}{z+1}=2$ xentimét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Rút gọn $\left(\dfrac{{{a}}}{u}+\dfrac{{{a}}}{u}\right)\cdot u$ với $u\ne 0$.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Hai phân thức cùng mẫu nên chỉ cộng hai tử thức.}
+\loigiai{Trong ngoặc được $\dfrac{{{2*a}}}{u}$, nhân với $u$ cho kết quả ${{2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Rút gọn $\left(\dfrac{v+1}{5}-\dfrac{1}{5}\right)\cdot\dfrac{5}{{{a}}}$.
+\choice{\True $\dfrac{v}{{{a}}}$}{$\dfrac{v}{{{5*a}}}$ \sai{Tử thức của thừa số thứ hai rút gọn được với mẫu thức của thừa số thứ nhất.}}
+\loigiai{Hiệu trong ngoặc bằng $\dfrac{v}{5}$. Nhân với $\dfrac{5}{{{a}}}$ được $\dfrac{v}{{{a}}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền kết quả rút gọn của $\dfrac{1}{w}:\left(\dfrac{{{a}}w+1}{w}-\dfrac{1}{w}\right)$ với $w\ne 0$.
+\dien{$\dfrac{1}{{{a}}w}$}
+\thenhieu{$\dfrac{{{a}}}{w}$}
+\loigiai{Hiệu trong ngoặc bằng $\dfrac{{{a}}w}{w}={{a}}$. Chia cho ${{a}}$ tức là nhân với $\dfrac{1}{{{a}}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,4,5)
+Rút gọn $\dfrac{t}{3}\cdot\dfrac{{{3*a}}}{t}+t$ với $t\ne 0$.
+\choice{\True $t+{{a}}$}{${{a+1}}t$ \sai{Sau khi nhân, kết quả là một số. Số đó không phải là hạng tử đồng dạng với hạng tử chứa biến.}}
+\loigiai{Thực hiện phép nhân trước, được ${{a}}$, rồi cộng với $t$.}
+\end{ex}
+
+\mannho{Rút gọn rồi tính}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3,4)
+Rút gọn rồi tính $\left(1+\dfrac{1}{x}\right)\cdot\dfrac{x^2}{x+1}$ tại $x={{a}}$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Khi quy đồng trong ngoặc, mẫu thức là biến; hãy giữ mẫu thức đó lúc nhân.}
+\loigiai{Trong ngoặc được $\dfrac{x+1}{x}$, nên tích rút gọn thành $x$. Thay $x={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn rồi tính $\dfrac{y+1}{2}:\dfrac{y+1}{2y}+5$ tại $y={{a}}$.
+\shortans{{{a+5}}}
+\saithuong{{{5-a}}}{Biểu thức yêu cầu cộng thương với số hạng đứng sau.}
+\loigiai{Nhân $\dfrac{y+1}{2}$ với $\dfrac{2y}{y+1}$ được $y$. Thay vào $y+5$, được ${{a+5}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn rồi điền giá trị của $\left(\dfrac{3}{z}+1\right)\cdot\dfrac{z}{z+3}-{{a}}$ tại $z=2$.
+\dien{${{1-a}}$}
+\thenhieu{${{a-1}}$}
+\loigiai{Tích hai phân thức rút gọn thành $1$. Lấy $1$ trừ ${{a}}$, được ${{1-a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn rồi tính $\dfrac{u^2}{5}:\dfrac{u}{5}\cdot 3$ tại $u={{a}}$.
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Sau khi thực hiện phép chia, còn phải nhân kết quả với thừa số cuối.}
+\loigiai{Thương hai phân thức rút gọn thành $u$. Nhân với $3$ rồi thay $u={{a}}$, được ${{3*a}}$.}
+\end{exfb}
+
+\end{tram}

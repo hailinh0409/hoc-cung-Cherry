@@ -1,0 +1,1295 @@
+% =====================================================================
+% Toán 8 · Chương IV. Định lí Thalès · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b16 · phan: hinh-hoc
+% =====================================================================
+\chude{Đường trung bình của tam giác}
+
+\begin{tram}{Dùng tính chất đường trung bình}
+\muctieu{Nhận biết đoạn nối trung điểm hai cạnh, xác định cạnh song song và nhận ra trung điểm nhờ đường song song.}
+\yccd{8.H5 · Mô tả được định nghĩa và giải thích được tính chất song song của đường trung bình trong tam giác.}
+\kinang{k8-b16:1}
+
+\mannho{Có là đường trung bình không}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $ABC$, $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$. Đoạn nào là đường trung bình?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True $MN$}{$AN$ \sai{Điểm đầu của đường trung bình phải là trung điểm của một cạnh.}}
+\loigiai{Đoạn $MN$ nối hai trung điểm của hai cạnh.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Trong tam giác $DEF$, $P$, $Q$, $R$ lần lượt là trung điểm của $DE$, $DF$, $EF$. Xếp ba đoạn thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDefPoint(2,0){R}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q Q,R R,P D,R)
+\tkzDrawPoints(D,E,F,P,Q,R)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\tkzLabelPoints[below](R)
+\end{tikzpicture}
+\nhom{Là đường trung bình}{$PQ$}{$QR$}
+\nhom{Không là đường trung bình}{$DR$ \sai{Đỉnh của tam giác không phải trung điểm của một cạnh.}}
+\loigiai{Các đoạn $PQ$ và $QR$ đều nối hai trung điểm. Đoạn $DR$ nối một đỉnh với trung điểm của cạnh đối diện.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $GHI$, $S$ là trung điểm của $GH$, $T$ nằm trên $GI$, $GT={{a}}$ xentimét và $TI={{a+2}}$ xentimét. Vì sao $ST$ không là đường trung bình?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.501,1.985){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\choice{\True $T$ không là trung điểm của $GI$}{$S$ không là trung điểm của $GH$ \sai{Hãy đọc lại giả thiết về điểm nằm trên cạnh thứ nhất.}}
+\loigiai{Hai đoạn $GT$ và $TI$ có độ dài khác nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4,5)
+Trong tam giác $KLM$, $P$ là trung điểm của $KL$, $Q$ nằm trên $KM$ và $KQ=QM={{a}}$ xentimét. Đường trung bình đi qua $Q$ là \dien{$PQ$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\end{tikzpicture}
+\thenhieu{$KQ$}{$QM$}
+\loigiai{Điểm $Q$ là trung điểm của $KM$. Đoạn $PQ$ nối hai trung điểm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4,5)
+Trong tam giác $UVW$, $X$ là trung điểm của $UV$, $Y$ nằm trên $VW$ và $VY=YW={{a}}$ xentimét. Đoạn $XY$ có vai trò gì?
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\choice{\True Là đường trung bình của tam giác}{Là đường trung tuyến của tam giác \sai{Đường trung tuyến đi qua một đỉnh của tam giác.}}
+\loigiai{Điểm $Y$ là trung điểm của $VW$ nên $XY$ nối hai trung điểm.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $ABC$, $M$, $N$ là trung điểm của $AB$, $AC$, $P$ nằm trên $BC$ và $BP={{a}}$ xentimét, $PC={{a+3}}$ xentimét. Xếp các đoạn vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDefPoint(1.36,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N M,P N,P)
+\tkzDrawPoints(A,B,C,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\nhom{Là đường trung bình}{$MN$}
+\nhom{Không là đường trung bình}{$MP$ \sai{Kiểm tra hai đoạn trên cạnh đáy.}}{$NP$ \sai{Điểm trên cạnh đáy phải chia cạnh đó thành hai đoạn bằng nhau.}}
+\loigiai{Vì $BP\ne PC$, điểm $P$ không là trung điểm của $BC$. Chỉ có $MN$ nối hai trung điểm.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $DEF$, $GP$ là đường trung bình và $G$ là trung điểm của $DE$. Vì $P$ nằm trên $EF$, đoạn $EP$ bằng đoạn \dien{$PF$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){G}
+\tkzDefPoint(3.825,1.225){P}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(G,P)
+\tkzDrawPoints(D,E,F,G,P)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](G)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\thenhieu{$DE$}{$EF$}
+\loigiai{Điểm $P$ là trung điểm của $EF$ nên $EP=PF$.}
+\end{exdien}
+
+\mannho{Song song với cạnh nào}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Đường trung bình $MN$ song song với cạnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True $BC$}{$AB$ \sai{Đường trung bình cắt cạnh chứa trung điểm thứ nhất.}}{$AC$ \sai{Đường trung bình cắt cạnh chứa trung điểm thứ hai.}}
+\loigiai{Đường trung bình $MN$ song song với cạnh còn lại của tam giác.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Trong tam giác $DEF$, $P$, $Q$, $R$ là trung điểm của $DE$, $DF$, $EF$. Nối hai đường trung bình với cạnh song song tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDefPoint(2,0){R}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,R Q,R)
+\tkzDrawPoints(D,E,F,P,Q,R)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\tkzLabelPoints[below](R)
+\end{tikzpicture}
+\pair{$PR$}{$DF$}
+\pair{$QR$}{$DE$}
+\loigiai{Mỗi đường trung bình song song với cạnh thứ ba.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $GHI$, $S$ là trung điểm của $GH$, $T$ nằm trên $HI$ và $HT=TI={{a}}$ xentimét. Đoạn $ST$ song song với cạnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(3.825,1.225){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\choice{\True $GI$}{$GH$ \sai{Hãy chọn cạnh thứ ba, không chứa hai đầu của đường trung bình.}}
+\loigiai{Vì $T$ là trung điểm của $HI$, đoạn $ST$ là đường trung bình và song song với $GI$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4,5)
+Trong tam giác $KLM$, $P$ nằm trên $KM$, $KP=PM={{a}}$ xentimét và $Q$ là trung điểm của $LM$. Đoạn $PQ$ song song với \dien{$KL$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(3.45,1.175){P}
+\tkzDefPoint(2.075,2.2){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\thenhieu{$KM$}{$LM$}
+\loigiai{Đoạn $PQ$ nối trung điểm của $KM$ và $LM$ nên song song với cạnh còn lại.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $UVW$, $X$ nằm trên $UV$, $Y$ nằm trên $VW$, $UX=XV={{a}}$ xentimét và $VY=YW={{a+1}}$ xentimét. Đoạn $XY$ song song với \dien{$UW$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\thenhieu{$UV$}{$VW$}
+\loigiai{Đoạn $XY$ nối trung điểm của $UV$ và $VW$ nên song song với $UW$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,5)
+Trong tam giác $ABC$, $M$ nằm trên $AB$, $AM=MB={{a}}$ xentimét, còn $N$ và $P$ là trung điểm của $AC$ và $BC$. Đường trung bình nào song song với $AC$?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDefPoint(2,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N M,P N,P)
+\tkzDrawPoints(A,B,C,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\choice{\True $MP$}{$MN$ \sai{Đoạn này có một đầu nằm trên cạnh đã nêu.}}{$NP$ \sai{Đoạn này nối trung điểm của hai cạnh cùng đi qua đỉnh thứ ba.}}
+\loigiai{Đoạn $MP$ nối trung điểm của $AB$ và $BC$ nên song song với $AC$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Trong tam giác $DEF$, $P$, $Q$, $R$ lần lượt là trung điểm của $DE$, $DF$, $EF$. Nối hai cạnh với đường trung bình song song tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDefPoint(3.825,1.225){R}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q Q,R P,R)
+\tkzDrawPoints(D,E,F,P,Q,R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[right](R)
+\end{tikzpicture}
+\pair{$EF$}{$PQ$}
+\pair{$DE$}{$QR$}
+\loigiai{Đoạn $PQ$ song song với $EF$, còn đoạn $QR$ song song với $DE$.}
+\end{exmatch}
+
+\mannho{Đi qua trung điểm, song song}
+
+\begin{ex}
+\muc{2}
+Trong tam giác $ABC$, $M$ là trung điểm của $AB$ và $MN\parallel BC$, với $N$ trên $AC$. Khẳng định “$N$ là trung điểm của $AC$” đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Đường song song cắt cạnh còn lại tại điểm chia cạnh thành hai đoạn bằng nhau.}}
+\loigiai{Đường thẳng qua $M$ và song song với $BC$ cắt $AC$ ở trung điểm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Trong tam giác $DEF$, $P$ nằm trên $DE$, $Q$ nằm trên $DF$, $DP=PE={{a}}$ xentimét và $PQ\parallel EF$. Khi đó đoạn $DQ$ \dien{bằng đoạn $QF$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{dài gấp đôi đoạn $QF$}{bằng nửa đoạn $QF$}
+\loigiai{Điểm $P$ là trung điểm của $DE$ nên $Q$ là trung điểm của $DF$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,4,5)
+Trong tam giác $GHI$, $S$ nằm trên $GH$, $GS=SH={{a}}$ xentimét, $GI={{4*a}}$ xentimét và $ST\parallel HI$. Chọn độ dài $GT$, với $T$ nằm trên $GI$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\choice{\True ${{2*a}}$ xentimét}{${{4*a}}$ xentimét \sai{Điểm trên cạnh thứ hai chia cạnh đó thành hai đoạn bằng nhau.}}
+\loigiai{Điểm $T$ là trung điểm của $GI$, nên $GT={{4*a}}:2={{2*a}}$ xentimét.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,5)
+Trong tam giác $KLM$, $P$ nằm trên $KL$, $KP=PL={{a}}$ xentimét và $PQ\parallel LM$, với $Q$ trên $KM$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\end{tikzpicture}
+\dong{Điểm $P$ là trung điểm của $KL$.}
+\dongsai{Điểm $Q$ chia $KM$ thành hai đoạn khác nhau.}{Đường song song qua trung điểm của một cạnh đi qua trung điểm của cạnh còn lại.}
+\loigiai{Điểm $Q$ là trung điểm của $KM$ nên $KQ=QM$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4,5)
+Trong tam giác $UVW$, $Y$ nằm trên $VW$, $X$ nằm trên $UV$, $WY=YV={{a}}$ xentimét và $YX\parallel UW$. Khi đó $X$ là \dien{trung điểm của $UV$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\thenhieu{điểm chia $UV$ thành hai đoạn khác nhau}
+\loigiai{Điểm $Y$ là trung điểm của $VW$, nên đường song song với $UW$ qua $Y$ cắt $UV$ tại trung điểm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Trong tam giác $ABC$, $AM=MB=3$ xentimét, $N$ nằm trên $AC$ và $AN\ne NC$. Khẳng định “$MN\parallel BC$” đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(3.116,0.729){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Nếu hai đường song song thì cả hai đầu của đoạn trong tam giác đều là trung điểm.}}
+\loigiai{Nếu $MN\parallel BC$ thì $N$ là trung điểm của $AC$, trái với $AN\ne NC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $DEF$, $Q$ nằm trên $DF$, $P$ nằm trên $DE$, $DQ=QF=4$ xentimét và $PQ\parallel EF$. Điền dấu thích hợp trong $DP$ \dien{$=$} $PE$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\end{tikzpicture}
+\thenhieu{$>$}{$<$}
+\loigiai{Đường song song qua trung điểm $Q$ cắt $DE$ tại trung điểm $P$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tính độ dài nhờ đường trung bình}
+\muctieu{Tính độ dài đường trung bình, cạnh song song với nó và chu vi tam giác tạo bởi ba đường trung bình.}
+\yccd{8.H5 · Giải thích được tính chất đường trung bình bằng nửa cạnh thứ ba và dùng tính chất để tính độ dài.}
+\kinang{k8-b16:2}
+
+\mannho{Bằng nửa cạnh thứ ba}
+
+\begin{exfb}
+\muc{1}
+Trong tam giác $ABC$, đường trung bình $MN$ song song với $BC=4$ xentimét. Tính $MN$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\node[below] at (2,0) {$4$};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{8}{Đường trung bình ngắn hơn cạnh song song với nó.}
+\loigiai{Ta có $MN=4:2=2$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, đường trung bình $PQ$ song song với $EF={{2*a}}$ xentimét. Độ dài $PQ$ là \dien{${{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}{${{4*a}}$ xentimét}
+\loigiai{Chia độ dài $EF$ cho $2$ được ${{a}}$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Trong tam giác $GHI$, đường trung bình $ST$ song song với $HI=11$ xentimét. Tính $ST$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\shortans{5,5}
+\saithuong{11}{Hai đoạn song song nhưng có độ dài khác nhau.}
+\loigiai{Ta có $ST=11:2=5{,}5$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Trong tam giác $KLM$, đường trung bình $PQ$ song song với $LM={{2*a}}$ xentimét. Chọn độ dài $PQ$.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\end{tikzpicture}
+\choice{\True ${{a}}$ xentimét}{${{4*a}}$ xentimét \sai{Tìm đường trung bình thì chia độ dài cạnh song song cho hai.}}
+\loigiai{Ta có $PQ={{2*a}}:2={{a}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Trong tam giác $UVW$, $X$ và $Y$ là trung điểm của $UV$ và $VW$, biết $UW={{2*a}}$ xentimét. Tính $XY$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đoạn nối hai trung điểm chỉ dài bằng nửa cạnh thứ ba.}
+\loigiai{Ta có $XY=UW:2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Trong tam giác $ABC$, đường trung bình $MN$ song song với $BC=20$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\dong{Cạnh song song với $MN$ dài $20$ xentimét.}
+\dongsai{Độ dài $MN$ là $20\cdot 2$ xentimét.}{Chia độ dài cạnh song song cho hai.}
+\loigiai{Độ dài $MN$ là $20:2=10$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(11,12)
+Trong tam giác $DEF$, $P$ và $Q$ là trung điểm của $DE$ và $DF$, biết $EF={{2*a}}$ xentimét. Tính $PQ$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Đoạn nối hai trung điểm ngắn hơn cạnh thứ ba.}
+\loigiai{Ta có $PQ=EF:2={{a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Tìm cạnh}
+
+\begin{exfb}
+\muc{1}
+Trong tam giác $ABC$, đường trung bình $MN=2$ xentimét song song với $BC$. Tính $BC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\node[above] at (1.55,1.175) {$2$};
+\end{tikzpicture}
+\shortans{4}
+\saithuong{1}{Cạnh song song dài hơn đường trung bình.}
+\loigiai{Ta có $BC=2\cdot2=4$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, đường trung bình $PQ={{a}}$ xentimét song song với $EF$. Độ dài $EF$ là \dien{${{2*a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{${{a}}$ xentimét}
+\loigiai{Cạnh $EF$ dài gấp đôi $PQ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Trong tam giác $GHI$, đường trung bình $ST=5$ xentimét song song với $HI$. Tính $HI$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\shortans{10}
+\saithuong{5}{Hai đoạn song song nhưng cạnh tam giác dài hơn.}
+\loigiai{Ta có $HI=2\cdot5=10$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Trong tam giác $KLM$, đường trung bình $PQ={{a}}$ xentimét song song với $LM$. Chọn độ dài $LM$.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\end{tikzpicture}
+\choice{\True ${{2*a}}$ xentimét}{${{a}}$ xentimét \sai{Cạnh song song dài gấp đôi đường trung bình.}}
+\loigiai{Ta có $LM=2\cdot{{a}}={{2*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9)
+Trong tam giác $UVW$, $X$ và $Y$ là trung điểm của $UV$ và $VW$, biết $XY={{a}}$ xentimét. Tính $UW$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Hãy nhân độ dài của đường trung bình với hai.}
+\loigiai{Ta có $UW=2\cdot XY={{2*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $ABC$, $M$ và $N$ là trung điểm của $AB$ và $AC$, biết $MN=10$ xentimét. Độ dài $BC$ là \dien{$20$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\thenhieu{$5$ xentimét}
+\loigiai{Cạnh $BC$ dài gấp đôi $MN$ nên dài $20$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(11,12)
+Trong tam giác $DEF$, $P$ và $Q$ là trung điểm của $DE$ và $DF$, biết $PQ={{a}}$ xentimét. Tính $EF$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Muốn tìm cạnh song song, hãy lấy hai lần độ dài đường trung bình.}
+\loigiai{Ta có $EF=2\cdot PQ={{2*a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Trong tam giác $ABC$, $MN$ là đường trung bình song song với $BC$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\dong{Đoạn $MN$ nối hai trung điểm.}
+\dongsai{Ta có $MN=2\cdot BC$.}{Đường trung bình chỉ dài bằng nửa cạnh thứ ba.}
+\loigiai{Hệ thức đúng là $BC=2\cdot MN$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, đường trung bình $PQ$ song song với $EF={{2*a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\dong{Ta có $PQ=\dfrac{EF}{2}$.}
+\dongsai{Vậy $PQ={{2*a}}$ xentimét.}{Bạn đã chép độ dài của cạnh song song mà chưa chia cho hai.}
+\loigiai{Ta có $PQ={{2*a}}:2={{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $GHI$, đường trung bình $ST=5$ xentimét song song với $HI$. Bạn An lấy $5:2$ để tính $HI$. Kéo phép tính đúng. \dien{$2\cdot5$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\thenhieu{$5:2$}{$5+2$}
+\loigiai{Cạnh $HI$ dài gấp đôi $ST$ nên nhân độ dài của $ST$ với $2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,7)
+Trong tam giác $KLM$, đường trung bình $PQ={{a}}$ xentimét song song với $LM$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\end{tikzpicture}
+\dongsai{Cạnh $LM$ ngắn hơn đoạn $PQ$.}{Cạnh thứ ba dài hơn đường trung bình song song với nó.}
+\dong{Ta tính $LM$ bằng phép nhân $2\cdot{{a}}$.}
+\loigiai{Cạnh $LM$ dài gấp đôi đoạn $PQ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8,9)
+Trong tam giác $UVW$, đường trung bình $XY$ song song với $UW={{2*a}}$ xentimét. Bạn An viết $XY=UW-2$. Chọn phép tính đúng.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\choice{\True ${{2*a}}:2$}{${{2*a}}-2$ \sai{Bằng nửa là chia cho hai, không phải bớt đi hai.}}
+\loigiai{Ta có $XY=UW:2={{a}}$ xentimét.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Trong tam giác $ABC$, $M$, $N$ là trung điểm của $AB$, $AC$ và $BC=30$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\dong{Đoạn $MN$ là đường trung bình của tam giác.}
+\dongsai{Ta tính $MN$ bằng cách chia độ dài $AB$ cho $2$.}{Cần chia độ dài của cạnh song song với đường trung bình.}
+\loigiai{Cạnh song song với $MN$ là $BC$, nên $MN=BC:2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(11,12)
+Trong tam giác $DEF$, đường trung bình $PQ={{a}}$ xentimét song song với $EF$. Bạn An lấy ${{a}}+2$ để tính $EF$. Điền kết quả đúng theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{Gấp đôi là nhân với hai, không phải cộng thêm hai.}
+\loigiai{Ta có $EF=2\cdot{{a}}={{2*a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Chu vi tam giác nhỏ}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(9,11)
+Trong tam giác $ABC$ có chu vi ${{2*a}}$ xentimét, $M$, $N$, $P$ là trung điểm của ba cạnh. Tính chu vi tam giác $MNP$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDefPoint(2,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N M,P N,P)
+\tkzDrawPoints(A,B,C,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Mỗi cạnh của tam giác nhỏ bằng nửa một cạnh của tam giác ban đầu.}
+\loigiai{Chu vi cần tìm là ${{2*a}}:2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(12,13)
+Tam giác $DEF$ có ba cạnh dài $6$, $8$, ${{2*a-14}}$ xentimét. Tính chu vi tam giác nối ba trung điểm theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDefPoint(2,0){R}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q P,R Q,R)
+\tkzDrawPoints(D,E,F,P,Q,R)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\tkzLabelPoints[below](R)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hãy chia tổng độ dài ba cạnh của tam giác ban đầu cho hai.}
+\loigiai{Chu vi cần tìm là $(6+8+{{2*a-14}}):2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(15,16)
+Khung tam giác $GHI$ có chu vi ${{2*a}}$ xentimét. Một khung nhỏ nối ba trung điểm. Chu vi khung nhỏ là \dien{${{a}}$ xentimét}.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDefPoint(3.825,1.225){U}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T S,U T,U)
+\tkzDrawPoints(G,H,I,S,T,U)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[right](U)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}{${{4*a}}$ xentimét}
+\loigiai{Mỗi cạnh của khung nhỏ bằng nửa cạnh tương ứng, nên chu vi cũng bằng nửa.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(18,19)
+Một tấm bìa tam giác $KLM$ có các cạnh dài $10$, $12$, ${{2*a-22}}$ xentimét. Tính chu vi tam giác nối ba trung điểm theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,0){K}
+\tkzDefPoint(0,2.05){L}
+\tkzDefPoint(4.15,2.35){M}
+\tkzDefPoint(1.375,1.025){P}
+\tkzDefPoint(3.45,1.175){Q}
+\tkzDefPoint(2.075,2.2){R}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q P,R Q,R)
+\tkzDrawPoints(K,L,M,P,Q,R)
+\tkzLabelPoints[below](K)
+\tkzLabelPoints[above left](L)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Mỗi cạnh mới chỉ bằng nửa một cạnh của tấm bìa.}
+\loigiai{Chu vi cần tìm là $(10+12+{{2*a-22}}):2={{a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b16:1}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $M$ nằm trên $AB$, $N$ nằm trên $AC$, $AM=MB={{a}}$ xentimét và $MN\parallel BC$. Đoạn $MN$ là \dien{đường trung bình} của tam giác $ABC$.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(A,B,C,M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\thenhieu{đường trung tuyến}
+\loigiai{Điểm $N$ cũng là trung điểm của một cạnh nên $MN$ nối hai trung điểm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b16:2}
+%@ a = chon(6,7)
+Hai thanh $PQ$ và $EF$ là đường trung bình và cạnh song song của một khung tam giác $DEF$. Biết $PQ={{a}}$ xentimét. Tính $EF$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(D,E,F,P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Thanh tạo thành cạnh khung dài gấp đôi thanh nối hai trung điểm.}
+\loigiai{Ta có $EF=2\cdot{{a}}={{2*a}}$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b16:1}
+Trong tam giác $GHI$, $S$ và $T$ lần lượt là trung điểm của $GH$ và $GI$. Chọn cạnh song song với $ST$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){G}
+\tkzDefPoint(3.7,0){H}
+\tkzDefPoint(3.95,2.45){I}
+\tkzDefPoint(1.85,0.85){S}
+\tkzDefPoint(1.975,2.075){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegments(S,T)
+\tkzDrawPoints(G,H,I,S,T)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[right](I)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[above left](T)
+\end{tikzpicture}
+\choice{\True $HI$}{$GI$ \sai{Cạnh chứa một đầu của đường trung bình cắt đường trung bình.}}
+\loigiai{Đường trung bình $ST$ song song với cạnh còn lại.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b16:2}
+%@ a = chon(8,9)
+Mái lều có mặt trước hình tam giác $KLM$, cạnh đáy $LM$ dài ${{2*a}}$ đềximét. Một thanh ngang $PQ$ nối trung điểm hai cạnh bên. Thanh dài bao nhiêu đềximét?
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){K}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(4,0){M}
+\tkzDefPoint(1.475,1.125){P}
+\tkzDefPoint(3.475,1.125){Q}
+\tkzDrawPolygon(K,L,M)
+\tkzDrawSegments(P,Q)
+\tkzDrawPoints(K,L,M,P,Q)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[below left](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Thanh ngang chỉ dài bằng nửa cạnh đáy.}
+\loigiai{Thanh ngang là đường trung bình nên dài ${{2*a}}:2={{a}}$ đềximét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b16:1}
+%@ a = chon(4,5)
+Trong tam giác $UVW$, $X$ nằm trên $UV$, $VX=XU={{a}}$ xentimét, $XY\parallel UW$ và $Y$ nằm trên $VW$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.95,2.25){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(4,0){W}
+\tkzDefPoint(1.475,1.125){X}
+\tkzDefPoint(2,0){Y}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegments(X,Y)
+\tkzDrawPoints(U,V,W,X,Y)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below left](V)
+\tkzLabelPoints[below right](W)
+\tkzLabelPoints[above left](X)
+\tkzLabelPoints[below](Y)
+\end{tikzpicture}
+\dong{Điểm $X$ là trung điểm của $UV$.}
+\dongsai{Điểm $Y$ chia $VW$ thành hai đoạn khác nhau.}{Đường song song qua trung điểm của một cạnh đi qua trung điểm của cạnh còn lại.}
+\loigiai{Ta có $Y$ là trung điểm của $VW$ nên $VY=YW$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b16:2}
+%@ a = chon(14,15)
+Tam giác $ABC$ có chu vi ${{2*a}}$ xentimét. Tính chu vi tam giác nối ba trung điểm theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.15,2.35){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0.575,1.175){M}
+\tkzDefPoint(2.575,1.175){N}
+\tkzDefPoint(2,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(M,N M,P N,P)
+\tkzDrawPoints(A,B,C,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Cả ba cạnh của tam giác nhỏ đều bằng nửa cạnh tương ứng.}
+\loigiai{Chu vi cần tìm là ${{2*a}}:2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+\kn{k8-b16:1}
+Trong tam giác $DEF$, $P$, $Q$, $R$ là trung điểm của $DE$, $DF$, $EF$. Hai đường trung bình có chung đầu mút $R$ là \dien{$PR$ và $QR$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.7){D}
+\tkzDefPoint(3.7,0){E}
+\tkzDefPoint(3.95,2.45){F}
+\tkzDefPoint(1.85,0.85){P}
+\tkzDefPoint(1.975,2.075){Q}
+\tkzDefPoint(3.825,1.225){R}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegments(P,Q P,R Q,R)
+\tkzDrawPoints(D,E,F,P,Q,R)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[right](F)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[above left](Q)
+\tkzLabelPoints[right](R)
+\end{tikzpicture}
+\thenhieu{$PQ$ và $QR$}{$PQ$ và $PR$}
+\loigiai{Hai đoạn cùng xuất phát từ $R$ và đến hai trung điểm còn lại là $PR$ và $QR$.}
+\end{exdien}
+
+\end{tram}

@@ -1,0 +1,1779 @@
+% =====================================================================
+% Toán 8 · Chương III. Tứ giác · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b14 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình thoi và hình vuông}
+
+\begin{tram}{Dùng tính chất hình thoi}
+\muctieu{Dùng tính chất bốn cạnh bằng nhau, hai đường chéo vuông góc và là các đường phân giác để tính độ dài, số đo góc.}
+\yccd{8.H3 · Giải thích và vận dụng được tính chất của hình thoi.}
+\kinang{k8-b14:1}
+
+\mannho{Bốn cạnh bằng nhau}
+\begin{exfb}
+\muc{1}
+Hình thoi $ABCD$ có cạnh $5$ xentimét. Tính chu vi theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\node[above left=2pt] at (-.9,.57) {$5$};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{10}{Chu vi gồm cả bốn cạnh.}
+\loigiai{Chu vi là $4\cdot5=20$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Hình thoi $MNPQ$ có cạnh ${{a}}$ xentimét. Điền chu vi theo xentimét. \dien{${{4*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){M}
+\tkzDefPoint(0,-1.14){N}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,1.14){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Chu vi là $4\cdot{{a}}={{4*a}}$ xentimét.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Hình thoi $ABCD$ có $BC={{a}}$ xentimét. Chọn chu vi của hình.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{4*a}}$ xentimét}{${{3*a}}$ xentimét \sai{Hãy tính cả cạnh đã cho.}}{${{2*a}}$ xentimét \sai{Hai cạnh chỉ cho một nửa chu vi.}}
+\loigiai{Chu vi là $4\cdot BC={{4*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Một khung hình thoi có chu vi $16$ xentimét. Tính độ dài mỗi cạnh theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{Chu vi gồm bốn cạnh bằng nhau.}
+\loigiai{Mỗi cạnh dài $16:4=4$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7,9)
+Hình thoi $ABCD$ có $AB={{a}}$ xentimét. Điền độ dài $CD$ theo xentimét. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a/2}}$}
+\loigiai{Hai cạnh $AB$ và $CD$ bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(11,13)
+Hình thoi $ABCD$ có chu vi ${{4*a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\dong{$AB=BC=CD=DA$.}
+\dongsai{$AB={{2*a}}$ xentimét.}{Lấy chu vi chia cho bốn cạnh bằng nhau.}
+\dong{Chu vi bằng $4\cdot AB$.}
+\loigiai{$AB={{4*a}}:4={{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(10,12)
+Một miếng ghép hình thoi có cạnh ${{a}}$ xentimét. Tính chu vi theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a*a}}}{Nhân độ dài một cạnh với số cạnh để tính chu vi.}
+\loigiai{Chu vi miếng ghép là $4\cdot{{a}}={{4*a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Đường chéo vuông góc, là phân giác}
+\begin{exfb}
+\muc{1}
+Hình thoi $ABCD$ có $\widehat{ABC}=120^\circ$. Tính $\widehat{ABD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.6,0){A}
+\tkzDefPoint(0,-0.92){B}
+\tkzDefPoint(1.6,0){C}
+\tkzDefPoint(0,0.92){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\shortans{60}
+\saithuong{120}{Đường chéo $BD$ chia góc tại $B$ thành hai góc bằng nhau.}
+\loigiai{$\widehat{ABD}=120^\circ:2=60^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(34,39)
+Hình thoi $MNPQ$ có $\widehat{NMQ}={{2*a}}^\circ$. Điền số đo $\widehat{NMP}$. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){M}
+\tkzDefPoint(0,-1.14){N}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,1.14){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}^\circ$}
+\loigiai{Đường chéo $MP$ là đường phân giác của góc tại $M$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hai đường chéo của hình thoi $ABCD$ cắt nhau tại $O$. Chọn số đo $\widehat{AOB}$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\choice{\True $90^\circ$}{$45^\circ$ \sai{Đường chéo chia đôi góc ở đỉnh, còn góc hỏi nằm ở giao điểm hai đường chéo.}}{$180^\circ$ \sai{$OA$ và $OB$ thuộc hai đường chéo khác nhau.}}
+\loigiai{Hai đường chéo của hình thoi vuông góc với nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(24,28)
+Hình thoi $ABCD$ có $\widehat{ADC}={{2*a}}^\circ$. Tính $\widehat{ADB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đường chéo $DB$ chia đôi góc tại $D$.}
+\loigiai{$\widehat{ADB}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(51,56)
+Hình thoi $ABCD$ có $\widehat{BCD}={{2*a}}^\circ$. Điền số đo $\widehat{ACD}$. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}^\circ$}
+\loigiai{Đường chéo $CA$ là đường phân giác của góc tại $C$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(48,53)
+Hình thoi $MNPQ$ có $\widehat{MNQ}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){M}
+\tkzDefPoint(0,-1.14){N}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,1.14){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\end{tikzpicture}
+\dongsai{$\widehat{MNP}={{a}}^\circ$.}{Góc tại $N$ gồm hai góc bằng nhau.}
+\dong{Đường chéo $NQ$ là đường phân giác của góc tại $N$.}
+\dong{$\widehat{QNP}={{a}}^\circ$.}
+\loigiai{$\widehat{MNP}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(61,64)
+Hình thoi $ABCD$ có $\widehat{DAC}={{a}}^\circ$. Tính $\widehat{DAB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Góc $DAB$ gồm cả hai góc do $AC$ chia ra.}
+\loigiai{$\widehat{DAB}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính cạnh từ hai đường chéo}
+\begin{exfb}
+\muc{2}
+Hình thoi $ABCD$ có $AC=6$ và $BD=8$ xentimét. Tính $AB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Trong tam giác vuông, dùng một nửa của mỗi đường chéo.}
+\loigiai{Hai nửa đường chéo dài $3$ và $4$ xentimét, nên $AB=\sqrt{3^2+4^2}=5$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Hình thoi $MNPQ$ có $MP={{6*a}}$ và $NQ={{8*a}}$ xentimét. Điền độ dài $MN$ theo xentimét. \dien{${{5*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){M}
+\tkzDefPoint(0,-1.6){N}
+\tkzDefPoint(1.2,0){P}
+\tkzDefPoint(0,1.6){Q}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{${{10*a}}$}
+\loigiai{Hai nửa đường chéo dài ${{3*a}}$ và ${{4*a}}$ xentimét, nên $MN={{5*a}}$ xentimét theo định lí Pythagore.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Hình thoi $ABCD$ có $AC={{2*a}}$ và $BD=22$ xentimét. Chọn biểu thức tính $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\choice{\True $\sqrt{ {{a}}^2+11^2}$}{$\sqrt{ {{2*a}}^2+22^2}$ \sai{Hai cạnh góc vuông chỉ bằng một nửa mỗi đường chéo.}}{${{a}}+11$ \sai{Không cộng trực tiếp hai cạnh góc vuông để tính cạnh huyền.}}
+\loigiai{Hai cạnh góc vuông dài ${{a}}$ và $11$ xentimét. Áp dụng định lí Pythagore để tính cạnh huyền $AB$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hình thoi $MNPQ$ có $MP=30$ và $NQ=16$ xentimét. Tính $NP$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){M}
+\tkzDefPoint(0,-1.14){N}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,1.14){Q}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{17}
+\saithuong{23}{Không cộng trực tiếp hai nửa đường chéo để tính cạnh huyền.}
+\loigiai{$NP=\sqrt{15^2+8^2}=17$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,2)
+Hình thoi $ABCD$ có $AC={{48*a}}$ và $BD={{14*a}}$ xentimét. Điền độ dài $BC$ theo xentimét. \dien{${{25*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{${{31*a}}$}
+\loigiai{$BC=\sqrt{ {{24*a}}^2+{{7*a}}^2}={{25*a}}$ xentimét.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,6)
+Hai đường chéo của hình thoi $ABCD$ cắt nhau tại $O$. Biết $AC={{8*a}}$ và $BD={{6*a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dong{$AO={{4*a}}$ xentimét và $BO={{3*a}}$ xentimét.}
+\dong{Tam giác $AOB$ vuông tại $O$.}
+\dongsai{$AB=AO+BO$.}{Tính cạnh huyền bằng định lí Pythagore.}
+\loigiai{$AB=\sqrt{ {{4*a}}^2+{{3*a}}^2}={{5*a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Hình thoi $MNPQ$ có hai đường chéo dài ${{10*a}}$ và ${{24*a}}$ xentimét. Tính $PQ$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){M}
+\tkzDefPoint(0,-1.6){N}
+\tkzDefPoint(1.2,0){P}
+\tkzDefPoint(0,1.6){Q}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{{{13*a}}}
+\saithuong{{{17*a}}}{Cần cộng bình phương của hai nửa đường chéo rồi tìm cạnh huyền.}
+\loigiai{$PQ=\sqrt{ {{5*a}}^2+{{12*a}}^2}={{13*a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhận biết hình thoi}
+\muctieu{Chọn dấu hiệu phù hợp để nhận biết hình thoi từ dữ kiện về cạnh hoặc đường chéo.}
+\yccd{8.H3 · Giải thích được dấu hiệu nhận biết hình thoi.}
+\kinang{k8-b14:2}
+
+\mannho{Có là hình thoi không}
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào đúng nhóm.
+\nhom{Là hình thoi}{Hình bình hành có hai đường chéo vuông góc}{Tứ giác có bốn cạnh bằng nhau}
+\nhom{Không là hình thoi}{Hình bình hành có hai cạnh kề không bằng nhau}
+\loigiai{Hình bình hành có hai đường chéo vuông góc là hình thoi, và hình thoi có bốn cạnh bằng nhau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Hình bình hành $ABCD$ có $AB=BC={{a}}$ xentimét. Kết luận nào đúng?
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\choice{\True $ABCD$ là hình thoi.}{Chưa đủ dữ kiện. \sai{Hai cạnh đối của hình bình hành bằng nhau, hãy xét cả bốn cạnh.}}
+\loigiai{Hai cạnh kề bằng nhau nên cả bốn cạnh bằng nhau.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+%@ a = chon(6,7)
+Xếp các phát biểu về hình bình hành vào đúng nhóm.
+\luon{Hình bình hành có hai cạnh kề cùng dài ${{a}}$ xentimét là hình thoi.}
+\cokhi{Hình bình hành có một cạnh dài ${{a}}$ xentimét là hình thoi.}
+\khong{Hình bình hành có hai cạnh kề dài ${{a}}$ và ${{a+2}}$ xentimét là hình thoi.}
+\loigiai{Hai cạnh kề của hình bình hành phải bằng nhau để hình đó là hình thoi.}
+\end{exld}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Hình bình hành $ABCD$ có hai đường chéo dài ${{6*a}}$ và ${{8*a}}$ xentimét, cắt nhau tại $O$ và $\widehat{AOB}=90^\circ$. Điền tên hình cụ thể nhất. \dien{Hình thoi}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{Hình vuông}
+\loigiai{Hai đường chéo vuông góc nên đây là hình thoi. Hai đường chéo không bằng nhau nên đây chưa phải hình vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Tứ giác $ABCD$ có $AB=AD={{a}}$ và $CB=CD={{a+1}}$ xentimét. Tứ giác đó có là hình thoi không?
+\begin{tikzpicture}
+\tkzDefPoint(-1.3,0){A}
+\tkzDefPoint(0,-1){B}
+\tkzDefPoint(1.75,0){C}
+\tkzDefPoint(0,1){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\choice{\True Không.}{Có. \sai{Hai cặp cạnh kề bằng nhau từng cặp vẫn có thể có hai độ dài khác nhau.}}
+\loigiai{Vì $AB\ne CB$ nên tứ giác không có bốn cạnh bằng nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,5)
+Kéo các hình bình hành vào nhóm theo dữ kiện về cạnh.
+\nhom{Là hình thoi}{Hai cạnh kề cùng dài ${{a}}$ xentimét}
+\nhom{Chưa đủ dữ kiện}{Hai cạnh đối cùng dài ${{a+1}}$ xentimét}{Chu vi bằng ${{4*a}}$ xentimét}
+\loigiai{Hai cạnh kề bằng nhau là đủ. Hai cạnh đối bằng nhau là tính chất chung của hình bình hành, còn chu vi chỉ cho tổng độ dài các cạnh.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Một bạn xét hình chữ nhật có hai đường chéo bằng nhau và không vuông góc. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{Hình chữ nhật cũng là hình bình hành.}
+\dongsai{Vậy hình chữ nhật này là hình thoi.}{Hai đường chéo bằng nhau không phải dấu hiệu nhận biết hình thoi.}
+\dong{Hai đường chéo bằng nhau.}
+\loigiai{Hình thoi có hai đường chéo vuông góc, nên hình chữ nhật này không là hình thoi.}
+\end{exloi}
+
+\mannho{Dữ kiện ↔ dấu hiệu}
+\begin{exmatch}
+\muc{2}
+Nối mỗi dữ kiện đủ để kết luận tứ giác $ABCD$ là hình thoi với dấu hiệu tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\pair{$AB=BC=CD=DA$}{Tứ giác có bốn cạnh bằng nhau}
+\pair{$ABCD$ là hình bình hành và $AC\perp BD$}{Hình bình hành có hai đường chéo vuông góc}
+\loigiai{Có thể dùng dấu hiệu về bốn cạnh hoặc dấu hiệu về hai đường chéo của hình bình hành.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Tứ giác $ABCD$ có $AB=BC=CD=DA={{a}}$ xentimét. Điền dấu hiệu để kết luận $ABCD$ là hình thoi. \dien{Bốn cạnh bằng nhau}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{Hai cạnh đối bằng nhau}
+\loigiai{Đề bài cho cả bốn cạnh cùng một độ dài.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Hình bình hành $ABCD$ có $OA=OC={{a}}$ xentimét và $AC\perp BD$ tại $O$. Dữ kiện nào giúp kết luận đó là hình thoi?
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\choice{\True $AC\perp BD$}{$OA=OC$ \sai{Mọi hình bình hành đều có hai đường chéo cắt nhau tại trung điểm.}}
+\loigiai{Hai đường chéo vuông góc là dấu hiệu nhận biết hình thoi trong hình bình hành.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(7,8)
+Nối dữ kiện của hình bình hành $ABCD$ với dấu hiệu nhận biết hình thoi.
+\pair{$AB=BC={{a}}$ xentimét}{Hai cạnh kề bằng nhau}
+\pair{$BD$ chia góc $ABC$ thành hai góc $54^\circ$}{Một đường chéo là đường phân giác của một góc}
+\loigiai{Trong hình bình hành, mỗi dữ kiện đủ để kết luận hình đó là hình thoi.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Trong hình bình hành $ABCD$, biết $\widehat{BAC}=\widehat{CAD}$. Điền vai trò của $AC$ dùng để nhận biết hình thoi. \dien{Đường phân giác của góc tại $A$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{Đường trung trực của $BD$}
+\loigiai{Hai góc $BAC$ và $CAD$ kề nhau và có số đo bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,8)
+Hình bình hành $ABCD$ có $AB=AD={{a}}$ xentimét. Chạm vào dòng nêu sai dấu hiệu.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\dongsai{Dùng dấu hiệu hai đường chéo bằng nhau để kết luận $ABCD$ là hình thoi.}{Dữ kiện so sánh hai cạnh chung đỉnh $A$.}
+\dong{$AB$ và $AD$ là hai cạnh kề.}
+\dong{Hai cạnh kề cùng dài ${{a}}$ xentimét.}
+\loigiai{Hình bình hành có hai cạnh kề bằng nhau là hình thoi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Tứ giác $ABCD$ có $OA=OC={{3*a}}$, $OB=OD={{4*a}}$ xentimét và $AC\perp BD$ tại $O$. Điền dấu hiệu kết luận hình bình hành $ABCD$ là hình thoi. \dien{Hai đường chéo vuông góc}
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{Hai đường chéo cắt nhau tại trung điểm}
+\loigiai{Trung điểm chung cho biết đây là hình bình hành. Hai đường chéo vuông góc cho biết đây là hình thoi.}
+\end{exdien}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Hai đường chéo của tứ giác $ABCD$ vuông góc tại $O$ và $OA\ne OC$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.3,0){A}
+\tkzDefPoint(0,-1){B}
+\tkzDefPoint(1.75,0){C}
+\tkzDefPoint(0,1){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dong{$AC\perp BD$.}
+\dong{$O$ không là trung điểm của $AC$.}
+\dongsai{$ABCD$ là hình thoi.}{Cần xét xem hai đường chéo có cắt nhau tại trung điểm của mỗi đường không.}
+\loigiai{Hình thoi là hình bình hành nên hai đường chéo phải cắt nhau tại trung điểm của mỗi đường.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Hình bình hành $ABCD$ có $AB=CD={{a}}$ và $BC=DA={{a-2}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.85,0){B}
+\tkzDefPoint(3.65,1.65){C}
+\tkzDefPoint(0.8,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{$AB$ và $CD$ là hai cạnh đối.}
+\dongsai{$ABCD$ là hình thoi vì $AB=CD$.}{Hai cạnh đối của mọi hình bình hành đều bằng nhau.}
+\dong{$AB$ và $BC$ không bằng nhau.}
+\loigiai{Hai cạnh kề không bằng nhau nên $ABCD$ không là hình thoi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Một bạn kết luận tứ giác $ABCD$ là hình thoi vì $AB=AD={{a}}$ và $CB=CD={{a+1}}$ xentimét. Điền dữ kiện bác bỏ kết luận. \dien{$AB\ne BC$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.3,0){A}
+\tkzDefPoint(0,-1){B}
+\tkzDefPoint(1.75,0){C}
+\tkzDefPoint(0,1){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AB=AD$}
+\loigiai{Hình thoi có bốn cạnh bằng nhau, nhưng $AB$ ngắn hơn $BC$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Một bạn nói hình bình hành là hình thoi nếu hai đường chéo bằng nhau. Chọn hình bác bỏ nhận xét đó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Hình chữ nhật có hai cạnh kề khác nhau.}{Hình vuông. \sai{Hình vuông có bốn cạnh bằng nhau nên vẫn là hình thoi.}}
+\loigiai{Hình chữ nhật có hai đường chéo bằng nhau, nhưng khi hai cạnh kề khác nhau thì hình đó không là hình thoi.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,7)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ và $BC={{a-3}}$ xentimét, hai đường chéo cắt nhau tại $O$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDefPoint(1.6,0.875){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dongsai{$ABCD$ là hình thoi vì hai đường chéo có chung trung điểm.}{Đây là tính chất chung của hình bình hành.}
+\dong{$AO=OC$.}
+\dong{$BO=OD$.}
+\loigiai{Hai cạnh kề khác nhau nên $ABCD$ không là hình thoi.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5)
+Hình bình hành $ABCD$ có $\widehat{BAC}={{2*a}}^\circ$ và $\widehat{CAD}={{5*a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.85,0){B}
+\tkzDefPoint(3.65,1.65){C}
+\tkzDefPoint(0.8,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{$AC$ là một đường chéo.}
+\dong{Hai góc $BAC$ và $CAD$ có số đo khác nhau.}
+\dongsai{$ABCD$ là hình thoi vì có đường chéo $AC$.}{Đường chéo của hình thoi phải chia đôi góc ở đỉnh.}
+\loigiai{Vì $\widehat{BAC}\ne\widehat{CAD}$ nên $ABCD$ không là hình thoi.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Hai đường chéo của hình bình hành $ABCD$ dài ${{6*a}}$ và ${{8*a}}$ xentimét, cắt nhau tại $O$ và $\widehat{AOB}=90^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dongsai{$ABCD$ không là hình thoi vì hai đường chéo không bằng nhau.}{Hình thoi không bắt buộc có hai đường chéo bằng nhau.}
+\dong{Hai đường chéo của $ABCD$ vuông góc.}
+\dong{Hai đường chéo của $ABCD$ có độ dài khác nhau.}
+\loigiai{Hình bình hành có hai đường chéo vuông góc là hình thoi.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Dùng tính chất hình vuông}
+\muctieu{Kết hợp tính chất hình chữ nhật và hình thoi để tính góc, cạnh, đường chéo, chu vi và diện tích.}
+\yccd{8.H3 · Giải thích và vận dụng được tính chất của hình vuông.}
+\kinang{k8-b14:3}
+
+\mannho{Góc, cạnh, đường chéo}
+\begin{exfb}
+\muc{1}
+Hình vuông $ABCD$ có đường chéo $AC$. Tính $\widehat{BAC}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{45}
+\saithuong{90}{Đường chéo chia đôi góc vuông tại $A$.}
+\loigiai{$\widehat{BAC}=90^\circ:2=45^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Hình vuông $MNPQ$ có $MN={{a}}$ xentimét. Điền độ dài $PQ$ theo xentimét. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Bốn cạnh của hình vuông bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7,9)
+Hình vuông $ABCD$ có $AC={{a}}$ xentimét. Chọn độ dài $BD$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{a}}$ xentimét}{${{a/2}}$ xentimét \sai{Nửa đường chéo là đoạn từ một đỉnh đến giao điểm của hai đường chéo.}}
+\loigiai{Hai đường chéo của hình vuông bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(10,12)
+Hình vuông $ABCD$ có $AC={{2*a}}$ xentimét, hai đường chéo cắt nhau tại $O$. Tính $AO$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Giao điểm là trung điểm của mỗi đường chéo.}
+\loigiai{$AO=AC:2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hai đường chéo của hình vuông $MNPQ$ cắt nhau tại $O$. Điền số đo $\widehat{MON}$. \dien{$90^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{$45^\circ$}
+\loigiai{Hai đường chéo hình vuông vuông góc với nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(13,15)
+Hình vuông $ABCD$ có $OA={{a}}$ xentimét, với $O$ là giao điểm hai đường chéo. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dong{$OA=OC$.}
+\dongsai{$BD={{a}}$ xentimét.}{$OA$ chỉ là một nửa đường chéo $AC$.}
+\dong{$AC=BD$.}
+\loigiai{$BD=AC=2\cdot OA={{2*a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,6)
+Hai đường chéo của hình vuông $MNPQ$ cắt nhau tại $O$. Biết $OQ={{a}}$ xentimét, tính $OM$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Cả hai đoạn cần so sánh đều là nửa đường chéo.}
+\loigiai{Hai đường chéo bằng nhau nên $OM=OQ={{a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Đường chéo hình vuông}
+\begin{ex}
+\muc{2}
+Hình vuông $ABCD$ có cạnh $3$ xentimét. Chọn độ dài $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True $3\sqrt{2}$ xentimét}{$6$ xentimét \sai{Không cộng trực tiếp hai cạnh góc vuông để tính cạnh huyền.}}{$\sqrt{6}$ xentimét \sai{Cần bình phương mỗi cạnh trước khi cộng.}}
+\loigiai{$AC=\sqrt{3^2+3^2}=3\sqrt{2}$ xentimét.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Hình vuông $MNPQ$ có cạnh ${{a}}$ xentimét. Điền độ dài $NQ$ theo xentimét. \dien{${{a}}\sqrt{2}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Đường chéo bằng độ dài cạnh nhân với $\sqrt{2}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Hình vuông $ABCD$ có $AB={{a}}$ xentimét. Tính bình phương độ dài $AC$ theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{{{2*a*a}}}
+\saithuong{{{2*a}}}{Hãy cộng bình phương hai cạnh góc vuông.}
+\loigiai{$AC^2=AB^2+BC^2=2\cdot{{a}}^2={{2*a*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Hình vuông $ABCD$ có cạnh ${{a}}$ xentimét. Chọn biểu thức tính $BD$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True $\sqrt{2\cdot{{a}}^2}$}{$\sqrt{2\cdot{{a}}}$ \sai{Phải bình phương độ dài mỗi cạnh.}}{$\sqrt{ {{a}}^2}$ \sai{Còn thiếu bình phương của cạnh góc vuông thứ hai.}}
+\loigiai{Tam giác $BAD$ vuông tại $A$, nên $BD=\sqrt{BA^2+AD^2}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hình vuông $MNPQ$ có $MP=8\sqrt{2}$ xentimét. Tính $MN$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{16}{Chia độ dài đường chéo cho $\sqrt{2}$ để tìm cạnh.}
+\loigiai{Vì $MP=MN\sqrt{2}$ nên $MN=8$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(9,10)
+Hình vuông $ABCD$ có cạnh ${{a}}$ xentimét. Chạm vào dòng sai khi tính $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{$AC^2=AB^2+BC^2$.}
+\dong{$AC^2=2\cdot{{a}}^2$.}
+\dongsai{$AC={{2*a}}$ xentimét.}{Để tìm độ dài $AC$, lấy căn bậc hai số học của bình phương vừa tính.}
+\loigiai{$AC=\sqrt{2\cdot{{a}}^2}={{a}}\sqrt{2}$ xentimét.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(11,12)
+Một tấm kính hình vuông có cạnh ${{a}}$ xentimét. Chọn độ dài đường chéo.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\choice{\True ${{a}}\sqrt{2}$ xentimét}{${{a*a}}\sqrt{2}$ xentimét \sai{Nhân độ dài cạnh với căn bậc hai số học của hai, không dùng bình phương cạnh.}}
+\loigiai{Mỗi đường chéo là cạnh huyền của tam giác vuông cân có cạnh góc vuông dài ${{a}}$ xentimét.}
+\end{ex}
+
+\mannho{Chu vi, diện tích}
+\begin{exfb}
+\muc{2}
+Một viên gạch hình vuông có chu vi $20$ xentimét. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\shortans{25}
+\saithuong{20}{Chia chu vi cho bốn rồi bình phương cạnh.}
+\loigiai{Diện tích là $(20:4)^2=25$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Miếng giấy hình vuông có cạnh ${{a}}$ xentimét. Điền diện tích theo xentimét vuông. \dien{${{a*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}
+\loigiai{Diện tích là ${{a}}^2={{a*a}}$ xentimét vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Một tấm bìa hình vuông có cạnh ${{a}}$ xentimét. Chọn chu vi của tấm bìa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\choice{\True ${{4*a}}$ xentimét}{${{a*a}}$ xentimét \sai{Bình phương cạnh dùng để tính diện tích.}}{${{2*a}}$ xentimét \sai{Cần cộng độ dài của cả bốn cạnh.}}
+\loigiai{Chu vi là $4\cdot{{a}}={{4*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9)
+Một miếng lót hình vuông có chu vi ${{4*a}}$ xentimét. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\shortans{{{a*a}}}
+\saithuong{{{4*a}}}{Chu vi và diện tích được tính theo hai công thức khác nhau.}
+\loigiai{Diện tích là $({{4*a}}:4)^2={{a*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối diện tích của mỗi miếng ghép hình vuông với độ dài cạnh của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\pair{$36$ xentimét vuông}{$6$ xentimét}
+\pair{$49$ xentimét vuông}{$7$ xentimét}
+\loigiai{Độ dài cạnh là căn bậc hai số học của số đo diện tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(10,11)
+Một khăn vuông có cạnh ${{a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\dong{Đường viền khăn gồm bốn cạnh bằng nhau.}
+\dongsai{Diện tích là ${{2*a}}$ xentimét vuông.}{Tính diện tích bằng tích của hai cạnh kề.}
+\dong{Đường viền dài ${{4*a}}$ xentimét.}
+\loigiai{Diện tích khăn là ${{a}}\cdot{{a}}={{a*a}}$ xentimét vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(13,14)
+Một tấm gỗ hình vuông có diện tích ${{a*a}}$ xentimét vuông. Tính chu vi theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Độ dài một cạnh chỉ bằng một phần tư chu vi.}
+\loigiai{Mỗi cạnh dài $\sqrt{ {{a*a}} }={{a}}$ xentimét, nên chu vi là ${{4*a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhận biết hình vuông}
+\muctieu{Thêm một điều kiện vào hình chữ nhật hoặc hình thoi để nhận biết hình vuông.}
+\yccd{8.H3 · Giải thích được dấu hiệu nhận biết hình vuông.}
+\kinang{k8-b14:4}
+
+\mannho{Thêm một điều kiện}
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với điều kiện thêm vào để nhận biết hình vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\pair{Hình chữ nhật}{Có hai cạnh kề bằng nhau}
+\pair{Hình thoi}{Có một góc vuông}
+\loigiai{Hình chữ nhật cần thêm điều kiện về cạnh, hình thoi cần thêm điều kiện về góc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ xentimét. Điền độ dài cần có của $BC$ để $ABCD$ là hình vuông. \dien{${{a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(52,58)
+Hình thoi $ABCD$ có $\widehat{ABC}={{a}}^\circ$. Cần đổi số đo góc $ABC$ thành bao nhiêu để hình thoi trở thành hình vuông?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\choice{\True $90^\circ$}{${{180-a}}^\circ$ \sai{Đây là số đo góc kề hiện tại, chưa đủ để có góc vuông.}}
+\loigiai{Hình thoi có một góc vuông là hình vuông.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6,7)
+Nối mỗi hình với dữ kiện về đường chéo cần thêm để kết luận đó là hình vuông.
+\pair{Hình chữ nhật $ABCD$ có $AC=BD={{a}}$ xentimét}{$AC\perp BD$}
+\pair{Hình thoi $MNPQ$ có $MP={{a+1}}$ xentimét}{$NQ={{a+1}}$ xentimét}
+\loigiai{Hình chữ nhật đã có hai đường chéo bằng nhau. Hình thoi đã có hai đường chéo vuông góc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Điền tính chất cần thêm vào hai đường chéo của hình chữ nhật $ABCD$ để nhận biết hình vuông. \dien{Vuông góc với nhau}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{Cắt nhau tại trung điểm của mỗi đường}
+\loigiai{Hai đường chéo vuông góc cho biết hình chữ nhật cũng là hình thoi.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(8,9)
+Một hình thoi có một đường chéo dài ${{a}}$ xentimét. Chạm vào dòng nêu sai điều kiện cần thêm để thành hình vuông.
+\begin{tikzpicture}
+\tkzDefPoint(-1.8,0){A}
+\tkzDefPoint(0,-1.14){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDefPoint(0,1.14){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\dongsai{Hai đường chéo có chung trung điểm.}{Mọi hình thoi đều có tính chất này.}
+\dong{Có một góc vuông.}
+\dong{Đường chéo kia cũng dài ${{a}}$ xentimét.}
+\loigiai{Một góc vuông hoặc hai đường chéo bằng nhau đều đủ để hình thoi là hình vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(10,11)
+Hình chữ nhật $MNPQ$ có $MP={{a}}$ xentimét. Khi hình chữ nhật này là hình vuông, góc nhọn giữa đường chéo $MP$ và cạnh $MN$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(3.2,1.75){P}
+\tkzDefPoint(0,1.75){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\shortans{45}
+\saithuong{90}{Đường chéo chia đôi góc vuông ở đỉnh hình vuông.}
+\loigiai{Góc cần có là $90^\circ:2=45^\circ$.}
+\end{exfb}
+
+\mannho{Có là hình vuông không}
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào đúng nhóm.
+\nhom{Là hình vuông}{Hình thoi có một góc vuông}{Hình chữ nhật có hai đường chéo vuông góc}
+\nhom{Không là hình vuông}{Hình thoi có một góc nhọn}
+\loigiai{Hình vuông có bốn góc vuông và hai đường chéo vuông góc.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6)
+Hình chữ nhật $ABCD$ có $AB=BC={{a}}$ xentimét. Có thể kết luận $ABCD$ là hình vuông không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Có.}{Chưa đủ dữ kiện. \sai{Dữ kiện đã cho hai cạnh kề của hình chữ nhật bằng nhau.}}
+\loigiai{Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+%@ a = chon(5,7)
+Xếp các phát biểu về hình thoi vào đúng nhóm.
+\luon{Hình thoi có hai đường chéo cùng dài ${{a}}$ xentimét là hình vuông.}
+\cokhi{Hình thoi có một đường chéo dài ${{a}}$ xentimét là hình vuông.}
+\khong{Hình thoi có hai đường chéo dài ${{a}}$ và ${{a+2}}$ xentimét là hình vuông.}
+\loigiai{Trong hình thoi, hai đường chéo bằng nhau là dấu hiệu nhận biết hình vuông.}
+\end{exld}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(57,63)
+Hình thoi $ABCD$ có $\widehat{BAD}={{a}}^\circ$. \dien{Không thể} kết luận $ABCD$ là hình vuông.
+\begin{tikzpicture}
+\tkzDefPoint(-1.6,0){A}
+\tkzDefPoint(0,-0.92){B}
+\tkzDefPoint(1.6,0){C}
+\tkzDefPoint(0,0.92){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\thenhieu{Có thể}
+\loigiai{Hình vuông có bốn góc vuông. Góc tại $A$ của hình thoi này là góc nhọn.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4,5)
+Kéo các hình chữ nhật vào nhóm theo dữ kiện về cạnh.
+\nhom{Đủ dữ kiện để kết luận là hình vuông}{Hai cạnh kề cùng dài ${{a}}$ xentimét}
+\nhom{Chưa đủ dữ kiện}{Hai cạnh đối cùng dài ${{a}}$ xentimét}{Chu vi bằng ${{4*a}}$ xentimét}
+\loigiai{Cần biết hai cạnh kề bằng nhau. Hai cạnh đối bằng nhau hoặc chỉ biết chu vi đều chưa đủ.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Một bạn kết luận mọi hình chữ nhật đều là hình vuông. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{Hình chữ nhật có bốn góc vuông.}
+\dong{Hai đường chéo hình chữ nhật bằng nhau.}
+\dongsai{Hai cạnh kề của hình chữ nhật luôn bằng nhau.}{Hình chữ nhật có thể có chiều dài và chiều rộng khác nhau.}
+\loigiai{Hình chữ nhật chỉ là hình vuông khi có hai cạnh kề bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9,10)
+Hình thoi $ABCD$ có $AC=BD={{a}}$ xentimét. Chọn tên hình cụ thể nhất của $ABCD$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Hình vuông.}{Hình thoi có góc nhọn. \sai{Hai đường chéo bằng nhau trong hình thoi dẫn đến các góc vuông.}}
+\loigiai{Hình thoi có hai đường chéo bằng nhau là hình vuông.}
+\end{ex}
+
+\mannho{Sơ đồ các tứ giác}
+\begin{exsx}
+\muc{2}
+Từ hình bình hành, xếp đường đi qua hình chữ nhật đến hình vuông.
+\buoc{Hình bình hành}
+\buoc{Hình chữ nhật}
+\buoc{Hình vuông}
+\loigiai{Thêm một góc vuông để được hình chữ nhật, rồi thêm hai cạnh kề bằng nhau để được hình vuông.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(7,8)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ xentimét. Điền độ dài $AD$ để thêm điều kiện cho mũi tên từ hình chữ nhật đến hình vuông. \dien{${{a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a+1}}$ xentimét}
+\loigiai{Hai cạnh $AB$ và $AD$ kề nhau, nên phải có cùng độ dài.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Trên đường đi từ hình bình hành qua hình thoi đến hình vuông, điều kiện nào đặt ở mũi tên đầu tiên?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\end{tikzpicture}
+\choice{\True Hai cạnh kề bằng nhau.}{Có một góc vuông. \sai{Điều kiện này đưa hình bình hành thành hình chữ nhật.}}
+\loigiai{Hình bình hành có hai cạnh kề bằng nhau là hình thoi.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(9,10)
+Hình thoi $ABCD$ có $AC={{a}}$ xentimét. Điền độ dài $BD$ cho mũi tên từ hình thoi sang hình vuông. \dien{${{a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{Hình thoi có hai đường chéo bằng nhau là hình vuông.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5,6)
+Nối mỗi mũi tên từ hình bình hành với dữ kiện đủ dùng.
+\pair{Đến hình chữ nhật}{Hai đường chéo cùng dài ${{a}}$ xentimét}
+\pair{Đến hình thoi}{Hai cạnh kề cùng dài ${{a}}$ xentimét}
+\loigiai{Hai đường chéo bằng nhau cho hình chữ nhật. Hai cạnh kề bằng nhau cho hình thoi.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Hình bình hành $ABCD$ có $AC={{6*a}}$ và $BD={{8*a}}$ xentimét, vuông góc tại $O$. Chạm vào mũi tên sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\dong{Hình bình hành đến hình thoi: Hai đường chéo vuông góc.}
+\dongsai{Hình thoi đến hình vuông: Hai đường chéo có độ dài khác nhau.}{Hình vuông có hai đường chéo bằng nhau.}
+\dong{Hình thoi đến hình vuông: Có một góc vuông.}
+\loigiai{Ở hình này, hai đường chéo vuông góc cho biết $ABCD$ là hình thoi. Vì chúng khác độ dài nên $ABCD$ không là hình vuông.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Để được hình vuông qua hình thoi, xếp hình bình hành và hai mũi tên theo thứ tự.
+\buoc{Hình bình hành}
+\buoc{Thêm hai cạnh kề bằng nhau}
+\buoc{Thêm hai đường chéo bằng nhau}
+\loigiai{Sau mũi tên thứ nhất thu được hình thoi. Sau mũi tên thứ hai thu được hình vuông.}
+\end{exsx}
+
+\mannho{Nhận dạng tứ giác}
+\begin{ex}
+\muc{3}
+Tứ giác $ABCD$ có hai đường chéo bằng nhau, vuông góc và cắt nhau tại trung điểm. Chọn tên hình cụ thể nhất.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\choice{\True Hình vuông.}{Hình chữ nhật có hai cạnh kề khác nhau. \sai{Hai đường chéo vuông góc còn cho biết đây là hình thoi.}}{Hình thoi có một góc nhọn. \sai{Hai đường chéo bằng nhau còn cho biết đây là hình chữ nhật.}}
+\loigiai{Trung điểm chung cho hình bình hành. Hai đường chéo bằng nhau và vuông góc cho hình vuông.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4,5)
+Tứ giác $MNPQ$ có $OM=ON=OP=OQ={{a}}$ xentimét, $MP\perp NQ$ tại $O$. Điền độ dài đường chéo $MP$ của hình vuông đó. \dien{${{2*a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.45,0){N}
+\tkzDefPoint(2.45,2.45){P}
+\tkzDefPoint(0,2.45){Q}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\thenhieu{${{a}}$ xentimét}
+\loigiai{$MP=2\cdot OM={{2*a}}$ xentimét.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(4,6)
+Tứ giác $ABCD$ có $OA=OC={{3*a}}$ và $OB=OD={{4*a}}$ xentimét, $AC\perp BD$ tại $O$. Chọn tên hình cụ thể nhất.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){A}
+\tkzDefPoint(0,-1.6){B}
+\tkzDefPoint(1.2,0){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\choice{\True Hình thoi có hai đường chéo khác nhau.}{Hình vuông. \sai{Hình vuông còn cần hai đường chéo bằng nhau.}}{Hình chữ nhật có hai cạnh kề khác nhau. \sai{Hai đường chéo của hình chữ nhật phải bằng nhau.}}
+\loigiai{Hai đường chéo có chung trung điểm và vuông góc nên đây là hình thoi. Chúng không bằng nhau nên hình thoi này không là hình vuông.}
+\end{ex}
+
+\begin{expl}
+\muc{3}
+%@ a = chon(5,6)
+Hai đường chéo của mỗi tứ giác dưới đây có chung trung điểm. Kéo mỗi trường hợp vào đúng nhóm.
+\nhom{Đủ dữ kiện để kết luận là hình vuông}{Hai đường chéo vuông góc, cùng dài ${{a}}$ xentimét}
+\nhom{Chưa đủ dữ kiện}{Hai đường chéo cùng dài ${{a+1}}$ xentimét}{Hai đường chéo vuông góc, một đường dài ${{a+2}}$ xentimét}
+\loigiai{Trung điểm chung cho biết tứ giác là hình bình hành. Để là hình vuông, hai đường chéo cần vừa bằng nhau vừa vuông góc.}
+\end{expl}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Hai đường chéo tứ giác $ABCD$ vuông góc, cắt nhau tại trung điểm $O$ và cùng dài ${{2*a}}$ xentimét. Tính $OB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.45,0){B}
+\tkzDefPoint(2.45,2.45){C}
+\tkzDefPoint(0,2.45){D}
+\tkzDefPoint(1.225,1.225){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\node[above right=2pt] at (O) {$O$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đoạn $OB$ bằng một nửa đường chéo $BD$.}
+\loigiai{$OB=BD:2={{a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}

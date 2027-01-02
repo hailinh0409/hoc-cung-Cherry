@@ -1,0 +1,506 @@
+% =====================================================================
+% Toán 8 · Chương IX. Tam giác đồng dạng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b37 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình đồng dạng}
+
+\begin{tram}{Nhận ra hình đồng dạng}
+\muctieu{Nhận ra các hình đồng dạng, xác định tâm phối cảnh và tính tỉ số phối cảnh.}
+\yccd{8.H9 · Nhận biết được hình đồng dạng phối cảnh và hình đồng dạng.}
+\kinang{k8-b37:1}
+
+\mannho{Có đồng dạng không}
+
+\begin{ex}
+\muc{1}
+Hai hình chữ nhật $P$ và $Q$ trong hình có đồng dạng không?
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(4,0){E}
+\tkzDefPoint(10,0){F}
+\tkzDefPoint(10,4){G}
+\tkzDefPoint(4,4){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (1.5,1) {$P$};
+\node at (7,2) {$Q$};
+\tkzLabelSegment[below](A,B){$3$}
+\tkzLabelSegment[left](A,D){$2$}
+\tkzLabelSegment[below](E,F){$6$}
+\tkzLabelSegment[right](F,G){$4$}
+\end{tikzpicture}
+\choice{\True Có.}{Không. \sai{Hai hình có thể khác kích thước. Cả hai kích thước của hình $Q$ đều gấp đôi kích thước tương ứng của hình $P$.}}
+\loigiai{Hình $Q$ là hình $P$ được phóng to đều với hệ số $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Phóng to hình $P$ cho đến khi có cùng chiều dài với hình $Q$. Khi đó chiều rộng của hình phóng to \dien{bé hơn} chiều rộng của hình $Q$.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(5,0){E}
+\tkzDefPoint(13,0){F}
+\tkzDefPoint(13,5){G}
+\tkzDefPoint(5,5){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (2,1) {$P$};
+\node at (9,2.5) {$Q$};
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[left](A,D){$2$}
+\tkzLabelSegment[below](E,F){$8$}
+\tkzLabelSegment[right](F,G){$5$}
+\end{tikzpicture}
+\thenhieu{bằng}
+\loigiai{Khi chiều dài từ $4$ thành $8$, chiều rộng từ $2$ thành $4$, vẫn bé hơn $5$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình chữ nhật với cặp kích thước của một hình đồng dạng với nó.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(3,0){E}
+\tkzDefPoint(8,0){F}
+\tkzDefPoint(8,2){G}
+\tkzDefPoint(3,2){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (1,1) {$P$};
+\node at (5.5,1) {$Q$};
+\tkzLabelSegment[below](A,B){$2$}
+\tkzLabelSegment[left](A,D){$2$}
+\tkzLabelSegment[below](E,F){$5$}
+\tkzLabelSegment[right](F,G){$2$}
+\end{tikzpicture}
+\pair{Hình $P$}{$3$ và $3$}
+\pair{Hình $Q$}{$10$ và $4$}
+\loigiai{Khi phóng to, chiều dài và chiều rộng cùng được nhân với một số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Một hình chữ nhật dài ${{a+2}}$, rộng ${{a}}$. Cặp kích thước nào tạo thành hình chữ nhật đồng dạng với nó?
+\choice{\True ${{3*(a+2)}}$ và ${{3*a}}$.}{${{a+5}}$ và ${{a+3}}$. \sai{Cộng cùng một số vào hai kích thước không giữ nguyên tỉ số giữa chúng.}}
+\loigiai{Nhân cả hai kích thước với $3$ để được một hình đồng dạng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5)
+Một hình tròn bán kính ${{a}}$ và một hình tròn bán kính ${{2*a}}$ tạo thành một cặp \dien{hình đồng dạng}.
+\thenhieu{hình bằng nhau}
+\loigiai{Phóng to gấp đôi thì hình tròn vẫn giữ nguyên dạng.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Xét hình vuông cạnh ${{a}}$ và hình chữ nhật có hai kích thước ${{a}}$, ${{3*a}}$. Chạm vào dòng sai.
+\dong{Hình chữ nhật có chiều dài gấp ba chiều rộng.}
+\dongsai{Hai hình đồng dạng vì cùng có bốn góc vuông.}{Hình vuông có hai kích thước bằng nhau, còn hình chữ nhật này có hai kích thước khác nhau.}
+\loigiai{Khi phóng to một hình vuông, chiều dài và chiều rộng vẫn bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Hình chữ nhật dài ${{2*a}}$, rộng ${{a}}$ được phóng to thành hình dài ${{4*a}}$, rộng ${{2*a}}$. Cách phóng to nào đã được dùng?
+\choice{\True Nhân cả chiều dài và chiều rộng với $2$.}{Chỉ nhân chiều dài với $2$. \sai{Chiều rộng cũng đổi từ ${{a}}$ thành ${{2*a}}$.}}
+\loigiai{Cả hai kích thước đều gấp đôi.}
+\end{ex}
+
+\mannho{Tâm và tỉ số phối cảnh}
+
+\begin{ex}
+\muc{1}
+Từ đoạn thẳng $AB$ đến đoạn thẳng $CD$, điểm nào là tâm phối cảnh?
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1,.5){A}
+\tkzDefPoint(1,1.5){B}
+\tkzDefPoint(2,1){C}
+\tkzDefPoint(2,3){D}
+\tkzDrawSegment(P,C)
+\tkzDrawSegment(P,D)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(P,A,B,C,D)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[below](A,C)
+\tkzLabelPoints[above](B,D)
+\end{tikzpicture}
+\choice{\True Điểm $P$.}{Điểm $A$. \sai{Điểm $A$ chỉ nằm trên đường thẳng nối một cặp điểm tương ứng.}}
+\loigiai{Hai đường thẳng $AC$ và $BD$ cắt nhau tại $P$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đầu mút của đoạn $MN$ với điểm tương ứng của đoạn $UV$ trên cùng tia gốc $S$.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(1,.5){M}
+\tkzDefPoint(1,1.5){N}
+\tkzDefPoint(2,1){U}
+\tkzDefPoint(2,3){V}
+\tkzDrawSegment(S,U)
+\tkzDrawSegment(S,V)
+\tkzDrawSegment(M,N)
+\tkzDrawSegment(U,V)
+\tkzDrawPoints(S,M,N,U,V)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[below](M,U)
+\tkzLabelPoints[above](N,V)
+\end{tikzpicture}
+\pair{$M$}{$U$}
+\pair{$N$}{$V$}
+\loigiai{Điểm $M$ và $U$ cùng nằm trên một tia gốc $S$, còn $N$ và $V$ cùng nằm trên tia kia.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Dựa vào hình, tính tỉ số phối cảnh từ đoạn $EF$ đến đoạn $GH$.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1,.5){E}
+\tkzDefPoint(1,1.5){F}
+\tkzDefPoint(3,1.5){G}
+\tkzDefPoint(3,4.5){H}
+\tkzDrawSegment(O,G)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(G,H)
+\tkzDrawPoints(O,E,F,G,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](E,G)
+\tkzLabelPoints[above](F,H)
+\tkzLabelSegment[right](E,F){$1$}
+\tkzLabelSegment[right](G,H){$3$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{2}{Tỉ số phối cảnh là thương hai độ dài tương ứng.}
+\loigiai{Ta có $GH:EF=3:1=3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Theo phối cảnh tâm $O$, điểm $D$ ứng với điểm $A$. Biết $OA=2$ và $OD={{2*a}}$. Điền tỉ số phối cảnh từ $A$ đến $D$. \dien{${{a}}$}.
+\thenhieu{${{2*a-2}}$}
+\loigiai{Lấy khoảng cách mới chia cho khoảng cách ban đầu, được ${{2*a}}:2={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Theo phối cảnh tâm $T$, điểm $F$ ứng với điểm $E$. Biết $TE={{10*a}}$ và $TF={{a}}$. Tính tỉ số phối cảnh từ $E$ đến $F$.
+\shortans{0,1}
+\saithuong{10}{Chia khoảng cách mới $TF$ cho khoảng cách ban đầu $TE$.}
+\loigiai{Ta có $TF:TE={{a}}:{{10*a}}=0{,}1$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4)
+Đoạn $MN$ được phóng to thành đoạn $UV$ theo phối cảnh tâm $S$. Biết $MN={{a}}$ và $UV={{2*a}}$. Tính tỉ số phối cảnh từ $MN$ đến $UV$.
+\choice{\True $2$.}{$0{,}5$ \sai{Em đã tính tỉ số theo chiều từ đoạn mới về đoạn ban đầu.}}
+\loigiai{Ta có $UV:MN={{2*a}}:{{a}}=2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Đoạn $XY$ được thu nhỏ thành đoạn $UV$ theo phối cảnh tâm $H$. Biết $XY={{4*a}}$ và $UV={{3*a}}$. Tính tỉ số phối cảnh từ $XY$ đến $UV$.
+\shortans{0,75}
+\saithuong{0,25}{Em đã dùng phần độ dài giảm đi. Hãy chia độ dài đoạn mới cho độ dài đoạn ban đầu.}
+\loigiai{Ta có $UV:XY={{3*a}}:{{4*a}}=0{,}75$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Quan sát hai hình chữ nhật $P$ và $Q$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(4,0){E}
+\tkzDefPoint(8,0){F}
+\tkzDefPoint(8,2){G}
+\tkzDefPoint(4,2){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (1.5,1) {$P$};
+\node at (6,1) {$Q$};
+\tkzLabelSegment[below](A,B){$3$}
+\tkzLabelSegment[left](A,D){$2$}
+\tkzLabelSegment[below](E,F){$4$}
+\tkzLabelSegment[right](F,G){$2$}
+\end{tikzpicture}
+\dong{Hai hình có chiều rộng bằng nhau.}
+\dongsai{Hai hình chữ nhật bất kì luôn đồng dạng.}{Chiều rộng giữ nguyên nhưng chiều dài thay đổi nên hai hình này không đồng dạng.}
+\dong{Tỉ số chiều dài và chiều rộng của hình $P$ là $1{,}5$.}
+\loigiai{Hai kích thước tương ứng của hai hình không cùng thay đổi theo một tỉ số.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Quan sát kích thước hai hình chữ nhật $P$ và $Q$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(5,0){E}
+\tkzDefPoint(11,0){F}
+\tkzDefPoint(11,3){G}
+\tkzDefPoint(5,3){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\node at (2,1) {$P$};
+\node at (8,1.5) {$Q$};
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[left](A,D){$2$}
+\tkzLabelSegment[below](E,F){$6$}
+\tkzLabelSegment[right](F,G){$3$}
+\end{tikzpicture}
+\dongsai{Hình $Q$ rộng gấp đôi hình $P$.}{Chiều rộng tăng từ $2$ lên $3$, tức là gấp $1{,}5$ lần.}
+\dong{Chiều dài của mỗi hình gấp đôi chiều rộng của hình đó.}
+\dong{Hai hình đồng dạng.}
+\loigiai{Chiều dài và chiều rộng đều tăng theo hệ số $1{,}5$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Quan sát hình và kéo thẻ để sửa phần sai trong nhận xét “$J$ và $L$ nằm trên hai tia đối nhau có gốc $T$”. Hai điểm $J$ và $L$ nằm \dien{trên cùng một tia} có gốc $T$.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(1,.5){J}
+\tkzDefPoint(1,1.5){K}
+\tkzDefPoint(2,1){L}
+\tkzDefPoint(2,3){M}
+\tkzDrawSegment(T,L)
+\tkzDrawSegment(T,M)
+\tkzDrawSegment(J,K)
+\tkzDrawSegment(L,M)
+\tkzDrawPoints(T,J,K,L,M)
+\tkzLabelPoints[left](T)
+\tkzLabelPoints[below](J,L)
+\tkzLabelPoints[above](K,M)
+\end{tikzpicture}
+\thenhieu{trên hai tia khác nhau}
+\loigiai{Từ $T$ đi về phía $L$ trên đường thẳng $TL$ sẽ qua $J$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Hai hình vuông có cạnh ${{a}}$ và ${{3*a}}$. Chạm vào dòng sai.
+\dong{Hai hình vuông có cùng dạng.}
+\dongsai{Từ hình nhỏ sang hình lớn, cạnh được nhân với $\dfrac{1}{3}$.}{Nhân với $\dfrac{1}{3}$ là thu nhỏ. Ở đây cạnh tăng gấp ba.}
+\dong{Cạnh hình lớn dài hơn cạnh hình nhỏ ${{2*a}}$ đơn vị.}
+\loigiai{Từ hình nhỏ sang hình lớn, cạnh được nhân với $3$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Theo phối cảnh tâm $O$, điểm $M$ có $OM={{5*a}}$ ứng với điểm $N$ có $ON={{a}}$. Chạm vào dòng sai.
+\dong{Điểm $N$ gần tâm $O$ hơn điểm $M$.}
+\dongsai{Tỉ số phối cảnh từ $M$ đến $N$ là $5$.}{Em đã chia khoảng cách cũ cho khoảng cách mới.}
+\loigiai{Tỉ số cần tìm là $ON:OM={{a}}:{{5*a}}=0{,}2$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Hình chữ nhật thứ nhất dài ${{a+1}}$, rộng ${{a}}$. Hình thứ hai dài ${{2*a+1}}$, rộng ${{2*a}}$. Nối mỗi nhận xét với thẻ thích hợp.
+\pair{Chiều rộng của hình thứ hai gấp đôi chiều rộng của hình thứ nhất.}{Đúng}
+\pair{Hai hình đồng dạng.}{Sai}
+\loigiai{Chiều rộng gấp đôi, còn chiều dài ${{2*a+1}}$ bé hơn ${{2*(a+1)}}$ nên hai hình không đồng dạng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Hai hình tròn có bán kính ${{a}}$ và ${{4*a}}$. Chạm vào dòng sai.
+\dong{Có thể phóng to hình nhỏ để được hình cùng kích thước với hình lớn.}
+\dong{Đường kính hình lớn gấp bốn lần đường kính hình nhỏ.}
+\dongsai{Hai hình chỉ đồng dạng khi chúng có cùng tâm.}{Có thể dời hình sau khi phóng to. Vị trí hai tâm không làm đổi dạng hình.}
+\loigiai{Hai hình tròn bất kì đồng dạng với nhau.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tìm hình đồng dạng trong thực tiễn}
+\muctieu{Nhận ra hình đồng dạng trong thực tế và tính độ dài theo tỉ lệ bản đồ.}
+\yccd{8.H9 · Nhận biết được hình đồng dạng trong tự nhiên và kiến trúc.}
+\kinang{k8-b37:2}
+
+\mannho{Ví dụ thực tế}
+
+\begin{exmatch}
+\muc{1}
+Hai ảnh chụp cùng một cảnh. Nối mỗi ảnh với cặp kích thước phù hợp.
+\begin{tikzpicture}[scale=.75]
+\draw (0,0) rectangle (2,1.2);
+\draw (.15,.2)--(.65,.75)--(.95,.45)--(1.45,.8)--(1.85,.2);
+\draw (1.1,.9) circle (.12);
+\begin{scope}[shift={(3,0)},scale=1.5]
+\draw (0,0) rectangle (2,1.2);
+\draw (.15,.2)--(.65,.75)--(.95,.45)--(1.45,.8)--(1.85,.2);
+\draw (1.1,.9) circle (.12);
+\end{scope}
+\node[below] at (1,0) {$A$};
+\node[below] at (4.5,0) {$B$};
+\end{tikzpicture}
+\pair{Ảnh $A$}{$10$ và $6$ xentimét}
+\pair{Ảnh $B$}{$15$ và $9$ xentimét}
+\loigiai{Ảnh $B$ lớn hơn ảnh $A$. Cả hai kích thước đều gấp $1{,}5$ lần.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hình vẽ mô tả cùng một hồ nước trên hai bản đồ khác tỉ lệ. Đường viền hồ giữ nguyên dạng vì các độ dài tương ứng thay đổi theo \dien{cùng một tỉ số}.
+\begin{tikzpicture}[scale=.75]
+\draw[fill=blue!15] (.12,.27)--(.36,.86)--(1.45,1.1)--(1.85,.7)--(1.23,.5)--(.82,.1)--cycle;
+\begin{scope}[shift={(3,0)},scale=1.5]
+\draw[fill=blue!15] (.12,.27)--(.36,.86)--(1.45,1.1)--(1.85,.7)--(1.23,.5)--(.82,.1)--cycle;
+\end{scope}
+\node[below] at (1,0) {$A$};
+\node[below] at (4.5,0) {$B$};
+\end{tikzpicture}
+\thenhieu{cùng một hiệu}
+\loigiai{Đổi tỉ lệ bản đồ làm mọi độ dài tăng hoặc giảm theo cùng một tỉ số.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hai búp bê lồng nhau có hình dáng như hình vẽ. Em phóng to mẫu nhỏ thế nào để được mẫu lớn?
+\begin{tikzpicture}[scale=.75]
+\draw (.4,0) .. controls (-.02,.53) and (.49,1.04) .. (.64,1.38)
+.. controls (.2,2.24) and (1.8,2.24) .. (1.36,1.38)
+.. controls (1.51,1.04) and (2.02,.53) .. (1.6,0) -- cycle;
+\draw (1,1.68) circle (.23);
+\begin{scope}[shift={(3,0)},scale=1.5]
+\draw (.4,0) .. controls (-.02,.53) and (.49,1.04) .. (.64,1.38)
+.. controls (.2,2.24) and (1.8,2.24) .. (1.36,1.38)
+.. controls (1.51,1.04) and (2.02,.53) .. (1.6,0) -- cycle;
+\draw (1,1.68) circle (.23);
+\end{scope}
+\node[below] at (1,0) {$A$};
+\node[below] at (4.5,0) {$B$};
+\end{tikzpicture}
+\choice{\True Phóng to đều theo mọi hướng.}{Chỉ kéo giãn theo chiều cao. \sai{Chỉ kéo theo chiều cao sẽ làm khuôn mặt tròn thành hình bầu dục.}}
+\loigiai{Phóng to đều theo mọi hướng giúp giữ nguyên hình dáng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4)
+Một ảnh thẻ rộng ${{a}}$, cao ${{a+1}}$ xentimét. Nối mỗi kích thước bản in với nhận xét thích hợp.
+\pair{Rộng ${{2*a}}$, cao ${{2*(a+1)}}$ xentimét.}{Giữ nguyên dạng ảnh.}
+\pair{Rộng ${{3*a}}$, cao ${{2*(a+1)}}$ xentimét.}{Ảnh bị kéo rộng.}
+\loigiai{Bản in giữ nguyên dạng khi chiều rộng và chiều cao tăng theo cùng một tỉ số.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5,6)
+Một viên gạch hình vuông có cạnh ${{a}}$ xentimét. Chạm vào dòng sai.
+\dong{Viên gạch vuông cạnh ${{2*a}}$ xentimét có cùng dạng với viên gạch này.}
+\dongsai{Viên gạch chữ nhật kích thước ${{a}}$ và ${{2*a}}$ xentimét có cùng dạng với viên gạch này.}{Viên gạch vuông có hai kích thước bằng nhau.}
+\loigiai{Một hình chữ nhật có chiều dài gấp đôi chiều rộng không đồng dạng với hình vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Hai đài phun nước có đường viền tròn với đường kính ${{a}}$ và ${{2*a}}$ mét. Đường viền lớn \dien{đồng dạng với đường viền nhỏ}.
+\thenhieu{bằng đường viền nhỏ}
+\loigiai{Hai đường viền đều là đường tròn nên đồng dạng dù đường kính khác nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Trên bản vẽ, cửa sổ chữ nhật rộng ${{a}}$, cao ${{2*a}}$ xentimét. Một mô hình rộng ${{a+1}}$, cao ${{2*(a+1)}}$ xentimét. Mô hình có giữ nguyên tỉ số giữa chiều cao và chiều rộng không?
+\choice{\True Có, vì chiều cao vẫn gấp đôi chiều rộng.}{Không, vì chiều cao và chiều rộng tăng thêm khác nhau. \sai{Hãy so sánh chiều cao và chiều rộng bằng phép chia.}}
+\loigiai{Ở cả hai hình, chiều cao đều gấp đôi chiều rộng.}
+\end{ex}
+
+\mannho{Tỉ lệ bản đồ}
+
+\begin{exfb}
+\muc{2}
+Trên bản đồ tỉ lệ $1:1\,000$, lối từ cổng trường đến sân dài $3$ xentimét. Hỏi lối đi dài bao nhiêu mét ngoài thực tế?
+\shortans{30}
+\saithuong{3000}{Kết quả $3\,000$ có đơn vị là xentimét. Hãy đổi sang mét.}
+\loigiai{Mỗi xentimét trên bản đồ ứng với $10$ mét ngoài thực tế nên lối đi dài $30$ mét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Sơ đồ tỉ lệ $1:200$ ghi hai lối đi trong vườn. Nối mỗi độ dài trên sơ đồ với độ dài ngoài thực tế.
+\pair{${{a}}$ xentimét}{${{2*a}}$ mét}
+\pair{${{a+2}}$ xentimét}{${{2*(a+2)}}$ mét}
+\loigiai{Mỗi xentimét trên sơ đồ ứng với $2$ mét ngoài thực tế.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Một đoạn đường qua công viên dài ${{20*a}}$ mét. Trên bản đồ tỉ lệ $1:2\,000$, đoạn đường dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{20*a}}}{Mỗi xentimét trên bản đồ ứng với $20$ mét ngoài thực tế.}
+\loigiai{Lấy ${{20*a}}$ chia cho $20$, được ${{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Trên bản đồ tỉ lệ $1:5\,000$, đoạn đường từ bến xe đến chợ dài ${{a}}$ xentimét. Điền độ dài ngoài thực tế. \dien{${{50*a}}$ mét}.
+\thenhieu{${{5*a}}$ mét}
+\loigiai{Mỗi xentimét ứng với $50$ mét, nên đoạn đường dài ${{a}}\cdot 50={{50*a}}$ mét.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Một cây cầu dài ${{25*a}}$ mét. Trên bản đồ, cầu dài ${{a}}$ xentimét. Chọn tỉ lệ bản đồ.
+\choice{\True $1:2\,500$.}{$1:25$ \sai{Khi lập tỉ lệ, hai độ dài phải cùng đơn vị.}}
+\loigiai{Mỗi xentimét trên bản đồ ứng với $25$ mét, tức $2\,500$ xentimét ngoài thực tế.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Trên sơ đồ tỉ lệ $1:500$, hàng rào dài ${{a}}$ xentimét. Chạm vào dòng tính sai.
+\dong{Mỗi xentimét trên sơ đồ ứng với $5$ mét ngoài thực tế.}
+\dongsai{Hàng rào dài ${{500*a}}$ mét ngoài thực tế.}{Nhân với $500$ cho kết quả tính bằng xentimét.}
+\loigiai{Hàng rào dài ${{a}}\cdot 5={{5*a}}$ mét ngoài thực tế.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một lối đi dài $14$ mét được vẽ trên sơ đồ tỉ lệ $1:200$. Hỏi lối đi dài bao nhiêu xentimét trên sơ đồ?
+\shortans{7}
+\saithuong{28}{Mỗi xentimét ứng với $2$ mét, nên lấy độ dài thực tế theo mét chia cho $2$.}
+\loigiai{Ta có $14:2=7$. Lối đi dài $7$ xentimét trên sơ đồ.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,1151 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b28 · phan: hinh-hoc
+% =====================================================================
+\chude{Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác}
+
+\begin{tram}{Dùng đường tròn ngoại tiếp tam giác}
+\muctieu{Xác định tâm và bán kính đường tròn ngoại tiếp tam giác.}
+\yccd{Nhận biết đường tròn ngoại tiếp tam giác, xác định tâm và tính bán kính trong trường hợp tam giác vuông hoặc tam giác đều.}
+\kinang{k9-b28:1}
+
+\mannho{Tâm là giao điểm gì}
+\begin{exmatch}
+\muc{1}
+Nối mỗi tâm với loại đường thẳng dùng để xác định tâm đó.
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{Tâm đường tròn ngoại tiếp}{Đường trung trực của cạnh}
+\pair{Tâm đường tròn nội tiếp}{Đường phân giác trong của góc}
+\loigiai{Tâm đường tròn ngoại tiếp là giao điểm các đường trung trực. Tâm đường tròn nội tiếp là giao điểm các đường phân giác trong.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Cho tam giác $ABC$. Muốn dựng tâm đường tròn ngoại tiếp, cần lấy giao điểm của hai đường nào?
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True Hai đường trung trực}{Hai đường phân giác trong \sai{Các đường phân giác trong dùng để xác định tâm đường tròn tiếp xúc với ba cạnh.}}{Hai đường trung tuyến \sai{Các đường trung tuyến đi qua trọng tâm của tam giác.}}
+\loigiai{Chọn giao điểm của hai đường trung trực. Điểm đó cách đều ba đỉnh.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Tâm đường tròn ngoại tiếp tam giác $ABC$ là $O$. Biết $OA={{a}}\,\text{cm}$. Tính $OC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai đoạn nối tâm với hai đỉnh đều là bán kính.}
+\loigiai{Tâm $O$ cách đều ba đỉnh, nên $OC=OA={{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 10, 12)
+Cho $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Đường trung trực của $AB$ cắt $AB$ tại $M$. Biết $AB={{2*a}}\,\text{cm}$. Kéo độ dài $AM$. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.7006433,0.2974054){M}
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment[dashed](O,M)
+\tkzMarkRightAngle[size=.16](O,M,A)
+\tkzDrawPoints(A,B,C,O,M)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](M)
+\end{tikzpicture}
+\thenhieu{${{2*a}}\,\text{cm}$}{${{a/2}}\,\text{cm}$}
+\loigiai{Đường trung trực đi qua trung điểm $M$, nên $AM=AB:2={{a}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 7, 9)
+Biết $PA=PB=PC={{a}}\,\text{cm}$. Đường tròn nào ngoại tiếp tam giác $ABC$?
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\choice{\True Tâm $P$, bán kính ${{a}}\,\text{cm}$}{Tâm $P$, bán kính ${{2*a}}\,\text{cm}$ \sai{Khoảng cách từ tâm đến một đỉnh là bán kính.}}{Tâm $A$, bán kính ${{a}}\,\text{cm}$ \sai{Tâm phải cách đều cả ba đỉnh của tam giác.}}
+\loigiai{Vì $P$ cách đều ba đỉnh, đường tròn tâm $P$ bán kính $PA$ đi qua cả ba đỉnh.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5, 6, 7)
+Tâm đường tròn ngoại tiếp tam giác $ABC$ là $O$, với $OB={{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{$O$ nằm trên đường trung trực của $AB$.}
+\dongsai{Đường kính của đường tròn bằng ${{a}}\,\text{cm}$.}{$OB$ nối tâm với một điểm trên đường tròn.}
+\dong{$OA$ và $OB$ có cùng độ dài.}
+\loigiai{$OB$ là bán kính nên đường kính bằng ${{2*a}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Cho $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Nối mỗi đẳng thức với đường mà nó cho biết $O$ thuộc.
+\begin{tikzpicture}
+\tkzDefPoint(-0.1641097,1.5613994){A}
+\tkzDefPoint(-1.2371769,-0.9665885){B}
+\tkzDefPoint(1.3457527,-0.8086098){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{$OA=OB$}{Đường trung trực của $AB$}
+\pair{$OB=OC$}{Đường trung trực của $BC$}
+\pair{$OC=OA$}{Đường trung trực của $CA$}
+\loigiai{Một điểm cách đều hai đầu mút của một đoạn thẳng thì nằm trên đường trung trực của đoạn đó.}
+\end{exmatch}
+
+\mannho{Tam giác vuông}
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$ có cạnh huyền $BC=10\,\text{cm}$. Tính bán kính đường tròn ngoại tiếp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Cạnh huyền là đường kính của đường tròn ngoại tiếp.}
+\loigiai{Bán kính bằng nửa cạnh huyền, tức $5\,\text{cm}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Cho tam giác $ABC$ vuông tại $A$. Tâm đường tròn ngoại tiếp nằm ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True Trung điểm của $BC$}{Trung điểm của $AB$ \sai{Cần lấy trung điểm của cạnh đối diện góc vuông.}}{Đỉnh $A$ \sai{Đường tròn ngoại tiếp phải đi qua đỉnh góc vuông.}}
+\loigiai{Tâm đường tròn ngoại tiếp tam giác vuông là trung điểm của cạnh huyền $BC$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tam giác $DEF$ vuông tại $E$, có $DF={{2*a}}\,\text{cm}$. Tính bán kính đường tròn ngoại tiếp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){E}
+\tkzDefPoint(-1.15,0.8625){D}
+\tkzDefPoint(1.15,-0.8625){F}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,D)
+\tkzDrawPolygon(E,D,F)
+\tkzMarkRightAngle[size=.16](D,E,F)
+\tkzDrawPoints(E,D,F)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[above left](D)
+\tkzLabelPoints[below right](F)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Lấy cạnh huyền chia hai để tính bán kính.}
+\loigiai{Cạnh huyền là $DF$, nên bán kính bằng $DF:2={{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Tam giác $ABC$ vuông tại $A$ có bán kính đường tròn ngoại tiếp bằng ${{a}}\,\text{cm}$. Kéo độ dài $BC$. \dien{${{2*a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{a}}\,\text{cm}$}{${{a/2}}\,\text{cm}$}
+\loigiai{Cạnh huyền $BC$ là đường kính, nên $BC=2\cdot{{a}}={{2*a}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6, 7, 8)
+Nối độ dài cạnh huyền của mỗi tam giác vuông với bán kính đường tròn ngoại tiếp tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{${{2*a}}\,\text{cm}$}{${{a}}\,\text{cm}$}
+\pair{${{2*a+6}}\,\text{cm}$}{${{a+3}}\,\text{cm}$}
+\loigiai{Trong từng tam giác vuông, bán kính bằng nửa cạnh huyền.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Tam giác $ABC$ vuông tại $A$, có $AB={{3*a}}\,\text{cm}$, $AC={{4*a}}\,\text{cm}$ và $BC={{5*a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\dong{Cạnh $BC$ nằm đối diện góc vuông.}
+\dongsai{Bán kính đường tròn ngoại tiếp bằng ${{3*a}}\,\text{cm}$.}{Cần lấy nửa cạnh đối diện góc vuông.}
+\dong{$BC$ là đường kính của đường tròn ngoại tiếp.}
+\loigiai{Bán kính bằng nửa $BC$, vì $BC$ là cạnh huyền.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có $O$ là tâm đường tròn ngoại tiếp. Biết $BC=26\,\text{cm}$. Tính $OA$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above right](O)
+\end{tikzpicture}
+\shortans{13}
+\saithuong{26}{Đoạn $OA$ là bán kính, còn $BC$ là đường kính.}
+\loigiai{$OA=BC:2=13\,\text{cm}$.}
+\end{exfb}
+
+\mannho{Tam giác đều}
+\begin{ex}
+\muc{2}
+Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{a\sqrt{3}}{3}$}{$\dfrac{a\sqrt{3}}{6}$ \sai{Đây là bán kính của đường tròn tiếp xúc với ba cạnh.}}{$\dfrac{a}{2}$ \sai{Cách lấy nửa cạnh chỉ áp dụng cho cạnh huyền của tam giác vuông.}}
+\loigiai{Bán kính ngoại tiếp tam giác đều cạnh $a$ là $\dfrac{a\sqrt{3}}{3}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tam giác đều $ABC$ có cạnh ${{3*a}}\,\text{cm}$. Chọn bán kính đường tròn ngoại tiếp.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True ${{a}}\sqrt{3}\,\text{cm}$}{$\dfrac{{{a}}\sqrt{3}}{2}\,\text{cm}$ \sai{Em đang dùng công thức bán kính nội tiếp.}}{${{a}}\,\text{cm}$ \sai{Thay cạnh vào công thức và giữ thừa số dưới dạng căn bậc hai.}}
+\loigiai{Thay độ dài cạnh vào công thức $R=\dfrac{a\sqrt{3}}{3}$, được $R={{a}}\sqrt{3}\,\text{cm}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Tam giác đều $ABC$ có cạnh ${{a}}\sqrt{3}\,\text{cm}$. Kéo bán kính đường tròn ngoại tiếp. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{a/2}}\,\text{cm}$}{${{a}}\sqrt{3}\,\text{cm}$}
+\loigiai{$R=\dfrac{{{a}}\sqrt{3}\cdot\sqrt{3}}{3}={{a}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Bán kính đường tròn ngoại tiếp tam giác đều $ABC$ bằng ${{a}}\sqrt{3}\,\text{cm}$. Tính cạnh tam giác theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{So sánh hệ số của $\sqrt{3}$ trong công thức $R=\dfrac{a\sqrt{3}}{3}$.}
+\loigiai{Hệ số của $\sqrt{3}$ bằng một phần ba độ dài cạnh, nên cạnh dài $3\cdot{{a}}={{3*a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Nối cạnh của mỗi tam giác đều với bán kính đường tròn ngoại tiếp tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{${{3*a}}\,\text{cm}$}{${{a}}\sqrt{3}\,\text{cm}$}
+\pair{${{3*(a+1)}}\,\text{cm}$}{${{a+1}}\sqrt{3}\,\text{cm}$}
+\loigiai{Chia độ dài cạnh cho $3$ rồi nhân với $\sqrt{3}$ để tính bán kính.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Tam giác đều $ABC$ có cạnh $3\,\text{cm}$. Gọi $O$ là tâm và $R$ là bán kính đường tròn ngoại tiếp. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\dong{$OA$ là một bán kính.}
+\dongsai{$OA$ bằng nửa cạnh $AB$.}{Công thức lấy nửa cạnh huyền chỉ dùng cho tam giác vuông.}
+\dong{$R=\sqrt{3}\,\text{cm}$.}
+\loigiai{$OA=R=\dfrac{3\sqrt{3}}{3}=\sqrt{3}\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tam giác đều $ABC$ có cạnh ${{a}}\,\text{cm}$. Biểu thức nào tính bán kính đường tròn ngoại tiếp?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a}}}{\sqrt{3}}\,\text{cm}$}{$\dfrac{\sqrt{3}}{{{a}}}\,\text{cm}$ \sai{Cạnh phải nằm ở tử số khi chia cho căn bậc hai của ba.}}{$\dfrac{{{a}}}{3}\,\text{cm}$ \sai{Khi chia cạnh cho ba, cần nhân thêm căn bậc hai của ba.}}
+\loigiai{$\dfrac{{{a}}}{\sqrt{3}}=\dfrac{{{a}}\sqrt{3}}{3}$, đúng với công thức bán kính đường tròn ngoại tiếp.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Dùng đường tròn nội tiếp tam giác}
+\muctieu{Xác định tâm, bán kính đường tròn nội tiếp và phân biệt với đường tròn ngoại tiếp.}
+\yccd{Nhận biết đường tròn nội tiếp tam giác, xác định tâm và tính bán kính trong trường hợp tam giác đều.}
+\kinang{k9-b28:2}
+
+\mannho{Tâm là giao điểm gì}
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách dựng với vị trí mà tâm tìm được cách đều.
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\end{tikzpicture}
+\pair{Giao hai đường phân giác trong}{Ba cạnh của tam giác}
+\pair{Giao hai đường trung trực}{Ba đỉnh của tam giác}
+\loigiai{Tâm đường tròn nội tiếp cách đều ba cạnh. Tâm đường tròn ngoại tiếp cách đều ba đỉnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hai đường phân giác trong tại $A$ và $B$ của tam giác $ABC$ cắt nhau tại $I$. Điểm $I$ là gì?
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,I)
+\tkzDrawSegment(B,I)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above right](I)
+\end{tikzpicture}
+\choice{\True Tâm đường tròn nội tiếp}{Tâm đường tròn ngoại tiếp \sai{Hãy xét khoảng cách từ giao điểm các đường phân giác đến các cạnh.}}{Trọng tâm \sai{Trọng tâm là giao điểm các đường trung tuyến.}}
+\loigiai{Giao điểm hai đường phân giác trong cách đều ba cạnh, nên là tâm đường tròn nội tiếp.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Cho $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Tia $CI$ là \dien{tia phân giác của góc $ACB$}
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(C,I)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above right](I)
+\end{tikzpicture}
+\thenhieu{tia vuông góc với $AB$}{tia đi qua trung điểm của $AB$}
+\loigiai{Tâm đường tròn nội tiếp nằm trên đường phân giác trong tại cả ba đỉnh.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 22, 24)
+Đường tròn nội tiếp tam giác $ABC$ có tâm $I$. Biết $\widehat{ABC}={{2*a}}^\circ$. Tính số đo góc $ABI$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(B,I)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Tia $BI$ chia góc tại $B$ thành hai góc bằng nhau.}
+\loigiai{Vì $BI$ là tia phân giác của góc $ABC$, nên $\widehat{ABI}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(26, 28, 30)
+Cho $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Biết $\widehat{ACI}={{a}}^\circ$. Góc $ACB$ có số đo bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(C,I)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above right](I)
+\end{tikzpicture}
+\choice{\True ${{2*a}}^\circ$}{${{a}}^\circ$ \sai{Góc đã cho chỉ là một phần của góc tại $C$.}}{${{a/2}}^\circ$ \sai{Hai góc nhỏ ở hai bên tia $CI$ bằng nhau. Hãy cộng chúng.}}
+\loigiai{Tia $CI$ chia góc $ACB$ thành hai góc bằng nhau, nên $\widehat{ACB}=2\cdot{{a}}^\circ={{2*a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tâm đường tròn nội tiếp tam giác $ABC$ là $I$. Khoảng cách từ $I$ đến cạnh $AB$ bằng ${{a}}\,\text{cm}$. Tính khoảng cách từ $I$ đến cạnh $BC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(I,F)
+\tkzDrawSegment(I,F)
+\tkzMarkRightAngle[size=.16](I,F,C)
+\tkzDrawPoints(A,B,C,I,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai khoảng cách từ tâm đến hai cạnh đều là bán kính.}
+\loigiai{Tâm $I$ cách đều ba cạnh, nên khoảng cách cần tìm là ${{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5, 6, 7)
+Đường tròn nội tiếp tam giác $ABC$ có tâm $I$, tiếp xúc với $BC$ tại $F$. Biết $IF={{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(I,F)
+\tkzDrawSegment(I,F)
+\tkzMarkRightAngle[size=.16](I,F,C)
+\tkzDrawPoints(A,B,C,I,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\dong{Tâm $I$ nằm trên đường phân giác trong của góc $ABC$.}
+\dong{Khoảng cách từ $I$ đến $BC$ bằng ${{a}}\,\text{cm}$.}
+\dongsai{Khoảng cách từ $I$ đến $AB$ bằng ${{2*a}}\,\text{cm}$.}{Khoảng cách từ tâm đến mọi cạnh đều bằng bán kính.}
+\loigiai{Khoảng cách từ $I$ đến $AB$ cũng bằng $IF={{a}}\,\text{cm}$.}
+\end{exloi}
+
+\mannho{Tam giác đều}
+\begin{ex}
+\muc{2}
+Tam giác đều $ABC$ có cạnh $6\,\text{cm}$. Chọn bán kính đường tròn nội tiếp.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $\sqrt{3}\,\text{cm}$}{$2\sqrt{3}\,\text{cm}$ \sai{Em đang dùng công thức bán kính ngoại tiếp.}}{$3\,\text{cm}$ \sai{Bán kính nội tiếp không bằng nửa cạnh tam giác đều.}}
+\loigiai{$r=\dfrac{6\sqrt{3}}{6}=\sqrt{3}\,\text{cm}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Tam giác đều $ABC$ có cạnh ${{6*a}}\,\text{cm}$. Chọn bán kính đường tròn nội tiếp.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True ${{a}}\sqrt{3}\,\text{cm}$}{${{2*a}}\sqrt{3}\,\text{cm}$ \sai{Em đang dùng công thức bán kính ngoại tiếp.}}{${{a}}\,\text{cm}$ \sai{Trong công thức bán kính nội tiếp còn có thừa số căn bậc hai của ba.}}
+\loigiai{Thay độ dài cạnh vào công thức $r=\dfrac{a\sqrt{3}}{6}$, được $r={{a}}\sqrt{3}\,\text{cm}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Đường tròn nội tiếp một tam giác đều có bán kính ${{a}}\,\text{cm}$. Diện tích hình tròn nội tiếp là $k\pi\,\text{cm}^2$. Tìm $k$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a*a}}}
+\saithuong{{{4*a*a}}}{Công thức diện tích dùng bình phương của bán kính.}
+\loigiai{Từ $S=\pi r^2$, ta có $k={{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6, 7, 8)
+Tam giác đều $ABC$ có cạnh ${{2*a}}\sqrt{3}\,\text{cm}$. Kéo bán kính đường tròn nội tiếp. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{2*a}}\,\text{cm}$}{${{a}}\sqrt{3}\,\text{cm}$}
+\loigiai{$r=\dfrac{{{2*a}}\sqrt{3}\cdot\sqrt{3}}{6}={{a}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nối bán kính đường tròn nội tiếp với cạnh tam giác đều tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{${{a}}\sqrt{3}\,\text{cm}$}{${{6*a}}\,\text{cm}$}
+\pair{${{a+4}}\sqrt{3}\,\text{cm}$}{${{6*(a+4)}}\,\text{cm}$}
+\loigiai{Vì $r=\dfrac{a\sqrt{3}}{6}$, lấy hệ số của $\sqrt{3}$ trong bán kính nhân với $6$ để tìm độ dài cạnh.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Tam giác đều $ABC$ có cạnh $4\sqrt{3}\,\text{cm}$, đường tròn nội tiếp có tâm $I$ và tiếp xúc với $BC$ tại $F$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawSegment(I,F)
+\tkzMarkRightAngle[size=.16](I,F,C)
+\tkzDrawPoints(A,B,C,I,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](I)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\dong{$IF$ là một bán kính.}
+\dong{Đường kính bằng $4\,\text{cm}$.}
+\dongsai{$IF=4\,\text{cm}$.}{Đoạn nối tâm với tiếp điểm chỉ dài bằng nửa đường kính.}
+\loigiai{$IF=\dfrac{4\sqrt{3}\cdot\sqrt{3}}{6}=2\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Đường tròn nội tiếp tam giác đều $ABC$ có bán kính ${{a}}\sqrt{3}\,\text{cm}$. Chọn đường kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True ${{2*a}}\sqrt{3}\,\text{cm}$}{${{a}}\sqrt{3}\,\text{cm}$ \sai{Em đang giữ nguyên bán kính.}}{$\dfrac{{{a}}\sqrt{3}}{2}\,\text{cm}$ \sai{Đường kính dài hơn bán kính.}}
+\loigiai{Đường kính gấp đôi bán kính, nên bằng ${{2*a}}\sqrt{3}\,\text{cm}$.}
+\end{ex}
+
+\mannho{Ngoại hay nội}
+\begin{expl}
+\muc{2}
+Kéo mỗi hình vào đúng nhóm theo vị trí của đường tròn đối với tam giác trong hình.
+\begin{tikzpicture}
+\begin{scope}[shift={(-2.28,0)},scale=.64]
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\node at (0,-1.94) {Hình A};
+\end{scope}
+\begin{scope}[scale=.64]
+\tkzDefPoint(0,1.5){D}
+\tkzDefPoint(-1.2990381,-0.75){E}
+\tkzDefPoint(1.2990381,-0.75){F}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(D,E,F)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\node at (0,-1.94) {Hình B};
+\end{scope}
+\begin{scope}[shift={(2.28,0)},scale=.64]
+\tkzDefPoint(0,1.5){G}
+\tkzDefPoint(-1.2990381,-0.75){H}
+\tkzDefPoint(1.2990381,-0.75){I}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawCircle(O,G)
+\node at (0,-1.94) {Hình C};
+\end{scope}
+\end{tikzpicture}
+\nhom{Đường tròn ngoại tiếp}{Hình A \sai{Đường tròn đi qua ba đỉnh.}}{Hình C \sai{Ba đỉnh đều nằm trên đường tròn.}}
+\nhom{Đường tròn nội tiếp}{Hình B \sai{Đường tròn tiếp xúc với ba cạnh.}}
+\loigiai{Ở hình A và hình C, đường tròn đi qua ba đỉnh. Ở hình B, đường tròn tiếp xúc với ba cạnh.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đường tròn trên hình với tên gọi tương ứng đối với tam giác $ABC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{Đường tròn nét liền}{Đường tròn ngoại tiếp}
+\pair{Đường tròn nét đứt}{Đường tròn nội tiếp}
+\loigiai{Đường tròn nét liền qua cả ba đỉnh. Đường tròn nét đứt tiếp xúc với cả ba cạnh.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điểm $O$ là tâm chung của hai đường tròn như hình. Biết $OA={{2*a}}\,\text{cm}$ và $OF={{a}}\,\text{cm}$. Kéo bán kính đường tròn nội tiếp. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawSegment(O,F)
+\tkzMarkRightAngle[size=.16](O,F,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\thenhieu{${{2*a}}\,\text{cm}$}
+\loigiai{$F$ là tiếp điểm trên một cạnh, nên $OF={{a}}\,\text{cm}$ là bán kính đường tròn nội tiếp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Điểm $O$ là tâm chung của hai đường tròn như hình. Biết $OA={{2*a}}\,\text{cm}$ và $OF={{a}}\,\text{cm}$. Tính bán kính đường tròn ngoại tiếp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawSegment(O,F)
+\tkzMarkRightAngle[size=.16](O,F,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Hãy chọn đoạn nối tâm với một đỉnh của tam giác.}
+\loigiai{$A$ thuộc đường tròn đi qua ba đỉnh, nên $OA={{2*a}}\,\text{cm}$ là bán kính đường tròn ngoại tiếp.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(8, 9, 10)
+Hình vẽ có hai đường tròn của cùng một tam giác đều. Biết $OA={{2*a}}\,\text{cm}$ và $OF={{a}}\,\text{cm}$. Kéo mỗi thẻ vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawSegment(O,F)
+\tkzMarkRightAngle[size=.16](O,F,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\nhom{Đường tròn ngoại tiếp}{Bán kính ${{2*a}}\,\text{cm}$ \sai{Đây là độ dài từ tâm đến một đỉnh.}}{Đi qua điểm $C$ \sai{Điểm này là một đỉnh của tam giác.}}
+\nhom{Đường tròn nội tiếp}{Bán kính ${{a}}\,\text{cm}$ \sai{Đây là độ dài từ tâm đến tiếp điểm trên một cạnh.}}
+\loigiai{Đường tròn ngoại tiếp đi qua $C$ và có bán kính $OA$. Đường tròn nội tiếp có bán kính $OF$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Tam giác đều $ABC$ có tâm chung $O$ như hình, với $OA={{2*a}}\,\text{cm}$ và $OF={{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawSegment(O,F)
+\tkzMarkRightAngle[size=.16](O,F,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\dong{$OA$ là bán kính đường tròn ngoại tiếp.}
+\dong{Đường tròn nét đứt đi qua $F$.}
+\dongsai{Đường tròn nét liền có bán kính ${{a}}\,\text{cm}$.}{Hãy lấy khoảng cách từ tâm đến một đỉnh của tam giác.}
+\loigiai{Đường tròn nét liền đi qua $A$, nên bán kính là $OA={{2*a}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Cho hai đường tròn của tam giác đều như hình. Nếu đổi đường tròn đi qua ba đỉnh thành đường tròn tiếp xúc với ba cạnh thì điều gì xảy ra?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True Tâm giữ nguyên, bán kính giảm}{Tâm thay đổi, bán kính giữ nguyên \sai{Trong tam giác đều, đường trung trực và đường phân giác trong cùng đi qua một điểm.}}{Tâm giữ nguyên, bán kính tăng \sai{Quan sát đường tròn tiếp xúc với ba cạnh nằm ở phía nào.}}
+\loigiai{Hai đường tròn có cùng tâm. Đường tròn tiếp xúc với ba cạnh có bán kính nhỏ hơn.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b28:2}
+Một hình tròn trên miếng gỗ tam giác $ABC$ chạm cả ba cạnh. Kéo tên của các đường dùng để xác định tâm hình tròn. \dien{Các đường phân giác trong}
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\end{tikzpicture}
+\thenhieu{Các đường trung trực}{Các đường trung tuyến}
+\loigiai{Tâm hình tròn nội tiếp là giao điểm các đường phân giác trong.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b28:1}
+%@ a = chon(7, 8, 9)
+Một khung tam giác vuông có cạnh huyền dài ${{2*a}}\,\text{cm}$. Vành tròn đi qua ba đỉnh của khung. Tính bán kính vành tròn theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.8625){A}
+\tkzDefPoint(-1.15,0.8625){B}
+\tkzDefPoint(1.15,-0.8625){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Cạnh huyền cho biết đường kính của vành tròn.}
+\loigiai{Bán kính vành tròn bằng nửa cạnh huyền, tức ${{a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k9-b28:2}
+Gọi $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Đoạn $IF$ vuông góc với $BC$ tại $F$. Điểm nào là tiếp điểm trên $BC$?
+\begin{tikzpicture}
+\tkzDefPoint(-0.27,1.6){A}
+\tkzDefPoint(-1.6,-0.95){B}
+\tkzDefPoint(1.64,-0.95){C}
+\tkzDefPoint(-0.1349982,-0.0618044){I}
+\tkzDefPoint(-0.1349982,-0.95){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(I,F)
+\tkzMarkRightAngle[size=.16](I,F,C)
+\tkzDrawPoints(A,B,C,I,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\choice{\True $F$}{$B$ \sai{Hãy tìm chân đường vuông góc kẻ từ tâm đến cạnh.}}{$C$ \sai{Hãy tìm giao điểm của bán kính vuông góc với cạnh và chính cạnh đó.}}
+\loigiai{Tiếp điểm là chân đường vuông góc kẻ từ tâm $I$ đến cạnh $BC$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b28:1}
+%@ a = chon(4, 5, 6)
+Nối độ dài cạnh của mỗi tấm biển tam giác đều với bán kính vành tròn đi qua ba đỉnh của tấm biển đó.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{${{3*a}}\,\text{cm}$}{${{a}}\sqrt{3}\,\text{cm}$}
+\pair{${{3*(a+3)}}\,\text{cm}$}{${{a+3}}\sqrt{3}\,\text{cm}$}
+\loigiai{Vành tròn ngoại tiếp có bán kính bằng độ dài cạnh nhân với $\dfrac{\sqrt{3}}{3}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b28:2}
+%@ a = chon(2, 3, 4)
+Một đĩa tròn bán kính ${{a}}\,\text{cm}$ chạm cả ba cạnh của một khay hình tam giác đều. Diện tích đĩa là $k\pi\,\text{cm}^2$. Tìm $k$.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){I}
+\tkzDrawPolygon(A,B,C)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle(I,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a*a}}}
+\saithuong{{{4*a*a}}}{Để tính diện tích đĩa, lấy bình phương bán kính.}
+\loigiai{$S=\pi r^2={{a*a}}\pi\,\text{cm}^2$, nên $k={{a*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b28:1,k9-b28:2}
+%@ a = chon(4, 5, 6)
+Một tấm biển tam giác đều có hai đường tròn như hình, cùng tâm $O$. Biết $OA={{2*a}}\,\text{cm}$ và $OF={{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawSegment(O,F)
+\tkzMarkRightAngle[size=.16](O,F,C)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(A,B,C,O,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\dong{Bán kính đường tròn ngoại tiếp là ${{2*a}}\,\text{cm}$.}
+\dongsai{Bán kính đường tròn nội tiếp là ${{2*a}}\,\text{cm}$.}{Hãy lấy đoạn nối tâm với tiếp điểm trên một cạnh.}
+\dong{Hai đường tròn có cùng tâm.}
+\loigiai{Bán kính đường tròn nội tiếp là $OF={{a}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b28:1,k9-b28:2}
+%@ a = chon(4, 5, 6)
+Một hoa văn có đường tròn nội tiếp và đường tròn ngoại tiếp cùng một tam giác đều. Bán kính đường tròn nội tiếp là ${{a}}\,\text{cm}$. Kéo bán kính đường tròn ngoại tiếp. \dien{${{2*a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(-1.2990381,-0.75){B}
+\tkzDefPoint(1.2990381,-0.75){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawCircle(O,A)
+\tkzDefPoint(0,-0.75){F}
+\tkzDrawCircle[dashed](O,F)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{a}}\,\text{cm}$}{${{a/2}}\,\text{cm}$}
+\loigiai{Trong tam giác đều, bán kính ngoại tiếp gấp đôi bán kính nội tiếp.}
+\end{exdien}
+
+\end{tram}

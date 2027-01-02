@@ -1,0 +1,1843 @@
+% =====================================================================
+% Toán 8 · Chương IX. Tam giác đồng dạng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b34 · phan: hinh-hoc
+% =====================================================================
+\chude{Ba trường hợp đồng dạng của hai tam giác}
+
+\begin{tram}{Dùng trường hợp c.c.c}
+\muctieu{Kiểm tra ba cặp cạnh tỉ lệ.}
+\yccd{8.H7 · Giải thích được trường hợp đồng dạng cạnh – cạnh – cạnh của hai tam giác.}
+\kinang{k8-b34:1}
+
+\mannho{Ba cặp cạnh tỉ lệ}
+\begin{ex}
+\muc{1}
+Hai tam giác có các bộ cạnh $3,4,5$ và $6,8,10$. Có thể kết luận hai tam giác đồng dạng theo trường hợp cạnh – cạnh – cạnh không?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Hãy chia từng cạnh của bộ thứ hai cho cạnh cùng thứ tự ở bộ thứ nhất.}}
+\loigiai{Cả ba cặp cạnh đều có tỉ số $2$ khi lấy cạnh lớn chia cho cạnh nhỏ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3)
+Tam giác có ba cạnh $2,3,4$. Kéo từng bộ cạnh của tam giác thứ hai vào nhóm phù hợp.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.54,1.1){Q}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(4.92,0){S}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](M,Q)
+\tkzLabelPoints[below](N,P,R,S)
+\end{tikzpicture}
+\nhom{Đồng dạng}{${{2*a}},{{3*a}},{{4*a}}$ \sai{Ba cạnh đều gấp cùng số lần.}}
+\nhom{Không đồng dạng}{${{2*a}},{{3*a}},{{4*a-1}}$ \sai{Cạnh lớn nhất không gấp cùng số lần.}}{${{2*a+1}},{{3*a}},{{4*a}}$ \sai{Cạnh nhỏ nhất không gấp cùng số lần.}}
+\loigiai{Ghép theo thứ tự tăng dần rồi so sánh cả ba tỉ số.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Hai tam giác có các bộ cạnh $3,4,5$ và ${{3*a}},{{4*a}},{{5*a}}$. Cạnh của tam giác lớn gấp mấy lần cạnh tương ứng của tam giác nhỏ?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hãy lấy hai cạnh tương ứng chia cho nhau.}
+\loigiai{${{3*a}}:3={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Hai tam giác có các bộ cạnh $3,4,5$ và ${{3*a}},{{4*a}},{{5*a-1}}$. Hai tam giác có đồng dạng không?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.05,0){R}
+\tkzDefPoint(3.54,1.1){U}
+\tkzDefPoint(3.1,0){V}
+\tkzDefPoint(4.92,0){W}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](P,U)
+\tkzLabelPoints[below](Q,R,V,W)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Hai cặp tỉ lệ chưa đủ cho trường hợp cạnh – cạnh – cạnh.}}
+\loigiai{Hai cặp đầu cùng gấp ${{a}}$ lần, cặp cuối có tỉ số khác.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Để bộ $4,5,6$ tỉ lệ với bộ ${{4*a}},x,{{6*a}}$ theo thứ tự đó, điền $x=$ \dien{${{5*a}}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.05,0){I}
+\tkzDefPoint(3.55,1.2){L}
+\tkzDefPoint(3.1,0){M}
+\tkzDefPoint(4.69,0){N}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(L,M,N)
+\tkzLabelPoints[above](G,L)
+\tkzLabelPoints[below](H,I,M,N)
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}{${{6*a}}$}
+\loigiai{Tỉ số giữa hai cạnh tương ứng của hai bộ là ${{4*a}}:4={{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Hai tam giác có các bộ cạnh $4,5,6$ và $8,10,13$. Nối mỗi cặp cạnh với tỉ số cạnh nhỏ chia cho cạnh lớn.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.54,1.1){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.92,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\pair{$5\text{ và }10$}{$\frac{1}{2}$}
+\pair{$6\text{ và }13$}{$\frac{6}{13}$}
+\loigiai{Tỉ số thứ nhất là $\frac{1}{2}$ và tỉ số thứ hai là $\frac{6}{13}$ nên ba cặp cạnh không tỉ lệ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Hai tam giác đồng dạng có ba cạnh $5,6,7$ và ${{5*a}},{{6*a}},x$. Tính cạnh lớn nhất $x$ của tam giác thứ hai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.05,0){U}
+\tkzDefPoint(3.55,1.2){X}
+\tkzDefPoint(3.1,0){Y}
+\tkzDefPoint(4.69,0){Z}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](S,X)
+\tkzLabelPoints[below](T,U,Y,Z)
+\end{tikzpicture}
+\shortans{{{7*a}}}
+\saithuong{{{7+a}}}{Các cạnh tương ứng gấp cùng số lần, không tăng cùng một lượng.}
+\loigiai{$x=7\cdot {{a}}={{7*a}}$.}
+\end{exfb}
+
+\mannho{Ghép cạnh tương ứng}
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $AB=3, AC=4, BC=5$ và $DE={{3*a}}, DF={{4*a}}, EF={{5*a}}$. Nối các cạnh tương ứng.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.756,1.008){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.1,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(4.378,1.104){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.85,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\pair{$AB$}{$DE$}
+\pair{$AC$}{$DF$}
+\pair{$BC$}{$EF$}
+\loigiai{Cạnh ở cùng vị trí khi sắp theo độ dài thì tương ứng với nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $BC=4, AB=5, AC=6$ và $DF={{4*a}}, EF={{5*a}}, DE={{6*a}}$. Cạnh tương ứng với $AB$ là \dien{$EF$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.219,1.736){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.4,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(5.275,1.521){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.467,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\thenhieu{$DF$}{$DE$}
+\loigiai{Cạnh ở cùng vị trí khi sắp theo độ dài thì tương ứng với nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $AC=5, BC=6, AB=7$ và $DF={{5*a}}, EF={{6*a}}, DE={{7*a}}$. Nối các cạnh tương ứng.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(1.5,1.47){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(5.193,1.61){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.521,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\pair{$AC$}{$DF$}
+\pair{$BC$}{$EF$}
+\pair{$AB$}{$DE$}
+\loigiai{Cạnh ở cùng vị trí khi sắp theo độ dài thì tương ứng với nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác đồng dạng có $AB=4, BC=5, AC=7$ và $EF=x, DF={{5*a}}, DE={{7*a}}$. Tính cạnh ngắn nhất $x$ của tam giác $DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(-0.24,1.176){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(5.193,1.61){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(4.864,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{5*a}}}{Ghép cạnh nhỏ nhất với cạnh nhỏ nhất.}
+\loigiai{Hai cạnh nhỏ nhất tương ứng nên $x=4\cdot {{a}}={{4*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $BC=3, AC=5, AB=6$ và $DE={{3*a}}, DF={{5*a}}, EF={{6*a}}$. Cạnh $AC$ tương ứng với cạnh nào?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(1.167,1.746){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.05,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(4.189,0.956){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.85,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\choice{\True $DF$}{$DE$ \sai{Hãy ghép hai cạnh cùng đứng giữa khi xếp theo độ dài.}}{$EF$ \sai{Hãy ghép hai cạnh cùng đứng giữa khi xếp theo độ dài.}}
+\loigiai{Cạnh ở cùng vị trí khi sắp theo độ dài thì tương ứng với nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Tam giác $MNP$ có $MN<NP<PM$, tam giác $RST$ có $TS<RT<RS$. Biết hai tam giác đồng dạng, nối các cạnh tương ứng.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(3.55,1.2){S}
+\tkzDefPoint(4.69,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(R,S,T)
+\tkzLabelPoints[above](M,S)
+\tkzLabelPoints[below](N,P,R,T)
+\end{tikzpicture}
+\pair{$MN$}{$TS$}
+\pair{$NP$}{$RT$}
+\pair{$PM$}{$RS$}
+\loigiai{Ghép cạnh nhỏ nhất, cạnh đứng giữa và cạnh lớn nhất theo đúng thứ tự.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Hai tam giác đồng dạng có $UX<UY<XY$ và $QH<HI<QI$. Cạnh tương ứng với $XY$ là \dien{$QI$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){U}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.05,0){Y}
+\tkzDefPoint(4.24,1.2){Q}
+\tkzDefPoint(4.69,0){H}
+\tkzDefPoint(3.1,0){I}
+\tkzDrawPolygon(U,X,Y)
+\tkzDrawPolygon(Q,H,I)
+\tkzLabelPoints[above](U,Q)
+\tkzLabelPoints[below](X,Y,H,I)
+\end{tikzpicture}
+\thenhieu{$HI$}{$QH$}
+\loigiai{Cạnh lớn nhất của tam giác này ứng với cạnh lớn nhất của tam giác kia.}
+\end{exdien}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,4)
+Hai tam giác có $AB=3, AC=4, BC=5$ và $DE={{3*a}}, DF={{4*a}}, EF={{5*a}}$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.756,1.008){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.1,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(4.378,1.104){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.85,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dongsai{$\frac{AB}{DF}=\frac{3}{{{3*a}}}$}{Cạnh $AB$ tương ứng với $DE$, không phải $DF$.}
+\dong{$\frac{AC}{DF}=\frac{4}{{{4*a}}}$}
+\dong{$\frac{BC}{EF}=\frac{5}{{{5*a}}}$}
+\loigiai{Ghép theo thứ tự độ dài thì $AB$ đi với $DE$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $AB=4, AC=5, BC=6$ và $EF={{4*a}}, ED={{5*a}}, DF={{6*a}}$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.788,1.158){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.1,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(3.79,1.902){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.083,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dong{$\frac{AB}{EF}=\frac{4}{{{4*a}}}$}
+\dongsai{$\frac{AC}{DF}=\frac{5}{{{5*a}}}$}{Cạnh $AC$ tương ứng với $ED$, không phải $DF$.}
+\dong{$\frac{BC}{DF}=\frac{6}{{{6*a}}}$}
+\loigiai{Ghép theo thứ tự độ dài thì $AC$ đi với $ED$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,4)
+Hai tam giác có $AC=5, BC=6, AB=7$ và $DE={{5*a}}, EF={{6*a}}, DF={{7*a}}$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(1.5,1.47){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.8,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(3.879,1.61){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.521,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dong{$\frac{AC}{DE}=\frac{5}{{{5*a}}}$}
+\dong{$\frac{BC}{EF}=\frac{6}{{{6*a}}}$}
+\dongsai{$\frac{AB}{DE}=\frac{7}{{{7*a}}}$}{Cạnh $AB$ tương ứng với $DF$, không phải $DE$.}
+\loigiai{Ghép theo thứ tự độ dài thì $AB$ đi với $DF$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Hai tam giác có $BC=3, AB=5, AC=6$ và $DF={{3*a}}, DE={{5*a}}, EF={{6*a}}$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(-0.117,1.746){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.05,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(5.211,0.956){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.85,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dong{$\frac{AC}{EF}=\frac{6}{{{6*a}}}$}
+\dongsai{$\frac{AB}{DF}=\frac{5}{{{5*a}}}$}{Cạnh $AB$ tương ứng với $DE$, không phải $DF$.}
+\dong{$\frac{BC}{DF}=\frac{3}{{{3*a}}}$}
+\loigiai{Ghép theo thứ tự độ dài thì $AB$ đi với $DE$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,4)
+Hai tam giác có $AB=4, BC=5, AC=7$ và $FD={{4*a}}, FE={{5*a}}, DE={{7*a}}$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(-0.24,1.176){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.5,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(5.456,1.288){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.193,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dong{$\frac{AB}{FD}=\frac{4}{{{4*a}}}$}
+\dong{$\frac{BC}{FE}=\frac{5}{{{5*a}}}$}
+\dongsai{$\frac{AC}{FE}=\frac{7}{{{7*a}}}$}{Cạnh $AC$ tương ứng với $DE$, không phải $FE$.}
+\loigiai{Ghép theo thứ tự độ dài thì $AC$ đi với $DE$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai tam giác có $MN=3, NP=5, MP=4$ và $RS=10, ST=6, RT=8$. Chọn tỉ số ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.756,1.008){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.1,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below](N,P)
+\tkzDefPoint(4.93,1.84){R}
+\tkzDefPoint(3.55,0){S}
+\tkzDefPoint(4.93,0){T}
+\tkzDrawPolygon(R,S,T)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[below](S,T)
+\end{tikzpicture}
+\choice{\True $\frac{NP}{RT}$}{$\frac{MN}{ST}$ \sai{Hai cạnh này cùng ngắn nhất.}}{$\frac{MP}{RT}$ \sai{Hai cạnh này cùng đứng giữa khi xếp theo độ dài.}}
+\loigiai{Cạnh $NP$ lớn nhất nên tương ứng với $RS$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trong hai tam giác đồng dạng, $UV<VW<WU$ và $EH<EF<FH$. Sửa mẫu số của $\frac{VW}{EH}$ thành \dien{$EF$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.05,0){W}
+\tkzDefPoint(4.24,1.2){H}
+\tkzDefPoint(4.69,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawPolygon(H,E,F)
+\tkzLabelPoints[above](U,H)
+\tkzLabelPoints[below](V,W,E,F)
+\end{tikzpicture}
+\thenhieu{$FH$}
+\loigiai{Cạnh $VW$ đứng giữa về độ dài nên tương ứng với $EF$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Dùng trường hợp c.g.c}
+\muctieu{Kiểm tra hai cặp cạnh tỉ lệ và hai góc xen giữa bằng nhau.}
+\yccd{8.H7 · Giải thích được trường hợp đồng dạng cạnh – góc – cạnh của hai tam giác.}
+\kinang{k8-b34:2}
+
+\mannho{Góc xen giữa}
+\begin{ex}
+\muc{1}
+Góc xen giữa hai cạnh $AB$ và $AC$ của tam giác $ABC$ là góc nào?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\end{tikzpicture}
+\choice{\True $\widehat{BAC}$}{$\widehat{ABC}$ \sai{Cạnh $AC$ không đi qua đỉnh $B$.}}{$\widehat{ACB}$ \sai{Cạnh $AB$ không đi qua đỉnh $C$.}}
+\loigiai{Hai cạnh $AB$ và $AC$ cùng đi qua $A$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6)
+Trong tam giác $MNP$, $MN={{a}}, NP={{a+2}}, PM={{a+4}}$. Nối mỗi cặp độ dài với góc xen giữa.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below](N,P)
+\end{tikzpicture}
+\pair{${{a}}\text{ và }{{a+2}}$}{$\widehat{N}$}
+\pair{${{a+2}}\text{ và }{{a+4}}$}{$\widehat{P}$}
+\loigiai{Hai cạnh $MN$ và $NP$ cùng đi qua $N$. Hai cạnh $NP$ và $PM$ cùng đi qua $P$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Trong tam giác $QRS$, $QR={{a+3}}, RS={{a}}, SQ={{a+1}}$. Góc xen giữa hai cạnh dài ${{a}}\text{ và }{{a+1}}$ là \dien{$\widehat{S}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(1.391,1.573){Q}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(1.313,0){S}
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[below](R,S)
+\end{tikzpicture}
+\thenhieu{$\widehat{Q}$}
+\loigiai{Hai cạnh $RS$ và $SQ$ cùng đi qua $S$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,6)
+Trong tam giác $UVW$, $UV={{a+2}}, VW={{a+3}}, WU={{a}}$. Góc xen giữa hai cạnh dài ${{a}}\text{ và }{{a+2}}$ là góc nào?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(1.444,1.137){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.1,0){W}
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below](V,W)
+\end{tikzpicture}
+\choice{\True $\widehat{U}$}{$\widehat{V}$ \sai{Em đã lấy góc tạo bởi một cạnh khác.}}
+\loigiai{Hai cạnh $WU$ và $UV$ cùng đi qua $U$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $XYZ$, $XY={{a+1}}, YZ={{a+3}}, ZX={{a}}$. Nối mỗi cặp độ dài với góc xen giữa.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.05,0){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below](Y,Z)
+\end{tikzpicture}
+\pair{${{a+1}}\text{ và }{{a+3}}$}{$\widehat{Y}$}
+\pair{${{a+3}}\text{ và }{{a}}$}{$\widehat{Z}$}
+\loigiai{Hai cạnh $XY$ và $YZ$ cùng đi qua $Y$. Hai cạnh $YZ$ và $ZX$ cùng đi qua $Z$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Trong tam giác $GHL$, $GH={{a+2}}, HL={{a}}, LG={{a+3}}$. Góc xen giữa hai cạnh dài ${{a}}\text{ và }{{a+3}}$ là \dien{$\widehat{L}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.263,1.819){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.313,0){L}
+\tkzDrawPolygon(G,H,L)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below](H,L)
+\end{tikzpicture}
+\thenhieu{$\widehat{G}$}
+\loigiai{Hai cạnh $HL$ và $LG$ cùng đi qua $L$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối từng cặp cạnh của tam giác $RST$ với góc xen giữa.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){R}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.05,0){T}
+\tkzDrawPolygon(R,S,T)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[below](S,T)
+\end{tikzpicture}
+\pair{$RS\text{ và }ST$}{$\widehat{RST}$}
+\pair{$TR\text{ và }RS$}{$\widehat{TRS}$}
+\pair{$ST\text{ và }TR$}{$\widehat{STR}$}
+\loigiai{Đỉnh của góc xen giữa là đầu mút chung của hai cạnh.}
+\end{exmatch}
+
+\mannho{Đủ điều kiện chưa}
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\frac{DE}{AB}=\frac{DF}{AC}={{a}}$. Kéo từng giả thiết bổ sung vào nhóm phù hợp để dùng trường hợp cạnh – góc – cạnh.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\nhom{Đủ điều kiện}{$\widehat{A}=\widehat{D}$ \sai{Góc xen giữa ở hai tam giác lần lượt là góc $A$ và góc $D$.}}
+\nhom{Chưa đủ điều kiện}{$\widehat{B}=\widehat{E}$ \sai{Hai góc này không xen giữa các cạnh đang xét.}}{$\widehat{A}=\widehat{E}$ \sai{Hãy chọn góc xen giữa ở cả hai tam giác.}}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $A$ và góc $D$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\frac{EF}{BC}=\frac{ED}{BA}={{a}}$. Biết thêm $\widehat{A}=\widehat{D}$. Đã đủ điều kiện dùng trường hợp cạnh – góc – cạnh chưa?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True Chưa đủ}{Đủ \sai{Hai góc đã cho không xen giữa hai cặp cạnh tỉ lệ.}}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $B$ và góc $E$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,4)
+Biết $\frac{FD}{CA}=\frac{FE}{CB}={{a}}$. Bổ sung \dien{$\widehat{C}=\widehat{F}$} để đủ điều kiện dùng trường hợp cạnh – góc – cạnh.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{$\widehat{B}=\widehat{E}$}{$\widehat{C}=\widehat{E}$}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $C$ và góc $F$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\frac{DE}{AB}=\frac{EF}{BC}={{a}}$. Kéo từng giả thiết bổ sung vào nhóm phù hợp để dùng trường hợp cạnh – góc – cạnh.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\nhom{Đủ điều kiện}{$\widehat{B}=\widehat{E}$ \sai{Góc xen giữa ở hai tam giác lần lượt là góc $B$ và góc $E$.}}
+\nhom{Chưa đủ điều kiện}{$\widehat{C}=\widehat{F}$ \sai{Hai góc này không xen giữa các cạnh đang xét.}}{$\widehat{B}=\widehat{F}$ \sai{Hãy chọn góc xen giữa ở cả hai tam giác.}}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $B$ và góc $E$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\frac{DF}{AC}=\frac{FE}{CB}={{a}}$. Biết thêm $\widehat{C}=\widehat{F}$. Đã đủ điều kiện dùng trường hợp cạnh – góc – cạnh chưa?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True Đủ}{Chưa đủ \sai{Hai góc đã cho chính là hai góc xen giữa.}}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $C$ và góc $F$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\frac{ED}{BA}=\frac{DF}{AC}={{a}}$. Biết thêm $\widehat{C}=\widehat{F}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\dong{$ED$ và $BA$ là một cặp đang xét.}
+\dong{$DF$ và $AC$ là một cặp đang xét.}
+\dongsai{Hai góc đã cho là góc xen giữa.}{Góc xen giữa ở hai tam giác lần lượt là góc $A$ và góc $D$.}
+\loigiai{Góc xen giữa ở hai tam giác lần lượt là góc $A$ và góc $D$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Biết $\frac{AB}{DE}=\frac{AC}{DF}$ và $\widehat{A}=\widehat{D}$. Chọn trường hợp dùng được với dữ kiện đã cho.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True Cạnh – góc – cạnh}{Cạnh – cạnh – cạnh \sai{Chưa biết tỉ số của cặp cạnh còn lại.}}{Góc – góc \sai{Chỉ biết một cặp góc bằng nhau.}}
+\loigiai{Hai cặp cạnh tỉ lệ và hai góc xen giữa bằng nhau.}
+\end{ex}
+
+\mannho{Tìm cạnh để đồng dạng}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{A}=\widehat{D}$ và $AB=3, DE={{3*a}}, AC=4$. Tính $DF$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{4+a}}}{Nhân với tỉ số phóng to thay vì cộng.}
+\loigiai{Hai tam giác đồng dạng khi $\frac{DE}{AB}=\frac{DF}{AC}={{a}}$, nên $DF={{4*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{B}=\widehat{E}$ và $BC=2, EF={{2*a}}, ED={{5*a}}$. Để $\triangle ABC \backsim \triangle DEF$, điền $BA=$ \dien{$5$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{${{5*a-a}}$}
+\loigiai{Hai tam giác đồng dạng khi $\frac{EF}{BC}=\frac{ED}{BA}={{a}}$, nên $BA=5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{C}=\widehat{F}$ và $CA=3, FD={{3*a}}, CB=7$. Tính $FE$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{7*a}}}
+\saithuong{{{7+a}}}{Nhân với tỉ số phóng to thay vì cộng.}
+\loigiai{Hai tam giác đồng dạng khi $\frac{FD}{CA}=\frac{FE}{CB}={{a}}$, nên $FE={{7*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{B}=\widehat{E}$ và $AB=4, DE={{4*a}}, EF={{6*a}}$. Tính $BC$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{{{6*a-a}}}{Chia cạnh của tam giác lớn cho tỉ số phóng to.}
+\loigiai{Hai tam giác đồng dạng khi $\frac{DE}{AB}=\frac{EF}{BC}={{a}}$, nên $BC=6$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{A}=\widehat{D}$ và $AC=2, DF={{2*a}}, AB=8$. Chọn $DE$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True ${{8*a}}$}{${{8+a}}$ \sai{Nhân với tỉ số phóng to thay vì cộng.}}
+\loigiai{Hai tam giác đồng dạng khi $\frac{DF}{AC}=\frac{DE}{AB}={{a}}$, nên $DE={{8*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{B}=\widehat{E}$ và $BA=4, ED={{4*a}}, BC=9$. Tính $EF$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{9*a}}}
+\saithuong{{{9+a}}}{Nhân với tỉ số phóng to thay vì cộng.}
+\loigiai{Hai tam giác đồng dạng khi $\frac{ED}{BA}=\frac{EF}{BC}={{a}}$, nên $EF={{9*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\widehat{C}=\widehat{F}$ và $CB=3, FE={{3*a}}, CA=10$. Tính $FD$ để $\triangle ABC \backsim \triangle DEF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{10*a}}}
+\saithuong{{{10+a}}}{Nhân với tỉ số phóng to thay vì cộng.}
+\loigiai{Hai tam giác đồng dạng khi $\frac{FE}{CB}=\frac{FD}{CA}={{a}}$, nên $FD={{10*a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng trường hợp g.g}
+\muctieu{Nhận ra hai cặp góc tương ứng bằng nhau và dùng chúng để kết luận đồng dạng.}
+\yccd{8.H7 · Giải thích được trường hợp đồng dạng góc – góc của hai tam giác.}
+\kinang{k8-b34:3}
+
+\mannho{Hai cặp góc}
+\begin{ex}
+\muc{1}
+Biết $\widehat{ADE}=\widehat{ABC}$. Tam giác $ADE$ và $ABC$ còn có góc nào chung?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\choice{\True $\widehat{A}$}{$\widehat{B}$ \sai{Đỉnh $B$ chỉ thuộc tam giác $ABC$.}}{$\widehat{D}$ \sai{Hai góc bằng nhau đã nêu nằm ở hai đỉnh khác nhau.}}
+\loigiai{Tia $AD$ trùng tia $AB$ và tia $AE$ trùng tia $AC$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(38,42)
+Biết $\widehat{A}={{a}}^\circ, \widehat{B}={{a+25}}^\circ, \widehat{D}={{a}}^\circ, \widehat{F}={{a+25}}^\circ$. Nối hai cặp góc có cùng số đo.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(4.69,0){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\pair{$\widehat{A}$}{$\widehat{D}$}
+\pair{$\widehat{B}$}{$\widehat{F}$}
+\loigiai{Hai góc ở $A,D$ cùng bằng ${{a}}^\circ$ và hai góc ở $B,F$ cùng bằng ${{a+25}}^\circ$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(48,52)
+Hai tam giác có $\widehat{B}={{a}}^\circ, \widehat{E}={{a}}^\circ, \widehat{C}={{a+10}}^\circ, \widehat{F}={{a+20}}^\circ$. Đã đủ điều kiện dùng trường hợp góc – góc chưa?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.54,1.1){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.92,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True Chưa đủ}{Đủ \sai{Cặp góc ở $C$ và $F$ có số đo khác nhau.}}
+\loigiai{Góc còn lại ở $A$ và $D$ lần lượt bằng ${{170-2*a}}^\circ$ và ${{160-2*a}}^\circ$. Hai tam giác chỉ có một cặp góc bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(49,51)
+Biết $\widehat{ADE}={{a}}^\circ, \widehat{ABC}={{a}}^\circ$. Cùng với cặp góc đã cho, dùng \dien{$\widehat{DAE}=\widehat{BAC}$} để kết luận $\triangle ADE \backsim \triangle ABC$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{$\widehat{AED}=\widehat{ABC}$}
+\loigiai{Hai tam giác có góc $A$ chung.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(41,43)
+Biết $\widehat{ABC}={{a}}^\circ, \widehat{ADE}={{a}}^\circ$. Chọn kết luận đúng.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-1.5,1.3){B}
+\tkzDefPoint(-1.95,-0.85){C}
+\tkzDefPoint(1.2,-1.04){D}
+\tkzDefPoint(1.56,0.68){E}
+\tkzDrawSegments(B,D C,E B,C D,E)
+\tkzLabelPoints[above](A,B,E)
+\tkzLabelPoints[below](C,D)
+\end{tikzpicture}
+\choice{\True $\triangle ABC \backsim \triangle ADE$}{$\triangle ABC \backsim \triangle AED$ \sai{Góc ở $B$ bằng góc ở $D$, nên hai đỉnh đó phải đứng cùng vị trí.}}
+\loigiai{Góc $BAC$ và góc $DAE$ đối đỉnh, còn $\widehat{ABC}=\widehat{ADE}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(52,55)
+Biết $\widehat{A}={{a}}^\circ, \widehat{D}={{a}}^\circ$. Kéo từng giả thiết bổ sung vào nhóm phù hợp để kết luận $\triangle ABC \backsim \triangle DEF$ theo trường hợp góc – góc.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\nhom{Đủ điều kiện}{$\widehat{B}=\widehat{E}$ \sai{Đây là cặp góc bằng nhau thứ hai ở các đỉnh tương ứng.}}{$\widehat{C}=\widehat{F}$ \sai{Đây là cặp góc bằng nhau thứ hai ở các đỉnh tương ứng.}}
+\nhom{Chưa đủ điều kiện}{$AB=DE$ \sai{Hai cạnh bằng nhau không cho thêm một cặp góc bằng nhau.}}
+\loigiai{Cần thêm góc $B$ bằng góc $E$ hoặc góc $C$ bằng góc $F$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Biết $\widehat{ABC}=\widehat{ADE}$ như hình. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-1.5,1.3){B}
+\tkzDefPoint(-1.95,-0.85){C}
+\tkzDefPoint(1.2,-1.04){D}
+\tkzDefPoint(1.56,0.68){E}
+\tkzDrawSegments(B,D C,E B,C D,E)
+\tkzLabelPoints[above](A,B,E)
+\tkzLabelPoints[below](C,D)
+\end{tikzpicture}
+\dong{$\widehat{BAC}=\widehat{DAE}$ (hai góc đối đỉnh).}
+\dong{$\widehat{ABC}=\widehat{ADE}$ (theo giả thiết).}
+\dongsai{$\triangle ABC \backsim \triangle AED$}{Đỉnh $B$ tương ứng với $D$.}
+\loigiai{Viết $\triangle ABC \backsim \triangle ADE$ để đúng thứ tự đỉnh.}
+\end{exloi}
+
+\mannho{Góc thứ ba}
+\begin{exfb}
+\muc{2}
+Biết $\widehat{A}=60^\circ, \widehat{B}=50^\circ, \widehat{D}=60^\circ, \widehat{F}=50^\circ$. Tính số đo góc $E$ theo độ.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.1,0){F}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(4.69,0){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{70}
+\saithuong{110}{Lấy 180 độ trừ tổng hai góc đã biết.}
+\loigiai{Theo trường hợp góc – góc, $\triangle ABC \backsim \triangle DFE$. Góc $E$ bằng $180^\circ-60^\circ-50^\circ=70^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(31,33)
+Biết $\widehat{M}=70^\circ, \widehat{N}={{a}}^\circ, \widehat{Q}=70^\circ, \widehat{R}={{a}}^\circ$. Góc $S$ có số đo \dien{${{110-a}}^\circ$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.55,1.2){Q}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(4.69,0){S}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](M,Q)
+\tkzLabelPoints[below](N,P,R,S)
+\end{tikzpicture}
+\thenhieu{${{180-70}}^\circ$}
+\loigiai{Theo trường hợp góc – góc, $\triangle MNP \backsim \triangle QRS$. Góc $S$ bằng $180^\circ-70^\circ-{{a}}^\circ={{110-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(31,33)
+Biết $\widehat{U}=50^\circ, \widehat{V}={{a}}^\circ, \widehat{X}=50^\circ, \widehat{Y}={{a}}^\circ$. Tính số đo góc $Z$ theo độ.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.05,0){W}
+\tkzDefPoint(3.55,1.2){X}
+\tkzDefPoint(3.1,0){Y}
+\tkzDefPoint(4.69,0){Z}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](U,X)
+\tkzLabelPoints[below](V,W,Y,Z)
+\end{tikzpicture}
+\shortans{{{130-a}}}
+\saithuong{{{180-50}}}{Lấy 180 độ trừ cả hai góc đã biết.}
+\loigiai{Theo trường hợp góc – góc, $\triangle UVW \backsim \triangle XYZ$. Góc $Z$ bằng $180^\circ-50^\circ-{{a}}^\circ={{130-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(24,25)
+Biết $\widehat{R}=42^\circ, \widehat{S}={{a}}^\circ, \widehat{U}=42^\circ, \widehat{V}={{a}}^\circ$. Góc $W$ bằng bao nhiêu độ?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){R}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.05,0){T}
+\tkzDefPoint(3.55,1.2){U}
+\tkzDefPoint(3.1,0){V}
+\tkzDefPoint(4.69,0){W}
+\tkzDrawPolygon(R,S,T)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](R,U)
+\tkzLabelPoints[below](S,T,V,W)
+\end{tikzpicture}
+\choice{\True ${{138-a}}^\circ$}{${{180-42}}^\circ$ \sai{Khi tính góc thứ ba, phải trừ cả hai góc đã biết khỏi $180^\circ$.}}
+\loigiai{Theo trường hợp góc – góc, $\triangle RST \backsim \triangle UVW$. Góc $W$ bằng $180^\circ-42^\circ-{{a}}^\circ={{138-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(51,52)
+Biết $\widehat{G}=78^\circ, \widehat{H}={{a}}^\circ, \widehat{M}=78^\circ, \widehat{N}={{a}}^\circ$. Tính số đo góc $P$ theo độ.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.05,0){L}
+\tkzDefPoint(3.55,1.2){M}
+\tkzDefPoint(3.1,0){N}
+\tkzDefPoint(4.69,0){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](G,M)
+\tkzLabelPoints[below](H,L,N,P)
+\end{tikzpicture}
+\shortans{{{102-a}}}
+\saithuong{{{180-a}}}{Lấy 180 độ trừ cả hai góc đã biết.}
+\loigiai{Theo trường hợp góc – góc, $\triangle GHL \backsim \triangle MNP$. Góc $P$ bằng $180^\circ-78^\circ-{{a}}^\circ={{102-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(62,63)
+Biết $\widehat{A}=61^\circ, \widehat{B}={{a}}^\circ, \widehat{M}=61^\circ, \widehat{N}={{a}}^\circ$. Góc $P$ có số đo \dien{${{119-a}}^\circ$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){M}
+\tkzDefPoint(3.1,0){N}
+\tkzDefPoint(4.69,0){P}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](A,M)
+\tkzLabelPoints[below](B,C,N,P)
+\end{tikzpicture}
+\thenhieu{${{180-61}}^\circ$}
+\loigiai{Theo trường hợp góc – góc, $\triangle ABC \backsim \triangle MNP$. Góc $P$ bằng $180^\circ-61^\circ-{{a}}^\circ={{119-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(40,41)
+Biết $\widehat{X}=55^\circ, \widehat{Y}={{a}}^\circ, \widehat{P}=55^\circ, \widehat{Q}={{a}}^\circ$. Tính số đo góc $R$ theo độ.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.05,0){Z}
+\tkzDefPoint(3.55,1.2){P}
+\tkzDefPoint(3.1,0){Q}
+\tkzDefPoint(4.69,0){R}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoints[above](X,P)
+\tkzLabelPoints[below](Y,Z,Q,R)
+\end{tikzpicture}
+\shortans{{{125-a}}}
+\saithuong{{{180-55}}}{Lấy 180 độ trừ cả hai góc đã biết.}
+\loigiai{Theo trường hợp góc – góc, $\triangle XYZ \backsim \triangle PQR$. Góc $R$ bằng $180^\circ-55^\circ-{{a}}^\circ={{125-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Xếp lời chứng minh}
+\begin{exsx}
+\muc{2}
+%@ a = chon(36,38)
+Biết $\widehat{ADE}={{a}}^\circ, \widehat{ABC}={{a}}^\circ$. Bắt đầu từ góc chung, xếp lời chứng minh $\triangle ADE \backsim \triangle ABC$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\buoc{Góc $A$ là góc chung.}
+\buoc{$\widehat{ADE}=\widehat{ABC}$ theo giả thiết.}
+\buoc{Suy ra $\triangle ADE \backsim \triangle ABC$ theo trường hợp góc – góc.}
+\loigiai{Nêu hai cặp góc bằng nhau trước rồi mới kết luận đồng dạng.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(40,42)
+Biết $\widehat{MNP}={{a}}^\circ, \widehat{MQR}={{a}}^\circ$. Bắt đầu từ hai góc đối đỉnh, xếp lời chứng minh $\triangle MNP \backsim \triangle MQR$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(-1.5,1.3){N}
+\tkzDefPoint(-1.95,-0.85){P}
+\tkzDefPoint(1.2,-1.04){Q}
+\tkzDefPoint(1.56,0.68){R}
+\tkzDrawSegments(N,Q P,R N,P Q,R)
+\tkzLabelPoints[above](M,N,R)
+\tkzLabelPoints[below](P,Q)
+\end{tikzpicture}
+\buoc{$\widehat{NMP}=\widehat{QMR}$ (hai góc đối đỉnh).}
+\buoc{$\widehat{MNP}=\widehat{MQR}$ theo giả thiết.}
+\buoc{Suy ra $\triangle MNP \backsim \triangle MQR$ theo trường hợp góc – góc.}
+\loigiai{Nêu hai cặp góc bằng nhau trước rồi mới kết luận đồng dạng.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(47,49)
+Biết $\widehat{G}={{a}}^\circ, \widehat{L}={{a}}^\circ, \widehat{H}={{a+15}}^\circ, \widehat{M}={{a+15}}^\circ$. Bắt đầu từ cặp góc ở đỉnh $G$ và $L$, xếp lời chứng minh $\triangle GHI \backsim \triangle LMN$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.05,0){I}
+\tkzDefPoint(3.55,1.2){L}
+\tkzDefPoint(3.1,0){M}
+\tkzDefPoint(4.69,0){N}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(L,M,N)
+\tkzLabelPoints[above](G,L)
+\tkzLabelPoints[below](H,I,M,N)
+\end{tikzpicture}
+\buoc{$\widehat{G}=\widehat{L}$ vì cùng bằng ${{a}}^\circ$.}
+\buoc{$\widehat{H}=\widehat{M}$ vì cùng bằng ${{a+15}}^\circ$.}
+\buoc{Suy ra $\triangle GHI \backsim \triangle LMN$ theo trường hợp góc – góc.}
+\loigiai{Nêu hai cặp góc bằng nhau trước rồi mới kết luận đồng dạng.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Biết $\widehat{BAC}=\widehat{EDF}$ và $\widehat{BCA}=\widehat{EFD}$. Xếp lời chứng minh, bắt đầu từ cặp góc ở $A$ và $D$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\buoc{$\widehat{BAC}=\widehat{EDF}$ theo giả thiết.}
+\buoc{$\widehat{BCA}=\widehat{EFD}$ theo giả thiết.}
+\buoc{Suy ra $\triangle ABC \backsim \triangle DEF$ theo trường hợp góc – góc.}
+\loigiai{Đối chiếu cặp góc ở đỉnh thứ nhất, cặp góc ở đỉnh thứ ba rồi viết kết luận.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(54,56)
+Biết $\widehat{MNP}={{a}}^\circ, \widehat{MQR}={{a}}^\circ$ và $\widehat{NMP}=\widehat{QMR}$. Bước kết luận là \dien{$\triangle MNP \backsim \triangle MQR$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(-1.5,1.3){N}
+\tkzDefPoint(-1.95,-0.85){P}
+\tkzDefPoint(1.2,-1.04){Q}
+\tkzDefPoint(1.56,0.68){R}
+\tkzDrawSegments(N,Q P,R N,P Q,R)
+\tkzLabelPoints[above](M,N,R)
+\tkzLabelPoints[below](P,Q)
+\end{tikzpicture}
+\thenhieu{$\triangle MNP \backsim \triangle MRQ$}
+\loigiai{Đỉnh $M$ tương ứng với chính nó, còn $N$ tương ứng với $Q$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(48,50)
+Biết $\widehat{A}={{a}}^\circ, \widehat{D}={{a}}^\circ, \widehat{C}={{a+15}}^\circ, \widehat{E}={{a+15}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(4.24,1.2){D}
+\tkzDefPoint(4.69,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\dong{$\widehat{A}=\widehat{D}$.}
+\dong{$\widehat{C}=\widehat{E}$.}
+\dongsai{$\triangle ABC \backsim \triangle DEF$}{Hai đỉnh $C$ và $E$ phải đứng cùng vị trí.}
+\loigiai{Kết luận đúng là $\triangle ABC \backsim \triangle DFE$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Biết $\widehat{ADE}=\widehat{ACB}$. Bắt đầu từ góc chung, xếp lời chứng minh $\triangle ADE \backsim \triangle ACB$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.3785,1.5863){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\buoc{Hai tam giác có góc $A$ chung.}
+\buoc{$\widehat{ADE}=\widehat{ACB}$ theo giả thiết.}
+\buoc{Suy ra $\triangle ADE \backsim \triangle ACB$ theo trường hợp góc – góc.}
+\loigiai{Góc ở $D$ tương ứng với góc ở $C$, nên viết $\triangle ADE \backsim \triangle ACB$.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Tính độ dài nhờ tam giác đồng dạng}
+\muctieu{Lập tỉ lệ thức giữa các cạnh tương ứng và tính độ dài chưa biết.}
+\yccd{8.H7 · Vận dụng được các trường hợp đồng dạng của hai tam giác để tính độ dài.}
+\kinang{k8-b34:4}
+
+\mannho{Lập tỉ lệ thức}
+\begin{exdien}
+\muc{1}
+Biết $\triangle ABC \backsim \triangle DEF$. Thay chỗ trống trong $\frac{AB}{DE}=\frac{\square}{EF}$ bằng \dien{$BC$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{$AC$}{$AB$}
+\loigiai{Cạnh $EF$ nối đỉnh thứ hai và thứ ba, nên tương ứng với $BC$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$, $AB=3, DE={{3*a}}$. Điền tỉ số còn thiếu trong $\frac{3}{{{3*a}}}=\square$ với mẫu số $DF$. \dien{$\frac{AC}{DF}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{$\frac{BC}{DF}$}{$\frac{DF}{AC}$}
+\loigiai{Hãy dùng cặp $AC$ và $DF$ theo thứ tự cạnh của tam giác $ABC$ chia cho cạnh của tam giác $DEF$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$, $BC=4, EF={{4*a}}$. Tỉ số nào bằng $\frac{4}{{{4*a}}}$ và có mẫu số $DF$?
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True $\frac{AC}{DF}$}{$\frac{AB}{DF}$ \sai{Hai cạnh trong tỉ số này không tương ứng.}}{$\frac{DF}{AC}$ \sai{Tỉ số này viết ngược thứ tự hai tam giác.}}
+\loigiai{Hãy dùng cặp $AC$ và $DF$ theo thứ tự cạnh của tam giác $ABC$ chia cho cạnh của tam giác $DEF$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$, $AC=5, DF={{5*a}}$. Chạm vào dòng lập tỉ lệ sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\dong{$\frac{AC}{DF}$ bằng $\frac{5}{{{5*a}}}$.}
+\dongsai{$\frac{BC}{DE}$ bằng $\frac{5}{{{5*a}}}$.}{Tử số phải là $AB$.}
+\dong{$\frac{AB}{DE}$ bằng $\frac{5}{{{5*a}}}$.}
+\loigiai{Hãy dùng cặp $AB$ và $DE$ theo thứ tự cạnh của tam giác $ABC$ chia cho cạnh của tam giác $DEF$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$, $BC=6, EF={{6*a}}$. Điền tỉ số còn thiếu trong $\frac{6}{{{6*a}}}=\square$ với mẫu số $DE$. \dien{$\frac{AB}{DE}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{$\frac{AC}{DE}$}{$\frac{DE}{AB}$}
+\loigiai{Hãy dùng cặp $AB$ và $DE$ theo thứ tự cạnh của tam giác $ABC$ chia cho cạnh của tam giác $DEF$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Biết $\triangle ADE \backsim \triangle ABC$. Nối mỗi tỉ số ở bên trái với tỉ số bằng nó ở bên phải.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\pair{$\frac{AD}{AB}$}{$\frac{AE}{AC}$}
+\pair{$\frac{BC}{DE}$}{$\frac{AC}{AE}$}
+\loigiai{Trong cùng một tỉ lệ thức, giữ thứ tự hai tam giác khi lấy tỉ số.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Biết $\triangle MNP \backsim \triangle RST$. Thay chỗ trống trong $\frac{RS}{MN}=\frac{\square}{MP}$ bằng \dien{$RT$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.55,1.2){R}
+\tkzDefPoint(3.1,0){S}
+\tkzDefPoint(4.69,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(R,S,T)
+\tkzLabelPoints[above](M,R)
+\tkzLabelPoints[below](N,P,S,T)
+\end{tikzpicture}
+\thenhieu{$ST$}{$RS$}
+\loigiai{Cạnh $MP$ nối đỉnh thứ nhất và thứ ba, nên tương ứng với $RT$.}
+\end{exdien}
+
+\mannho{Tìm cạnh}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$ và $AB=3, DE={{3*a}}, BC=4$. Tính $EF$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{4+a}}}{Hãy nhân cạnh tương ứng với tỉ số phóng to.}
+\loigiai{$\frac{EF}{BC}=\frac{DE}{AB}={{a}}$ nên $EF={{4*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\triangle MNP \backsim \triangle QRS$ và $MN=5, QR={{5*a}}, QS={{7*a}}$. Chạm vào dòng tính sai cạnh $MP$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.55,1.2){Q}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(4.69,0){S}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](M,Q)
+\tkzLabelPoints[below](N,P,R,S)
+\end{tikzpicture}
+\dong{Tỉ số $\frac{QR}{MN}$ viết theo chiều phóng to.}
+\dong{$\frac{QS}{MP}={{a}}$.}
+\dongsai{$MP={{7*a}}\cdot {{a}}$.}{Hãy chia cạnh tương ứng cho tỉ số phóng to.}
+\loigiai{$\frac{QS}{MP}=\frac{QR}{MN}={{a}}$ nên $MP=7$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle UVW \backsim \triangle XYZ$ và $VW=4, YZ={{4*a}}, UW=5$. Tính $XZ$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.05,0){W}
+\tkzDefPoint(3.55,1.2){X}
+\tkzDefPoint(3.1,0){Y}
+\tkzDefPoint(4.69,0){Z}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](U,X)
+\tkzLabelPoints[below](V,W,Y,Z)
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{5+a}}}{Hãy nhân cạnh tương ứng với tỉ số phóng to.}
+\loigiai{$\frac{XZ}{UW}=\frac{YZ}{VW}={{a}}$ nên $XZ={{5*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Biết $\triangle GHL \backsim \triangle MNP$ và $GL=5, MP={{5*a}}, NP={{6*a}}$. Điền $HL=$ \dien{$6$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.05,0){L}
+\tkzDefPoint(3.55,1.2){M}
+\tkzDefPoint(3.1,0){N}
+\tkzDefPoint(4.69,0){P}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](G,M)
+\tkzLabelPoints[below](H,L,N,P)
+\end{tikzpicture}
+\thenhieu{${{6*a*a}}$}
+\loigiai{$\frac{NP}{HL}=\frac{MP}{GL}={{a}}$ nên $HL=6$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle RST \backsim \triangle UVW$ và $ST=4, VW={{4*a}}, RS=9$. Tính $UV$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){R}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.05,0){T}
+\tkzDefPoint(3.55,1.2){U}
+\tkzDefPoint(3.1,0){V}
+\tkzDefPoint(4.69,0){W}
+\tkzDrawPolygon(R,S,T)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](R,U)
+\tkzLabelPoints[below](S,T,V,W)
+\end{tikzpicture}
+\shortans{{{9*a}}}
+\saithuong{{{9+a}}}{Hãy nhân cạnh tương ứng với tỉ số phóng to.}
+\loigiai{$\frac{UV}{RS}=\frac{VW}{ST}={{a}}$ nên $UV={{9*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\triangle ABC \backsim \triangle DEF$, $AC=4, DF={{4*a}}, DE={{11*a}}$. Chọn độ dài $AB$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\choice{\True $11$}{${{11+a}}$ \sai{Chia cạnh đã biết cho tỉ số phóng to.}}
+\loigiai{$\frac{DE}{AB}={{a}}$ nên $AB={{11*a}}:{{a}}=11$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Biết $\triangle GHL \backsim \triangle XYZ$ và $GH=3, XY={{3*a}}, GL=8$. Tính $XZ$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.05,0){L}
+\tkzDefPoint(3.55,1.2){X}
+\tkzDefPoint(3.1,0){Y}
+\tkzDefPoint(4.69,0){Z}
+\tkzDrawPolygon(G,H,L)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](G,X)
+\tkzLabelPoints[below](H,L,Y,Z)
+\end{tikzpicture}
+\shortans{{{8*a}}}
+\saithuong{{{8+a}}}{Hãy nhân cạnh tương ứng với tỉ số phóng to.}
+\loigiai{$\frac{XZ}{GL}=\frac{XY}{GH}={{a}}$ nên $XZ={{8*a}}$.}
+\end{exfb}
+
+\mannho{Bài tổng hợp}
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Biết $\widehat{ABC}=\widehat{ADE}$, $AD=2, AB={{2*a}}, DE=3$. Tính $BC$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{Lấy độ dài cạnh tương ứng nhân với tỉ số, không cộng.}
+\loigiai{Do góc $A$ chung và $\widehat{ABC}=\widehat{ADE}$ nên $\triangle ABC \backsim \triangle ADE$. Suy ra $BC=3\cdot {{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2,3)
+Biết $\widehat{ADE}=\widehat{ABC}$, $AE=3, AC={{3*a}}, BC={{8*a}}$. Điền $DE=$ \dien{$8$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{${{8+a}}$}
+\loigiai{Góc $A$ chung và $\widehat{ADE}=\widehat{ABC}$ nên $\triangle ADE \backsim \triangle ABC$. Suy ra $DE={{8*a}}:{{a}}=8$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Biết $\widehat{ABC}=\widehat{ADE}$, $AB=4, AD={{4*a}}, BC=7$. Tính $DE$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-1.5,1.3){B}
+\tkzDefPoint(-1.95,-0.85){C}
+\tkzDefPoint(1.8,-1.56){D}
+\tkzDefPoint(2.34,1.02){E}
+\tkzDrawSegments(B,D C,E B,C D,E)
+\tkzLabelPoints[above](A,B,E)
+\tkzLabelPoints[below](C,D)
+\end{tikzpicture}
+\shortans{{{7*a}}}
+\saithuong{{{7+a}}}{Hai đoạn tương ứng gấp cùng số lần.}
+\loigiai{Hai góc ở $A$ đối đỉnh nên $\triangle ABC \backsim \triangle ADE$ theo trường hợp góc – góc. Suy ra $DE=7\cdot {{a}}={{7*a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k8-b34:3}
+%@ a = chon(43,45)
+Biết $\widehat{ADE}=\widehat{ABC}$ và $\widehat{DAE}={{a}}^\circ$. Chọn cặp góc bằng nhau thứ hai để dùng trường hợp góc – góc.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.7,2.25){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0.385,1.2375){D}
+\tkzDefPoint(1.965,1.2375){E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\choice{\True $\widehat{DAE}=\widehat{BAC}$}{$\widehat{DAE}=\widehat{BCA}$ \sai{Góc chung ở đỉnh $A$.}}
+\loigiai{Hai tam giác cùng chứa góc $BAC$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+\kn{k8-b34:1}
+%@ a = chon(2,3)
+Kéo từng bộ cạnh của tam giác thứ hai vào nhóm phù hợp so với tam giác có các cạnh $4,6,7$.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.54,1.1){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.92,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\nhom{Đồng dạng}{${{4*a}},{{6*a}},{{7*a}}$ \sai{Ba cặp cạnh cùng gấp ${{a}}$ lần.}}
+\nhom{Không đồng dạng}{${{4*a}},{{6*a}},{{7*a+1}}$ \sai{Cặp cạnh dài nhất có tỉ số khác.}}{${{4*a}},{{6*a-1}},{{7*a}}$ \sai{Cặp cạnh ở giữa có tỉ số khác.}}
+\loigiai{Xếp hai bộ cạnh theo thứ tự rồi kiểm tra đủ ba tỉ số.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b34:4}
+%@ a = chon(2,3)
+Hai khung tam giác đồng dạng có hai thanh đáy dài $6$ và ${{6*a}}$ xentimét. Một thanh bên của khung nhỏ dài $5$ xentimét. Tính độ dài thanh tương ứng của khung lớn theo xentimét.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.05,0){P}
+\tkzDefPoint(3.55,1.2){Q}
+\tkzDefPoint(3.1,0){R}
+\tkzDefPoint(4.69,0){S}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](M,Q)
+\tkzLabelPoints[below](N,P,R,S)
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{5+a}}}{Nhân với tỉ số độ dài hai thanh đáy.}
+\loigiai{Tỉ số phóng to là ${{6*a}}:6={{a}}$ nên thanh cần tìm dài ${{5*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b34:2}
+%@ a = chon(2,3)
+Biết $\frac{BA}{ED}=\frac{BC}{EF}=\frac{1}{{{a}}}$. Cặp góc cần bằng nhau để dùng trường hợp cạnh – góc – cạnh là \dien{$\widehat{B}=\widehat{E}$}.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(3.55,1.2){D}
+\tkzDefPoint(3.1,0){E}
+\tkzDefPoint(4.69,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\thenhieu{$\widehat{A}=\widehat{D}$}{$\widehat{C}=\widehat{F}$}
+\loigiai{Hai cặp cạnh đã cho gặp nhau ở $B$ và $E$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b34:3}
+%@ a = chon(40,42)
+Biết $\widehat{B}={{a}}^\circ, \widehat{A}={{a+20}}^\circ, \widehat{F}={{a}}^\circ, \widehat{D}={{a+20}}^\circ$. Nối mỗi đỉnh của tam giác $ABC$ với đỉnh tương ứng.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.58,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.05,0){C}
+\tkzDefPoint(4.24,1.2){D}
+\tkzDefPoint(4.69,0){E}
+\tkzDefPoint(3.1,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\pair{$A$}{$D$}
+\pair{$B$}{$F$}
+\pair{$C$}{$E$}
+\loigiai{Hai cặp góc bằng nhau ở $A,D$ và $B,F$ xác định thứ tự đỉnh.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b34:1}
+Biết $AB=5, AC=6, BC=7$ và $DE=14, DF=12, EF=10$. Chạm vào dòng ghép sai.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0.814,1.26){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.1,0){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzDefPoint(4.799,1.932){D}
+\tkzDefPoint(3.55,0){E}
+\tkzDefPoint(5.193,0){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\end{tikzpicture}
+\dong{$AB$ ứng với $EF$.}
+\dongsai{$AC$ ứng với $DE$.}{Cạnh $AC$ có độ dài đứng giữa, nên ứng với $DF$.}
+\dong{$BC$ ứng với $DE$.}
+\loigiai{Ghép theo thứ tự tăng dần về độ dài.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b34:4}
+Hai lối đi thẳng qua giao điểm $A$ như hình. Biết $\widehat{ABC}=\widehat{ADE}$ và các độ dài $AB=3$, $AD=6$, $AC=4$ (đều tính theo mét). Tính $AE$ theo mét.
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-1.5,1.3){B}
+\tkzDefPoint(-1.95,-0.85){C}
+\tkzDefPoint(1.8,-1.56){D}
+\tkzDefPoint(2.34,1.02){E}
+\tkzDrawSegments(B,D C,E B,C D,E)
+\tkzLabelPoints[above](A,B,E)
+\tkzLabelPoints[below](C,D)
+\end{tikzpicture}
+\shortans{8}
+\saithuong{7}{Gấp đôi đoạn tương ứng vì $AD=2\cdot AB$.}
+\loigiai{Dùng hai góc đối đỉnh ở $A$ và $\widehat{ABC}=\widehat{ADE}$ để suy ra $\triangle ABC \backsim \triangle ADE$. Vậy $AE=2\cdot 4=8$ mét.}
+\end{exfb}
+
+\end{tram}

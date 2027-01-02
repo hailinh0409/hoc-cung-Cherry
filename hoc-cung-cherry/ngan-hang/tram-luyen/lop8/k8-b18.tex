@@ -1,0 +1,601 @@
+% =====================================================================
+% Toán 8 · Chương V. Dữ liệu và biểu đồ · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b18 · phan: thong-ke
+% =====================================================================
+\chude{Thu thập và phân loại dữ liệu}
+
+\begin{tram}{Phân loại dữ liệu}
+\muctieu{Phân biệt dữ liệu định tính, dữ liệu định lượng rời rạc và dữ liệu định lượng liên tục.}
+\yccd{8.S1 · Phân loại và lí giải cách phân loại dữ liệu theo tiêu chí cho trước.}
+\kinang{k8-b18:1}
+
+\mannho{Định tính hay định lượng}
+\begin{ex}
+\muc{1}
+Nhóm trực nhật ghi màu của từng thùng rác. Màu thùng rác là dữ liệu gì?
+\choice{\True Dữ liệu định tính}{Dữ liệu định lượng \sai{Tên màu mô tả đặc điểm của thùng.}}
+\loigiai{Các giá trị là tên màu như xanh hoặc vàng, nên đây là dữ liệu định tính.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp các dữ liệu ghi về cây ở sân trường vào đúng nhóm.
+\nhom{Định tính}{Tên loài cây}
+\nhom{Định lượng}{Chiều cao của cây}{Số cành chính của cây}
+\loigiai{Tên loài mô tả cây. Chiều cao có được qua đo, số cành có được qua đếm.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 14, 16)
+Nối loại dữ liệu với kết quả ghi tương ứng khi khảo sát việc đi học.
+\pair{Định lượng}{${{a}}$ phút đến trường}
+\pair{Định tính}{Xe đạp}
+\loigiai{Thời gian đến trường là kết quả đo, còn xe đạp là tên phương tiện.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn dữ liệu cho biết số lượng trong sổ của tổ trực nhật.
+\choice{Tổ ${{a+2}}$ \sai{Số này dùng để gọi tên tổ.}}{\True ${{a}}$ chổi}{Thứ ${{a+1}}$ \sai{Số này dùng để gọi tên ngày trong tuần.}}
+\loigiai{Số chổi cho biết có bao nhiêu chiếc.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Khi khảo sát gia đình, trong hai kết quả “con cả” và “${{a}}$ anh chị em”, dữ liệu định lượng là \dien{${{a}}$ anh chị em}.
+\thenhieu{Con cả}
+\loigiai{Số anh chị em đếm được, còn “con cả” mô tả thứ tự trong gia đình.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(24, 26, 28)
+Chạm vào dòng phân loại sai trong sổ theo dõi thời tiết.
+\dongsai{Nhiệt độ ${{a}}^\circ$C là dữ liệu định tính.}{Nhiệt độ là một số đo.}
+\dong{Trạng thái trời “nhiều mây” là dữ liệu định tính.}
+\dong{Số ngày mưa trong tuần là dữ liệu định lượng.}
+\loigiai{Nhiệt độ và số ngày mưa là dữ liệu định lượng.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Trong bảng ghi ở buổi nhảy dây, mục nào là dữ liệu định lượng?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|}
+\hline
+Nội dung ghi & Kết quả \\
+\hline
+Màu dây & Đỏ \\
+Số lượt nhảy liên tiếp & $18$ \\
+Kiểu nhảy & Hai chân \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\choice{Màu dây \sai{Đỏ chỉ tên màu của dây.}}{Kiểu nhảy \sai{Hai chân là tên kiểu nhảy.}}{\True Số lượt nhảy liên tiếp}
+\loigiai{Số lượt nhảy liên tiếp thu được bằng cách đếm.}
+\end{ex}
+
+\mannho{Rời rạc hay liên tục}
+\begin{ex}
+\muc{1}
+Số bạn có mặt trong mỗi buổi sinh hoạt là dữ liệu định lượng loại nào?
+\choice{Liên tục \sai{Số bạn có mặt chỉ nhận giá trị nguyên.}}{\True Rời rạc}
+\loigiai{Số bạn có mặt là kết quả đếm từng người.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Xếp các dữ liệu định lượng ở buổi tập chạy vào đúng nhóm.
+\nhom{Rời rạc}{${{a}}$ lượt chạy}
+\nhom{Liên tục}{$12{,}4$ giây chạy}{$60$ mét đường chạy}
+\loigiai{Số lượt chạy có được bằng cách đếm. Thời gian và độ dài có được bằng cách đo.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4.2, 4.5, 4.8)
+Nối loại dữ liệu với kết quả ghi tương ứng khi cân cam.
+\pair{Rời rạc}{$7$ quả cam}
+\pair{Liên tục}{${{a}}$ kilôgam cam}
+\loigiai{Số quả cam là kết quả đếm, còn khối lượng cam là kết quả cân.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(35, 40, 45)
+Trong hai kết quả “${{a}}$ phút đọc sách” và “$2$ cuốn sách”, kết quả thuộc loại dữ liệu liên tục là \dien{${{a}}$ phút đọc sách}.
+\thenhieu{$2$ cuốn sách}
+\loigiai{Thời gian là đại lượng đo được. Số cuốn sách thu được bằng cách đếm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Vòi bơm vừa rót đúng $2$ lít nước vào bình. Vì sao lượng nước rót vào bình vẫn là dữ liệu liên tục?
+\choice{\True Lượng nước có thể nhận các giá trị nằm giữa hai số nguyên.}{Giá trị $2$ lít là một số nguyên. \sai{Xét các giá trị có thể đo được, kể cả $2{,}1$ lít.}}
+\loigiai{Lượng nước ở những lần rót khác có thể nằm giữa $2$ lít và $3$ lít.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6, 7, 8)
+Chạm vào dòng phân loại sai trong phiếu ghi của nhóm chăm sóc vườn trường.
+\dong{Số chậu cây là dữ liệu rời rạc.}
+\dong{Chiều cao của cây là dữ liệu liên tục.}
+\dongsai{Khối lượng ${{a}}$ kilôgam đất là dữ liệu rời rạc vì số đo là số nguyên.}{Khối lượng còn có thể nhận giá trị giữa hai số nguyên.}
+\loigiai{Khối lượng là dữ liệu liên tục, kể cả khi một lần cân cho số đo nguyên.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Trong hai số $10{,}5$ và $10$, số nào có thể là số chim sẻ đếm được ở sân trường?
+\shortans{10}
+\saithuong{10,5}{Khi đếm từng con chim, kết quả phải là số nguyên.}
+\loigiai{Số chim đếm được là dữ liệu rời rạc và chỉ nhận giá trị nguyên không âm.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng phân loại sai trong sổ thư viện.
+\dongsai{Mã thẻ bạn đọc $102$ là dữ liệu định lượng.}{Mã thẻ chỉ dùng để nhận diện bạn đọc.}
+\dong{Số sách bạn đọc đang mượn là dữ liệu định lượng.}
+\loigiai{Dù viết bằng chữ số, mã thẻ chỉ là nhãn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(12, 14, 16)
+Chọn dòng phân loại sai về túi thể thao. \dien{Số áo trong túi là ${{a}}$, thuộc dữ liệu định tính.}
+\thenhieu{Màu của túi là dữ liệu định tính.}
+\loigiai{Số áo là kết quả đếm nên thuộc dữ liệu định lượng.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(18, 20, 22)
+Chạm vào dòng phân loại sai khi khảo sát việc đi xe buýt.
+\dong{Số tuyến xe buýt học sinh từng đi là dữ liệu định lượng.}
+\dongsai{Tuyến xe buýt mang số ${{a}}$ là dữ liệu định lượng.}{Số ghi trên biển xe dùng để nhận diện tuyến.}
+\dong{Thời gian chờ xe là dữ liệu định lượng.}
+\loigiai{Số ghi trên biển tuyến xe là nhãn. Số tuyến từng đi là kết quả đếm.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6, 7, 9)
+Chọn cách sửa nhận xét “Số ${{a}}$ in trên áo cầu thủ là dữ liệu định lượng.”
+\choice{\True Số in trên áo là dữ liệu định tính.}{Số in trên áo là dữ liệu định lượng rời rạc. \sai{Số in trên áo dùng để nhận diện cầu thủ.}}
+\loigiai{Số in trên áo là nhãn của cầu thủ.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng phân loại sai khi khảo sát các bạn trong lớp.
+\dong{Chiều cao của mỗi bạn là dữ liệu liên tục.}
+\dong{Số anh chị em của mỗi bạn là dữ liệu rời rạc.}
+\dongsai{Mức độ yêu thích đọc sách là dữ liệu định lượng vì có thể ghi bằng các mã $1$, $2$, $3$.}{Các mã chỉ thay cho tên các mức độ yêu thích.}
+\loigiai{Mức độ yêu thích đọc sách vẫn là dữ liệu định tính khi được ghi bằng mã số.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(103, 105, 107)
+Trong hai dòng phân loại dữ liệu ở phòng học, dòng sai là \dien{Mã phòng ${{a}}$ là dữ liệu định lượng.}
+\thenhieu{Số bàn trong phòng là dữ liệu rời rạc.}
+\loigiai{Mã phòng là dữ liệu định tính vì chỉ dùng để gọi tên phòng.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(14, 16, 19)
+Chạm vào dòng phân loại sai trong phiếu theo dõi buổi tập bơi.
+\dong{Số lượt bơi hết một chiều bể là dữ liệu rời rạc.}
+\dongsai{Thời gian ${{a}}$ giây là dữ liệu rời rạc vì đồng hồ chỉ hiện số giây nguyên.}{Cách làm tròn kết quả không làm thời gian thành dữ liệu rời rạc.}
+\dong{Kiểu bơi là dữ liệu định tính.}
+\loigiai{Thời gian là dữ liệu liên tục, kể cả khi đồng hồ làm tròn đến giây.}
+\end{exloi}
+\end{tram}
+
+\begin{tram}{Chọn cách thu thập dữ liệu}
+\muctieu{Phân biệt cách thu thập trực tiếp, gián tiếp và chọn cách phù hợp với dữ liệu cần tìm.}
+\yccd{8.S1 · Thực hiện và lí giải được việc thu thập dữ liệu từ nhiều nguồn khác nhau.}
+\kinang{k8-b18:2}
+
+\mannho{Trực tiếp hay gián tiếp}
+\begin{ex}
+\muc{1}
+Mai hỏi từng bạn trong tổ về môn thể thao yêu thích. Mai thu thập dữ liệu theo cách nào?
+\choice{\True Trực tiếp}{Gián tiếp \sai{Mai tự hỏi những người cung cấp thông tin.}}
+\loigiai{Mai trực tiếp phỏng vấn từng bạn trong tổ.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Nối nhóm với cách thu thập dữ liệu về số lá tương ứng.
+\pair{Trực tiếp}{Tự đếm số lá của ${{a}}$ cây đậu}
+\pair{Gián tiếp}{Chép số lá từ nhật kí của nhóm khác}
+\loigiai{Tự đếm là thu thập trực tiếp. Nhật kí của nhóm khác là nguồn có sẵn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Hà tra số giờ nắng tháng ${{a}}$ trên trang thông tin khí tượng. Hà dùng nguồn nào?
+\choice{Kết quả tự quan sát \sai{Hà không tự theo dõi số giờ nắng.}}{\True Dữ liệu có sẵn trên Internet}
+\loigiai{Hà thu thập gián tiếp từ số liệu đã được công bố.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(8, 9, 10)
+Xếp các cách thu thập số liệu về chiều dài lá vào đúng nhóm.
+\nhom{Trực tiếp}{Tự đo ${{a}}$ lá bàng}
+\nhom{Gián tiếp}{Dùng bảng đo của nhóm bạn}{Tra số đo trong báo cáo của vườn ươm}
+\loigiai{Tự đo cho dữ liệu trực tiếp. Bảng đo và báo cáo là nguồn có sẵn.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(15, 18, 20)
+Để thu thập trực tiếp thời gian chờ xe ở bến, Nam chọn \dien{Tự bấm giờ của ${{a}}$ lượt xe}.
+\thenhieu{Đọc số liệu chờ xe trong báo cáo}
+\loigiai{Nam tự đo thời gian chờ nên đây là thu thập trực tiếp.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7, 8, 9)
+Chạm vào dòng phân loại sai khi thu thập dữ liệu về sữa hộp.
+\dong{Tự cân hộp sữa là thu thập trực tiếp khối lượng cả hộp.}
+\dongsai{Chép dung tích của ${{a}}$ hộp từ thông tin in trên vỏ là thu thập trực tiếp.}{Dung tích in trên vỏ là thông tin đã có sẵn.}
+\loigiai{Tự cân là đo trực tiếp. Dùng thông tin in trên nhãn là thu thập gián tiếp.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối nhóm với cách thu thập số xe đạp đến trường tương ứng.
+\pair{Gián tiếp}{Xem sổ ghi xe của buổi sáng}
+\pair{Trực tiếp}{Đứng ở cổng và đếm xe đạp đi vào}
+\loigiai{Sổ ghi xe là nguồn có sẵn. Đứng ở cổng đếm xe là trực tiếp quan sát.}
+\end{exmatch}
+
+\mannho{Chọn cách phù hợp}
+\begin{ex}
+\muc{2}
+Tổ cần biết chiều cao hiện tại của từng bạn trong lớp. Cách nào phù hợp nhất?
+\choice{Chép chiều cao từ đầu năm ngoái. \sai{Chiều cao của các bạn có thể đã thay đổi.}}{\True Đo chiều cao từng bạn trong lớp hôm nay.}{Hỏi chiều cao của các bạn lớp bên. \sai{Cần thu thập ở đúng lớp đang khảo sát.}}
+\loigiai{Đo từng bạn trong lớp cho số đo hiện tại của đúng nhóm cần khảo sát.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6, 7, 8)
+Muốn biết ${{a}}$ bạn trong tổ thích chơi gì vào giờ ra chơi, nhóm nên \dien{Hỏi lựa chọn của từng bạn trong tổ}.
+\thenhieu{Chép danh sách trò chơi ở bảng tin}{Hỏi riêng tổ trưởng}
+\loigiai{Cần hỏi từng bạn để ghi nhận sở thích của cả tổ.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Nối mỗi dữ liệu cần tìm với cách thu thập phù hợp.
+\pair{Chiều dài ${{a}}$ lá bàng nhặt được}{Đo bằng thước}
+\pair{Lượng mưa tháng trước ở địa phương}{Tra số liệu của trạm khí tượng}
+\loigiai{Có thể đo lá đang có. Số liệu tháng trước lấy từ nguồn đã ghi nhận.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8, 9, 10)
+Muốn biết vào lúc ${{a}}$ giờ hôm nay sân trường có bao nhiêu xe đạp, em nên làm gì?
+\choice{\True Đếm xe đạp trong sân trường đúng giờ cần khảo sát.}{Đếm xe đến trường từ đầu buổi. \sai{Một số xe có thể đã rời sân trước giờ khảo sát.}}{Dùng số xe ghi vào cùng giờ hôm qua. \sai{Số liệu hôm qua có thể khác hôm nay.}}
+\loigiai{Cần đếm xe đang có mặt trong sân đúng thời điểm được hỏi.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Xếp cách thu thập khi cần tìm số sách thư viện đã cho mượn vào thứ ${{a}}$ tuần trước.
+\nhom{Phù hợp}{Đếm số cuốn ghi trong sổ mượn đúng ngày đó}
+\nhom{Không phù hợp}{Đếm sách đang có trên giá}{Đếm số cuốn cho mượn hôm qua}
+\loigiai{Sổ mượn đúng ngày cho biết số sách đã được mượn trong ngày cần tìm.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Dựa vào bảng, em chọn nguồn nào để biết số bạn đăng kí bóng rổ trong tuần trước?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|l|}
+\hline
+Nguồn dữ liệu & Nội dung đã ghi \\
+\hline
+Sổ đăng kí & Danh sách tuần trước \\
+Sổ điểm danh & Bạn có mặt hôm nay \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\choice{Sổ điểm danh \sai{Có mặt hôm nay và đăng kí tuần trước là hai thông tin khác nhau.}}{\True Sổ đăng kí}
+\loigiai{Danh sách trong sổ đăng kí đúng với hoạt động và thời gian cần tìm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(15, 20, 25)
+Muốn biết sau ${{a}}$ phút đá tan hết chưa, nhóm nên \dien{Hẹn giờ và quan sát cốc khi chuông reo}.
+\thenhieu{Chỉ đo lượng nước trước khi cho đá vào}{Xem bảng nhiệt độ ngoài trời}
+\loigiai{Quan sát đúng thời điểm cho biết trong cốc còn đá hay đã tan hết.}
+\end{exdien}
+\end{tram}
+
+\begin{tram}{Đánh giá tính hợp lí của dữ liệu}
+\muctieu{Phát hiện số liệu vô lí, nhóm khảo sát thiếu tính đại diện và tổng số liệu không khớp.}
+\yccd{8.S1 · Chứng tỏ được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản.}
+\kinang{k8-b18:3}
+
+\mannho{Dữ liệu vô lí}
+\begin{ex}
+\muc{1}
+Số đo nào khó có thể là chiều cao của một học sinh lớp 8?
+\choice{$1{,}48$ mét \sai{Một học sinh lớp 8 có thể cao gần một mét rưỡi.}}{\True $3$ mét}{$1{,}65$ mét \sai{Đây là chiều cao có thể gặp ở học sinh lớp 8.}}
+\loigiai{Chiều cao $3$ mét vượt xa chiều cao thường gặp của con người.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Xếp các số liệu về số ngày mưa trong một tuần.
+\nhom{Có thể xảy ra}{$0$ ngày}{${{a}}$ ngày}
+\nhom{Không thể xảy ra}{${{a+6}}$ ngày}
+\loigiai{Một tuần có $7$ ngày, nên số ngày mưa trong tuần không thể vượt quá $7$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng ghi số liệu vô lí trong bảng cân cặp của ba bạn.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|r|}
+\hline
+Tên bạn & Khối lượng cặp (kilôgam) \\
+\hline
+An & $3{,}2$ \\
+Bình & $-2$ \\
+Chi & $2{,}8$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\dong{An}
+\dongsai{Bình}{Khối lượng của một chiếc cặp không thể âm.}
+\dong{Chi}
+\loigiai{Cần kiểm tra lại kết quả cân của Bình vì bảng ghi khối lượng âm.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(10, 11, 12)
+Mỗi bạn chỉ được bỏ một phiếu. Có ${{a}}$ bạn tham gia bầu tổ trưởng. Số phiếu của một ứng viên nào cần kiểm tra lại?
+\choice{${{a}}$ phiếu \sai{Tất cả các bạn có thể cùng chọn một ứng viên.}}{\True ${{a+1}}$ phiếu}{$0$ phiếu \sai{Một ứng viên có thể không được ai chọn.}}
+\loigiai{Một ứng viên không thể nhận nhiều phiếu hơn số bạn tham gia.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1.5, 2.5, 3.5)
+Hai bạn ghi số xe đạp đang dựng trước cổng. Số liệu cần kiểm tra lại là \dien{${{a}}$ chiếc}.
+\thenhieu{$6$ chiếc}
+\loigiai{Số xe đạp đếm được phải là số nguyên.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(21, 22, 23)
+Chạm vào dòng ghi giờ xuất phát vô lí trong lịch chạy xe dùng giờ từ $0$ đến $23$.
+\dong{Chuyến sáng chạy lúc $7$ giờ $15$ phút.}
+\dongsai{Chuyến tối chạy lúc ${{a}}$ giờ $68$ phút.}{Phần phút chỉ nhận các giá trị từ $0$ đến $59$.}
+\dong{Chuyến trưa chạy lúc $12$ giờ $45$ phút.}
+\loigiai{Nếu quá $59$ phút, phải chuyển sang giờ kế tiếp.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(46, 48, 50)
+Khi đo độ ẩm tương đối của không khí, trong hai kết quả ${{a}}\%$ và ${{a+100}}\%$, kết quả nào vô lí? Điền số trước dấu phần trăm.
+\shortans{{{a+100}}}
+\saithuong{{{a}}}{Độ ẩm không khí có thể ở mức này vì vẫn nằm trong khoảng từ $0\%$ đến $100\%$.}
+\loigiai{Độ ẩm tương đối của không khí không thể vượt $100\%$.}
+\end{exfb}
+
+\mannho{Mẫu có đại diện không}
+\begin{ex}
+\muc{2}
+Để khảo sát môn thể thao yêu thích của toàn trường, cách chọn mẫu nào phù hợp hơn?
+\choice{Chỉ hỏi đội bóng rổ. \sai{Đội bóng rổ có thể có sở thích khác với các nhóm học sinh còn lại.}}{\True Chọn ngẫu nhiên học sinh ở mỗi khối.}
+\loigiai{Hỏi ở nhiều khối giúp ghi nhận sở thích của nhiều nhóm học sinh hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Để khảo sát món ăn yêu thích của cả lớp, cách dễ làm mẫu bị thiên lệch là \dien{Chỉ hỏi ${{a}}$ bạn thường ngồi ăn cùng nhau}.
+\thenhieu{Chọn ngẫu nhiên học sinh ở từng tổ}
+\loigiai{Chỉ hỏi một nhóm bạn thân có thể bỏ qua sở thích của các bạn khác.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(20, 24, 28)
+Nhóm chỉ hỏi ${{a}}$ bạn lớp 8A về việc đi xe buýt. Nhận xét nào đúng về kết quả?
+\choice{\True Kết quả mô tả thói quen đi xe buýt của những bạn đã được hỏi.}{Kết quả đủ để kết luận về học sinh toàn trường. \sai{Nhóm chỉ hỏi bạn ở một lớp.}}
+\loigiai{Muốn khảo sát toàn trường, cần chọn học sinh từ nhiều lớp và nhiều khối.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(8, 9, 10)
+Nối mỗi nhóm được hỏi với nhận xét khi khảo sát thói quen đọc sách của cả khối 8.
+\pair{${{a}}$ bạn ở mỗi lớp, chọn ngẫu nhiên}{Có ý kiến từ mọi lớp}
+\pair{Chỉ các bạn đang mượn sách}{Dễ bỏ sót các bạn ít đến thư viện}
+\loigiai{Chọn ở mọi lớp giúp khảo sát rộng hơn. Chỉ hỏi ở quầy mượn sách dễ bỏ sót các bạn ít đọc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(25, 30, 35)
+Nhóm hỏi ${{a}}$ người mua rau ở chợ sáng về giờ đi chợ ưa thích. Chạm vào nhận xét sai.
+\dongsai{Tăng số người hỏi ở chợ sáng là đủ để đại diện cho cả người đi chợ chiều.}{Nhóm vẫn chưa tiếp cận người chỉ đi chợ chiều.}
+\dong{Nên hỏi cả người đi chợ ở các khung giờ khác.}
+\loigiai{Khảo sát ở nhiều khung giờ giúp tiếp cận người có thói quen đi chợ khác nhau.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(12, 14, 16)
+Xếp các cách chọn nhóm để khảo sát phương tiện đến trường của học sinh cả trường.
+\nhom{Dễ thiếu tính đại diện}{Chỉ hỏi ${{a}}$ bạn gửi xe đạp}{Chỉ hỏi các bạn xuống từ xe buýt}
+\nhom{Phù hợp hơn}{Chọn ngẫu nhiên học sinh ở tất cả các khối}
+\loigiai{Chọn theo một phương tiện từ đầu sẽ bỏ sót học sinh đến trường bằng cách khác.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Tổ muốn biết cả lớp có thích đổi giờ sinh hoạt không. Cách khảo sát nào bao quát được cả lớp?
+\choice{\True Hỏi từng bạn trong lớp.}{Chỉ hỏi các bạn đã đề nghị đổi giờ. \sai{Cách này bỏ qua ý kiến của những bạn chưa đề nghị đổi giờ.}}
+\loigiai{Cần lấy ý kiến cả những bạn chưa bày tỏ mong muốn đổi giờ.}
+\end{ex}
+
+\mannho{Tổng không khớp}
+\begin{exfb}
+\muc{2}
+%@ a = chon(46, 48, 50)
+Mỗi bạn chỉ chọn một môn. Phiếu ghi ${{a}}\%$ chọn đá cầu và $60\%$ chọn bóng rổ. Tính tổng hai tỉ lệ, điền số trước dấu phần trăm.
+\shortans{{{a+60}}}
+\saithuong{100}{Đó là tổng hợp lí. Hãy cộng hai tỉ lệ đã ghi để kiểm tra.}
+\loigiai{Tổng ghi là ${{a+60}}\%$, vượt $100\%$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(8, 9, 10)
+Mỗi bạn trong nhóm ${{a+12}}$ bạn đến trường bằng một cách. Chạm vào nhận xét sai về số liệu.
+\dong{Có ${{a}}$ bạn đi bộ và $14$ bạn đi xe đạp.}
+\dongsai{Hai số đếm vừa đủ số bạn trong nhóm.}{Cộng hai số đếm được ${{a+14}}$, vượt số bạn trong nhóm.}
+\loigiai{Hai số đếm cộng lại nhiều hơn số bạn trong nhóm đúng $2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(62, 64, 66)
+Mỗi bạn chỉ chọn một hoạt động. Bảng ghi ${{a}}\%$ chọn văn nghệ và $60\%$ chọn thể thao. Tổng hai tỉ lệ đã ghi là \dien{${{a+60}}\%$}.
+\thenhieu{$100\%$}
+\loigiai{Hai tỉ lệ được ghi cộng lại thành ${{a+60}}\%$, vượt mức tối đa $100\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(13, 14, 15)
+Hộp bút chỉ có bút xanh và bút đen. Phiếu ghi ${{a}}$ bút xanh, $8$ bút đen và tổng cộng $19$ bút. Tính tổng từ hai số đếm.
+\shortans{{{a+8}}}
+\saithuong{19}{Hãy cộng số bút xanh và bút đen rồi đối chiếu với tổng ghi trên phiếu.}
+\loigiai{Hai số đếm cộng lại thành ${{a+8}}$ chiếc, khác tổng $19$ ghi trên phiếu.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(70, 72, 74)
+Lớp phân loại toàn bộ giấy vụn thành giấy trắng và giấy màu. Chạm vào dòng sai.
+\dong{Giấy trắng chiếm ${{a}}\%$, giấy màu chiếm ${{98-a}}\%$.}
+\dong{Tổng hai tỉ lệ ghi được là $98\%$.}
+\dongsai{Tổng $98\%$ hợp lí dù hai tỉ lệ đều được tính chính xác.}{Hai nhóm bao gồm toàn bộ số giấy nên tổng chính xác phải bằng $100\%$.}
+\loigiai{Hai nhóm không trùng nhau và đã bao gồm hết số giấy, nên tổng tỉ lệ chính xác là $100\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Ba đội nộp lần lượt $12$, $15$ và $20$ vỏ lon. Sổ ghi tổng $45$ vỏ lon. Tính lại tổng số vỏ lon.
+\shortans{47}
+\saithuong{45}{Cộng số vỏ lon của ba đội để kiểm tra tổng đã ghi.}
+\loigiai{Ba đội nộp $12+15+20=47$ vỏ lon.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Mỗi người chọn đúng một loại quả. Sổ ghi tỉ lệ chọn cam là $60\%$, chọn ổi là $44\%$. Vì sao số liệu cần kiểm tra lại?
+\choice{\True Hai tỉ lệ cộng lại vượt $100\%$.}{Cam được chọn nhiều hơn ổi. \sai{Hai loại quả có thể được chọn với tỉ lệ khác nhau.}}{Hai tỉ lệ đều nhỏ hơn $100\%$. \sai{Cần kiểm tra tổng, vì mỗi người chỉ chọn một loại.}}
+\loigiai{Tổng ghi là $104\%$, trong khi mỗi người chỉ được tính vào một nhóm.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b18:2}
+%@ a = chon(6, 7, 8)
+Nối cách thu thập số khách vào nhà văn hóa với nhóm phù hợp.
+\pair{Tự đếm khách vào từ ${{a}}$ giờ}{Trực tiếp}
+\pair{Tra số khách trong sổ trực cửa}{Gián tiếp}
+\loigiai{Tự đếm là quan sát trực tiếp. Sổ trực cửa là nguồn có sẵn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b18:1}
+%@ a = chon(120, 125, 130)
+Trong hai kết quả kiểm tra cây non “${{a}}$ xentimét” và “lá màu xanh”, kết quả định lượng là \dien{${{a}}$ xentimét}.
+\thenhieu{Lá màu xanh}
+\loigiai{Chiều cao là số đo, còn màu lá là đặc điểm của lá.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b18:3}
+%@ a = chon(8, 9, 10)
+Bản ghi có ${{a}}$ bạn ăn tại chỗ và $15$ bạn mang suất ăn đi, mỗi bạn chỉ thuộc một nhóm. Tổng ghi $20$. Tính lại số bạn.
+\shortans{{{a+15}}}
+\saithuong{20}{Cần cộng hai nhóm để kiểm tra tổng đã ghi.}
+\loigiai{Hai nhóm cộng lại có ${{a+15}}$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b18:2}
+%@ a = chon(4, 5, 6)
+Muốn biết lượng mưa ở địa phương vào ngày ${{a}}$ tháng trước, em chọn cách nào?
+\choice{Đo lượng mưa hôm nay. \sai{Cần tìm số liệu của một ngày đã qua.}}{\True Tra số liệu đã lưu của trạm khí tượng địa phương.}{Hỏi các bạn xem hôm đó trời có mưa không. \sai{Cần biết lượng mưa cụ thể, không chỉ biết có mưa hay không.}}
+\loigiai{Số liệu lưu ở trạm khí tượng cho biết lượng mưa ở đúng nơi và đúng ngày.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b18:1}
+%@ a = chon(5, 6, 7)
+Chạm vào dòng phân loại sai trong phiếu đóng gói quà.
+\dong{Số hộp quà là dữ liệu rời rạc.}
+\dongsai{Khối lượng ${{a}}$ kilôgam của kiện quà là dữ liệu rời rạc vì kết quả cân là số nguyên.}{Khối lượng có thể nhận các giá trị nằm giữa hai số nguyên.}
+\dong{Màu giấy gói là dữ liệu định tính.}
+\loigiai{Khối lượng là dữ liệu liên tục dù một lần cân cho số đo nguyên.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b18:3}
+Nhóm chỉ hỏi các bạn hay đến thư viện vào giờ ra chơi. Để chọn giờ mở cửa phù hợp với cả trường, nhóm nên \dien{Hỏi thêm các bạn ít đến thư viện}.
+\thenhieu{Hỏi thêm trong đúng nhóm thường đến vào giờ ra chơi}
+\loigiai{Những bạn ít đến thư viện có thể cần giờ mở cửa khác với các bạn thường đến.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+\kn{k8-b18:1}
+Xếp các dữ liệu về chuyến tham quan vào đúng nhóm.
+\nhom{Rời rạc}{Số ghế trống}{Số điểm dừng}
+\nhom{Liên tục}{Thời gian xe chạy}
+\loigiai{Số ghế trống và số điểm dừng thu được bằng cách đếm. Thời gian xe chạy thu được bằng cách đo.}
+\end{expl}
+\end{tram}

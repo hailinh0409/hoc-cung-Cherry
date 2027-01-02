@@ -1,0 +1,1400 @@
+% =====================================================================
+% Toán 9 · Chương V. Đường tròn · Luyện tập chung · Bản nháp
+% Mã bài: k9-c5-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Dùng đối xứng để xét dây và cung}
+\muctieu{Dùng đối xứng qua tâm, qua trục và tính chất của đường kính để xét dây và tính số đo cung.}
+\yccd{Nhận biết được tâm đối xứng, trục đối xứng của đường tròn. So sánh được độ dài của đường kính và dây. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm.}
+\kinang{k9-c5-lt1:1}
+
+\mannho{Xác định dây từ đối xứng}
+\begin{ex}
+\muc{1}
+Hai điểm $A$, $B$ trên đường tròn đối xứng qua tâm $O$. Dây $AB$ thuộc loại nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\choice{\True Đường kính}{Dây không qua tâm \sai{Đoạn nối hai điểm đối xứng qua tâm có trung điểm là tâm đường tròn.}}
+\loigiai{Dây $AB$ đi qua tâm nên là đường kính.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(5, 6, 7)
+Trong đường tròn bán kính ${{r}}\,\text{cm}$, điểm $M$ cách tâm $O$ ${{r-2}}\,\text{cm}$. Với $N$ đối xứng với $M$ qua $O$, điền vị trí của $N$. \dien{Bên trong đường tròn}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.324919,0.892708){M}
+\tkzDefPoint(-0.324919,-0.892708){N}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(O,M,N)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\thenhieu{Trên đường tròn}
+\loigiai{Vì $ON=OM<R$ với $R$ là bán kính, nên $N$ nằm bên trong đường tròn.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(6, 8, 10)
+Đường tròn tâm $O$ bán kính ${{r}}\,\text{cm}$ có $OA={{r}}\,\text{cm}$, $OM={{r-2}}\,\text{cm}$. Biết $B$, $N$ lần lượt đối xứng với $A$, $M$ qua $O$. Nối mỗi đoạn với nhận xét đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.389591,0.964271){M}
+\tkzDefPoint(-0.389591,-0.964271){N}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B M,N)
+\tkzDrawPoints(O,A,B,M,N)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\pair{$AB$}{Là dây của đường tròn}
+\pair{$MN$}{Có hai đầu mút bên trong đường tròn}
+\loigiai{Đối xứng qua $O$ giữ nguyên khoảng cách đến $O$. Vì thế $A,B$ thuộc đường tròn, còn $M,N$ nằm bên trong.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hai điểm $C,D$ phân biệt trên đường tròn đối xứng nhau qua đường thẳng $AB$. Dây $CD$ có quan hệ gì với $AB$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.860365,1.228728){C}
+\tkzDefPoint(0.860365,-1.228728){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\choice{\True Vuông góc}{Song song \sai{Đoạn nối hai điểm đối xứng qua một trục vuông góc với trục đó.}}
+\loigiai{Trục đối xứng $AB$ là đường trung trực của $CD$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Hai điểm $C,D$ đối xứng qua đường kính $AB$. Dây $CD$ cắt $AB$ tại $H$ và $CH={{a}}\,\text{cm}$. Tính $CD$ theo đơn vị xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDefPoint(0.75,-1.299038){D}
+\tkzDefPoint(0.75,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Độ dài cả dây gồm hai đoạn bằng nhau.}
+\loigiai{$H$ là trung điểm của $CD$ nên $CD=2\cdot CH={{2*a}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(3, 4, 6)
+Đường tròn tâm $O$ có bán kính ${{r}}\,\text{cm}$. Hai điểm $M,N$ đối xứng qua $O$ và $OM={{r+1}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.118474,1.597346){M}
+\tkzDefPoint(-1.118474,-1.597346){N}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(M,N)
+\tkzDrawPoints(O,M,N)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\dong{$ON=OM$.}
+\dongsai{$MN$ là dây của đường tròn.}{Đầu mút của dây phải nằm trên đường tròn.}
+\loigiai{$OM=ON$ lớn hơn bán kính nên cả hai đầu mút đều ở ngoài đường tròn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Dây $CD$ có hai đầu mút đối xứng qua đường kính $AB$. Gọi $H$ là giao điểm của $AB$ và $CD$. Điền vai trò của $H$ đối với dây $CD$. \dien{Trung điểm}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDefPoint(0.75,-1.299038){D}
+\tkzDefPoint(0.75,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{Đầu mút}
+\loigiai{$AB$ là đường trung trực của $CD$ nên cắt $CD$ tại trung điểm $H$.}
+\end{exdien}
+
+\mannho{Tính và so sánh độ dài dây}
+\begin{ex}
+\muc{1}
+Dây $CD$ không qua tâm $O$. Đường kính $AB$ và dây $CD$ có tổng độ dài $18\,\text{cm}$. Độ dài $AB$ lớn hơn hay nhỏ hơn $9\,\text{cm}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.964181,1.149067){C}
+\tkzDefPoint(-0.964181,1.149067){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\choice{\True Lớn hơn}{Nhỏ hơn \sai{Đường kính dài hơn dây không đi qua tâm.}}
+\loigiai{Đường kính là đoạn dài hơn trong hai đoạn có trung bình cộng bằng $9\,\text{cm}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(5, 10, 15)
+Dây $CD$ vuông góc với đường kính $AB$ tại $H$. Biết $CD={{8*r/5}}\,\text{cm}$. Điền độ dài $HD$. \dien{${{4*r/5}}\,\text{cm}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.9,1.2){C}
+\tkzDefPoint(0.9,-1.2){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D O,C)
+\tkzDrawPoints(O,A,B,C,D,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{${{8*r/5}}\,\text{cm}$}
+\loigiai{Đường kính vuông góc với dây tại trung điểm của dây nên $HD=CD/2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(5, 10, 15)
+Đường kính $AB$ vuông góc với dây $CD$ tại $H$. Biết $OC={{r}}\,\text{cm}$ và $OH={{3*r/5}}\,\text{cm}$. Tính $CH$ theo đơn vị xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.9,1.2){C}
+\tkzDefPoint(0.9,-1.2){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D O,C)
+\tkzDrawPoints(O,A,B,C,D,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{4*r/5}}}
+\saithuong{{{2*r/5}}}{Áp dụng định lí Pythagore với cạnh huyền là bán kính.}
+\loigiai{$CH^2=OC^2-OH^2$ nên $CH={{4*r/5}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(9, 10, 11)
+Hai đoạn $AB$, $CD$ đều có hai đầu mút trên đường tròn. Biết $AB$ qua tâm và dài ${{2*a}}\,\text{cm}$, còn $CD={{a}}\,\text{cm}$. Nối mỗi đoạn với tỉ số giữa độ dài của đoạn đó và bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDefPoint(-0.75,1.299038){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\pair{$AB$}{$2$}
+\pair{$CD$}{$1$}
+\loigiai{Bán kính bằng nửa đường kính nên có độ dài ${{a}}\,\text{cm}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Để đặt một thanh thẳng dài ${{2*a+1}}\,\text{cm}$ với hai đầu trên vành khay tròn, bán kính khay nhỏ nhất là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\shortans{{{a+0.5}}}
+\saithuong{{{a}}}{Thanh dài nhất đặt được từ vành này sang vành kia là đường kính.}
+\loigiai{Khay nhỏ nhất có đường kính bằng độ dài thanh, nên bán kính bằng ${{a+0.5}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 4, 5)
+Hai thanh $AB$, $CD$ có đầu mút trên cùng một vành tròn. Thanh $AB$ qua tâm, thanh $CD$ không qua tâm. Hai thanh dài lần lượt ${{2*r}}\,\text{cm}$ và ${{r+1}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.964181,1.149067){C}
+\tkzDefPoint(-0.964181,1.149067){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\dong{$AB$ là đường kính.}
+\dongsai{Trung điểm của $CD$ là tâm của vành tròn.}{Dây $CD$ không đi qua tâm nên trung điểm của nó không thể là tâm.}
+\loigiai{Chỉ dây đi qua tâm mới có trung điểm trùng với tâm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Dây $CD$ dài $24\,\text{cm}$ và không đi qua tâm. Bán kính nhỏ nhất có thể chọn trong ba số nguyên $11$, $12$, $13$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.348191,0.657557){C}
+\tkzDefPoint(-1.348191,0.657557){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\shortans{13}
+\saithuong{12}{Nếu bán kính là một nửa độ dài dây thì dây phải đi qua tâm.}
+\loigiai{Đường kính phải lớn hơn $24\,\text{cm}$, nên bán kính phải lớn hơn $12\,\text{cm}$.}
+\end{exfb}
+
+\mannho{Ghép và tách cung nhờ đường kính}
+\begin{exdien}
+\muc{2}
+%@ a = chon(35, 45, 50)
+Với đường kính $AB$ và góc $AOC$ bằng ${{a}}^\circ$, điền số đo nửa đường tròn $ACB$. \dien{$180^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.06066,1.06066){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}
+\loigiai{Hai đầu của cung là hai đầu đường kính nên cung $ACB$ là nửa đường tròn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(25, 30, 35)
+Hai đường kính $AB$, $CD$ tạo góc $AOC$ bằng ${{a}}^\circ$. Tính số đo cung nhỏ $BD$ theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.299038,0.75){C}
+\tkzDefPoint(-1.299038,-0.75){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{Hai góc ở tâm chắn hai cung nhỏ này là hai góc đối đỉnh.}
+\loigiai{Góc $BOD$ đối đỉnh với góc $AOC$ nên cung nhỏ $BD$ có số đo ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(58, 62, 66)
+Hai đường kính $AB$, $CD$ tạo góc $AOC$ bằng ${{a}}^\circ$. Nối mỗi cung với số đo tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.704207,1.324421){C}
+\tkzDefPoint(-0.704207,-1.324421){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\pair{Cung nhỏ $BC$}{${{180-a}}^\circ$}
+\pair{Cung lớn $AC$}{${{360-a}}^\circ$}
+\loigiai{Cung nhỏ $BC$ có số đo bằng góc $BOC$ bù với góc $AOC$. Cung lớn $AC$ có số đo bằng $360^\circ$ trừ số đo góc $AOC$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(70, 75, 80)
+Cho đường kính $AB$ và góc $AOC$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.388229,1.448889){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\dong{Góc $AOC$ và góc $COB$ kề bù.}
+\dongsai{Cung lớn $BC$ có số đo ${{180-a}}^\circ$.}{Góc nhỏ ở tâm cho số đo cung nhỏ.}
+\loigiai{Số đo đó thuộc cung nhỏ $BC$. Cung lớn $BC$ có số đo ${{180+a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Cho đường kính $AB$ và cung nhỏ $BC$ có số đo $140^\circ$. Tính số đo cung lớn $AC$ theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.149067,0.964181){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\shortans{320}
+\saithuong{40}{Em đang tính cung nhỏ. Cung lớn đi qua $B$.}
+\loigiai{Cung lớn $AC$ gồm nửa đường tròn không chứa $C$ và cung nhỏ $BC$, nên có số đo $180^\circ+140^\circ=320^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(110, 120, 130)
+Hai đường kính $AB$, $CD$ tạo góc $AOC$ bằng ${{a}}^\circ$. Biết $D$ nằm trên cung lớn $AC$. Chọn số đo cung $ADC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(-0.75,1.299038){C}
+\tkzDefPoint(0.75,-1.299038){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\choice{\True ${{360-a}}^\circ$}{${{a}}^\circ$ \sai{Góc nhỏ ở tâm chỉ cho số đo cung nhỏ.}}{${{180-a}}^\circ$ \sai{Số đo này thuộc cung nhỏ kề với cung nhỏ $AC$ trong một nửa đường tròn.}}
+\loigiai{Cung $ADC$ là cung lớn $AC$, có số đo $360^\circ-{{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Cho đường kính $AB$. Cung nhỏ $AC$ gấp đôi cung nhỏ $CB$ về số đo. Tính số đo cung nhỏ $AC$ theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(-0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above left](C)
+\end{tikzpicture}
+\shortans{120}
+\saithuong{60}{Em đã tìm số đo cung nhỏ hơn. Cung cần tính chiếm hai phần.}
+\loigiai{Cung nhỏ $AC$ chiếm hai phần trong ba phần bằng nhau của nửa đường tròn, nên có số đo $120^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính quãng đường theo cung tròn}
+\muctieu{Dùng đường kính và số đo cung để tính độ dài cung, ghép các đoạn đường trên cùng một đường tròn và tính quãng đường khi quay.}
+\yccd{Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm. Tính được độ dài cung tròn. Giải quyết được một số vấn đề thực tiễn gắn với đường tròn.}
+\kinang{k9-c5-lt1:2}
+
+\mannho{Tính độ dài cung từ đường kính}
+\begin{ex}
+\muc{1}
+Một đường tròn có đường kính $d$. Chọn biểu thức tính độ dài cung chắn bởi góc ở tâm $120^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.75,1.299038){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\choice{\True $\frac{\pi d}{3}$}{$\frac{2\pi d}{3}$ \sai{Chu vi bằng số π nhân với đường kính.}}
+\loigiai{Góc $120^\circ$ ứng với một phần ba vòng tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(2, 3, 4)
+Cửa sổ hình nửa đường tròn có đường kính ${{2*r}}\,\text{cm}$. Điền độ dài phần viền cong. \dien{${{r}}\pi\,\text{cm}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\thenhieu{${{2*r}}\pi\,\text{cm}$}
+\loigiai{Phần viền cong bằng một nửa chu vi đường tròn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4, 5)
+Cung $AB$ trên vành một sân khấu tròn ứng với góc ở tâm $144^\circ$. Đường kính sân khấu là ${{5*r}}\,\text{m}$. Điền $x$ để độ dài cung $AB$ bằng $x\pi\,\text{m}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.213525,0.881678){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{4*r}}}{Góc ở tâm chiếm hai phần năm vòng. Tính chu vi bằng cách nhân đường kính với số π.}
+\loigiai{Lấy hai phần năm chu vi ${{5*r}}\pi\,\text{m}$, được ${{2*r}}\pi\,\text{m}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(4, 8)
+Hai ô cửa có viền cong là cung tròn với cùng đường kính ${{18*r}}\,\text{cm}$. Nối mỗi số đo góc ở tâm với độ dài viền cong.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.75,1.299038){B}
+\tkzDefPoint(-0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above left](C)
+\end{tikzpicture}
+\pair{$120^\circ$}{${{6*r}}\pi\,\text{cm}$}
+\pair{$60^\circ$}{${{3*r}}\pi\,\text{cm}$}
+\loigiai{Hai viền cong lần lượt chiếm một phần ba và một phần sáu chu vi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(5, 6, 7)
+Cần uốn một thanh theo cung tròn $108^\circ$ của đường tròn đường kính ${{10*r}}\,\text{cm}$. Chọn độ dài thanh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.463525,1.426585){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\choice{\True ${{3*r}}\pi\,\text{cm}$}{${{6*r}}\pi\,\text{cm}$ \sai{Em đang dùng đường kính như bán kính.}}{${{7*r}}\pi\,\text{cm}$ \sai{Em đang tính cung thuộc phần góc còn lại.}}
+\loigiai{Cung chiếm ba phần mười chu vi, nên thanh dài ${{3*r}}\pi\,\text{cm}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(6, 8, 10)
+Cung nhỏ $AB$ của đường tròn đường kính ${{2*r}}\,\text{cm}$ có số đo $150^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.299038,0.75){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\dong{Bán kính là ${{r}}\,\text{cm}$.}
+\dongsai{Độ dài cung nhỏ $AB$ tính bằng $\frac{\pi\cdot {{r}}\cdot150}{360}$.}{Nếu tử số dùng bán kính thì mẫu số của công thức tính độ dài cung là $180$.}
+\loigiai{Có thể dùng đường kính và mẫu số $360$, hoặc dùng bán kính và mẫu số $180$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Viền cong của một miếng ghép là cung $36^\circ$ thuộc đường tròn đường kính $5\,\text{cm}$. Điền $x$ để độ dài viền cong bằng $x\pi\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.213525,0.881678){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{1}{Cung chiếm một phần mười chu vi. Chu vi bằng đường kính nhân số π.}
+\loigiai{Một phần mười của $5\pi\,\text{cm}$ là $0{,}5\pi\,\text{cm}$.}
+\end{exfb}
+
+\mannho{Ghép và tách độ dài các cung}
+\begin{exdien}
+\muc{2}
+%@ r = chon(5, 7, 11)
+Một tấm gỗ được cắt theo nửa hình tròn, có mép cong $ACB$ dài ${{3*r}}\pi\,\text{cm}$. Biết cung $AC$ dài ${{r}}\pi\,\text{cm}$. Điền độ dài cung $CB$. \dien{${{2*r}}\pi\,\text{cm}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\thenhieu{${{3*r+r}}\pi\,\text{cm}$}
+\loigiai{Lấy độ dài nửa đường tròn trừ độ dài cung $AC$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 5, 6)
+Ba vạch $A,B,C$ theo thứ tự trên một vành tròn. Đi theo cung $ABC$, cung $AB$ dài ${{r}}\pi\,\text{cm}$ và cung $BC$ dài ${{2*r}}\pi\,\text{cm}$. Điền $x$ để độ dài cung $ABC$ bằng $x\pi\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.149067,0.964181){B}
+\tkzDefPoint(-0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above left](C)
+\end{tikzpicture}
+\shortans{{{3*r}}}
+\saithuong{{{r}}}{Cung đi từ vạch đầu đến vạch cuối qua vạch giữa gồm cả hai đoạn cong.}
+\loigiai{Cộng hai độ dài được ${{3*r}}\pi\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(3, 4, 5)
+Một vành tròn có đường kính $AC$ và chu vi ${{8*r}}\pi\,\text{cm}$. Cung nhỏ $AB$ dài ${{r}}\pi\,\text{cm}$. Nối mỗi cung với độ dài tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){C}
+\tkzDefPoint(1.06066,1.06066){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,C O,B)
+\tkzDrawPoints(O,A,C,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\pair{Cung lớn $AB$}{${{7*r}}\pi\,\text{cm}$}
+\pair{Nửa đường tròn $ABC$}{${{4*r}}\pi\,\text{cm}$}
+\loigiai{Cung lớn $AB$ dài bằng chu vi trừ độ dài cung nhỏ $AB$. Nửa đường tròn dài bằng nửa chu vi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(2, 3, 4)
+Trên một vành khung, hai đường kính $AB$ và $CD$ cắt nhau tại $O$. Cung nhỏ $AC$ dài ${{r+1}}\pi\,\text{cm}$. Chọn cung nhỏ có cùng độ dài với cung nhỏ $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.149067,0.964181){C}
+\tkzDefPoint(-1.149067,-0.964181){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True Cung nhỏ $BD$}{Cung nhỏ $BC$ \sai{Góc $BOC$ kề bù với góc $AOC$, không phải góc đối đỉnh với nó.}}
+\loigiai{Hai góc $AOC$ và $BOD$ đối đỉnh nên chắn hai cung nhỏ có cùng số đo và cùng độ dài.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(7, 8, 9)
+Ba vạch $A,B,C$ trên vành đĩa tạo hai cung nhỏ $AB$, $BC$ liền nhau, dài lần lượt ${{r+1}}\pi\,\text{cm}$ và ${{r}}\pi\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.633927,1.359462){B}
+\tkzDefPoint(-0.860365,1.228728){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above left](C)
+\end{tikzpicture}
+\dong{Cung $ABC$ đi qua vạch $B$.}
+\dongsai{Cung $ABC$ dài $\pi\,\text{cm}$.}{Hai cung thành phần liền nhau, nên phải cộng độ dài.}
+\loigiai{Cung $ABC$ dài ${{2*r+1}}\pi\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một cung nhỏ trên viền chụp đèn dài $11\pi\,\text{cm}$. Cung lớn chung hai đầu mút dài gấp ba cung nhỏ. Điền $x$ để chu vi viền bằng $x\pi\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0,1.5){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{44}
+\saithuong{33}{Cần tính cả hai cung chung đầu mút.}
+\loigiai{Chu vi bằng bốn lần độ dài cung nhỏ, tức $44\pi\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Cho đường kính $AB$ và điểm $C$ trên đường tròn. Dây trang trí phủ kín cung nhỏ $AC$ và cung nhỏ $CB$. Điền tên đoạn cong mà dây phủ kín. \dien{Nửa đường tròn $ACB$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0.838789,1.243556){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\thenhieu{Cung lớn $AC$}
+\loigiai{Hai cung nối tiếp từ $A$ đến $B$ qua $C$. Hai đầu $A,B$ là hai đầu đường kính.}
+\end{exdien}
+
+\mannho{Tính quãng đường khi quay}
+\begin{ex}
+\muc{2}
+Một vòng quay có hai ghế ở hai đầu đường kính. Sau nửa vòng quay, chọn quãng đường ghế $A$ đã đi so với khoảng cách thẳng giữa hai ghế.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\choice{\True Dài hơn}{Bằng nhau \sai{Ghế đi theo vành cong. Khoảng cách thẳng giữa hai ghế là đường kính.}}
+\loigiai{Cung nửa đường tròn dài hơn dây nối hai đầu cung.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 4, 5)
+Đầu kim dài ${{r}}\,\text{cm}$ của một dụng cụ quay từ vạch $A$ qua cung $60^\circ$ đến vạch $B$. Điền tỉ số giữa quãng đường đầu kim đi được và chu vi đường tròn do đầu kim vạch ra. \dien{$\frac{1}{6}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.75,1.299038){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\thenhieu{$\frac{1}{3}$}
+\loigiai{Góc quay $60^\circ$ chiếm một phần sáu của $360^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(6, 7, 8)
+Đầu cánh quạt cách trục ${{2*r}}\,\text{cm}$. Cánh quay một vòng rưỡi. Điền $x$ để quãng đường đầu cánh đi được bằng $x\pi\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{{{6*r}}}
+\saithuong{{{4*r}}}{Cánh quay thêm nửa vòng sau vòng thứ nhất.}
+\loigiai{Một vòng rưỡi bằng ba nửa vòng. Mỗi nửa vòng dài ${{2*r}}\pi\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(2, 3, 4)
+Một đèn trên vành quay đường kính ${{12*r}}\,\text{cm}$ đi từ $A$ theo cùng một chiều. Nối số vòng quay với quãng đường đèn đi được.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.75,1.299038){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\pair{$\frac{1}{6}$ vòng}{${{2*r}}\pi\,\text{cm}$}
+\pair{$\frac{1}{3}$ vòng}{${{4*r}}\pi\,\text{cm}$}
+\loigiai{Đèn đi được phần tương ứng của chu vi ${{12*r}}\pi\,\text{cm}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(5, 6, 7)
+Một tay quay dài ${{3*r}}\,\text{cm}$ quay qua góc $120^\circ$ quanh một đầu cố định. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.75,1.299038){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\dong{Đầu tự do chuyển động trên cung tròn bán kính ${{3*r}}\,\text{cm}$.}
+\dongsai{Đầu tự do đi được ${{r}}\pi\,\text{cm}$.}{Một phần ba của chu vi vẫn phải tính từ hai lần bán kính.}
+\loigiai{Chu vi quỹ đạo là ${{6*r}}\pi\,\text{cm}$. Quãng đường bằng một phần ba chu vi, tức ${{2*r}}\pi\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Đầu một tay quay đi được $10\pi\,\text{cm}$ sau nửa vòng. Tính đường kính quỹ đạo theo đơn vị xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{20}
+\saithuong{10}{Quãng đường đã cho chỉ bằng nửa chu vi.}
+\loigiai{Chu vi là $20\pi\,\text{cm}$ nên đường kính là $20\,\text{cm}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(8, 9, 10)
+Đầu cần quay đi được ${{r}}\pi\,\text{m}$ sau khi quay $30^\circ$. Điền $x$ để quãng đường đầu cần đi được nếu quay thêm $90^\circ$ bằng $x\pi\,\text{m}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.299038,0.75){B}
+\tkzDefPoint(-0.75,1.299038){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above left](C)
+\end{tikzpicture}
+\shortans{{{3*r}}}
+\saithuong{{{4*r}}}{Chỉ tính phần quay thêm sau góc quay đầu tiên.}
+\loigiai{Góc quay thêm gấp ba lần góc quay đầu tiên nên quãng đường cũng gấp ba.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích phần được cắt hoặc phủ}
+\muctieu{Từ đường kính hoặc các cung đã cho, xác định phần diện tích của hình quạt tròn, hình vành khuyên và phần còn lại của hình tròn.}
+\yccd{Tính được diện tích hình quạt tròn, diện tích hình vành khuyên (hình giới hạn bởi hai đường tròn đồng tâm). Giải quyết được một số vấn đề thực tiễn gắn với đường tròn.}
+\kinang{k9-c5-lt1:3}
+
+\mannho{Tính diện tích hình quạt tròn}
+\begin{ex}
+\muc{1}
+Một miếng bìa hình quạt tròn có góc ở tâm $135^\circ$ và đường kính của hình tròn ban đầu là $d$. Chọn biểu thức tính diện tích miếng bìa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.06066,1.06066){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=135,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\choice{\True $\frac{3}{8}\pi\left(\frac{d}{2}\right)^2$}{$\frac{3}{8}\pi d^2$ \sai{Diện tích hình tròn dùng bình phương bán kính.}}
+\loigiai{Miếng bìa chiếm ba phần tám diện tích hình tròn bán kính $d/2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(3, 5, 7)
+Tấm mica được cắt thành một hình quạt $72^\circ$ từ tấm tròn đường kính ${{2*r}}\,\text{cm}$. Điền biểu thức tính diện tích hình quạt. \dien{$\frac{\pi\cdot {{r}}^2}{5}\,\text{cm}^2$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(0.463525,1.426585){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=72,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\thenhieu{$\frac{\pi\cdot {{2*r}}^2}{5}\,\text{cm}^2$}
+\loigiai{Góc ở tâm chiếm một phần năm vòng tròn, còn bán kính bằng nửa đường kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(2, 3, 4)
+Một tấm kính hình nửa đường tròn có cạnh thẳng dài ${{4*r}}\,\text{cm}$. Điền $x$ để diện tích tấm kính bằng $x\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=180,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{{{2*r*r}}}
+\saithuong{{{4*r*r}}}{Cạnh thẳng là đường kính. Sau khi tính diện tích hình tròn, cần lấy một nửa.}
+\loigiai{Bán kính là ${{2*r}}\,\text{cm}$. Một nửa bình phương bán kính bằng ${{2*r*r}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(5, 7)
+Hai hình quạt của cùng một tấm bìa tròn đường kính ${{2*r}}\,\text{cm}$ có góc ở tâm $108^\circ$ và $144^\circ$. Nối góc ở tâm với biểu thức tính diện tích.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.463525,1.426585){B}
+\tkzDefPoint(-0.463525,-1.426585){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\pair{$108^\circ$}{$\frac{3}{10}\pi\cdot {{r}}^2$}
+\pair{$144^\circ$}{$\frac{2}{5}\pi\cdot {{r}}^2$}
+\loigiai{Lấy số đo góc chia cho $360^\circ$ rồi nhân với diện tích hình tròn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(4, 8, 12)
+Một cánh trang trí là hình quạt $45^\circ$ cắt từ tấm tròn đường kính ${{2*r}}\,\text{cm}$. Chọn diện tích cánh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.06066,1.06066){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=45,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\choice{\True ${{r*r/8}}\pi\,\text{cm}^2$}{${{r*r/4}}\pi\,\text{cm}^2$ \sai{Góc ở tâm chiếm một phần tám vòng tròn.}}{${{r*r/2}}\pi\,\text{cm}^2$ \sai{Cần đổi đường kính sang bán kính trước khi bình phương.}}
+\loigiai{Lấy một phần tám diện tích hình tròn bán kính ${{r}}\,\text{cm}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(4, 6, 8)
+Một vườn hoa hình quạt $216^\circ$ nằm trong khu đất tròn có đường kính ${{2*r}}\,\text{m}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.213525,0.881678){B}
+\fill[teal!20] (O) -- (B) arc[start angle=144,end angle=360,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\dong{Bán kính khu đất là ${{r}}\,\text{m}$.}
+\dongsai{Vườn hoa chiếm hai phần năm diện tích khu đất.}{Hai phần năm ứng với góc còn lại quanh tâm.}
+\loigiai{Góc $216^\circ$ chiếm ba phần năm vòng tròn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Một ô kính hình quạt $120^\circ$ có đường kính của hình tròn tương ứng là $30\,\text{cm}$. Điền $x$ để diện tích ô kính bằng $x\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.75,1.299038){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=120,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\shortans{75}
+\saithuong{300}{Lấy một phần ba diện tích hình tròn tính theo bán kính.}
+\loigiai{Bán kính là $15\,\text{cm}$, nên một phần ba diện tích hình tròn bằng $75\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\mannho{Tính diện tích phần còn lại}
+\begin{exdien}
+\muc{2}
+%@ a = chon(36, 45, 60)
+Từ tấm nhựa tròn, cắt đi hình quạt có góc ở tâm ${{a}}^\circ$. Điền góc ở tâm của phần còn lại. \dien{${{360-a}}^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(1.06066,1.06066){B}
+\fill[teal!20] (O) -- (B) arc[start angle=45,end angle=360,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\thenhieu{${{180-a}}^\circ$}
+\loigiai{Tổng hai góc quanh tâm bằng $360^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7, 8, 13)
+Một tấm tròn có diện tích ${{3*a}}\pi\,\text{cm}^2$. Sau khi cắt bỏ hình quạt $120^\circ$, phần còn lại có diện tích $x\pi\,\text{cm}^2$. Tìm $x$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-0.75,1.299038){B}
+\fill[teal!20] (O) -- (B) arc[start angle=120,end angle=360,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Phần cắt đi chiếm một phần ba. Hãy tính diện tích hai phần ba còn lại.}
+\loigiai{Phần còn lại chiếm hai phần ba diện tích tấm tròn, tức ${{2*a}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Từ tấm vải tròn diện tích ${{8*a}}\pi\,\text{m}^2$, cắt bỏ một hình quạt $135^\circ$. Nối mỗi phần với diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.06066,1.06066){B}
+\fill[teal!20] (O) -- (B) arc[start angle=135,end angle=360,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\pair{Miếng cắt bỏ}{${{3*a}}\pi\,\text{m}^2$}
+\pair{Phần vải còn lại}{${{5*a}}\pi\,\text{m}^2$}
+\loigiai{Miếng cắt bỏ chiếm ba phần tám diện tích. Phần còn lại chiếm năm phần tám.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(10, 12, 14)
+Một tấm bìa tròn có chu vi ${{5*a}}\pi\,\text{cm}$. Người ta cắt bỏ hình quạt có cạnh cong dài ${{2*a}}\pi\,\text{cm}$. Chọn tỉ số diện tích phần còn lại so với cả tấm bìa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.213525,0.881678){B}
+\fill[teal!20] (O) -- (B) arc[start angle=144,end angle=360,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\choice{\True $\frac{3}{5}$}{$\frac{2}{5}$ \sai{Đây là tỉ số ứng với phần cắt bỏ.}}
+\loigiai{Cạnh cong còn lại chiếm ba phần năm chu vi, nên phần bìa còn lại cũng chiếm ba phần năm diện tích.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Từ miếng vải hình nửa đường tròn diện tích ${{4*a}}\pi\,\text{m}^2$, cắt đi hình quạt $45^\circ$ chung tâm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(1.06066,1.06066){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above right](C)
+\end{tikzpicture}
+\dong{Phần vải ban đầu ứng với góc ở tâm $180^\circ$.}
+\dongsai{Miếng vải bị cắt chiếm một phần tám diện tích miếng vải ban đầu.}{So sánh góc cắt với góc của miếng vải ban đầu.}
+\loigiai{Miếng cắt chiếm một phần tư miếng vải ban đầu vì $45/180=1/4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Từ tấm tròn, cắt bỏ một hình quạt $210^\circ$. Phần còn lại có diện tích $15\pi\,\text{cm}^2$. Điền $x$ để diện tích phần cắt bỏ bằng $x\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.299038,0.75){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=150,radius=1.5] -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\shortans{21}
+\saithuong{36}{Em đã tính diện tích cả tấm tròn. Hãy tính riêng phần cắt bỏ.}
+\loigiai{Hai phần ứng với $150^\circ$ và $210^\circ$, có tỉ số $5:7$, nên phần cắt bỏ có diện tích $21\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Khi ghép vừa khít hai miếng hình quạt $150^\circ$ và $210^\circ$ cùng bán kính quanh một tâm, điền tên hình nhận được. \dien{Hình tròn}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.299038,0.75){B}
+\fill[teal!20] (O) -- (A) arc[start angle=0,end angle=150,radius=1.5] -- cycle;
+\tkzDrawSegments(O,A O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above left](B)
+\end{tikzpicture}
+\thenhieu{Hình vành khuyên}
+\loigiai{Hai góc có tổng $360^\circ$ và hai miếng đều chứa tâm, nên ghép kín thành hình tròn.}
+\end{exdien}
+
+\mannho{Tính diện tích hình vành khuyên}
+\begin{ex}
+\muc{2}
+%@ r = chon(4, 5, 6)
+Một đệm cao su hình vành khuyên có đường kính ngoài ${{2*r+4}}\,\text{cm}$ và đường kính lỗ ${{2*r}}\,\text{cm}$. Chọn bề rộng của vành đệm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $2\,\text{cm}$}{$4\,\text{cm}$ \sai{Hiệu hai đường kính gồm bề rộng vành ở cả hai phía của tâm.}}
+\loigiai{Bề rộng của vành bằng nửa hiệu hai đường kính.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(10, 11, 12)
+Một khung gương tròn có lỗ đường kính ${{2*r}}\,\text{cm}$ và bề rộng vành $2\,\text{cm}$. Điền bán kính đường tròn ngoài. \dien{${{r+2}}\,\text{cm}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{${{r+4}}\,\text{cm}$}
+\loigiai{Bán kính ngoài bằng bán kính lỗ cộng bề rộng vành.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 4, 5)
+Một miếng đệm hình vành khuyên có đường kính ngoài ${{2*r+2}}\,\text{cm}$ và đường kính trong ${{2*r}}\,\text{cm}$. Điền $x$ để diện tích miếng đệm bằng $x\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{2*r+1}}}
+\saithuong{{{4*(2*r+1)}}}{Đổi hai đường kính thành bán kính trước khi bình phương.}
+\loigiai{Hiệu bình phương hai bán kính liên tiếp là tổng hai bán kính, bằng ${{2*r+1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(7, 8, 9)
+Khung ảnh tròn có đường kính ngoài ${{2*r}}\,\text{cm}$ và đường kính trong ${{2*r-4}}\,\text{cm}$. Nối mỗi vùng với diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\pair{Hình tròn giới hạn bởi mép ngoài}{${{r*r}}\pi\,\text{cm}^2$}
+\pair{Phần khung ảnh}{${{4*r-4}}\pi\,\text{cm}^2$}
+\loigiai{Diện tích cả hình tròn ngoài là ${{r*r}}\pi\,\text{cm}^2$. Trừ diện tích lỗ tròn được ${{4*r-4}}\pi\,\text{cm}^2$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(4, 5, 6)
+Một viền tròn bằng gỗ có đường kính ngoài ${{2*r}}\,\text{cm}$ và bề rộng vành $1\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{Bán kính ngoài bằng ${{r}}\,\text{cm}$.}
+\dongsai{Đường kính trong bằng ${{2*r-1}}\,\text{cm}$.}{Đường kính đi qua vành hai lần, mỗi lần mất một bề rộng.}
+\loigiai{Đường kính trong là ${{2*r-2}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một tấm bìa tròn đường kính $14\,\text{cm}$ được khoét bỏ lỗ tròn đồng tâm đường kính $6\,\text{cm}$. Điền $x$ để diện tích tấm bìa còn lại bằng $x\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{40}
+\saithuong{160}{Công thức diện tích hình tròn dùng bán kính.}
+\loigiai{Hai bán kính là $7$ và $3$ xentimét. Hiệu bình phương là $49-9=40$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Một viền trang trí hình vành khuyên có bề rộng $3\,\text{cm}$ và tổng hai bán kính $18\,\text{cm}$. Điền diện tích viền. \dien{$54\pi\,\text{cm}^2$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){A}
+\tkzDefPoint(-1.5,0){B}
+\tkzDefPoint(0,0.9){C}
+\tkzDefPoint(0,-0.9){D}
+\fill[teal!20,even odd rule] (O) circle[radius=1.5] (O) circle[radius=0.9];
+\tkzDrawCircle(O,C)
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{$9\pi\,\text{cm}^2$}{$324\pi\,\text{cm}^2$}
+\loigiai{Hiệu hai bán kính là bề rộng vành. Hiệu bình phương hai bán kính là $3\cdot18=54$.}
+\end{exdien}
+
+\end{tram}
