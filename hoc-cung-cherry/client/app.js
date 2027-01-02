@@ -1572,11 +1572,13 @@ function rkAsk(){const m=G.qs.filter(q=>!rkDone(q)).length;
   overlay(`<h2>Nộp bài?</h2><p>${m?`Còn <b>${m} câu</b> chưa làm, tính là sai. `:''}Nộp rồi thì không sửa đáp án được nữa.</p><button class="btn" id="sb1">Nộp bài</button><button class="btn alt" id="sb2">Xem lại bài</button>`);
   $('#sb1').onclick=()=>{closeOvl();rkSubmit()};$('#sb2').onclick=closeOvl}
 // Chấm một câu từ đáp án đã giữ; null: chưa làm
+// Câu nối: so chữ ở vế phải, không so thẻ (hai thẻ trùng chữ thì nối thẻ nào cũng đúng)
+const mDung=(s,l)=>{const y=s.R[s.link[l]];return !!y&&y.t===s.R.find(r=>r.i===s.L[l].i).t};
 function rkGrade(q){if(!rkDone(q))return null;const s=q._s;
   if(q.type==='ex'){const o=s.opts[s.sel];return {ok:!!o.ok,frac:0,ans:o.t}}
   if(q.type==='extf')return {ok:q.items.every((it,i)=>s.tf[i]===it.ok),frac:0,ans:q.items.map((it,i)=>`${'abcdef'[i]}) ${s.tf[i]?'Đúng':'Sai'}`).join('; ')};
   if(q.type==='exfb')return {ok:q.ans.some(a=>same(s.typed,a)),frac:0,ans:s.typed};
-  if(q.type==='exmatch')return {ok:s.L.every((x,l)=>s.link[l]!=null&&x.i===s.R[s.link[l]].i),frac:0,ans:s.L.map((x,l)=>x.t+' ⟶ '+(s.link[l]!=null?s.R[s.link[l]].t:'?')).join('; ')};
+  if(q.type==='exmatch')return {ok:s.L.every((x,l)=>mDung(s,l)),frac:0,ans:s.L.map((x,l)=>x.t+' ⟶ '+(s.link[l]!=null?s.R[s.link[l]].t:'?')).join('; ')};
   const r=q2Score(q,s.q2);return {ok:r.ok===r.tot,frac:r.tot?r.ok/r.tot:0,ans:r.ans}}
 // Nộp bài (bấm Nộp, hết giờ, hoặc Thoát): chấm lần lượt theo số câu; câu chưa làm tính sai, không trừ điểm
 function rkSubmit(){if(!G||G.sent)return;G.sent=1;pauseTimer();clearInterval(TM);rkSave();G.done=true;G.log=[];G.miss=0;G.combo=0;
@@ -1628,7 +1630,7 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
      <div class="mcol">${G.R.map((x,j)=>`<button class="mi" data-s="R" data-j="${j}" style="animation-delay:${.07*j+.1}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div></div>
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
-  st.innerHTML=h+'</div>';if(BC)cbTach();if(window.ngheQ)ngheQ(q,G.qs);
+  st.innerHTML=h+'</div>';if(BC)cbTach();if(window.ngheQ)ngheQ(q,G.qs);if(cur()!==q)return; // đang tắt nghe: ngheQ đã bỏ câu này và vẽ câu kế
   // Câu chỉ hiện khi công thức đã vẽ (12/12/2026): đã vẽ trước thì gần như tức thì; chưa có thì chờ, quá 2,5 giây mới hiện chữ thô
   st._ts=typeset(st);ctCho(st,st._ts);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
@@ -1687,7 +1689,7 @@ function paintMatch(){const it=$$('#stage .mi');it.forEach(e=>{e.classList.remov
   if(G.sel!=null)L[G.sel].classList.add('sel');
   Object.keys(G.link).map(Number).sort((a,b)=>a-b).forEach((l,n)=>{const [bg,bd]=MPC[n%MPC.length];[L[l],R[G.link[l]]].forEach(e=>{e.style.background=bg;e.style.boxShadow=`0 4px 0 ${bd}55,inset 0 0 0 3px ${bd}`})})}
 function checkMatch(){G.done=true;G.ansTxt=G.L.map((x,l)=>x.t+' ⟶ '+(G.link[l]!=null?G.R[G.link[l]].t:'?')).join('; ');$('#qc').classList.add('lock');const it=$$('#stage .mi');const L=it.filter(e=>e.dataset.s==='L'),R=it.filter(e=>e.dataset.s==='R');let all=true;
-  Object.entries(G.link).forEach(([l,r])=>{const ok=G.L[l].i===G.R[r].i;all=all&&ok;if(G.mode!=='rank')[L[l],R[r]].forEach(e=>{e.style.boxShadow='';e.classList.add(ok?'ok':'no')})});
+  Object.entries(G.link).forEach(([l,r])=>{const ok=mDung(G,l);all=all&&ok;if(G.mode!=='rank')[L[l],R[r]].forEach(e=>{e.style.boxShadow='';e.classList.add(ok?'ok':'no')})});
   result(all,$('#mchk'),all?'':'Cách nối đúng:'+G.L.map((x,i)=>`<div class="va"><span class="mdot" style="background:${MPC[i%MPC.length][1]}"></span>${tex(x.t)} ⟶ ${tex(G.R.find(y=>y.i===x.i).t)}</div>`).join(''))}
 
 /* Dạng kéo/chạm thẻ (sắp xếp, sơ đồ, phân loại, tìm dòng sai, điền thẻ, nhiều ô, ước lượng): mã ở client/q2.js, tách ra public/q2.js,

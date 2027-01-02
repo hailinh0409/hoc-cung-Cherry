@@ -142,7 +142,7 @@ function cuonCham(q,i){const s=q._s,c=cuonThe(i),A=x=>[...c.querySelectorAll(x)]
     if(!K.ok){const o=s.opts[s.sel];if(o&&o.why)sai.push(tex(o.why));da=`Đáp án đúng: <b>${'ABCDEF'[okI]}</b>`}}
   else if(q.type==='extf'){const R=A('.tfrow');q.items.forEach((it,j)=>{const ok=s.tf[j]===it.ok;if(s.tf[j]!==null)R[j].classList.add(ok?'ok':'no');if(!ok&&s.tf[j]!==null&&it.why)sai.push(`<b>${'abcdef'[j]})</b> ${tex(it.why)}`)});
     if(!K.ok)da='Đáp án đúng: '+q.items.map((it,j)=>`<b>${'abcdef'[j]}) ${it.ok?'Đúng':'Sai'}</b>`).join(' &nbsp; ')}
-  else if(q.type==='exmatch'){const L=A('.mi[data-s=L]'),R=A('.mi[data-s=R]');Object.entries(s.link).forEach(([l,r],n)=>{const ok=s.L[l].i===s.R[r].i;[L[l],R[r]].forEach(e=>{e.classList.add(ok?'ok':'no');e.insertAdjacentHTML('beforeend',`<span class="bd" style="background:${MPC[n%MPC.length][1]}">${n+1}</span>`)})}); // số trên ô: em đã nối ô nào với ô nào
+  else if(q.type==='exmatch'){const L=A('.mi[data-s=L]'),R=A('.mi[data-s=R]');Object.entries(s.link).forEach(([l,r],n)=>{const ok=mDung(s,l);[L[l],R[r]].forEach(e=>{e.classList.add(ok?'ok':'no');e.insertAdjacentHTML('beforeend',`<span class="bd" style="background:${MPC[n%MPC.length][1]}">${n+1}</span>`)})}); // số trên ô: em đã nối ô nào với ô nào
    
     if(!K.ok)da='Cách nối đúng:'+q.pairs.map(p=>`<div class="va">${tex(p[0])} ⟶ ${tex(p[1])}</div>`).join('')}
   else if(isQ2(q)){if(K.trong){cuonTinh(i,true);da=q2Answer(q)}

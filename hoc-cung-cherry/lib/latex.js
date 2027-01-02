@@ -23,6 +23,7 @@
 //   \begin{exld}  đề \luon{…} \cokhi{…} \khong{…}                             luôn đúng / có khi đúng / không bao giờ đúng
 //   \begin{exloi} đề \dong{…} \dongsai{dòng sai}{vì sao} \dong{…} [\lydo{\True lí do}{lí do}…]   tìm dòng sai (và lí do)
 //   \begin{exdien} đề có chỗ trống \dien{đáp án} … \thenhieu{thẻ nhiễu}{…}       điền thẻ vào chỗ trống
+//        \cachkhac{cả câu xếp theo cách khác}{…}: thứ tự khác cũng được chấm đúng (dùng đúng các thẻ \dien)
 //   \begin{exfbs} đề \oso{nhãn}{đáp số;đáp số khác} \oso{…}{…}                  nhiều ô đáp số, chấm từng ô
 //   \begin{exuoc} đề \thanh{nhỏ nhất}{lớn nhất}{bước}{đáp án}{sai số cho phép} [\donvi{°}]   ước lượng bằng thanh trượt
 //   Mọi câu: \muc{1|2|3} (dễ/vừa/khó, trạm xếp câu theo mức này), \kn{nhãn kĩ năng} (dùng chung kho với Thi đấu)
@@ -295,6 +296,7 @@ function takeAll(body, cmd) {
   for (;;) { [body, r] = takeCmd(body, cmd); if (r === null) break; out.push(r); }
   return [body, out];
 }
+const gon1 = s => String(s).trim().replace(/\s+/g, ' ');
 // Mã nhận diện câu hỏi (ổn định khi soạn lại không đổi nội dung câu)
 export function qkeyOf(q) {
   // Lời báo lỗi (\sai, \saithuong) không tính vào mã: thêm/sửa lời báo lỗi không làm mất lịch ôn của câu
@@ -667,7 +669,8 @@ function readQuestions(body, where, errors) {
         if (lines.filter(l => l.x).length !== 1) { err('Câu tìm dòng sai cần đúng một \\dongsai{dòng sai}{vì sao sai}'); continue; }
         q.stem = b.trim();
       } else if (q.type === 'exdien') {
-        const nh = [];
+        const nh = [], khac = [];
+        for (let k; (k = b.search(/\\cachkhac(?![a-zA-Z])/)) >= 0;) { const a = readGroupsAt(b, k + 9); khac.push(...a.g.map(gon1)); b = b.slice(0, k) + b.slice(a.end); }
         for (let k; (k = b.search(/\\thenhieu(?![a-zA-Z])/)) >= 0;) { const a = readGroupsAt(b, k + 9); nh.push(...a.g); b = b.slice(0, k) + b.slice(a.end); }
         const blanks = []; const re = /\\dien(?![a-zA-Z])/; let m2, inMath = false;
         while ((m2 = re.exec(b))) { const g = group(b, m2.index + 5); if (!g || !g[0].trim()) { err('\\dien cần đáp án trong {…}'); blanks.length = 0; b = ''; break; }
@@ -677,6 +680,9 @@ function readQuestions(body, where, errors) {
         if (inMath) { err('\\dien{…} đặt ngoài $…$ (đáp án có công thức thì viết \\dien{$…$})'); continue; }
         if (blanks.length < 1 || blanks.length > 8) { err('Câu điền thẻ cần 1–8 chỗ trống \\dien{…}'); continue; }
         q.steps = blanks; q.bad = nh.map(t => ({ t: t.trim() })).filter(x => x.t);
+        const tu = s => gon1(s).split(' ').sort().join(' '), goc = tu(blanks.map(x => x.t).join(' ')), lech = khac.find(s => tu(s) !== goc);
+        if (lech != null) { err('\\cachkhac{' + lech + '} phải dùng đúng các từ của \\dien'); continue; }
+        if (khac.length) q.khac = khac;
         q.stem = b.trim();
       } else if (q.type === 'exfbs') {
         const bad = []; let os;

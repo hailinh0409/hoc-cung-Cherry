@@ -157,7 +157,7 @@ export function chamCau(q, a) {
   if (q.type === 'ex') { const o = Number.isInteger(a) ? (q.opts || [])[a] : null; return o ? !!o.ok : null; }
   if (q.type === 'extf') { const it = q.items || []; if (!Array.isArray(a) || a.length !== it.length || a.some(x => typeof x !== 'boolean')) return null; return it.every((x, i) => a[i] === !!x.ok); }
   if (q.type === 'exfb') { if (typeof a !== 'string' || !a.trim()) return null; return (q.ans || []).some(x => tdSame(a.slice(0, 200), x)); }
-  if (q.type === 'exmatch') { const p = q.pairs || []; if (!a || typeof a !== 'object' || p.some((_, i) => !Number.isInteger(a[i]))) return null; return p.every((_, i) => a[i] === i); }
+  if (q.type === 'exmatch') { const p = q.pairs || []; if (!a || typeof a !== 'object' || p.some((_, i) => !Number.isInteger(a[i]))) return null; return p.every((x, i) => !!p[a[i]] && p[a[i]][1] === x[1]); } // so chữ: hai vế phải trùng chữ thì nối vế nào cũng đúng
   return null;
 }
 // Điểm một trận (thi đấu thường) như client trước đây: đúng +RANK_PTS, sai −1/3, chưa làm 0; điểm trận không âm;
